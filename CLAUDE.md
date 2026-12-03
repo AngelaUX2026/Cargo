@@ -4,8 +4,8 @@
 @design-system-structure.md
 @purchase-journey-structure.md
 
-## Shared Repo
-This repo is shared by Angela (Cargo design system) and Matt (brand guides). Follow `CONTRIBUTING.md` (loaded above) before any change: branch and pull request (never push to `main`), who owns what, and the one-way rule - Cargo is the source of truth for UI/UX, so changes flow Cargo → brand guides only.
+## Sole Owner
+Angela is the only person working on this repo and verifies every change herself. Follow `CONTRIBUTING.md` (loaded above) before any change: ask before committing or pushing (pushing to `main` goes live), and the one-way rule - Cargo is the source of truth for UI/UX, so changes flow Cargo → brand guides only.
 
 ## Default Entry Point
 The site opens on the Parcel2Go brand guide (`/` redirects to `/brand/parcel2go/index.html`). The Cargo design system's overview is `design-system/index.html`. When asked to "open the design system", navigate to `http://localhost:8765/design-system/index.html`; for "open the site" or the brand guides, use `http://localhost:8765/`.

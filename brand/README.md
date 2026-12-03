@@ -7,7 +7,7 @@ The Parcel2Go and Smart Send brand guides, served from the Cargo site:
 | Parcel2Go | `brand/parcel2go/` | `/brand/parcel2go/` |
 | Smart Send | `brand/smartsend/` | `/brand/smartsend/` |
 
-Owner: Matt (see `CONTRIBUTING.md`). Base: the CMO-approved guides of 6 October 2026, with Matt's photo restores of 12 October.
+Owner: Angela (see `CONTRIBUTING.md`). Base: the CMO-approved guides of 6 October 2026, with Matt's photo restores of 12 October.
 
 ## How the guides follow Cargo
 
@@ -36,7 +36,7 @@ Drop new images and video in under the same filenames (`imagery/`, `sven/`, `cou
 
 ## Not brought across
 
-These are kept in Matt's working copy, not deleted:
+These were left out when the guides moved onto Cargo (they stayed in Matt's former working copy, not in this repo):
 
 - The P2G guide's old 32-page copy of Cargo (`design-system-site/`). Its "Design system" links now open the real Cargo site.
 - The guides' own Netlify `_headers` and the zip `READ-ME.txt`. Netlify only reads `_headers` at the site root, so they did nothing here.
