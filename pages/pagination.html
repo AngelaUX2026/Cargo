@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagination - Cargo Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Pagination</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Pagination</h1>
+            <p class="ds-page-intro">The Pagination component enables the user to select a specific page from a range of pages.</p>
+          </div>
+
+          <!-- Section: Demo -->
+          <section class="ds-section" id="demo" data-section="demo">
+            <h2 class="ds-section__title">Demo</h2>
+            <p class="ds-section__description">Pagination is used for splitting up content or data into several pages. Use when there are more than 25 items displayed in one view.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;gap:var(--space-24);padding:var(--space-32);">
+
+                <!-- Controls row -->
+                <div class="ds-pagination-row">
+                  <!-- Selects -->
+                  <div class="ds-pagination-selects">
+                    <div class="form-stack form-stack--row">
+                      <div class="form-group">
+                        <label class="form-label" for="pageSizeSelect">Rows per page</label>
+                        <select class="form-input form-select" id="pageSizeSelect" onchange="updatePagination()">
+                          <option value="10">10</option>
+                          <option value="25" selected>25</option>
+                          <option value="50">50</option>
+                          <option value="100">100</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="pageJumpSelect">Page</label>
+                        <select class="form-input form-select" id="pageJumpSelect" onchange="jumpToPage()"></select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Nav + page buttons -->
+                  <nav class="ds-pagination" aria-label="Pagination navigation">
+                    <button class="ds-pagination__nav" id="prevBtn" onclick="changePage(-1)" aria-label="Previous page">
+                      <svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M7 1L2 6.5L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div id="pageButtons" style="display:flex;align-items:center;gap:var(--space-4);"></div>
+                    <button class="ds-pagination__nav" id="nextBtn" onclick="changePage(1)" aria-label="Next page">
+                      <svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M1 1L6 6.5L1 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </nav>
+
+                  <!-- Counter -->
+                  <span id="pageCounter" style="font-size:var(--font-size-body-2);color:var(--text-body-primary);white-space:nowrap;"></span>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Interactive - change rows per page or jump to a specific page</div>
+            </div>
+          </section>
+
+          <!-- Section: Anatomy -->
+          <section class="ds-section" id="anatomy" data-section="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">Token values that make up pagination navigation components.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--radius-sm</code></td><td class="ds-token-value">4px</td><td></td><td>Button border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Button font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-semibold</code></td><td class="ds-token-value">600</td><td></td><td>Button font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--space-4</code></td><td class="ds-token-value">4px</td><td></td><td>Gap between items</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Active background</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Active font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Hover background</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-full</code></td><td class="ds-token-value">9999px</td><td></td><td>Nav button border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring colour</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Button states -->
+          <section class="ds-section" id="states" data-section="states">
+            <h2 class="ds-section__title">States</h2>
+            <p class="ds-section__description">Page number buttons have three states. Navigation arrows have two.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;gap:var(--space-32);">
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-12);">
+                  <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0;">Default</h3>
+                  <div style="display:flex;align-items:center;gap:var(--space-8);">
+                    <button class="ds-pagination__btn">3</button>
+                    <button class="ds-pagination__btn">4</button>
+                    <button class="ds-pagination__btn">5</button>
+                  </div>
+                  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0;">Brand-tinted circle. Secondary border appears on hover.</p>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-12);">
+                  <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0;">Selected</h3>
+                  <div style="display:flex;align-items:center;gap:var(--space-8);">
+                    <button class="ds-pagination__btn ds-pagination__btn--active" aria-current="page">4</button>
+                  </div>
+                  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0;">Secondary-colour fill, white bold text. Indicates the current page.</p>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-12);">
+                  <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0;">Ellipsis</h3>
+                  <div style="display:flex;align-items:center;gap:var(--space-8);">
+                    <button class="ds-pagination__btn ds-pagination__btn--ellipsis" aria-hidden="true" tabindex="-1">...</button>
+                  </div>
+                  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0;">Non-interactive. Indicates skipped pages in long ranges.</p>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-12);">
+                  <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0;">Navigation Arrows</h3>
+                  <div style="display:flex;align-items:center;gap:var(--space-16);">
+                    <div style="display:flex;align-items:center;gap:var(--space-8);">
+                      <button class="ds-pagination__nav" aria-label="Previous page">
+                        <svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M7 1L2 6.5L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <button class="ds-pagination__nav" aria-label="Next page">
+                        <svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M1 1L6 6.5L1 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <span style="font-size:var(--font-size-body-2);color:var(--text-body-primary);">Active</span>
+                    <div style="display:flex;align-items:center;gap:var(--space-8);">
+                      <button class="ds-pagination__nav" disabled aria-label="Previous page">
+                        <svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M7 1L2 6.5L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <button class="ds-pagination__nav" disabled aria-label="Next page">
+                        <svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M1 1L6 6.5L1 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <span style="font-size:var(--font-size-body-2);color:var(--text-body-primary);">Disabled (at first or last page)</span>
+                  </div>
+                  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0;">40px circular hit area. Disabled when at the boundary of the range.</p>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Button states</div>
+            </div>
+          </section>
+
+          <!-- Section: Variants -->
+          <section class="ds-section" id="variants" data-section="variants">
+            <h2 class="ds-section__title">Variants</h2>
+            <p class="ds-section__description">Short ranges show all page numbers. Longer ranges collapse the middle with an ellipsis, always keeping first, last, and the current page visible.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;gap:var(--space-24);">
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-8);">
+                  <span style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Few Pages - No Ellipsis</span>
+                  <nav class="ds-pagination" aria-label="Example pagination">
+                    <button class="ds-pagination__nav" disabled aria-label="Previous page"><svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M7 1L2 6.5L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button class="ds-pagination__btn ds-pagination__btn--active" aria-current="page">1</button>
+                    <button class="ds-pagination__btn">2</button>
+                    <button class="ds-pagination__btn">3</button>
+                    <button class="ds-pagination__btn">4</button>
+                    <button class="ds-pagination__btn">5</button>
+                    <button class="ds-pagination__nav" aria-label="Next page"><svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M1 1L6 6.5L1 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  </nav>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-8);">
+                  <span style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Many Pages - Start Selected</span>
+                  <nav class="ds-pagination" aria-label="Example pagination">
+                    <button class="ds-pagination__nav" disabled aria-label="Previous page"><svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M7 1L2 6.5L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button class="ds-pagination__btn ds-pagination__btn--active" aria-current="page">1</button>
+                    <button class="ds-pagination__btn">2</button>
+                    <button class="ds-pagination__btn">3</button>
+                    <button class="ds-pagination__btn ds-pagination__btn--ellipsis" aria-hidden="true" tabindex="-1">...</button>
+                    <button class="ds-pagination__btn">10</button>
+                    <button class="ds-pagination__nav" aria-label="Next page"><svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M1 1L6 6.5L1 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  </nav>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-8);">
+                  <span style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Many Pages - Middle Selected</span>
+                  <nav class="ds-pagination" aria-label="Example pagination">
+                    <button class="ds-pagination__nav" aria-label="Previous page"><svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M7 1L2 6.5L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button class="ds-pagination__btn">1</button>
+                    <button class="ds-pagination__btn ds-pagination__btn--ellipsis" aria-hidden="true" tabindex="-1">...</button>
+                    <button class="ds-pagination__btn">4</button>
+                    <button class="ds-pagination__btn ds-pagination__btn--active" aria-current="page">5</button>
+                    <button class="ds-pagination__btn">6</button>
+                    <button class="ds-pagination__btn ds-pagination__btn--ellipsis" aria-hidden="true" tabindex="-1">...</button>
+                    <button class="ds-pagination__btn">10</button>
+                    <button class="ds-pagination__nav" aria-label="Next page"><svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M1 1L6 6.5L1 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  </nav>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-8);">
+                  <span style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Many Pages - End Selected</span>
+                  <nav class="ds-pagination" aria-label="Example pagination">
+                    <button class="ds-pagination__nav" aria-label="Previous page"><svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M7 1L2 6.5L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button class="ds-pagination__btn">1</button>
+                    <button class="ds-pagination__btn ds-pagination__btn--ellipsis" aria-hidden="true" tabindex="-1">...</button>
+                    <button class="ds-pagination__btn">8</button>
+                    <button class="ds-pagination__btn">9</button>
+                    <button class="ds-pagination__btn ds-pagination__btn--active" aria-current="page">10</button>
+                    <button class="ds-pagination__nav" disabled aria-label="Next page"><svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M1 1L6 6.5L1 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  </nav>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Range variants showing ellipsis behaviour</div>
+            </div>
+          </section>
+
+          <!-- Section: Link-based -->
+          <section class="ds-section" id="link-based" data-section="link-based">
+            <h2 class="ds-section__title">Link-Based</h2>
+            <p class="ds-section__description">Use link-based pagination for server-rendered results where each page is a distinct URL. Each page number is an <code>&lt;a&gt;</code> tag rather than a <code>&lt;button&gt;</code>, so the browser handles navigation natively and pages are bookmarkable.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="padding:var(--space-32);justify-content:center;">
+                <nav class="ds-pagination" aria-label="Pagination">
+                  <a href="#" class="ds-pagination__btn ds-pagination__btn--disabled" aria-label="Previous page" aria-disabled="true" style="text-decoration:none;">&#8249;</a>
+                  <a href="#" class="ds-pagination__btn ds-pagination__btn--active" aria-label="Page 1" aria-current="page" style="text-decoration:none;">1</a>
+                  <a href="#" class="ds-pagination__btn" aria-label="Page 2" style="text-decoration:none;">2</a>
+                  <a href="#" class="ds-pagination__btn" aria-label="Page 3" style="text-decoration:none;">3</a>
+                  <span class="ds-pagination__btn ds-pagination__btn--ellipsis" aria-hidden="true">&hellip;</span>
+                  <a href="#" class="ds-pagination__btn" aria-label="Page 12" style="text-decoration:none;">12</a>
+                  <a href="#" class="ds-pagination__btn" aria-label="Next page" style="text-decoration:none;">&#8250;</a>
+                </nav>
+              </div>
+              <div class="ds-demo__label">Link-based pagination - page 1 of 12, previous disabled</div>
+            </div>
+
+            <div class="ds-card" style="margin-top:var(--space-16);">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span>HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;nav class="ds-pagination" aria-label="Pagination"&gt;
+  &lt;a href="#" class="ds-pagination__btn ds-pagination__btn--disabled"
+     aria-label="Previous page" aria-disabled="true"&gt;‹&lt;/a&gt;
+  &lt;a href="/results?page=1" class="ds-pagination__btn ds-pagination__btn--active"
+     aria-label="Page 1" aria-current="page"&gt;1&lt;/a&gt;
+  &lt;a href="/results?page=2" class="ds-pagination__btn" aria-label="Page 2"&gt;2&lt;/a&gt;
+  &lt;a href="/results?page=3" class="ds-pagination__btn" aria-label="Page 3"&gt;3&lt;/a&gt;
+  &lt;span class="ds-pagination__btn ds-pagination__btn--ellipsis" aria-hidden="true"&gt;…&lt;/span&gt;
+  &lt;a href="/results?page=12" class="ds-pagination__btn" aria-label="Page 12"&gt;12&lt;/a&gt;
+  &lt;a href="/results?page=2" class="ds-pagination__btn" aria-label="Next page"&gt;›&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="alert alert--info" role="alert" style="margin-top:var(--space-16);">
+              <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+              <div class="alert__content">
+                <p class="alert__body">Use <code>aria-disabled="true"</code> on anchor tags rather than the <code>disabled</code> attribute — the <code>disabled</code> attribute is not valid on <code>&lt;a&gt;</code> elements. Also add <code>pointer-events: none</code> or avoid linking the href to prevent navigation when the control is at the boundary.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: Tokens -->
+          <section class="ds-section" id="tokens" data-section="tokens">
+            <h2 class="ds-section__title">Tokens</h2>
+            <p class="ds-section__description">Design tokens used across the pagination component.</p>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Selected button fill and border, hover text</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Default button background (brand light surface)</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Default button text, counter text</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Navigation arrow colour</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-bg</code></td><td class="ds-token-value">#F4F5F7</td><td><span class="ds-token-swatch" style="background:var(--surface-bg);"></span></td><td>Navigation arrow hover background, demo canvas</td></tr>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Select dropdown border</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Keyboard focus outline on all interactive elements</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Page button font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Selected page button weight</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Code -->
+          <section class="ds-section" id="code" data-section="code">
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">Base HTML for the pagination component. Use JavaScript to manage page state, ellipsis logic, and button rendering.</p>
+
+            <div class="ds-card">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span>HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;nav class="ds-pagination" aria-label="Pagination navigation"&gt;
+  &lt;button class="ds-pagination__nav" aria-label="Previous page"&gt;
+    &lt;svg ...&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+
+  &lt;button class="ds-pagination__btn ds-pagination__btn--active"
+          aria-current="page"&gt;1&lt;/button&gt;
+  &lt;button class="ds-pagination__btn"&gt;2&lt;/button&gt;
+  &lt;button class="ds-pagination__btn"&gt;3&lt;/button&gt;
+  &lt;button class="ds-pagination__btn ds-pagination__btn--ellipsis"
+          aria-hidden="true"&gt;...&lt;/button&gt;
+  &lt;button class="ds-pagination__btn"&gt;10&lt;/button&gt;
+
+  &lt;button class="ds-pagination__nav" aria-label="Next page"&gt;
+    &lt;svg ...&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/nav&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: Accessibility -->
+          <section class="ds-section" id="accessibility" data-section="accessibility">
+            <h2 class="ds-section__title">Accessibility</h2>
+            <p class="ds-section__description">Pagination must be navigable by keyboard and readable by screen readers.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Landmark navigation</td>
+                    <td>Wrap in <code>&lt;nav aria-label="Pagination navigation"&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td>Current page</td>
+                    <td>Add <code>aria-current="page"</code> to the active page button</td>
+                  </tr>
+                  <tr>
+                    <td>Ellipsis</td>
+                    <td>Set <code>aria-hidden="true"</code> so screen readers skip "..."</td>
+                  </tr>
+                  <tr>
+                    <td>Arrow buttons</td>
+                    <td>Provide <code>aria-label="Previous page"</code> and <code>aria-label="Next page"</code></td>
+                  </tr>
+                  <tr>
+                    <td>Disabled arrows</td>
+                    <td>Use native <code>disabled</code> attribute at the range boundary</td>
+                  </tr>
+                  <tr>
+                    <td>Focus visibility</td>
+                    <td><code class="ds-token-name">--color-focus-ring</code> outline visible on all focusable elements</td>
+                  </tr>
+                  <tr>
+                    <td>Keyboard</td>
+                    <td>All buttons reachable via Tab and activated with Enter or Space</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Guidelines -->
+          <section class="ds-section" id="guidelines" data-section="guidelines">
+            <h2 class="ds-section__title">When to Use</h2>
+            <p class="ds-section__description">Use pagination when a list or table returns more results than fit on one view.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use Pagination when</div>
+                <ul class="ds-do-dont__list">
+                  <li>There are more than 25 items displayed in one view</li>
+                  <li>Users may need to reference a specific page number</li>
+                  <li>Loading all results at once would degrade performance</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Consider alternatives when</div>
+                <ul class="ds-do-dont__list">
+                  <li>There is only one page - hide pagination entirely</li>
+                  <li>Content works best as a continuous scroll</li>
+                  <li>Users need to compare items across pages - consider filters instead</li>
+                </ul>
+              </div>
+            </div>
+
+          </section>
+
+          <section class="ds-section" id="best-practices" data-section="best-practices">
+            <h2 class="ds-section__title">Best Practices</h2>
+            <div class="card card--elevated">
+              <div class="card__body">
+                <ul class="ds-best-practices">
+              <li>Always show first and last page numbers alongside the current page</li>
+              <li>Use ellipsis when there are more than 7 pages and the selection is not at either end</li>
+              <li>Show a results counter (e.g. "Showing 1-25 of 247") alongside the controls</li>
+              <li>Default to 25 rows per page for data-heavy contexts</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page navigation -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#demo" class="ds-on-page-nav__link">Demo</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#states" class="ds-on-page-nav__link">States</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#link-based" class="ds-on-page-nav__link">Link-Based</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#guidelines" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#best-practices" class="ds-on-page-nav__link">Best Practices</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  const TOTAL_ITEMS = 247;
+  let currentPage = 1;
+
+  function getPageSize() {
+    return parseInt(document.getElementById('pageSizeSelect').value, 10);
+  }
+
+  function getTotalPages() {
+    return Math.ceil(TOTAL_ITEMS / getPageSize());
+  }
+
+  function buildPageButtons() {
+    const total = getTotalPages();
+    const cur = currentPage;
+    const container = document.getElementById('pageButtons');
+    container.innerHTML = '';
+
+    function addBtn(label, isActive, isEllipsis, page) {
+      const btn = document.createElement('button');
+      btn.className = 'ds-pagination__btn' +
+        (isActive ? ' ds-pagination__btn--active' : '') +
+        (isEllipsis ? ' ds-pagination__btn--ellipsis' : '');
+      btn.textContent = label;
+      if (isActive) btn.setAttribute('aria-current', 'page');
+      if (isEllipsis) { btn.setAttribute('aria-hidden', 'true'); btn.setAttribute('tabindex', '-1'); }
+      if (!isEllipsis) btn.onclick = () => { currentPage = page; updatePagination(); };
+      container.appendChild(btn);
+    }
+
+    if (total <= 7) {
+      for (let i = 1; i <= total; i++) addBtn(i, i === cur, false, i);
+    } else if (cur <= 3) {
+      for (let i = 1; i <= 3; i++) addBtn(i, i === cur, false, i);
+      addBtn('...', false, true);
+      addBtn(total, false, false, total);
+    } else if (cur >= total - 2) {
+      addBtn(1, false, false, 1);
+      addBtn('...', false, true);
+      for (let i = total - 2; i <= total; i++) addBtn(i, i === cur, false, i);
+    } else {
+      addBtn(1, false, false, 1);
+      addBtn('...', false, true);
+      for (let i = cur - 1; i <= cur + 1; i++) addBtn(i, i === cur, false, i);
+      addBtn('...', false, true);
+      addBtn(total, false, false, total);
+    }
+  }
+
+  function buildJumpSelect() {
+    const total = getTotalPages();
+    const sel = document.getElementById('pageJumpSelect');
+    sel.innerHTML = '';
+    for (let i = 1; i <= total; i++) {
+      const opt = document.createElement('option');
+      opt.value = i; opt.textContent = i;
+      if (i === currentPage) opt.selected = true;
+      sel.appendChild(opt);
+    }
+  }
+
+  function updatePagination() {
+    const total = getTotalPages();
+    if (currentPage > total) currentPage = total;
+    const size = getPageSize();
+    const start = (currentPage - 1) * size + 1;
+    const end = Math.min(currentPage * size, TOTAL_ITEMS);
+    document.getElementById('pageCounter').textContent = 'Showing ' + start + '–' + end + ' of ' + TOTAL_ITEMS;
+    document.getElementById('prevBtn').disabled = currentPage === 1;
+    document.getElementById('nextBtn').disabled = currentPage === total;
+    buildPageButtons();
+    buildJumpSelect();
+  }
+
+  function jumpToPage() {
+    currentPage = parseInt(document.getElementById('pageJumpSelect').value, 10);
+    updatePagination();
+  }
+
+  function changePage(delta) {
+    currentPage = Math.max(1, Math.min(getTotalPages(), currentPage + delta));
+    updatePagination();
+  }
+
+  function copyCode(btn) {
+    const code = btn.closest('.ds-code-block').querySelector('code');
+    navigator.clipboard.writeText(code.textContent).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+  }
+
+  updatePagination();
+</script>
+</body>
+</html>

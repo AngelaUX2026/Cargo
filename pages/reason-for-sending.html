@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reason for Sending - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="parcel-details.html">Parcel Details</a>
+        <span class="sep">/</span>
+        <span class="current">Reason for Sending</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Reason for Sending</h1>
+            <p class="ds-page-intro">Shown on the Parcel Details step for international destinations. Captures the export reason required for customs documentation — minimising delays and charges for the customer.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The destination country requires customs documentation</li>
+                  <li>An export reason is needed to generate the correct customs paperwork</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Sending domestically within the UK — no customs documentation is required</li>
+                  <li>The destination country does not require an export reason declaration</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Reason for Sending variants">
+                  <button class="tag tag--active" data-variant="default">Default</button>
+                  <button class="tag" data-variant="selected">Selected</button>
+                </div>
+                <p id="rfs-variant-description" class="ds-variant-description"></p>
+                <div id="rfs-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="rfs-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class / Element</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Panel wrapper</td>
+                    <td><code>journey-panel</code></td>
+                    <td>Standard journey panel with card shadow and padding</td>
+                  </tr>
+                  <tr>
+                    <td>Panel heading</td>
+                    <td><code>journey-panel__heading</code></td>
+                    <td>Always "Reason for Sending?"</td>
+                  </tr>
+                  <tr>
+                    <td>Body text</td>
+                    <td><code>&lt;p&gt;</code></td>
+                    <td>Dynamic — {COUNTRY NAME} replaced at runtime with the destination country</td>
+                  </tr>
+                  <tr>
+                    <td>Field wrapper</td>
+                    <td><code>form-group</code></td>
+                    <td>Wraps the label and select input</td>
+                  </tr>
+                  <tr>
+                    <td>Label</td>
+                    <td><code>form-label</code></td>
+                    <td>Includes required asterisk in label text</td>
+                  </tr>
+                  <tr>
+                    <td>Select input</td>
+                    <td><code>form-input form-input--select</code></td>
+                    <td>Native select element; options are Gift, Sold, Documents, Return, Repair</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Panel background</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Panel border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-32</code></td><td class="ds-token-value">32px</td><td></td><td>Panel padding (desktop)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Panel padding (mobile)</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Heading colour</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Body text colour</td></tr>
+                  <tr><td><code class="ds-token-name">--content-width-form</code></td><td class="ds-token-value">400px</td><td></td><td>Field max-width</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page nav -->
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  var VARIANTS = {
+    'default': {
+      description: 'The export reason has not yet been selected.',
+      html: `<div class="journey-panel">
+  <h3 class="journey-panel__heading">Reason for Sending?</h3>
+  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">As your parcel is being delivered to {COUNTRY NAME}, we need to generate additional documents. Providing accurate details on this page will help minimise delays and charges, ensuring smooth processing.</p>
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-group">
+      <label class="form-label" for="export-reason-default">Export Reason*</label>
+      <select class="form-input form-input--select" id="export-reason-default">
+        <option value="" selected disabled></option>
+        <option value="gift">Gift</option>
+        <option value="sold">Sold</option>
+        <option value="documents">Documents</option>
+        <option value="return">Return</option>
+        <option value="repair">Repair</option>
+      </select>
+    </div>
+  </div>
+</div>`
+    },
+    'selected': {
+      description: 'The customer has chosen an export reason. The label floats above the selected value.',
+      html: `<div class="journey-panel">
+  <h3 class="journey-panel__heading">Reason for Sending?</h3>
+  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">As your parcel is being delivered to {COUNTRY NAME}, we need to generate additional documents. Providing accurate details on this page will help minimise delays and charges, ensuring smooth processing.</p>
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-group">
+      <label class="form-label" for="export-reason-selected">Export Reason*</label>
+      <select class="form-input form-input--select" id="export-reason-selected">
+        <option value="" disabled></option>
+        <option value="gift">Gift</option>
+        <option value="sold" selected>Sold</option>
+        <option value="documents">Documents</option>
+        <option value="return">Return</option>
+        <option value="repair">Repair</option>
+      </select>
+    </div>
+  </div>
+</div>`
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('rfs-variant-description').textContent = v.description;
+    document.getElementById('rfs-demo-canvas').innerHTML = v.html;
+    document.getElementById('rfs-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('default');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T&amp;Cs Checkboxes - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="parcel-details.html">Parcel Details</a>
+        <span class="sep">/</span>
+        <span class="current">T&amp;Cs Checkboxes</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>T&amp;Cs Checkboxes</h1>
+            <p class="ds-page-intro">A confirmation panel shown at the end of the Parcel Details step. The customer must agree to the prohibited &amp; restricted items list before proceeding. The checkbox text adapts based on whether the journey is domestic or international, and whether additional parcel protection has been selected. When UPS is the chosen courier, a second checkbox is added for UPS-specific terms and conditions.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The customer has completed the Parcel Details step and is ready to continue</li>
+                  <li>A courier requires explicit agreement to their own terms and conditions (e.g. UPS DAP)</li>
+                  <li>The customer has opted in to additional parcel protection and must acknowledge the charge</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The customer has not yet completed parcel and item details</li>
+                  <li>The chosen courier does not require explicit T&amp;Cs acceptance</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="T&amp;Cs Checkboxes variants">
+                  <button class="tag tag--active" data-variant="domestic-default">Default</button>
+                  <button class="tag" data-variant="domestic-protection">Protection Added</button>
+                  <button class="tag" data-variant="intl-default">International Default</button>
+                  <button class="tag" data-variant="intl-protection">International Protection Added</button>
+                  <button class="tag" data-variant="ups-specific">UPS Specific</button>
+                </div>
+                <p id="tc-variant-description" class="ds-variant-description"></p>
+                <div id="tc-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="tc-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class / Element</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Panel wrapper</td>
+                    <td><code>journey-panel</code></td>
+                    <td>Card with border, shadow, and standard padding. Always the outermost element.</td>
+                  </tr>
+                  <tr>
+                    <td>Checkbox row</td>
+                    <td><code>form-check</code></td>
+                    <td>Each confirmation uses a standard checkbox row. One row per agreement required.</td>
+                  </tr>
+                  <tr>
+                    <td>Checkbox input</td>
+                    <td><code>form-check-input</code></td>
+                    <td>Standard checkbox input. Always unchecked on load.</td>
+                  </tr>
+                  <tr>
+                    <td>Checkbox label</td>
+                    <td><code>form-check-label</code></td>
+                    <td>Contains the agreement text. Inline link to the prohibited items list or courier T&amp;Cs opens in the same tab.</td>
+                  </tr>
+                  <tr>
+                    <td>Inline link</td>
+                    <td><code>ds-link ds-link--body-2</code></td>
+                    <td>Used inside the label for the prohibited &amp; restricted items list and courier T&amp;Cs links.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Behaviour -->
+          <section class="ds-section" id="behaviour" data-section>
+            <h2 class="ds-section__title">Behaviour</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Scenario</th>
+                    <th>Checkbox Text</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Domestic, no added protection</td>
+                    <td>This parcel complies with the prohibited &amp; restricted items list.</td>
+                  </tr>
+                  <tr>
+                    <td>Domestic, protection added</td>
+                    <td>I agree to pay the additional £5.49 (exc VAT) to fully protect my parcel. This parcel also complies with the prohibited &amp; restricted items list.</td>
+                  </tr>
+                  <tr>
+                    <td>International, no added protection</td>
+                    <td>I confirm that the information provided, including commodity code(s), is accurate to the best of my knowledge, and I have listed different items separately. This parcel also complies with the prohibited &amp; restricted items list.</td>
+                  </tr>
+                  <tr>
+                    <td>International, protection added</td>
+                    <td>I confirm that the information provided, including commodity code(s), is accurate to the best of my knowledge, and I have listed different items separately. I agree to pay the additional £5.49 (excl. VAT) for full parcel protection. This parcel also complies with the prohibited &amp; restricted items list.</td>
+                  </tr>
+                  <tr>
+                    <td>UPS Specific</td>
+                    <td>Two checkboxes: the standard prohibited items confirmation, plus "Please confirm you have read, understood and accept the UPS terms and conditions."</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#behaviour" class="ds-on-page-nav__link">Behaviour</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+
+  var VARIANTS = {
+    'domestic-default': {
+      description: 'The customer confirms their parcel complies with the prohibited & restricted items list.',
+      html: `<div class="journey-panel">
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" id="tc-dd-prohibited">
+    <label class="form-check-label" for="tc-dd-prohibited">
+      This parcel complies with the <a href="#" class="ds-link ds-link--body-2">prohibited &amp; restricted items list</a>.
+    </label>
+  </div>
+</div>`
+    },
+    'domestic-protection': {
+      description: 'The customer acknowledges the additional protection charge and confirms the parcel complies with the prohibited & restricted items list.',
+      html: `<div class="journey-panel">
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" id="tc-dp-prohibited">
+    <label class="form-check-label" for="tc-dp-prohibited">
+      I agree to pay the additional £5.49 (exc VAT) to fully protect my parcel. This parcel also complies with the <a href="#" class="ds-link ds-link--body-2">prohibited &amp; restricted items list</a>.
+    </label>
+  </div>
+</div>`
+    },
+    'intl-default': {
+      description: 'The customer confirms their customs information is accurate and that the parcel complies with the prohibited & restricted items list.',
+      html: `<div class="journey-panel">
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" id="tc-id-prohibited">
+    <label class="form-check-label" for="tc-id-prohibited">
+      I confirm that the information provided, including commodity code(s), is accurate to the best of my knowledge, and I have listed different items separately. This parcel also complies with the <a href="#" class="ds-link ds-link--body-2">prohibited &amp; restricted items list</a>.
+    </label>
+  </div>
+</div>`
+    },
+    'intl-protection': {
+      description: 'The customer confirms their customs information is accurate, acknowledges the additional protection charge, and confirms the parcel complies with the prohibited & restricted items list.',
+      html: `<div class="journey-panel">
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" id="tc-ip-prohibited">
+    <label class="form-check-label" for="tc-ip-prohibited">
+      I confirm that the information provided, including commodity code(s), is accurate to the best of my knowledge, and I have listed different items separately. I agree to pay the additional £5.49 (excl. VAT) for full parcel protection. This parcel also complies with the <a href="#" class="ds-link ds-link--body-2">prohibited &amp; restricted items list</a>.
+    </label>
+  </div>
+</div>`
+    },
+    'ups-specific': {
+      description: 'Shown when UPS is the chosen courier. Includes the standard prohibited items confirmation plus a second checkbox accepting the UPS terms and conditions.',
+      html: `<div class="journey-panel">
+  <div class="form-stack">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="tc-ups-prohibited">
+      <label class="form-check-label" for="tc-ups-prohibited">
+        This parcel complies with the <a href="#" class="ds-link ds-link--body-2">prohibited &amp; restricted items list</a>.
+      </label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="tc-ups-tcs">
+      <label class="form-check-label" for="tc-ups-tcs">
+        Please confirm you have read, understood and accept the UPS <a href="#" class="ds-link ds-link--body-2">terms and conditions</a>.
+      </label>
+    </div>
+  </div>
+</div>`
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('tc-variant-description').textContent = v.description;
+    document.getElementById('tc-demo-canvas').innerHTML = v.html;
+    document.getElementById('tc-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('domestic-default');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

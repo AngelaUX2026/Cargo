@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-brand="smartsend">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account - Integrations - Smart Send example page</title>
+<meta name="description" content="Example mockup: the real Smart Send Account > Integrations screen, restyled on the 2026 brand tokens. Demo data only.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet"><!-- P2G typeface: the Parcel2Go header only -->
+<link rel="stylesheet" href="../../../css/tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-orders" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+<symbol id="i-rates" viewBox="0 0 24 24"><path d="M20 12 12 20l-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></symbol>
+<symbol id="i-rule" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="16" cy="7" r="1.5"/><circle cx="8" cy="17" r="1.5"/></symbol>
+<symbol id="i-support" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+<symbol id="i-rewards" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4a2 2 0 0 0 0 4M12 8s1.5-4 4-4a2 2 0 0 1 0 4"/></symbol>
+<symbol id="i-account" viewBox="0 0 24 24"><path d="M4 10 5.5 4h13L20 10M4 10v10h16V10M4 10h16M9 20v-5h6v5"/></symbol>
+<symbol id="i-analytics" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+<symbol id="i-tools" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></symbol>
+<symbol id="i-select" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M7 14h10v6H7z"/></symbol>
+<symbol id="i-labels" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="15" rx="1.5"/><path d="M4 7v12.5A1.5 1.5 0 0 0 5.5 21H16M9 7h6M9 10.5h6M9 14h3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 4.5 5-4.5M5 20h14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+<symbol id="i-bang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/></symbol>
+</defs></svg>
+
+<div class="guide-ribbon">Example mockup - the real Account > Integrations screen, rebranded. Demo data only · <a href="../examples.html">Back to the guide</a></div>
+
+<header class="p2g-header" aria-label="Parcel2Go">
+  <div class="p2g-in">
+    <a href="#" aria-label="Parcel2Go home"><img class="p2g-logo" src="assets/p2g-logo.svg" alt="Parcel2Go"></a>
+    <nav class="p2g-nav" aria-label="Parcel2Go"><a href="orders.html" aria-current="true">Smart Send</a><a href="#">Get a quote</a><a href="#">Services</a><a href="#">Track a parcel</a><a href="#">Seller hub</a><a href="#">Help</a></nav>
+    <div class="p2g-end"><a href="#" aria-label="Basket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.3 10.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></a><a class="p2g-acct" href="#">My account</a><a class="p2g-out" href="#">Sign out</a><a class="p2g-menu" href="#" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
+  </div>
+</header>
+
+<div class="ss-util">
+  <img class="ss-brand" src="../logo-dark.svg" alt="Smart Send by Parcel2Go">
+  <span class="demo-tag">Demo account</span>
+  <nav class="util" aria-label="Utilities">
+    <a href="#">Import issues <span class="pill">2</span></a>
+    <a href="#"><svg class="ico sm"><use href="#i-download"/></svg>Downloads</a>
+    <a href="#">PrePay</a>
+    <a href="#">Tariff codes</a>
+    <a class="keep" href="#"><svg class="ico sm"><use href="#i-search"/></svg>Order search</a>
+  </nav>
+</div>
+
+<div class="shell">
+  <nav class="sidebar" aria-label="Smart Send">
+    <div class="side-brand"><img src="../logo-dark.svg" alt="Smart Send by Parcel2Go"></div>
+    <a href="orders.html"><svg class="ico"><use href="#i-orders"/></svg>Orders</a>
+    <a href="rates.html"><svg class="ico"><use href="#i-rates"/></svg>Rates</a>
+    <a href="rules.html"><svg class="ico"><use href="#i-rule"/></svg>Rule Manager</a>
+    <a href="#"><svg class="ico"><use href="#i-support"/></svg>Support</a>
+    <a href="#"><svg class="ico"><use href="#i-rewards"/></svg>Rewards</a>
+    <a class="active" aria-current="page" href="integrations.html"><svg class="ico"><use href="#i-account"/></svg>Account</a>
+    <a href="analytics.html"><svg class="ico"><use href="#i-analytics"/></svg>Analytics</a>
+    <a href="#"><svg class="ico"><use href="#i-tools"/></svg>Tools</a>
+  </nav>
+  <main class="work">
+    <div class="work-inner">
+      <div class="page-head">
+        <div><h1>Account</h1><p>Link your shops, manage settings, addresses and billing.</p></div>
+      </div>
+      <nav class="tabs" aria-label="Account" style="margin-bottom:20px">
+        <a class="active" href="#">Integrations</a><a href="#">Settings</a><a href="#">Saved addresses</a><a href="#">Billing</a>
+      </nav>
+      <div class="notices">
+        <div class="notice warn"><span><b>Action needed on your account</b></span><a class="btn btn-ghost btn-sm" href="#">View</a></div>
+        <div class="notice"><span>Get labels for orders that are ready to send</span><a class="btn btn-cta btn-sm" href="orders.html">Book</a></div>
+        <div class="notice"><span>Add missing dimensions</span><a class="btn btn-ghost btn-sm" href="orders.html">Add</a></div>
+      </div>
+      <section class="panel">
+        <div class="panel-head">
+          <nav class="tabs sub" aria-label="Integration type" style="border-bottom:0">
+            <a class="active" href="#">eCommerce integrations</a><a href="#">Courier integrations</a>
+          </nav>
+          <span class="tg"><span class="toggle on"></span>Automatically notify eCommerce channels</span>
+        </div>
+        <div class="panel-body">
+          <p style="font-size:13px;color:var(--grey-600);margin-bottom:16px">Link each shop you sell on. More than one account per channel is fine. With automatic notification on, we send each tracking number back to the channel.</p>
+          <div class="tiles">
+            <div class="tile"><div class="mark"><img class="logoimg wide" src="assets/logos/woocommerce.svg" alt="WooCommerce" loading="lazy"></div><div class="nm">WooCommerce </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg wide" src="assets/logos/wix.svg" alt="Wix" loading="lazy"></div><div class="nm">Wix </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/tiktok.svg" alt="TikTok" loading="lazy"></div><div class="nm">TikTok </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/the-range.webp" alt="The Range" loading="lazy"></div><div class="nm">The Range <span class="beta">Beta</span></div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/tesco.svg" alt="Tesco" loading="lazy"></div><div class="nm">Tesco <span class="beta">Beta</span></div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/temu.svg" alt="Temu" loading="lazy"></div><div class="nm">Temu </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/superdrug.svg" alt="Superdrug" loading="lazy"></div><div class="nm">Superdrug <span class="beta">Beta</span></div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/squarespace.svg" alt="Squarespace" loading="lazy"></div><div class="nm">Squarespace </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg wide" src="assets/logos/shopwired.svg" alt="ShopWired" loading="lazy"></div><div class="nm">Shopwired </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/shopify.svg" alt="Shopify" loading="lazy"></div><div class="nm">Shopify </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/prestashop.svg" alt="PrestaShop" loading="lazy"></div><div class="nm">PrestaShop </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg wide" src="assets/logos/onbuy.svg" alt="OnBuy" loading="lazy"></div><div class="nm">OnBuy </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/notonthehighstreet.svg" alt="Not On The High Street" loading="lazy"></div><div class="nm">Not On The High St </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/mountain-warehouse.svg" alt="Mountain Warehouse" loading="lazy"></div><div class="nm">Mountain Warehouse <span class="beta">Beta</span></div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/magento.svg" alt="Magento" loading="lazy"></div><div class="nm">Magento </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/freemans.svg" alt="Freemans" loading="lazy"></div><div class="nm">Freemans <span class="beta">Beta</span></div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile linked"><div class="mark"><img class="logoimg" src="assets/logos/etsy.svg" alt="Etsy" loading="lazy"></div><div class="nm">Etsy </div><div class="ft"><span class="linkedn"><span class="badge ok">1 linked</span></span><a class="btn btn-secondary btn-sm" href="#">Manage</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg wide" src="assets/logos/ekm.svg" alt="EKM" loading="lazy"></div><div class="nm">EKM </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile linked"><div class="mark"><img class="logoimg wide" src="assets/logos/ebay.svg" alt="eBay" loading="lazy"></div><div class="nm">eBay </div><div class="ft"><span class="linkedn"><span class="badge ok">1 linked</span></span><a class="btn btn-secondary btn-sm" href="#">Manage</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/decathlon.svg" alt="Decathlon" loading="lazy"></div><div class="nm">Decathlon <span class="beta">Beta</span></div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/debenhams.svg" alt="Debenhams" loading="lazy"></div><div class="nm">Debenhams <span class="beta">Beta</span></div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/bandq.svg" alt="B&amp;Q" loading="lazy"></div><div class="nm">B&amp;Q <span class="beta">Beta</span></div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg wide" src="assets/logos/bluepark.svg" alt="Bluepark" loading="lazy"></div><div class="nm">Bluepark </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/bigcommerce.svg" alt="BigCommerce" loading="lazy"></div><div class="nm">BigCommerce </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+            <div class="tile"><div class="mark"><img class="logoimg" src="assets/logos/amazon.svg" alt="Amazon" loading="lazy"></div><div class="nm">Amazon </div><div class="ft"><span></span><a class="btn btn-ghost btn-sm" href="#">Link account</a></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="panel" style="margin-top:16px">
+        <div class="panel-head"><h2>Courier integrations</h2><span class="label">Bring your own account</span></div>
+        <div class="panel-body" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <img class="clogo" style="height:32px" src="../courier-logos/royal-mail.webp" alt="Royal Mail">
+          <div style="flex:1;min-width:200px"><b style="color:var(--navy)">Royal Mail</b><div style="font-size:13px;color:var(--grey-600)">Use your own Royal Mail rates alongside the couriers already on Smart Send.</div></div>
+          <a class="btn btn-ghost btn-sm" href="#">Link account</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

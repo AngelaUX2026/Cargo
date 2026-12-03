@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkboxes &amp; Radio - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    .cb-cell { display: flex; align-items: center; justify-content: center; }
+    .table.cb-states th:not(:first-child),
+    .table.cb-states td:not(:first-child) { text-align: center; }
+    .cb-cell--hover .ds-checkbox { border-color: var(--form-border-active); }
+    .cb-cell--hover .ds-radio { border-color: var(--form-border-active); }
+    .cb-cell--focus .ds-checkbox,
+    .cb-cell--focus .ds-radio { outline: var(--border-width-lg) solid var(--color-focus-ring); outline-offset: var(--space-2); }
+    .cb-cell--press .ds-checkbox { border-color: var(--color-secondary-strong); background: var(--surface-brand-02); }
+    .cb-cell--press .ds-checkbox.is-checked { background: var(--surface-brand-06); border-color: var(--color-secondary-strong); }
+    .cb-cell--press .ds-radio { border-color: var(--color-secondary-strong); }
+    .cb-cell--press .ds-radio.is-checked { border-color: var(--color-secondary-strong); }
+    .cb-cell--press .ds-radio.is-checked::after { background: var(--surface-brand-06); }
+    .is-checked.ds-checkbox { background: var(--form-border-active); border-color: var(--form-border-active); }
+    .is-checked.ds-checkbox::after {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      width: 6px; height: 10px;
+      border-right: var(--border-width-md) solid var(--surface-base); border-bottom: var(--border-width-md) solid var(--surface-base);
+      border-radius: 0; transform: translate(-50%, -60%) rotate(45deg); background: transparent;
+    }
+    .is-indeterminate.ds-checkbox { background: var(--form-border-active); border-color: var(--form-border-active); }
+    .is-indeterminate.ds-checkbox::after {
+      content: ''; position: absolute; left: 3px; right: 3px; top: 50%;
+      height: 2px; background: var(--surface-base); transform: translateY(-50%);
+    }
+    .is-checked.ds-radio { border-color: var(--form-border-active); }
+    .is-checked.ds-radio::after {
+      content: ''; position: absolute; width: 10px; height: 10px;
+      background: var(--form-border-active); border-radius: 50%;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+    }
+  </style>
+</head>
+<body>
+
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Checkboxes &amp; Radio</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Checkboxes &amp; Radio</h1>
+            <p class="ds-page-intro">Selection controls let users make choices within a form. Use checkboxes when multiple items can be selected; use radio buttons when only one option should be active at a time.</p>
+          </div>
+
+          <!-- Section: Anatomy -->
+          <section class="ds-section" id="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">Token values that make up checkbox and radio button form controls.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Border colour (default)</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-md</code></td><td class="ds-token-value">2px</td><td></td><td>Border Width</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-sm</code></td><td class="ds-token-value">4px</td><td></td><td>Checkbox border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-full</code></td><td class="ds-token-value">9999px</td><td></td><td>Radio border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Checked fill colour</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Label font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-caption</code></td><td class="ds-token-value">12px</td><td></td><td>Hint font size</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Gap (control to label)</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Background</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring colour</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ═══════════════ CHECKBOXES ═══════════════ -->
+          <section class="ds-section" id="checkboxes">
+            <h2 class="ds-section__title">Checkboxes</h2>
+            <p class="ds-section__description">Checkboxes are used when a selection is a choice for the user. Each checkbox works independently - checking one does not affect others in the list.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas">
+                <fieldset style="border:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--space-12);">
+                  <legend style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin-bottom:var(--space-8);">Select your add-ons</legend>
+                  <label class="ds-form-check">
+                    <input type="checkbox" class="ds-checkbox" checked>
+                    <span class="ds-form-check__body">
+                      <span class="ds-form-check__label">Parcel protection</span>
+                      <span class="ds-form-check__hint">Cover up to £100 for loss or damage</span>
+                    </span>
+                  </label>
+                  <label class="ds-form-check">
+                    <input type="checkbox" class="ds-checkbox">
+                    <span class="ds-form-check__body">
+                      <span class="ds-form-check__label">SMS notifications</span>
+                      <span class="ds-form-check__hint">Keep your recipient updated by text</span>
+                    </span>
+                  </label>
+                  <label class="ds-form-check">
+                    <input type="checkbox" class="ds-checkbox">
+                    <span class="ds-form-check__body">
+                      <span class="ds-form-check__label">Signature required</span>
+                      <span class="ds-form-check__hint">Recipient must sign on delivery</span>
+                    </span>
+                  </label>
+                  <label class="ds-form-check ds-form-check--disabled">
+                    <input type="checkbox" class="ds-checkbox" disabled>
+                    <span class="ds-form-check__body">
+                      <span class="ds-form-check__label">Saturday delivery</span>
+                      <span class="ds-form-check__hint">Not available for this service</span>
+                    </span>
+                  </label>
+                </fieldset>
+              </div>
+              <div class="ds-demo__label">Checkbox group - checked, unchecked, disabled</div>
+            </div>
+
+            <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:var(--space-32) 0 var(--space-12);">States</h3>
+
+            <div class="table-wrapper" style="margin-bottom:var(--space-24);">
+              <table class="table cb-states">
+                <thead>
+                  <tr><th>State</th><th>Unselected</th><th>Selected</th><th>Indeterminate</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Default</td>
+                    <td><div class="cb-cell"><div class="ds-checkbox" role="presentation"></div></div></td>
+                    <td><div class="cb-cell"><div class="ds-checkbox is-checked" role="presentation"></div></div></td>
+                    <td><div class="cb-cell"><div class="ds-checkbox is-indeterminate" role="presentation"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Hover</td>
+                    <td><div class="cb-cell cb-cell--hover"><div class="ds-checkbox" role="presentation"></div></div></td>
+                    <td><div class="cb-cell cb-cell--hover"><div class="ds-checkbox is-checked" role="presentation"></div></div></td>
+                    <td><div class="cb-cell cb-cell--hover"><div class="ds-checkbox is-indeterminate" role="presentation"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Focus</td>
+                    <td><div class="cb-cell cb-cell--focus"><div class="ds-checkbox" role="presentation"></div></div></td>
+                    <td><div class="cb-cell cb-cell--focus"><div class="ds-checkbox is-checked" role="presentation"></div></div></td>
+                    <td><div class="cb-cell cb-cell--focus"><div class="ds-checkbox is-indeterminate" role="presentation"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Press</td>
+                    <td><div class="cb-cell cb-cell--press"><div class="ds-checkbox" role="presentation"></div></div></td>
+                    <td><div class="cb-cell cb-cell--press"><div class="ds-checkbox is-checked" role="presentation"></div></div></td>
+                    <td><div class="cb-cell cb-cell--press"><div class="ds-checkbox is-indeterminate" role="presentation"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Disabled</td>
+                    <td><div class="cb-cell"><div class="ds-checkbox" style="background:var(--surface-bg);border-color:var(--border-disabled);cursor:not-allowed;" role="presentation"></div></div></td>
+                    <td><div class="cb-cell"><div class="ds-checkbox is-checked" style="background:var(--border-disabled);border-color:var(--border-disabled);cursor:not-allowed;" role="presentation"></div></div></td>
+                    <td><div class="cb-cell"><div class="ds-checkbox is-indeterminate" style="background:var(--border-disabled);border-color:var(--border-disabled);cursor:not-allowed;" role="presentation"></div></div></td>
+                  </tr>
+                  <tr class="table__subheader">
+                    <td colspan="4">ERROR STATES</td>
+                  </tr>
+                  <tr>
+                    <td>Default</td>
+                    <td><div class="cb-cell"><div class="ds-checkbox ds-checkbox--error" role="presentation"></div></div></td>
+                    <td><div class="cb-cell"><div class="ds-checkbox ds-checkbox--error is-checked" style="background:var(--color-error);border-color:var(--color-error);" role="presentation"></div></div></td>
+                    <td><div class="cb-cell"><div class="ds-checkbox ds-checkbox--error is-indeterminate" style="background:var(--color-error);border-color:var(--color-error);" role="presentation"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Focus</td>
+                    <td><div class="cb-cell cb-cell--focus"><div class="ds-checkbox ds-checkbox--error" role="presentation"></div></div></td>
+                    <td><div class="cb-cell cb-cell--focus"><div class="ds-checkbox ds-checkbox--error is-checked" style="background:var(--color-error);border-color:var(--color-error);" role="presentation"></div></div></td>
+                    <td><div class="cb-cell cb-cell--focus"><div class="ds-checkbox ds-checkbox--error is-indeterminate" style="background:var(--color-error);border-color:var(--color-error);" role="presentation"></div></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <label class="ds-form-check" style="align-items:flex-start;">
+              <input type="checkbox" class="ds-checkbox ds-checkbox--error" aria-describedby="cb-err-msg">
+              <span class="ds-form-check__body">
+                <span class="ds-form-check__label">I agree to the terms and conditions</span>
+                <span id="cb-err-msg" style="font-size:var(--font-size-caption);color:var(--color-error);">You must agree before continuing</span>
+              </span>
+            </label>
+
+            <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:var(--space-32) 0 var(--space-12);">When to Use</h3>
+            <div class="ds-card" style="margin-bottom:var(--space-32);">
+              <ul style="margin:0;padding-left:var(--space-20);display:flex;flex-direction:column;gap:var(--space-8);font-size:var(--font-size-body-2);color:var(--text-body-primary);line-height:1.6;">
+                <li>When users need to agree to terms and conditions before proceeding.</li>
+                <li>When users can select more than one feature or add-on within a purchase journey.</li>
+                <li>When the options are independent and each choice does not affect the others.</li>
+              </ul>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+<pre><code>&lt;!-- Single checkbox --&gt;
+&lt;label class="ds-form-check"&gt;
+  &lt;input type="checkbox" class="ds-checkbox"&gt;
+  &lt;span class="ds-form-check__label"&gt;Label text&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;!-- With hint text --&gt;
+&lt;label class="ds-form-check"&gt;
+  &lt;input type="checkbox" class="ds-checkbox"&gt;
+  &lt;span class="ds-form-check__body"&gt;
+    &lt;span class="ds-form-check__label"&gt;Label text&lt;/span&gt;
+    &lt;span class="ds-form-check__hint"&gt;Optional hint&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/label&gt;
+
+&lt;!-- Error state --&gt;
+&lt;label class="ds-form-check"&gt;
+  &lt;input type="checkbox" class="ds-checkbox ds-checkbox--error" aria-describedby="err-msg"&gt;
+  &lt;span class="ds-form-check__body"&gt;
+    &lt;span class="ds-form-check__label"&gt;Label text&lt;/span&gt;
+    &lt;span id="err-msg" style="color:var(--color-error);"&gt;Error message&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/label&gt;
+
+&lt;!-- Indeterminate (set via JS) --&gt;
+&lt;script&gt;
+  document.querySelector('.ds-checkbox').indeterminate = true;
+&lt;/script&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- ═══════════════ RADIO BUTTONS ═══════════════ -->
+          <section class="ds-section" id="radio">
+            <h2 class="ds-section__title">Radio Buttons</h2>
+            <p class="ds-section__description">Radio buttons are used when a single selection is required. When a user chooses a new option, the previous selection is automatically deselected.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas">
+                <fieldset style="border:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--space-12);">
+                  <legend style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin-bottom:var(--space-8);">Parcel size</legend>
+                  <label class="ds-form-check">
+                    <input type="radio" name="parcel-size" class="ds-radio" checked>
+                    <span class="ds-form-check__body">
+                      <span class="ds-form-check__label">Small</span>
+                      <span class="ds-form-check__hint">Up to 1kg - fits through a letterbox</span>
+                    </span>
+                  </label>
+                  <label class="ds-form-check">
+                    <input type="radio" name="parcel-size" class="ds-radio">
+                    <span class="ds-form-check__body">
+                      <span class="ds-form-check__label">Medium</span>
+                      <span class="ds-form-check__hint">Up to 5kg - standard parcel</span>
+                    </span>
+                  </label>
+                  <label class="ds-form-check">
+                    <input type="radio" name="parcel-size" class="ds-radio">
+                    <span class="ds-form-check__body">
+                      <span class="ds-form-check__label">Large</span>
+                      <span class="ds-form-check__hint">Up to 15kg - larger items</span>
+                    </span>
+                  </label>
+                  <label class="ds-form-check ds-form-check--disabled">
+                    <input type="radio" name="parcel-size" class="ds-radio" disabled>
+                    <span class="ds-form-check__body">
+                      <span class="ds-form-check__label">Extra large</span>
+                      <span class="ds-form-check__hint">Not available for this destination</span>
+                    </span>
+                  </label>
+                </fieldset>
+              </div>
+              <div class="ds-demo__label">Radio group - selected, unselected, disabled</div>
+            </div>
+
+            <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:var(--space-32) 0 var(--space-12);">States</h3>
+
+            <div class="table-wrapper">
+              <table class="table cb-states">
+                <thead>
+                  <tr><th>State</th><th>Unselected</th><th>Selected</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Default</td>
+                    <td><div class="cb-cell"><div class="ds-radio" role="presentation"></div></div></td>
+                    <td><div class="cb-cell"><div class="ds-radio is-checked" role="presentation"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Hover</td>
+                    <td><div class="cb-cell cb-cell--hover"><div class="ds-radio" role="presentation"></div></div></td>
+                    <td><div class="cb-cell cb-cell--hover"><div class="ds-radio is-checked" role="presentation"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Focus</td>
+                    <td><div class="cb-cell cb-cell--focus"><div class="ds-radio" role="presentation"></div></div></td>
+                    <td><div class="cb-cell cb-cell--focus"><div class="ds-radio is-checked" role="presentation"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Press</td>
+                    <td><div class="cb-cell cb-cell--press"><div class="ds-radio" role="presentation"></div></div></td>
+                    <td><div class="cb-cell cb-cell--press"><div class="ds-radio is-checked" role="presentation"></div></div></td>
+                  </tr>
+                  <tr>
+                    <td>Disabled</td>
+                    <td><div class="cb-cell"><div class="ds-radio" style="background:var(--surface-bg);border-color:var(--border-disabled);cursor:not-allowed;" role="presentation"></div></div></td>
+                    <td><div class="cb-cell"><div class="ds-radio" style="background:var(--surface-bg);border-color:var(--border-disabled);cursor:not-allowed;position:relative;" role="presentation"><span style="position:absolute;width:10px;height:10px;background:var(--border-disabled);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);display:block;"></span></div></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="alert alert--info" role="alert">
+              <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+              <div class="alert__content">
+                <p class="alert__body"><strong>Secondary variant - homepage only.</strong> A secondary radio button style exists to support the scrolling quote box on the homepage. Do not use it anywhere else.</p>
+              </div>
+            </div>
+
+            <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:var(--space-32) 0 var(--space-12);">When to Use</h3>
+            <div class="ds-card" style="margin-bottom:var(--space-32);">
+              <ul style="margin:0;padding-left:var(--space-20);display:flex;flex-direction:column;gap:var(--space-8);font-size:var(--font-size-body-2);color:var(--text-body-primary);line-height:1.6;">
+                <li>When only one option can be active at a time - parcel size, delivery speed, payment method.</li>
+                <li>Within a form, one option should always be pre-selected to indicate a required field.</li>
+                <li>Always group radio buttons inside a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.</li>
+                <li>Never use radio buttons when users can select more than one option - use checkboxes instead.</li>
+              </ul>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+<pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Parcel size&lt;/legend&gt;
+
+  &lt;label class="ds-form-check"&gt;
+    &lt;input type="radio" name="size" class="ds-radio" checked&gt;
+    &lt;span class="ds-form-check__label"&gt;Small&lt;/span&gt;
+  &lt;/label&gt;
+
+  &lt;label class="ds-form-check"&gt;
+    &lt;input type="radio" name="size" class="ds-radio"&gt;
+    &lt;span class="ds-form-check__label"&gt;Medium&lt;/span&gt;
+  &lt;/label&gt;
+
+  &lt;!-- Disabled --&gt;
+  &lt;label class="ds-form-check ds-form-check--disabled"&gt;
+    &lt;input type="radio" name="size" class="ds-radio" disabled&gt;
+    &lt;span class="ds-form-check__label"&gt;Extra large&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- ═══════════════ TOKENS ═══════════════ -->
+          <section class="ds-section" id="tokens">
+            <h2 class="ds-section__title">CSS Tokens</h2>
+            <p class="ds-section__description">These tokens control the visual appearance of both checkboxes and radio buttons across all states.</p>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Border, unselected default state</td></tr>
+                  <tr><td><code class="ds-token-name">--form-border-active</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--form-border-active);"></span></td><td>Border and fill, selected/checked state</td></tr>
+                  <tr><td><code class="ds-token-name">--color-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--color-error);"></span></td><td>Border and fill, error state</td></tr>
+                  <tr><td><code class="ds-token-name">--border-disabled</code></td><td class="ds-token-value">#A5A5A5</td><td><span class="ds-token-swatch" style="background:var(--border-disabled);"></span></td><td>Border and fill, disabled state</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Background, unselected default</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-bg</code></td><td class="ds-token-value">#F4F5F7</td><td><span class="ds-token-swatch" style="background:var(--surface-bg);"></span></td><td>Background, disabled state</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring, keyboard navigation</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ═══════════════ ACCESSIBILITY ═══════════════ -->
+          <section class="ds-section" id="accessibility">
+            <h2 class="ds-section__title">Accessibility</h2>
+            <p class="ds-section__description">Selection controls must be fully operable by keyboard and correctly announced by screen readers.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Detail</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Group label</td>
+                    <td>Always wrap related controls in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td>Individual labels</td>
+                    <td>Each control must be wrapped in a <code>&lt;label&gt;</code> or linked via <code>aria-labelledby</code></td>
+                  </tr>
+                  <tr>
+                    <td>Focus ring</td>
+                    <td>3px solid <code class="ds-token-name">--color-focus-ring</code> at 2px offset - WCAG AA compliant</td>
+                  </tr>
+                  <tr>
+                    <td>Error message</td>
+                    <td>Link error text to the control via <code>aria-describedby</code></td>
+                  </tr>
+                  <tr>
+                    <td>Disabled state</td>
+                    <td>Use the <code>disabled</code> attribute - never use <code>aria-disabled</code> alone</td>
+                  </tr>
+                  <tr>
+                    <td>Indeterminate</td>
+                    <td>Set via <code>element.indeterminate = true</code> in JavaScript - not a native HTML attribute</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#checkboxes" class="ds-on-page-nav__link">Checkboxes</a>
+          <a href="#radio" class="ds-on-page-nav__link">Radio Buttons</a>
+          <a href="#tokens" class="ds-on-page-nav__link">CSS Tokens</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+        </nav>
+
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </div><!-- /ds-main -->
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  function copyCode(btn) {
+    const pre = btn.closest('.ds-code-block').querySelector('pre');
+    if (!pre) return;
+    navigator.clipboard.writeText(pre.innerText).then(function() {
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(function() { btn.textContent = original; }, 1800);
+    });
+  }
+
+  (function () {
+    const secs = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.ds-on-page-nav__link');
+    function onScroll() {
+      let cur = '';
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+      links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Netlify runs this before publishing: it writes the shared menu and site header
+# into every page (scripts/build.py), then copies only the website into dist/.
+# Internal files (Word docs, rules, skills, scripts) are never published.
+[build]
+  command = "python3 scripts/build.py"
+  publish = "dist"
+
+# The old per-page concept pages were retired when Future Concepts moved into its own area
+[[redirects]]
+  from = "/pages/concepts/*"
+  to = "/future-concepts/"
+  status = 301

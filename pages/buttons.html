@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buttons - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Buttons</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+      <!-- Page header -->
+      <div class="ds-page-header">
+        <h1>Buttons</h1>
+        <p class="ds-page-intro">Buttons trigger actions. Choose the right variant based on the importance and context of the action. CTAs are always verb-led and specific.</p>
+      </div>
+
+      <!-- ─── Section: Anatomy ─── -->
+      <section class="ds-section" id="anatomy" data-section>
+        <h2 class="ds-section__title">Anatomy</h2>
+        <p class="ds-section__description">Token values that make up button components across all sizes and variants.</p>
+        <div class="table-wrapper">
+          <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--radius-sm</code></td><td class="ds-token-value">4px</td><td></td><td>Border Radius</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code></td><td class="ds-token-value">1px</td><td></td><td>Border Width</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-button-sm</code></td><td class="ds-token-value">16px</td><td></td><td>Large font size</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Large padding</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Small font size</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Small padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Icon-only padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Gap (icon + label)</td></tr>
+                  <tr><td><code class="ds-token-name">--color-primary</code></td><td class="ds-token-value">#038800</td><td><span class="ds-token-swatch" style="background:var(--color-primary);"></span></td><td>Primary background / border</td></tr>
+                  <tr><td><code class="ds-token-name">--color-primary-hover</code></td><td class="ds-token-value">#346917</td><td><span class="ds-token-swatch" style="background:var(--color-primary-hover);"></span></td><td>Primary hover state</td></tr>
+                  <tr><td><code class="ds-token-name">--color-primary-press</code></td><td class="ds-token-value">#244A0F</td><td><span class="ds-token-swatch" style="background:var(--color-primary-press);"></span></td><td>Primary active state</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Default for the Secondary and Tertiary CTA tokens</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary-hover</code></td><td class="ds-token-value">#00366C</td><td><span class="ds-token-swatch" style="background:var(--color-secondary-hover);"></span></td><td>Default for the Secondary and Tertiary CTA hover</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary-strong</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--color-secondary-strong);"></span></td><td>Default for the Secondary CTA pressed border</td></tr>
+                  <tr><td><code class="ds-token-name">--button-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--button-secondary);"></span></td><td>Secondary CTA — border, and the default text colour</td></tr>
+                  <tr><td><code class="ds-token-name">--button-secondary-hover</code></td><td class="ds-token-value">#00366C</td><td><span class="ds-token-swatch" style="background:var(--button-secondary-hover);"></span></td><td>Secondary CTA — hover</td></tr>
+                  <tr><td><code class="ds-token-name">--button-secondary-press</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--button-secondary-press);"></span></td><td>Secondary CTA — pressed border</td></tr>
+                  <tr><td><code class="ds-token-name">--button-secondary-text</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--button-secondary-text);"></span></td><td>Secondary CTA — text. Defaults to the button colour</td></tr>
+                  <tr><td><code class="ds-token-name">--button-secondary-text-hover</code></td><td class="ds-token-value">#00366C</td><td><span class="ds-token-swatch" style="background:var(--button-secondary-text-hover);"></span></td><td>Secondary CTA — text on hover and press</td></tr>
+                  <tr><td><code class="ds-token-name">--button-tertiary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--button-tertiary);"></span></td><td>Tertiary CTA — text</td></tr>
+                  <tr><td><code class="ds-token-name">--button-tertiary-hover</code></td><td class="ds-token-value">#00366C</td><td><span class="ds-token-swatch" style="background:var(--button-tertiary-hover);"></span></td><td>Tertiary CTA — hover</td></tr>
+                  <tr><td><code class="ds-token-name">--color-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--color-error);"></span></td><td>Danger background / border</td></tr>
+                  <tr><td><code class="ds-token-name">--color-error-hover</code></td><td class="ds-token-value">#8B0F0F</td><td><span class="ds-token-swatch" style="background:var(--color-error-hover);"></span></td><td>Danger hover state</td></tr>
+                  <tr><td><code class="ds-token-name">--text-on-primary</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--text-on-primary);"></span></td><td>Primary text</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-inverse</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--text-body-inverse);"></span></td><td>Danger text</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-disabled</code></td><td class="ds-token-value">#A5A5A5</td><td><span class="ds-token-swatch" style="background:var(--surface-disabled);"></span></td><td>Disabled background / border</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-disabled</code></td><td class="ds-token-value">#595959</td><td><span class="ds-token-swatch" style="background:var(--text-body-disabled);"></span></td><td>Disabled text</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring colour</td></tr>
+                </tbody>
+              </table>
+        </div>
+      </section>
+
+      <!-- ─── Section: States ─── -->
+      <section class="ds-section" id="states" data-section>
+        <h2 class="ds-section__title">States</h2>
+        <p class="ds-section__description">Buttons have five states. Hover and active transitions are handled automatically by the stylesheet.</p>
+
+        <div class="table-wrapper">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>Class / Attribute</th>
+              <th>When to Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Default</td>
+              <td><code>.btn</code></td>
+              <td>Base resting state</td>
+            </tr>
+            <tr>
+              <td>Hover</td>
+              <td>(browser :hover)</td>
+              <td>CSS transition applied automatically on mouse enter</td>
+            </tr>
+            <tr>
+              <td>Active / press</td>
+              <td>:active</td>
+              <td>Visual feedback while the button is being clicked</td>
+            </tr>
+            <tr>
+              <td>Disabled</td>
+              <td><code>disabled</code> or <code>[aria-disabled="true"]</code></td>
+              <td>Action is unavailable - always explain why nearby</td>
+            </tr>
+            <tr>
+              <td>Loading</td>
+              <td>Add <code>.spinner</code> inside the button</td>
+              <td>While an async operation is in progress</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="align-items:center;flex-wrap:wrap;">
+            <button class="btn btn--primary btn--lg">Default</button>
+            <button class="btn btn--primary btn--lg" disabled>Disabled</button>
+            <button class="btn btn--primary btn--lg" aria-disabled="true" style="pointer-events:none;">aria-disabled</button>
+            <button class="btn btn--primary btn--lg" aria-label="Saving, please wait">
+              <span class="spinner" style="width:var(--space-18);height:var(--space-18);border-width:var(--border-width-md);border-color:color-mix(in srgb, var(--text-on-primary) 30%, transparent);border-top-color:var(--text-on-primary);"></span>
+              Saving&hellip;
+            </button>
+          </div>
+          <div class="ds-demo__label">Default, disabled (attribute), aria-disabled, and loading state</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- Default --&gt;
+&lt;button class="btn btn--primary btn--lg"&gt;Book now&lt;/button&gt;
+
+&lt;!-- Disabled (native) --&gt;
+&lt;button class="btn btn--primary btn--lg" disabled&gt;Book now&lt;/button&gt;
+
+&lt;!-- Disabled (ARIA, for anchor elements) --&gt;
+&lt;a class="btn btn--primary btn--lg" aria-disabled="true" tabindex="-1"&gt;Book now&lt;/a&gt;
+
+&lt;!-- Loading state --&gt;
+&lt;button class="btn btn--primary btn--lg" aria-label="Saving, please wait"&gt;
+  &lt;span class="spinner" style="width:var(--space-18);height:var(--space-18);border-width:var(--border-width-md)"&gt;&lt;/span&gt;
+  Saving&hellip;
+&lt;/button&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── Section: Variants ─── -->
+      <section class="ds-section" id="variants" data-section>
+        <h2 class="ds-section__title">Variants</h2>
+        <p class="ds-section__description">Three button variants create a clear visual hierarchy - primary, secondary, and tertiary.</p>
+
+        <!-- Primary -->
+        <h3 class="ds-section__subtitle" style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Primary</h3>
+        <p style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);margin:0 0 var(--space-16);line-height:1.6;">The primary button. Use for the single most important action on a page - get a quote, book now, complete checkout. One primary button per screen where possible.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="align-items:center;">
+            <button class="btn btn--primary btn--lg">Get a Quote</button>
+            <button class="btn btn--primary btn--lg" disabled>Disabled</button>
+            <button class="btn btn--primary btn--sm">Get a Quote</button>
+          </div>
+          <div class="ds-demo__label">Primary - Large (Default) and Small</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- Large (default) --&gt;
+&lt;button class="btn btn--primary btn--lg"&gt;Get a quote&lt;/button&gt;
+
+&lt;!-- Small --&gt;
+&lt;button class="btn btn--primary btn--sm"&gt;Get a quote&lt;/button&gt;
+
+&lt;!-- Disabled --&gt;
+&lt;button class="btn btn--primary btn--lg" disabled&gt;Get a quote&lt;/button&gt;</code></pre>
+        </div>
+
+        <!-- Secondary -->
+        <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:var(--space-32) 0 var(--space-12);">Secondary</h3>
+        <p style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);margin:0 0 var(--space-16);line-height:1.6;">The secondary button. Use for important supporting actions that sit alongside a primary button - compare prices, view details, add to basket.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="align-items:center;">
+            <button class="btn btn--secondary btn--lg">Compare Prices</button>
+            <button class="btn btn--secondary btn--lg" disabled>Disabled</button>
+            <button class="btn btn--secondary btn--sm">Compare Prices</button>
+          </div>
+          <div class="ds-demo__label">Secondary - Large and Small</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- Large --&gt;
+&lt;button class="btn btn--secondary btn--lg"&gt;Compare prices&lt;/button&gt;
+
+&lt;!-- Small --&gt;
+&lt;button class="btn btn--secondary btn--sm"&gt;Compare prices&lt;/button&gt;
+
+&lt;!-- Disabled --&gt;
+&lt;button class="btn btn--secondary btn--lg" disabled&gt;Compare prices&lt;/button&gt;</code></pre>
+        </div>
+
+        <!-- Secondary Inverse -->
+        <h3 id="secondary-inverse" style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:var(--space-32) 0 var(--space-12);">Secondary Inverse</h3>
+        <p style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);margin:0 0 var(--space-16);line-height:1.6;">Use on dark brand backgrounds where the standard secondary (outline) would not provide enough contrast. Transparent background, white border and text.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="background: var(--surface-brand-06); align-items: center;">
+            <button class="btn btn--secondary-inverse btn--lg">Get a Quote</button>
+            <button class="btn btn--secondary-inverse btn--sm">Learn More</button>
+          </div>
+          <div class="ds-demo__label">Secondary Inverse - Large and Small (shown on a dark brand background)</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- Secondary inverse large --&gt;
+&lt;button class="btn btn--secondary-inverse btn--lg"&gt;Get a Quote&lt;/button&gt;
+
+&lt;!-- Secondary inverse small --&gt;
+&lt;button class="btn btn--secondary-inverse btn--sm"&gt;Learn More&lt;/button&gt;</code></pre>
+        </div>
+
+        <div class="alert alert--info" role="alert">
+          <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM18.0187 9.99998C17.3874 9.99998 16.9093 10.5703 17.0196 11.1919L18.7876 21.1624C18.8736 21.6469 19.2947 22 19.7868 22H20.2135C20.7056 22 21.1267 21.6469 21.2126 21.1624L22.9807 11.1919C23.0909 10.5703 22.6129 9.99998 21.9816 9.99998H18.0187ZM19.9361 24C18.0816 24 17 25.6083 17 27.0438C17 28.5355 18.2618 30 19.9361 30C21.8151 30 23 28.6504 23 27.0438C23 25.407 21.764 24 19.9361 24Z" fill="currentColor"/></svg>
+          <div class="alert__content">
+            <p class="alert__body"><strong>Dark backgrounds only.</strong> This variant is intended for use on dark surfaces. On light backgrounds, use the standard <code>btn--secondary</code> instead.</p>
+          </div>
+        </div>
+
+        <!-- Tertiary -->
+        <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:var(--space-32) 0 var(--space-12);">Tertiary (link)</h3>
+        <p style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);margin:0 0 var(--space-16);line-height:1.6;">Link style, no background or border. Use for low-priority or optional actions that shouldn't compete with primary or secondary buttons - learn more, view all, cancel.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="align-items:center;">
+            <button class="btn btn--tertiary btn--lg">Learn More</button>
+            <button class="btn btn--tertiary btn--lg" disabled>Disabled</button>
+            <button class="btn btn--tertiary btn--sm">Learn More</button>
+          </div>
+          <div class="ds-demo__label">Tertiary (Ghost) - Large and Small</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- Large --&gt;
+&lt;button class="btn btn--tertiary btn--lg"&gt;Learn more&lt;/button&gt;
+
+&lt;!-- Small --&gt;
+&lt;button class="btn btn--tertiary btn--sm"&gt;Learn more&lt;/button&gt;
+
+&lt;!-- Disabled --&gt;
+&lt;button class="btn btn--tertiary btn--lg" disabled&gt;Learn more&lt;/button&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── Section: Sizes ─── -->
+      <section class="ds-section" id="sizes" data-section>
+        <h2 class="ds-section__title">Sizes</h2>
+        <p class="ds-section__description">Two sizes. Large (LG) is the default for primary actions. Small (SM) for secondary or compact contexts.</p>
+
+        <div class="table-wrapper">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Class</th>
+              <th>Min Height</th>
+              <th>Font Size</th>
+              <th>Padding</th>
+              <th>When to Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Large</td>
+              <td><code>.btn--lg</code></td>
+              <td><code class="ds-token-name">--button-height-lg</code> (40px)</td>
+              <td>16px</td>
+              <td>0 16px</td>
+              <td>Primary page actions, checkout flow, hero sections</td>
+            </tr>
+            <tr>
+              <td>Small</td>
+              <td><code>.btn--sm</code></td>
+              <td><code class="ds-token-name">--button-height-sm</code> (32px)</td>
+              <td>14px</td>
+              <td>0 16px</td>
+              <td>Table actions, secondary UI, compact layouts, inline controls</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="align-items:center;">
+            <button class="btn btn--primary btn--lg">Large - Get a Quote</button>
+            <button class="btn btn--primary btn--sm">Small - Get a Quote</button>
+          </div>
+          <div class="ds-demo__label">Large (40px) and Small (32px) sizes, side by side</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- Large --&gt;
+&lt;button class="btn btn--primary btn--lg"&gt;Get a quote&lt;/button&gt;
+
+&lt;!-- Small --&gt;
+&lt;button class="btn btn--primary btn--sm"&gt;Get a quote&lt;/button&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── Section: Danger ─── -->
+      <section class="ds-section" id="danger" data-section>
+        <h2 class="ds-section__title">Danger Variant</h2>
+        <p class="ds-section__description">Use only for destructive actions - cancellations, deletions, or irreversible steps.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="align-items:center;">
+            <button class="btn btn--danger btn--lg">Cancel Booking</button>
+            <button class="btn btn--danger btn--sm">Delete Label</button>
+            <button class="btn btn--danger btn--lg" disabled>Disabled</button>
+          </div>
+          <div class="ds-demo__label">Danger - Large and Small</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- Danger large --&gt;
+&lt;button class="btn btn--danger btn--lg"&gt;Cancel booking&lt;/button&gt;
+
+&lt;!-- Danger small --&gt;
+&lt;button class="btn btn--danger btn--sm"&gt;Delete label&lt;/button&gt;</code></pre>
+        </div>
+
+        <div class="alert alert--warning" role="alert">
+          <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM17.0196 11.1919C16.9093 10.5703 17.3874 9.99998 18.0187 9.99998H21.9816C22.6129 9.99998 23.0909 10.5703 22.9807 11.1919L21.2126 21.1624C21.1267 21.6469 20.7056 22 20.2135 22H19.7868C19.2947 22 18.8736 21.6469 18.7876 21.1624L17.0196 11.1919ZM19.9361 30C18.2618 30 17 28.5355 17 27.0438C17 25.6083 18.0816 24 19.9361 24C21.764 24 23 25.407 23 27.0438C23 28.6504 21.8151 30 19.9361 30Z" fill="currentColor"/></svg>
+          <div class="alert__content">
+            <p class="alert__body"><strong>Confirm before you destroy.</strong> Always confirm destructive actions with a modal or secondary prompt before proceeding. The danger button should open a confirmation dialog - it should not immediately perform the action.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Section: Full width ─── -->
+      <section class="ds-section" id="full-width" data-section>
+        <h2 class="ds-section__title">Full Width</h2>
+        <p class="ds-section__description">Use <code>.btn--full</code> for form submission buttons and mobile-first layouts where the button should span the container.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="flex-direction:column;align-items:stretch;">
+            <div style="max-width:var(--content-width-form);">
+              <button class="btn btn--primary btn--lg btn--full">Book Now</button>
+            </div>
+            <div style="max-width:var(--content-width-form);margin-top:var(--space-12);">
+              <button class="btn btn--secondary btn--lg btn--full">Compare Prices</button>
+            </div>
+            <div style="max-width:var(--content-width-form);margin-top:var(--space-12);">
+              <button class="btn btn--tertiary btn--lg btn--full">Learn More</button>
+            </div>
+          </div>
+          <div class="ds-demo__label">Full-width buttons (max-width:var(--content-width-form) container shown)</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;button class="btn btn--primary btn--lg btn--full"&gt;Book now&lt;/button&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── Section: CTA guidelines ─── -->
+      <section class="ds-section" id="cta" data-section>
+        <h2 class="ds-section__title">Writing Button Labels</h2>
+        <p class="ds-section__description">The label is part of the button design. Vague labels reduce clicks and create confusion - especially for screen reader users who often navigate by button text alone.</p>
+
+        <div class="ds-do-dont">
+          <div class="ds-do-dont__col ds-do-dont__col--do">
+            <div class="ds-do-dont__label">Do</div>
+            <ul class="ds-do-dont__list">
+                <li>Get a Quote</li>
+                <li>Compare Prices</li>
+                <li>Book Now</li>
+                <li>Track my parcel</li>
+                <li>Download label</li>
+                <li>View my orders</li>
+                <li>Cancel Booking</li>
+              </ul>
+          </div>
+          <div class="ds-do-dont__col ds-do-dont__col--dont">
+            <div class="ds-do-dont__label">Don't</div>
+            <ul class="ds-do-dont__list">
+                <li>Submit</li>
+                <li>Click here</li>
+                <li>OK</li>
+                <li>Yes</li>
+                <li>Continue (without context)</li>
+                <li>Button</li>
+                <li>Proceed</li>
+              </ul>
+          </div>
+        </div>
+
+        <div class="alert alert--info" role="alert">
+          <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+          <div class="alert__content">
+            <p class="alert__body"><strong>The golden rule:</strong> Button labels must be verb-led, specific, and describe the outcome - not the mechanism. Sentence case only. No ALL CAPS, no title case, no punctuation at the end.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Section: Accessibility ─── -->
+      <section class="ds-section" id="a11y" data-section>
+        <h2 class="ds-section__title">Accessibility</h2>
+        <p class="ds-section__description">Buttons must work for everyone - keyboard users, screen reader users, and people who rely on high-contrast modes.</p>
+
+        <div class="table-wrapper">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Why It Matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Use <code>&lt;button&gt;</code> for actions, <code>&lt;a&gt;</code> for navigation</td>
+              <td>Screen readers announce the role. A button that takes you to a new page confuses keyboard and AT users.</td>
+            </tr>
+            <tr>
+              <td>Focus rings are always visible</td>
+              <td>Handled by <code>:focus-visible</code> in components.css using the brand focus yellow. Do not suppress outlines.</td>
+            </tr>
+            <tr>
+              <td>Never disable a button without explaining why</td>
+              <td>A greyed-out button with no explanation is a dead end. Show an inline message or tooltip near the button.</td>
+            </tr>
+            <tr>
+              <td>Icon-only buttons must have <code>aria-label</code></td>
+              <td>Without visible text, screen readers have nothing to read. The label must describe the action, not the icon.</td>
+            </tr>
+            <tr>
+              <td>Loading buttons need an <code>aria-label</code> update</td>
+              <td>Update the label to reflect the current state (e.g. "Saving, please wait") so screen readers announce progress.</td>
+            </tr>
+            <tr>
+              <td>Minimum touch target: 44x44px</td>
+              <td>Both sizes (LG: 52px, SM: 40px) meet or approach WCAG 2.5.5. Avoid reducing padding on mobile.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- Good: icon-only button with aria-label --&gt;
+&lt;button class="btn btn--secondary btn--icon-only" aria-label="Download label"&gt;
+  &lt;svg aria-hidden="true" focusable="false" ...&gt;...&lt;/svg&gt;
+&lt;/button&gt;
+
+&lt;!-- Good: disabled with nearby explanation --&gt;
+&lt;p id="quote-hint" role="alert"&gt;Add at least one parcel to get a quote.&lt;/p&gt;
+&lt;button class="btn btn--primary btn--lg" disabled aria-describedby="quote-hint"&gt;
+  Get a quote
+&lt;/button&gt;
+
+&lt;!-- Good: link styled as button for navigation --&gt;
+&lt;a href="/compare" class="btn btn--primary btn--lg"&gt;Compare prices&lt;/a&gt;
+
+&lt;!-- Good: loading state with live region --&gt;
+&lt;button class="btn btn--primary btn--lg" aria-label="Saving, please wait"&gt;
+  &lt;span class="spinner" style="width:var(--space-18);height:var(--space-18);border-width:var(--border-width-md)" aria-hidden="true"&gt;&lt;/span&gt;
+  Saving&hellip;
+&lt;/button&gt;</code></pre>
+        </div>
+
+        <div class="alert alert--info" role="alert">
+          <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+          <div class="alert__content">
+            <p class="alert__body"><strong>Test with a keyboard.</strong> Tab to the button, press Enter or Space to activate it. If you can't reach it or can't see where focus is, it fails WCAG 2.1 AA.</p>
+          </div>
+        </div>
+      </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#states" class="ds-on-page-nav__link">States</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#sizes" class="ds-on-page-nav__link">Sizes</a>
+          <a href="#danger" class="ds-on-page-nav__link">Danger</a>
+          <a href="#full-width" class="ds-on-page-nav__link">Full Width</a>
+          <a href="#cta" class="ds-on-page-nav__link">Writing Labels</a>
+          <a href="#a11y" class="ds-on-page-nav__link">Accessibility</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </div><!-- /ds-main -->
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+  <script>
+    (function () {
+      const secs = document.querySelectorAll('section[id], .ds-section[id]');
+      const links = document.querySelectorAll('.ds-on-page-nav__link');
+      function onScroll() {
+        let cur = '';
+        secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+        links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

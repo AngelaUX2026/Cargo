@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parcel2Go - Parcel details (Journey refresh)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+<style>
+.unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--secondary)}
+.pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:var(--secondary)}
+.field.plain.unit-r input{padding-right:42px}
+.field.plain.pre-l input{padding-left:28px}
+.protect{border:1px solid var(--border-grey);border-left:4px solid var(--secondary);border-radius:var(--radius-lg);padding:22px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--border-grey);border-radius:var(--radius);padding:14px 16px;cursor:pointer}
+.prow.sel{border-color:var(--secondary);background:var(--surface-light)}
+</style>
+</head>
+<body>
+<div id="header"></div>
+
+<main><div class="page"><div class="container">
+  <div id="stepper"></div>
+
+  <div class="two-col">
+    <div class="stack" style="gap:18px">
+
+      <!-- PARCEL DETAILS -->
+      <section class="card">
+        <h3 style="margin-bottom:18px">Parcel details</h3>
+        <div class="field plain"><input placeholder="Parcel Contents *"></div>
+        <div class="field plain pre-l"><span class="pre">£</span><input placeholder="Contents Value *"></div>
+        <div class="grid2">
+          <div class="field plain unit-r"><span class="unit">kg</span><input placeholder="Weight *"></div>
+          <div class="field plain unit-r"><span class="unit">cm</span><input placeholder="Length *"></div>
+        </div>
+        <div class="grid2">
+          <div class="field plain unit-r"><span class="unit">cm</span><input placeholder="Width *"></div>
+          <div class="field plain unit-r"><span class="unit">cm</span><input placeholder="Height *"></div>
+        </div>
+        <div class="hr"></div>
+        <div class="row" style="gap:12px">
+          <button class="btn btn-outline">Duplicate parcel</button>
+          <button class="btn btn-outline row" style="gap:8px" id="addparcel"></button>
+        </div>
+        <div class="callout callout-warn" id="valnote" style="margin-top:16px"></div>
+      </section>
+
+      <!-- FULLY PROTECT -->
+      <section class="protect">
+        <div class="row" style="gap:12px;margin-bottom:14px">
+          <span id="shield"></span>
+          <div><h3>Fully protect your parcel</h3><p class="small muted" style="margin:4px 0 0">Get peace of mind by protecting your £10.00 parcel.</p></div>
+        </div>
+        <span class="tag" style="background:var(--orange);margin-bottom:10px">Recommended</span>
+        <div class="stack" style="gap:10px;margin-top:6px">
+          <label class="prow sel"><span class="row" style="gap:12px"><input type="radio" name="protect" checked><span class="small strong">Yes, fully protect my parcel</span></span><span class="strong" style="color:var(--heading);white-space:nowrap">+ £2.49 *</span></label>
+          <label class="prow"><span class="row" style="gap:12px"><input type="radio" name="protect"><span class="small strong">Protect my parcel up to the value of £20.00</span></span><span class="strong" style="color:var(--heading);white-space:nowrap">+ £0.99 *</span></label>
+          <label class="prow"><span class="row" style="gap:12px"><input type="radio" name="protect"><span class="small strong">No, I don't need to protect my parcel</span></span></label>
+        </div>
+        <p class="small" style="margin:14px 0 0"><a class="strong">Click here</a> to find out more about fully protecting your parcel.</p>
+        <p class="tiny" style="color:var(--secondary);margin:10px 0 0">* Prices exclude VAT</p>
+      </section>
+
+      <!-- CONFIRM -->
+      <section class="card">
+        <label class="row" style="gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" checked style="margin-top:2px"><span class="small">I confirm that the information provided, including commodity code(s), is accurate to the best of my knowledge, and I have listed different items separately. This parcel also complies with the <a class="strong">prohibited &amp; restricted items list</a>.</span></label>
+      </section>
+
+      <div class="spread">
+        <button class="btn btn-outline btn-lg" onclick="location.href='address.html'">Go back</button>
+        <button class="btn btn-cta btn-lg" onclick="location.href='summary.html'">Next step</button>
+      </div>
+    </div>
+
+    <div id="rail"></div>
+  </div>
+</div></div></main>
+
+<div id="footer"></div>
+<script src="app.js"></script>
+<script>
+mountChrome(1);
+document.getElementById('addparcel').innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg> Add Another Parcel';
+document.getElementById('valnote').innerHTML=ICON.warn(16)+'<span><span class="strong">Your total value for 1 item(s) in this parcel is £10.00.</span></span>';
+document.getElementById('shield').innerHTML='<svg width="34" height="34" viewBox="0 0 24 24" fill="var(--secondary)"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5z"/><path d="M10.2 12.3l-1.7-1.7-1.2 1.2 2.9 2.9 5-5-1.2-1.2z" fill="#fff"/></svg>';
+document.getElementById('rail').innerHTML=renderRail();
+</script>
+</body>
+</html>

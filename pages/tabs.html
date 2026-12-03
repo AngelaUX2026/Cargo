@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabs - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Tabs</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Tabs</h1>
+            <p class="ds-page-intro">Tabs let users switch between related views within the same page context. They keep content compact by showing one panel at a time.</p>
+          </div>
+
+          <!-- ─── Section: When to Use ─── -->
+          <section class="ds-section" id="guidelines" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <p class="ds-section__description">Tabs work best for related views of the same type of content at the same level of the hierarchy.</p>
+
+            <div class="ds-do-dont">
+                <div class="ds-do-dont__col ds-do-dont__col--do">
+                  <div class="ds-do-dont__label">Use tabs when</div>
+                  <ul class="ds-do-dont__list">
+                    <li>Switching between views of the same content type</li>
+                    <li>Tab labels are short - 1 to 2 words</li>
+                    <li>The most-used tab should be pre-selected by default</li>
+                    <li>All required ARIA attributes can be implemented</li>
+                  </ul>
+                </div>
+                <div class="ds-do-dont__col ds-do-dont__col--dont">
+                  <div class="ds-do-dont__label">Do not use tabs when</div>
+                  <ul class="ds-do-dont__list">
+                    <li>Using tabs as a replacement for page navigation</li>
+                    <li>Mixing tabs and accordions to show the same content</li>
+                    <li>More than 6 tabs would be needed in a single tablist</li>
+                    <li>Nesting tabs inside other tabs</li>
+                  </ul>
+                </div>
+            </div>
+          </section>
+
+          <!-- ─── Section: Demo ─── -->
+          <section class="ds-section" id="demo" data-section>
+            <h2 class="ds-section__title">Demo</h2>
+            <p class="ds-section__description">Interactive tabs - click a tab to switch panel. Keyboard accessible with arrow key navigation.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="padding:var(--space-32)">
+                <div class="tabs">
+                  <div class="tabs__list" role="tablist" aria-label="Service type">
+                    <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1">Send</button>
+                    <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2">Collect</button>
+                    <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3">Drop Off</button>
+                  </div>
+                  <div class="tabs__panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+                    <p>Book a courier to collect your parcel from your door.</p>
+                    <a href="#" class="btn btn--primary btn--sm">Book Collection</a>
+                  </div>
+                  <div class="tabs__panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+                    <p>Book a service that picks up your parcel from a convenient location.</p>
+                    <a href="#" class="btn btn--primary btn--sm">Find Collection Point</a>
+                  </div>
+                  <div class="tabs__panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+                    <p>Drop your parcel at a local shop or locker.</p>
+                    <a href="#" class="btn btn--primary btn--sm">Find Drop-Off Point</a>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Tabs with three panels - keyboard accessible</div>
+            </div>
+          </section>
+
+          <!-- ─── Section: States ─── -->
+          <section class="ds-section" id="states" data-section>
+            <h2 class="ds-section__title">States</h2>
+            <p class="ds-section__description">Tabs have three visual states.</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr><th>State</th><th>Preview</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Default</td>
+                    <td>
+                      <div class="tabs__list" style="width:fit-content;">
+                        <button class="tabs__tab">Tab label</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Active</td>
+                    <td>
+                      <div class="tabs__list" role="tablist" aria-label="Example tab" style="width:fit-content;pointer-events:none;">
+                        <button class="tabs__tab" role="tab" aria-selected="true">Tab label</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Hover</td>
+                    <td>
+                      <div class="tabs__list" style="width:fit-content;pointer-events:none;">
+                        <button class="tabs__tab" style="color:var(--color-secondary);">Tab label</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── Section: Anatomy ─── -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">Token values that make up tab navigation and panel components.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Tab font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Tab font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code> <code class="ds-token-name">--space-20</code></td><td class="ds-token-value">12px 20px</td><td></td><td>Tab padding</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-lg</code></td><td class="ds-token-value">3px</td><td></td><td>Active indicator width</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Active indicator colour</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-md</code></td><td class="ds-token-value">2px</td><td></td><td>Bottom border width</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Bottom border colour</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-disabled</code></td><td class="ds-token-value">#595959</td><td><span class="ds-token-swatch" style="background:var(--text-body-disabled);"></span></td><td>Inactive colour</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Active / hover colour</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Panel padding-top</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring colour</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── Section: Tokens ─── -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <p class="ds-section__description">Design tokens used by the Tabs component.</p>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Active tab text colour and bottom border</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Tablist bottom border (2px)</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Tab label font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Tab label font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-disabled</code></td><td class="ds-token-value">#595959</td><td><span class="ds-token-swatch" style="background:var(--text-body-disabled);"></span></td><td>Inactive tab text colour</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-lg</code></td><td class="ds-token-value">3px</td><td></td><td>Active tab underline (border-bottom) width</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code></td><td class="ds-token-value">12px</td><td></td><td>Tab padding - vertical (top/bottom)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-20</code></td><td class="ds-token-value">20px</td><td></td><td>Tab padding - horizontal (left/right)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── Section: Code ─── -->
+          <section class="ds-section" id="code" data-section>
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">Complete HTML structure for the Tabs component including all required ARIA attributes.</p>
+
+            <div class="ds-card">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span class="ds-code-block__lang">HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;div class="tabs"&gt;
+  &lt;div class="tabs__list" role="tablist" aria-label="Service type"&gt;
+    &lt;button class="tabs__tab" role="tab"
+            aria-selected="true"
+            aria-controls="panel-1"
+            id="tab-1"&gt;Send&lt;/button&gt;
+    &lt;button class="tabs__tab" role="tab"
+            aria-selected="false"
+            aria-controls="panel-2"
+            id="tab-2"&gt;Collect&lt;/button&gt;
+    &lt;button class="tabs__tab" role="tab"
+            aria-selected="false"
+            aria-controls="panel-3"
+            id="tab-3"&gt;Drop off&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="tabs__panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1"&gt;
+    &lt;!-- tab 1 content --&gt;
+  &lt;/div&gt;
+  &lt;div class="tabs__panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden&gt;
+    &lt;!-- tab 2 content --&gt;
+  &lt;/div&gt;
+  &lt;div class="tabs__panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden&gt;
+    &lt;!-- tab 3 content --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── Section: Keyboard ─── -->
+          <section class="ds-section" id="keyboard" data-section>
+            <h2 class="ds-section__title">Keyboard</h2>
+            <p class="ds-section__description">Tabs are fully keyboard accessible. Focus management follows the ARIA Authoring Practices Guide for tab panels.</p>
+
+            <div class="alert alert--info" role="alert" style="margin-top:var(--space-24);margin-bottom:var(--space-24);">
+              <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+              <div class="alert__content">
+                <p class="alert__body"><strong>Keyboard behaviour</strong> - Arrow keys move focus between tabs. Enter or Space activates the focused tab. Tab moves focus into the active panel content.</p>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Key</th>
+                    <th>Behaviour</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><kbd>Arrow Right</kbd></td>
+                    <td>Move focus to the next tab. Wraps to the first tab from the last.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>Arrow Left</kbd></td>
+                    <td>Move focus to the previous tab. Wraps to the last tab from the first.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>Home</kbd></td>
+                    <td>Move focus to the first tab in the tablist.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>End</kbd></td>
+                    <td>Move focus to the last tab in the tablist.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>Enter</kbd> or <kbd>Space</kbd></td>
+                    <td>Activate the currently focused tab and show its panel.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>Tab</kbd></td>
+                    <td>Move focus out of the tablist into the active panel content.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── Section: Accessibility ─── -->
+          <section class="ds-section" id="accessibility" data-section>
+            <h2 class="ds-section__title">Accessibility</h2>
+            <p class="ds-section__description">All ARIA requirements must be implemented exactly as specified. Missing or incorrect attributes fail WCAG 2.1 AA.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>role="tablist"</code></td>
+                    <td>Applied to the container element wrapping all tab buttons.</td>
+                  </tr>
+                  <tr>
+                    <td><code>role="tab"</code></td>
+                    <td>Applied to each tab button element.</td>
+                  </tr>
+                  <tr>
+                    <td><code>aria-selected="true/false"</code></td>
+                    <td>Set to <code>true</code> on the active tab, <code>false</code> on all others. Updated on tab change.</td>
+                  </tr>
+                  <tr>
+                    <td><code>aria-controls</code></td>
+                    <td>Each tab button references its associated panel by ID (e.g. <code>aria-controls="panel-1"</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>role="tabpanel"</code></td>
+                    <td>Applied to each panel element that contains tab content.</td>
+                  </tr>
+                  <tr>
+                    <td><code>aria-labelledby</code></td>
+                    <td>Each panel references its controlling tab by ID (e.g. <code>aria-labelledby="tab-1"</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>hidden</code></td>
+                    <td>Applied to all inactive panels. Removes them from the accessibility tree and display simultaneously.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── Section: Quote Tabs ─── -->
+          <section class="ds-section" id="quote-tabs" data-section>
+            <h2 class="ds-section__title">Quote Tabs</h2>
+            <p class="ds-section__description">The dark pill variant used in the <a href="quote-box.html" class="ds-link ds-link--body-1">Quote Box</a> pattern. A dark brand band sits at the top of the container; the active tab becomes a white pill that merges seamlessly into the white body below. Use this variant when tabs sit directly above a form or content panel with a white background.</p>
+
+            <div class="quote-tabs" role="tablist" aria-label="Delivery type" id="qt-demo">
+              <button class="quote-tabs__tab" role="tab" aria-selected="true" aria-controls="qt-panel-1" id="qt-tab-1">Send UK to UK</button>
+              <button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="qt-panel-2" id="qt-tab-2">Send Internationally</button>
+              <button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="qt-panel-3" id="qt-tab-3">Multiple Parcels</button>
+            </div>
+            <div id="qt-panel-1" role="tabpanel" aria-labelledby="qt-tab-1" style="background:var(--surface-base); border:var(--border-width-sm) solid var(--border-subtle); border-top:none; border-radius:0 0 var(--radius-md) var(--radius-md); padding:var(--space-24);">
+              <p style="margin:0; font-size:var(--font-size-body-2); color:var(--text-body-primary);">Send UK to UK panel content.</p>
+            </div>
+            <div id="qt-panel-2" role="tabpanel" aria-labelledby="qt-tab-2" style="background:var(--surface-base); border:var(--border-width-sm) solid var(--border-subtle); border-top:none; border-radius:0 0 var(--radius-md) var(--radius-md); padding:var(--space-24);" hidden>
+              <p style="margin:0; font-size:var(--font-size-body-2); color:var(--text-body-primary);">Send Internationally panel content.</p>
+            </div>
+            <div id="qt-panel-3" role="tabpanel" aria-labelledby="qt-tab-3" style="background:var(--surface-base); border:var(--border-width-sm) solid var(--border-subtle); border-top:none; border-radius:0 0 var(--radius-md) var(--radius-md); padding:var(--space-24);" hidden>
+              <p style="margin:0; font-size:var(--font-size-body-2); color:var(--text-body-primary);">Multiple Parcels panel content.</p>
+            </div>
+
+            <h3 style="font-size:var(--font-size-body-1); font-weight:var(--font-weight-bold); color:var(--text-heading-primary); margin:var(--space-32) 0 var(--space-16);">States</h3>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>State</th><th>Preview</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Default (inactive)</td>
+                    <td>
+                      <div class="quote-tabs" role="tablist" aria-label="Example tab" style="width:fit-content;">
+                        <button class="quote-tabs__tab" role="tab" aria-selected="false" style="flex:none;">Tab label</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Active</td>
+                    <td>
+                      <div class="quote-tabs" role="tablist" aria-label="Example tab" style="width:fit-content;">
+                        <button class="quote-tabs__tab" role="tab" aria-selected="true" style="flex:none;">Tab label</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Hover</td>
+                    <td>
+                      <div class="quote-tabs" role="tablist" aria-label="Example tab" style="width:fit-content;">
+                        <button class="quote-tabs__tab" role="tab" aria-selected="false" style="flex:none; background:var(--color-secondary-hover); box-shadow:none;">Tab label</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="font-size:var(--font-size-body-1); font-weight:var(--font-weight-bold); color:var(--text-heading-primary); margin:var(--space-32) 0 var(--space-16);">Tokens</h3>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Active tab background</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-06</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-06);"></span></td><td>Inactive tab background</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary-hover</code></td><td class="ds-token-value">#00366C</td><td><span class="ds-token-swatch" style="background:var(--color-secondary-hover);"></span></td><td>Inactive tab hover background</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-inverse</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--text-heading-inverse);"></span></td><td>Tab label colour (all states)</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-2</code></td><td class="ds-token-value">18px</td><td></td><td>Tab label font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-semibold</code></td><td class="ds-token-value">600</td><td></td><td>Tab label font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-lg</code></td><td class="ds-token-value">16px</td><td></td><td>Tab border radius (all corners)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Gap between tabs</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring colour</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="font-size:var(--font-size-body-1); font-weight:var(--font-weight-bold); color:var(--text-heading-primary); margin:var(--space-32) 0 var(--space-16);">Code</h3>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;div class="quote-tabs" role="tablist" aria-label="Delivery type"&gt;
+  &lt;button class="quote-tabs__tab" role="tab"
+          aria-selected="true"
+          aria-controls="panel-1"
+          id="tab-1"&gt;Send UK to UK&lt;/button&gt;
+  &lt;button class="quote-tabs__tab" role="tab"
+          aria-selected="false"
+          aria-controls="panel-2"
+          id="tab-2"&gt;Send Internationally&lt;/button&gt;
+  &lt;button class="quote-tabs__tab" role="tab"
+          aria-selected="false"
+          aria-controls="panel-3"
+          id="tab-3"&gt;Multiple Parcels&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="panel-1" role="tabpanel" aria-labelledby="tab-1"&gt;
+  &lt;!-- panel 1 content --&gt;
+&lt;/div&gt;
+&lt;div id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden&gt;
+  &lt;!-- panel 2 content --&gt;
+&lt;/div&gt;
+&lt;div id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden&gt;
+  &lt;!-- panel 3 content --&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#guidelines" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#demo" class="ds-on-page-nav__link">Demo</a>
+          <a href="#states" class="ds-on-page-nav__link">States</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+          <a href="#keyboard" class="ds-on-page-nav__link">Keyboard</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#quote-tabs" class="ds-on-page-nav__link">Quote Tabs</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </div><!-- /ds-main -->
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Standard tabs (.tabs__list / .tabs__tab)
+    document.querySelectorAll('.tabs__list').forEach(function(tablist) {
+      var tabs = Array.from(tablist.querySelectorAll('.tabs__tab'));
+      tablist.addEventListener('keydown', function(e) {
+        var idx = tabs.indexOf(document.activeElement);
+        if (idx === -1) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); tabs[(idx+1)%tabs.length].focus(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); tabs[(idx-1+tabs.length)%tabs.length].focus(); }
+        else if (e.key === 'Home') { e.preventDefault(); tabs[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); tabs[tabs.length-1].focus(); }
+      });
+    });
+
+    // Quote tabs (.quote-tabs / .quote-tabs__tab)
+    document.querySelectorAll('.quote-tabs[role="tablist"]').forEach(function(tablist) {
+      var tabs = Array.from(tablist.querySelectorAll('.quote-tabs__tab'));
+
+      function activateTab(tab) {
+        tabs.forEach(function(t) {
+          var panelId = t.getAttribute('aria-controls');
+          var panel = panelId && document.getElementById(panelId);
+          var isActive = t === tab;
+          t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (panel) { panel.hidden = !isActive; }
+        });
+      }
+
+      tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() { activateTab(tab); });
+      });
+
+      tablist.addEventListener('keydown', function(e) {
+        var idx = tabs.indexOf(document.activeElement);
+        if (idx === -1) return;
+        var next = null;
+        if (e.key === 'ArrowRight') { next = tabs[(idx+1)%tabs.length]; }
+        else if (e.key === 'ArrowLeft') { next = tabs[(idx-1+tabs.length)%tabs.length]; }
+        else if (e.key === 'Home') { next = tabs[0]; }
+        else if (e.key === 'End') { next = tabs[tabs.length-1]; }
+        if (next) { e.preventDefault(); next.focus(); activateTab(next); }
+      });
+    });
+  });
+</script>
+<script>
+  (function () {
+    const secs = document.querySelectorAll('section[id], .ds-section[id]');
+    const links = document.querySelectorAll('.ds-on-page-nav__link');
+    function onScroll() {
+      let cur = '';
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+      links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

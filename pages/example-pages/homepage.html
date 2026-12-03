@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-theme-title>Homepage - Parcel2Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      font-size: var(--font-size-body-1);
+      color: var(--text-body-primary);
+      background: var(--surface-base);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      width: 100%;
+      padding: var(--layout-section-gap) var(--layout-gutter);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-24);
+    }
+    .hero--navy { background: var(--surface-brand-06); }
+    .hero__eyebrow {
+      font-size: var(--font-size-body-2);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-brand-logo);
+      margin: 0;
+    }
+    .hero__heading {
+      font-size: var(--font-size-h2);
+      font-weight: var(--font-weight-bold);
+      line-height: var(--line-height-h2);
+      letter-spacing: var(--letter-spacing-h2);
+      color: var(--surface-base);
+      margin: 0;
+      max-width: 680px;
+    }
+    .hero__subheading {
+      font-size: var(--font-size-body-1);
+      font-weight: var(--font-weight-regular);
+      color: rgba(255,255,255,0.8);
+      margin: 0;
+      max-width: var(--content-width-xs);
+    }
+    .hero__quote { width: 100%; max-width: 760px; }
+    .hero__quote .qb { margin-bottom: 0; }
+    .hero__trust-strip {
+      display: flex;
+      gap: var(--space-32);
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero__trustpilot { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+    .hero__stars { color: var(--color-brand-logo); font-size: var(--font-size-subtitle-2); letter-spacing: 2px; }
+    .hero__trustpilot-label { font-size: var(--font-size-body-2); color: rgba(255,255,255,0.7); margin: 0; }
+    .hero__trust-divider { width: var(--border-width-sm); height: var(--space-36); background: rgba(255,255,255,0.2); }
+    .hero__stat { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+    .hero__stat strong { font-size: var(--font-size-subtitle-1); font-weight: var(--font-weight-bold); color: var(--surface-base); }
+    .hero__stat span { font-size: var(--font-size-body-2); color: rgba(255,255,255,0.7); }
+
+    /* ── Responsive (hero only — layout shells in components.css) ── */
+    @media (max-width: 760px) {
+      .hero { padding: var(--space-40) var(--layout-gutter-mobile); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <a href="#" class="site-header__logo" aria-label="Parcel2Go home" data-theme-aria-label="{brand} home">
+      <img src="../../assets/logos/p2g-logo-on-light.svg" alt="Parcel2Go" data-theme-alt="{brand}" data-theme-logo="logo-on-light" style="height:32px;">
+    </a>
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <a href="#" class="site-header__nav-link">Smart Send</a>
+      <a href="#" class="site-header__nav-link">Get a Quote</a>
+      <a href="#" class="site-header__nav-link">Services</a>
+      <a href="#" class="site-header__nav-link">Track a Parcel</a>
+      <a href="#" class="site-header__nav-link">Seller Hub</a>
+      <a href="#" class="site-header__nav-link">Help</a>
+      <a href="#" class="site-header__nav-link">My Account</a>
+    </nav>
+    <div class="site-header__actions">
+      <div class="site-header__basket" aria-label="Basket, 0 items">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="#002060" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 6h18M16 10a4 4 0 01-8 0" stroke="#002060" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <a href="#" class="btn btn--primary" style="height:40px;padding:0 var(--space-16);font-size:var(--font-size-body-1);line-height:40px;flex-shrink:0;">Sign in</a>
+    </div>
+  </header>
+
+  <!-- ── Hero + Quote Box ── -->
+  <div class="hero hero--navy" style="gap:var(--space-32); padding-bottom:var(--space-40);">
+    <p class="hero__eyebrow">The UK's trusted shipping platform</p>
+    <h1 class="hero__heading">Send Smarter. Save More.</h1>
+    <p class="hero__subheading">Compare prices from the UK's most trusted couriers and book in minutes.</p>
+
+    <div class="hero__quote">
+      <div class="qb">
+        <div class="quote-tabs" role="tablist" aria-label="Delivery type" id="ep-tablist">
+          <button class="quote-tabs__tab" role="tab" aria-selected="true" aria-controls="ep-panel-uk" id="ep-tab-uk">Send UK to UK</button>
+          <button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="ep-panel-intl" id="ep-tab-intl">Send Internationally</button>
+          <button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="ep-panel-multi" id="ep-tab-multi">Multiple Parcels</button>
+        </div>
+        <div class="qb__body">
+          <!-- UK to UK -->
+          <div class="qb__panel qb__panel--active" id="ep-panel-uk" role="tabpanel" aria-labelledby="ep-tab-uk">
+            <div class="qb__row">
+              <div class="qb__field">
+                <label class="form-label" for="ep-uk-to">Send To*</label>
+                <select class="form-input form-select" id="ep-uk-to">
+                  <option>UK - Mainland</option>
+                  <option>Scottish Highlands and Islands</option>
+                  <option>Northern Ireland</option>
+                  <option>Channel Islands</option>
+                  <option>Guernsey</option>
+                  <option>Isle of Man</option>
+                  <option>Jersey</option>
+                </select>
+              </div>
+              <div class="qb__field">
+                <label class="form-label" for="ep-uk-length">Length*</label>
+                <button type="button" class="form-field qb__trigger" id="ep-uk-length" data-qb-open="qb-drawer-length" aria-haspopup="dialog">
+                  <span class="qb__trigger-value">Less Than 1 Metre</span>
+                </button>
+              </div>
+              <div class="qb__field">
+                <label class="form-label" for="ep-uk-weight">Weight*</label>
+                <button type="button" class="form-field qb__trigger" id="ep-uk-weight" data-qb-open="qb-drawer-weight" aria-haspopup="dialog">
+                  <span class="qb__trigger-value">1</span>
+                  <span class="form-field-suffix">kg</span>
+                </button>
+              </div>
+              <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+            </div>
+          </div>
+          <!-- International -->
+          <div class="qb__panel" id="ep-panel-intl" role="tabpanel" aria-labelledby="ep-tab-intl">
+            <div class="qb__row">
+              <div class="qb__field">
+                <label class="form-label" for="ep-intl-from">Send From*</label>
+                <select class="form-input form-select" id="ep-intl-from">
+                  <option>UK - Mainland</option>
+                  <option>Northern Ireland</option>
+                </select>
+              </div>
+              <div class="qb__field">
+                <label class="form-label" for="ep-intl-to">Send To*</label>
+                <select class="form-input form-select" id="ep-intl-to">
+                  <option>France</option>
+                  <option>Germany</option>
+                  <option>Spain</option>
+                  <option selected>United States</option>
+                </select>
+              </div>
+              <div class="qb__field">
+                <label class="form-label" for="ep-intl-length">Length*</label>
+                <div class="form-field">
+                  <input class="form-input--bare" type="number" id="ep-intl-length" min="0">
+                  <span class="form-field-suffix">cm</span>
+                </div>
+              </div>
+              <div class="qb__field">
+                <label class="form-label" for="ep-intl-width">Width*</label>
+                <div class="form-field">
+                  <input class="form-input--bare" type="number" id="ep-intl-width" min="0">
+                  <span class="form-field-suffix">cm</span>
+                </div>
+              </div>
+              <div class="qb__field">
+                <label class="form-label" for="ep-intl-height">Height*</label>
+                <div class="form-field">
+                  <input class="form-input--bare" type="number" id="ep-intl-height" min="0">
+                  <span class="form-field-suffix">cm</span>
+                </div>
+              </div>
+              <div class="qb__field">
+                <label class="form-label" for="ep-intl-weight">Weight*</label>
+                <div class="form-field">
+                  <input class="form-input--bare" type="number" id="ep-intl-weight" min="0" value="1">
+                  <span class="form-field-suffix">kg</span>
+                </div>
+              </div>
+              <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+            </div>
+          </div>
+          <!-- Multiple Parcels -->
+          <div class="qb__panel" id="ep-panel-multi" role="tabpanel" data-qb-multi aria-labelledby="ep-tab-multi">
+            <div class="qb__row">
+              <div class="qb__field">
+                <label class="form-label" for="ep-multi-from">Send From*</label>
+                <select class="form-input form-select" id="ep-multi-from">
+                  <option>UK - Mainland</option>
+                  <option>Northern Ireland</option>
+                </select>
+              </div>
+              <div class="qb__field">
+                <label class="form-label" for="ep-multi-to">Send To*</label>
+                <select class="form-input form-select" id="ep-multi-to">
+                  <option>UK - Mainland</option>
+                  <option>France</option>
+                  <option>Germany</option>
+                </select>
+              </div>
+              <div class="qb__field">
+                <label class="form-label" for="ep-multi-qty">Quantity*</label>
+                <select class="form-input form-select" id="ep-multi-qty" data-qb-qty>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                  <option>6</option>
+                  <option>7</option>
+                  <option>8</option>
+                  <option>9</option>
+                  <option>10</option>
+                  <option>11</option>
+                  <option>12</option>
+                  <option>13</option>
+                  <option>14</option>
+                  <option>15</option>
+                  <option>16</option>
+                  <option>17</option>
+                  <option>18</option>
+                  <option>19</option>
+                  <option>20</option>
+                  <option>21</option>
+                  <option>22</option>
+                  <option>23</option>
+                  <option>24</option>
+                  <option>25</option>
+                  <option>26</option>
+                  <option>27</option>
+                  <option>28</option>
+                  <option>29</option>
+                  <option>30</option>
+                  <option>31</option>
+                  <option>32</option>
+                  <option>33</option>
+                  <option>34</option>
+                  <option>35</option>
+                  <option>36</option>
+                  <option>37</option>
+                  <option>38</option>
+                  <option>39</option>
+                  <option>40</option>
+                  <option>41</option>
+                  <option>42</option>
+                  <option>43</option>
+                  <option>44</option>
+                  <option>45</option>
+                  <option>46</option>
+                  <option>47</option>
+                  <option>48</option>
+                  <option>49</option>
+                  <option>50</option>
+                </select>
+              </div>
+              <div class="qb__check">
+                <label class="ds-form-check">
+                  <input class="form-check-input" type="checkbox" id="ep-multi-same" data-qb-same>
+                  <span class="ds-form-check__body"><span class="ds-form-check__label">Parcels Are the Same Size and Weight</span></span>
+                </label>
+              </div>
+            </div>
+            <!-- One row per parcel (Length, Width, Height, Weight), drawn from the Quantity -->
+            <div class="qb__parcel-rows"></div>
+            <div class="qb__actions">
+              <button class="btn btn--primary btn--lg">Get a Quote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="hero__trust-strip">
+      <div class="hero__trustpilot">
+        <span class="hero__stars">★★★★★</span>
+        <span class="hero__trustpilot-label">Excellent 4.4/5 on Trustpilot</span>
+      </div>
+      <div class="hero__trust-divider"></div>
+      <div class="hero__stat"><strong>200,000+</strong><span>Reviews</span></div>
+      <div class="hero__trust-divider"></div>
+      <div class="hero__stat"><strong>Millions</strong><span>Parcels shipped</span></div>
+      <div class="hero__trust-divider"></div>
+      <div class="hero__stat"><strong>20+</strong><span>Trusted carriers</span></div>
+    </div>
+  </div>
+
+  <!-- ── USP cards ── -->
+  <div class="page-section page-section--centred">
+    <div class="section-inner">
+    <p class="section-eyebrow">Why <span data-theme-name>Parcel2Go</span></p>
+    <h2 class="section-heading">Everything You Need to Send</h2>
+    <p class="section-sub">Compare 20+ couriers, book in minutes, and track every step of the way.</p>
+    <div class="usp-grid">
+      <div class="card card--elevated">
+        <div class="card__body">
+          <p class="card__title">Compare prices</p>
+          <p class="card__text">See prices from the UK's leading couriers side by side — no hidden fees, no surprises.</p>
+        </div>
+      </div>
+      <div class="card card--elevated">
+        <div class="card__body">
+          <p class="card__title">Book in minutes</p>
+          <p class="card__text">Fill in your parcel details, choose a service, and pay — the whole thing takes under two minutes.</p>
+        </div>
+      </div>
+      <div class="card card--elevated">
+        <div class="card__body">
+          <p class="card__title">Track every step</p>
+          <p class="card__text">Live tracking updates from collection to delivery, straight to your inbox or phone.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- ── Feature blocks ── -->
+  <div class="page-section page-section--alt page-section--centred">
+    <div class="section-inner">
+      <p class="section-eyebrow">How it works</p>
+      <h2 class="section-heading">Sending Made Simple</h2>
+      <div class="feature-stack">
+        <div class="card card--content card--image-left">
+          <div class="card__image">
+            <div class="placeholder-img">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="4" stroke="#002060" stroke-width="3"/><path d="M8 24h48" stroke="#002060" stroke-width="3"/><circle cx="20" cy="20" r="2" fill="#002060"/><circle cx="28" cy="20" r="2" fill="#002060"/></svg>
+            </div>
+          </div>
+          <div class="card__content">
+            <p class="card__heading">Compare couriers instantly</p>
+            <p class="card__text">Enter your parcel details once and we'll show you prices from 20+ trusted carriers. Filter by speed, price, or collection preference — then book with one click.</p>
+            <div class="card__cta"><a href="#" class="btn btn--primary btn--lg">Get a Quote</a></div>
+          </div>
+        </div>
+        <div class="card card--content card--image-right">
+          <div class="card__image">
+            <div class="placeholder-img">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="12" y="8" width="40" height="48" rx="4" stroke="#002060" stroke-width="3"/><path d="M20 24h24M20 32h16M20 40h20" stroke="#002060" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div class="card__content">
+            <p class="card__heading">Print your label at home</p>
+            <p class="card__text">Once booked, your label is ready to print straight away. No printer? Drop Off without a label at thousands of locations across the UK.</p>
+            <div class="card__cta"><a href="#" class="btn btn--secondary btn--lg">Find a drop-off point</a></div>
+          </div>
+        </div>
+        <div class="card card--content card--image-left">
+          <div class="card__image">
+            <div class="placeholder-img">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" stroke="#002060" stroke-width="3"/><path d="M32 18v14l8 8" stroke="#002060" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="card__content">
+            <p class="card__heading">Track your parcel live</p>
+            <p class="card__text">Get real-time updates from collection to delivery. We'll notify you by email or SMS at every milestone so you're never left wondering.</p>
+            <div class="card__cta"><a href="#" class="btn btn--secondary btn--lg">Track a Parcel</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FAQ ── -->
+  <div class="page-section page-section--centred">
+    <div class="section-inner">
+    <p class="section-eyebrow">FAQs</p>
+    <h2 class="section-heading">Common Questions</h2>
+    <p class="section-sub">Can't find what you're looking for? Visit our help centre.</p>
+    <div class="faq-wrap">
+      <div class="ds-accordion" data-single="true">
+        <div class="ds-accordion__item">
+          <button class="ds-accordion__trigger" aria-expanded="true" aria-controls="ep-faq-1">
+            How do I get a quote?
+            <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+          </button>
+          <div class="ds-accordion__body is-open" id="ep-faq-1" role="region">
+            <div class="ds-accordion__content">
+              <p>Enter your collection and delivery postcodes, your parcel dimensions, and weight into the quote box above. We'll show you every available service with prices, estimated delivery times, and courier ratings.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ds-accordion__item">
+          <button class="ds-accordion__trigger" aria-expanded="false" aria-controls="ep-faq-2">
+            What's the cheapest way to send a parcel?
+            <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+          </button>
+          <div class="ds-accordion__body" id="ep-faq-2" role="region">
+            <div class="ds-accordion__content">
+              <p>Prices start from £2.99 for small parcels sent with budget economy services. Dropping your parcel off at a local ParcelShop is usually cheaper than booking a home collection.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ds-accordion__item">
+          <button class="ds-accordion__trigger" aria-expanded="false" aria-controls="ep-faq-3">
+            Can I send internationally?
+            <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+          </button>
+          <div class="ds-accordion__body" id="ep-faq-3" role="region">
+            <div class="ds-accordion__content">
+              <p>Yes. We offer international parcel delivery to over 220 countries. Select "Send internationally" in the quote box to see available services.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ds-accordion__item">
+          <button class="ds-accordion__trigger" aria-expanded="false" aria-controls="ep-faq-4">
+            What happens if my parcel is lost or damaged?
+            <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+          </button>
+          <div class="ds-accordion__body" id="ep-faq-4" role="region">
+            <div class="ds-accordion__content">
+              <p>All bookings include basic cover as standard. You can add enhanced compensation cover during checkout for higher-value items.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="site-footer-signup">
+    <div class="site-footer-signup__inner">
+      <p class="site-footer-signup__text">Sign up for new and exclusive offers.</p>
+      <div class="site-footer-signup__form">
+        <div class="form-group" style="margin-bottom:0;flex:1;">
+          <label class="form-label" for="footer-email-hp">Enter Email Address</label>
+          <input type="email" id="footer-email-hp" class="form-input" placeholder="e.g. myname@email.com">
+        </div>
+        <button class="btn btn--primary btn--lg">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+
+      <div class="site-footer__brand">
+        <img src="../../assets/logos/p2g-logo-mono.svg" alt="Parcel2Go" data-theme-alt="{brand}" data-theme-logo="logo-mono" class="site-footer__logo">
+        <div>
+          <p class="site-footer__social-label">Connect with us</p>
+          <div class="site-footer__social-icons">
+            <a href="#" class="site-footer__social-link" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+            <a href="#" class="site-footer__social-link" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></a>
+            <a href="#" class="site-footer__social-link" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="#" class="site-footer__social-link" aria-label="X (Twitter)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <p class="site-footer__country-label">Country</p>
+          <div class="site-footer__flags">
+            <span class="site-footer__flag" title="United Kingdom">🇬🇧</span>
+            <span class="site-footer__flag" title="Ireland">🇮🇪</span>
+            <span class="site-footer__flag" title="Spain">🇪🇸</span>
+          </div>
+        </div>
+        <div>
+          <p class="site-footer__apps-label">Download our P2G App</p>
+          <div class="site-footer__app-badges">
+            <a href="#" class="site-footer__badge" aria-label="Get it on Google Play">
+              <svg width="20" height="22" viewBox="0 0 20 22" fill="none"><path d="M1.5 1L11 11L1.5 21" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"/><path d="M1.5 1L18.5 10.5" stroke="#EA4335" stroke-width="2" stroke-linecap="round"/><path d="M1.5 21L18.5 11.5" stroke="#FBBC04" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="site-footer__badge-text"><span class="site-footer__badge-sub">GET IT ON</span><span class="site-footer__badge-name">Google Play</span></span>
+            </a>
+            <a href="#" class="site-footer__badge" aria-label="Download on the App Store">
+              <svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M14.5 11.5C14.5 9 16 7.5 16 7.5C16 7.5 14 6.5 12 8C10.5 6.5 8.5 6.5 8.5 6.5C6.5 6.5 5 8 5 9.5C5 13 7 17.5 8.5 19C9 19.5 9.5 20 10 20C10.5 20 11 19.5 12 19.5C13 19.5 13.5 20 14 20C14.5 20 15 19.5 15.5 19C16.5 17.5 17 15 17 15" stroke="#555" stroke-width="1.5"/><circle cx="11" cy="4" r="2.5" stroke="#555" stroke-width="1.5"/></svg>
+              <span class="site-footer__badge-text"><span class="site-footer__badge-sub">Download on the</span><span class="site-footer__badge-name">App Store</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__nav">
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-tools">Useful Tools<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Useful Tools</h3>
+          <ul class="site-footer__list" id="fc-tools">
+            <li><a href="#"><span class="site-footer__link-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Get a Quote</a></li>
+            <li><a href="#">Parcel Tracking</a></li>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Postcode Finder</a></li>
+            <li><a href="#">Volume Calculator</a></li>
+            <li><a href="#">PrePay</a></li>
+            <li><a href="#">Mobile App</a></li>
+            <li><a href="#">Smart Send</a></li>
+            <li><a href="#">Refer a Friend</a></li>
+            <li><a href="#">Student Discount</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-about">About P2G<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">About P2G</h3>
+          <ul class="site-footer__list" id="fc-about">
+            <li><a href="#">Our Company</a></li>
+            <li><a href="#">Our Couriers</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Content Hub</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Modern Slavery Statement</a></li>
+            <li><a href="#">Site Map</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-dest">Top Destinations<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Top Destinations</h3>
+          <ul class="site-footer__list" id="fc-dest">
+            <li><a href="#">Parcel Delivery to Australia</a></li>
+            <li><a href="#">Parcel Delivery to France</a></li>
+            <li><a href="#">Parcel Delivery to Germany</a></li>
+            <li><a href="#">Parcel Delivery to Ireland</a></li>
+            <li><a href="#">Parcel Delivery to Spain</a></li>
+            <li><a href="#">Parcel Delivery to USA</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-cov">Coverage<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Coverage</h3>
+          <ul class="site-footer__list" id="fc-cov">
+            <li><a href="#">All Parcel Services</a></li>
+            <li><a href="#">UK Delivery</a></li>
+            <li><a href="#">Europe Delivery</a></li>
+            <li><a href="#">USA and Canada Delivery</a></li>
+            <li><a href="#">Worldwide Delivery</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-help">Help &amp; Support<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Help &amp; Support</h3>
+          <ul class="site-footer__list" id="fc-help">
+            <li><a href="#">Help Centre</a></li>
+            <li><a href="#">Make a Parcel Enquiry</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+    <div class="site-footer__legal">
+      &copy; Parcel2Go.com Ltd 1995&ndash;2026 All Rights Reserved. | Company Number: 02591405 | VAT Number: 597 849 161
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.site-footer__col-toggle').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!expanded));
+        var list = document.getElementById(this.getAttribute('aria-controls'));
+        if (list) list.classList.toggle('is-open', !expanded);
+      });
+    });
+  </script>
+
+<!-- Quote drawers: Length and Weight on the UK tab open these -->
+<div class="drawer-backdrop" id="qb-drawer-length" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-length-title" data-qb-drawer>
+  <div class="drawer" role="document">
+    <div class="drawer__header">
+      <div class="drawer__header-row">
+        <span aria-hidden="true"></span>
+        <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+      </div>
+      <h2 class="drawer__title" id="qb-drawer-length-title">Is Your Parcel Longer Than 1 Metre?</h2>
+    </div>
+    <div class="drawer__body">
+      <div class="quote-drawer">
+        <div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-drawer-length-title">
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-length" value="under" checked>
+            <span class="select-box__label">Less Than 1 Metre</span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-length" value="over">
+            <span class="select-box__label">More Than 1 Metre</span>
+          </label>
+        </div>
+        <button type="button" class="btn btn--primary btn--lg btn--full" data-qb-confirm="length">Confirm Length</button>
+        <h3 class="quote-drawer__subtitle">I Don't Have a Tape Measure</h3>
+        <div class="quote-drawer__help">
+          <div class="quote-drawer__help-text">
+            <p class="quote-drawer__text">A kitchen countertop is roughly 1 metre high from the floor.</p>
+            <p class="quote-drawer__text">Is your parcel's longest side taller than that?</p>
+          </div>
+          <div class="quote-drawer__illustration"><img src="../../assets/images/counter_top.png" alt="" width="142" height="146"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="qb-drawer-weight" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-weight-title" data-qb-drawer>
+  <div class="drawer" role="document">
+    <div class="drawer__header">
+      <div class="drawer__header-row">
+        <span aria-hidden="true"></span>
+        <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+      </div>
+      <h2 class="drawer__title" id="qb-drawer-weight-title">Enter Your Parcel Weight</h2>
+    </div>
+    <div class="drawer__body">
+      <div class="quote-drawer">
+        <div class="quote-drawer__weight">
+          <div class="form-group">
+            <label class="form-label" for="qb-drawer-weight-input">Weight*</label>
+            <div class="form-field">
+              <input class="form-input--bare" type="number" id="qb-drawer-weight-input" min="0" value="1" data-qb-weight>
+              <span class="form-field-suffix">kg</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn--secondary btn--lg" data-qb-confirm="weight">Confirm Weight</button>
+        </div>
+        <h3 class="quote-drawer__subtitle" id="qb-weight-cats">Or Choose a Weight Category</h3>
+        <div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-weight-cats">
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="0.75" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">Up to 750g</span>
+              <span class="select-box__support">e.g. Letters and small books</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="1" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">Up to 1kg</span>
+              <span class="select-box__support">e.g. Video games, books, t-shirts or hoodies</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="2" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">1-2kg</span>
+              <span class="select-box__support">e.g. Shoes, boots, children's toys or a steam iron</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="5" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">2-5kg</span>
+              <span class="select-box__support">e.g. Laptops, games consoles or small power tools</span>
+            </span>
+          </label>
+        </div>
+        <h3 class="quote-drawer__subtitle">More Than 5kg?</h3>
+        <p class="quote-drawer__text">Enter the exact weight above. If you're unsure, try using bathroom scales to weigh your parcel.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script>
+// ─── Quote box ───
+// Length and Weight on the UK tab open a drawer (data-qb-open="<drawer id>"); confirming or
+// choosing fills the field. Multiple Parcels draws one row per parcel from the Quantity, or a
+// single row when the parcels are the same size and weight.
+function initQuoteBoxes() {
+  let opener = null;
+  const open = (id, trigger) => {
+    const d = document.getElementById(id);
+    if (!d) return;
+    opener = trigger;
+    d.classList.add('is-open');
+    const first = d.querySelector('input:checked, input, button');
+    if (first) first.focus();
+  };
+  const close = d => {
+    d.classList.remove('is-open');
+    if (opener) opener.focus();
+  };
+  const fill = (d, text) => {
+    if (opener) opener.querySelector('.qb__trigger-value').textContent = text;
+    close(d);
+  };
+  document.querySelectorAll('[data-qb-open]').forEach(t => {
+    t.addEventListener('click', () => open(t.dataset.qbOpen, t));
+  });
+  document.querySelectorAll('.drawer-backdrop[data-qb-drawer]').forEach(d => {
+    d.addEventListener('click', e => { if (e.target === d) close(d); });
+    d.querySelectorAll('[data-qb-close]').forEach(b => b.addEventListener('click', () => close(d)));
+    d.addEventListener('keydown', e => { if (e.key === 'Escape') close(d); });
+    const confirm = d.querySelector('[data-qb-confirm]');
+    if (confirm) confirm.addEventListener('click', () => {
+      if (confirm.dataset.qbConfirm === 'length') {
+        const pick = d.querySelector('input[type="radio"]:checked');
+        if (pick) fill(d, pick.closest('label').textContent.trim());
+      } else {
+        const w = d.querySelector('[data-qb-weight]');
+        if (w && w.value) fill(d, w.value);
+      }
+    });
+    // Weight categories fill the field straight away
+    d.querySelectorAll('input[data-qb-weight-pick]').forEach(r => r.addEventListener('change', () => {
+      const w = d.querySelector('[data-qb-weight]');
+      if (w) w.value = r.value;
+      fill(d, r.value);
+    }));
+  });
+
+  document.querySelectorAll('[data-qb-multi]').forEach(panel => {
+    const qty = panel.querySelector('[data-qb-qty]');
+    const same = panel.querySelector('[data-qb-same]');
+    const rows = panel.querySelector('.qb__parcel-rows');
+    const id = panel.id || 'qb';
+    const field = (row, name, unit, value) =>
+      '<div class="qb__field"><label class="form-label" for="' + id + '-' + row + '-' + name.toLowerCase() + '">' + name + '*</label>' +
+      '<div class="form-field"><input class="form-input--bare" type="number" id="' + id + '-' + row + '-' + name.toLowerCase() + '" min="0"' + (value ? ' value="' + value + '"' : '') + '>' +
+      '<span class="form-field-suffix">' + unit + '</span></div></div>';
+    const draw = () => {
+      const n = parseInt(qty.value, 10) || 1;
+      const count = same.checked ? 1 : n;
+      let html = '';
+      for (let i = 1; i <= count; i++) {
+        html += '<div class="qb__parcel-row"><span class="qb__parcel-prefix">' + (same.checked ? 'x' + n : i) + '</span>' +
+          field(i, 'Length', 'cm') + field(i, 'Width', 'cm') + field(i, 'Height', 'cm') + field(i, 'Weight', 'kg', '1') + '</div>';
+      }
+      rows.innerHTML = html;
+    };
+    qty.addEventListener('change', draw);
+    same.addEventListener('change', draw);
+    draw();
+  });
+}
+
+  document.addEventListener('DOMContentLoaded', initQuoteBoxes);
+  </script>
+  <script src="../../js/nav.js"></script>
+  <script>
+    document.querySelectorAll('.quote-tabs[role="tablist"]').forEach(function(tablist) {
+      var tabs = Array.from(tablist.querySelectorAll('.quote-tabs__tab'));
+      function activateTab(tab) {
+        tabs.forEach(function(t) {
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          var active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (panel) { panel.classList.toggle('qb__panel--active', active); }
+        });
+      }
+      tabs.forEach(function(tab) { tab.addEventListener('click', function() { activateTab(tab); }); });
+      tablist.addEventListener('keydown', function(e) {
+        var idx = tabs.indexOf(document.activeElement);
+        if (idx === -1) return;
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); next.focus(); activateTab(next); }
+      });
+    });
+  </script>
+</body>
+</html>

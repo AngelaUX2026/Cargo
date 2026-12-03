@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Drop Shop - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="address-details.html">Address Details</a>
+        <span class="sep">/</span>
+        <span class="current">Choose Drop Shop</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Choose Drop Shop</h1>
+            <p class="ds-page-intro">Lets customers choose a nearby parcel drop-off location. Displays a searchable list of drop shops with name, address, print-in-shop availability, distance, opening hours, and an inline map toggle. Built on the <a href="select-box.html#select-location" class="ds-link ds-link--body-1">Select Location</a> component.</p>
+          </div>
+
+          <!-- ─── Section: When to Use ─── -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <p class="ds-section__description">Show Choose Drop Shop when the customer's chosen courier uses a drop-shop network and they need to select a convenient collection point.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The selected courier uses a drop-shop network (e.g. Evri ParcelShop, InPost)</li>
+                  <li>The customer needs to compare locations by distance, hours, or print-in-shop availability</li>
+                  <li>A nearest location has been pre-selected but alternatives should be visible</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The courier collects from the customer's address — use Destination Address instead</li>
+                  <li>There is only one drop-shop option — display it as informational text</li>
+                  <li>The service does not require a physical drop-off</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── Section: Variants ─── -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+            <p class="ds-section__description">Five states cover the full drop shop selection flow. The canvas is fully interactive — click rows to select, toggle maps, and expand the list.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;align-items:stretch;background:var(--surface-bg);padding:var(--space-32);gap:0;">
+
+                <div style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-16);" role="toolbar" aria-label="Choose Drop Shop variants">
+                  <button class="tag tag--active" data-variant="default">Default</button>
+                  <button class="tag" data-variant="none-available">None Available</button>
+                  <button class="tag" data-variant="show-more">Show More</button>
+                  <button class="tag" data-variant="show-map">Show Map</button>
+                  <button class="tag" data-variant="change-location">Change Location</button>
+                </div>
+
+                <p id="cds-variant-description" class="ds-variant-description"></p>
+
+                <div id="cds-demo-canvas"></div>
+
+              </div>
+              <div class="ds-demo__label" id="cds-demo-label"></div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="cds-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- ─── Section: Code ─── -->
+          <section class="ds-section" id="code" data-section>
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">The component sits inside a <code>journey-panel</code>. Each location row uses <code>select-box select-box--location</code>. The Show Map button uses <code>event.stopPropagation()</code> so clicking it does not change the radio selection.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr><th>Element</th><th>Class</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Panel wrapper</td><td><code>journey-panel</code></td><td>Standard journey panel</td></tr>
+                  <tr><td>Location row</td><td><code>select-box select-box--location</code></td><td>Extends the base select-box</td></tr>
+                  <tr><td>Row top</td><td><code>select-box__location-row</code></td><td>Flex row containing radio + body</td></tr>
+                  <tr><td>Row content</td><td><code>select-box__location-body</code></td><td>Flex row: info | distance | hours | action</td></tr>
+                  <tr><td>Shop info</td><td><code>select-box__location-info</code></td><td>Stacked column: name, address, PIS status</td></tr>
+                  <tr><td>Name</td><td><code>select-box__location-name</code></td><td>Bold, heading colour, truncates with ellipsis</td></tr>
+                  <tr><td>Address</td><td><code>select-box__location-address</code></td><td>Body 2, truncates with ellipsis</td></tr>
+                  <tr><td>PIS status</td><td><code>select-box__location-pis</code></td><td>"Print in shop: <strong>Available</strong>"</td></tr>
+                  <tr><td>Distance</td><td><code>select-box__location-distance</code></td><td>80px fixed column</td></tr>
+                  <tr><td>Hours</td><td><code>select-box__location-hours</code></td><td>Flex 1, fills remaining space</td></tr>
+                  <tr><td>Map action</td><td><code>select-box__location-action</code></td><td>80px fixed column, right-aligned</td></tr>
+                  <tr><td>Map toggle</td><td><code>select-box__location-map-toggle</code></td><td>Button; use <code>event.stopPropagation()</code> on click</td></tr>
+                  <tr><td>Map panel</td><td><code>select-box__location-map</code></td><td>200px tall, add <code>hidden</code> attribute to hide</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </main><!-- /ds-main -->
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+/* ── Global interaction handlers (persist across variant switches) ── */
+window.toggleDropShopMap = function (btn) {
+  var row = btn.closest('.select-box--location');
+  var map = row.querySelector('.select-box__location-map');
+  var isOpen = !map.hidden;
+  map.hidden = isOpen;
+  btn.textContent = isOpen ? 'Show Map' : 'Hide Map';
+};
+
+window.toggleDropShopMore = function (btn) {
+  var panel = btn.closest('.journey-panel');
+  var extras = panel.querySelectorAll('.cds-extra');
+  var isExpanded = btn.dataset.expanded === '1';
+  extras.forEach(function (el) { el.hidden = isExpanded; });
+  btn.dataset.expanded = isExpanded ? '' : '1';
+  btn.textContent = isExpanded ? 'Show more drop shops' : 'Show less';
+};
+
+/* ── IIFE: variant rendering ── */
+(function () {
+  var MAP_SVG = '<svg width="100%" height="100%" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map location preview"><rect width="600" height="200" fill="#e8ecef"/><rect x="0" y="82" width="600" height="14" fill="#fff"/><rect x="0" y="146" width="600" height="10" fill="#fff"/><rect x="138" y="0" width="14" height="200" fill="#fff"/><rect x="360" y="0" width="12" height="200" fill="#fff"/><rect x="488" y="0" width="10" height="200" fill="#fff"/><rect x="2" y="2" width="130" height="74" fill="#d3d8de" rx="2"/><rect x="2" y="102" width="130" height="38" fill="#d3d8de" rx="2"/><rect x="2" y="162" width="130" height="36" fill="#d3d8de" rx="2"/><rect x="158" y="2" width="196" height="74" fill="#d3d8de" rx="2"/><rect x="158" y="102" width="196" height="38" fill="#d3d8de" rx="2"/><rect x="158" y="162" width="196" height="36" fill="#d3d8de" rx="2"/><rect x="378" y="2" width="104" height="74" fill="#d3d8de" rx="2"/><rect x="378" y="102" width="104" height="38" fill="#ddeedd" rx="2"/><rect x="504" y="2" width="94" height="74" fill="#d3d8de" rx="2"/><rect x="504" y="102" width="94" height="38" fill="#d3d8de" rx="2"/><rect x="504" y="162" width="94" height="36" fill="#d3d8de" rx="2"/><path d="M210 88C210 66 230 56 230 76C230 91 210 106 210 106C210 106 190 91 190 76C190 56 210 66 210 88Z" fill="#0054a9"/><circle cx="210" cy="74" r="8" fill="#fff"/><rect x="472" y="182" width="126" height="16" rx="2" fill="rgba(255,255,255,0.85)"/><text x="478" y="193" font-size="9" font-family="Arial,sans-serif" fill="#666">Map data ©2024</text></svg>';
+
+  var LOCS = [
+    { name: 'Londis',        address: '71 Settle Street, Bolton BL3 3DJ',      pisVal: 'Available',     distance: '0.6 miles', hours: 'Mon-Sun: 05:30-23:30' },
+    { name: 'Spar',          address: '14 Deane Road, Bolton BL3 5AZ',          pisVal: 'Available',     distance: '0.9 miles', hours: 'Mon-Sat: 07:00-22:00' },
+    { name: 'Co-op Food',    address: '2 Chorley New Road, Bolton BL6 5AB',     pisVal: 'Not available', distance: '1.1 miles', hours: 'Mon-Sun: 07:00-23:00' },
+    { name: 'Tesco Express', address: '88 Manchester Road, Bolton BL2 1ES',     pisVal: 'Available',     distance: '1.4 miles', hours: 'Mon-Sun: 06:00-23:00' },
+    { name: 'Costcutter',    address: '5 Lever Edge Lane, Bolton BL3 3BN',      pisVal: 'Available',     distance: '1.7 miles', hours: 'Mon-Sun: 07:30-21:00' }
+  ];
+
+  function makeRow(loc, rName, checked, mapOpen) {
+    return '<label class="select-box select-box--location">' +
+      '<div class="select-box__location-row">' +
+        '<input type="radio" class="ds-radio" name="' + rName + '"' + (checked ? ' checked' : '') + '>' +
+        '<div class="select-box__location-body">' +
+          '<div class="select-box__location-meta">' +
+            '<div class="select-box__location-info">' +
+              '<strong class="select-box__location-name">' + loc.name + '</strong>' +
+              '<span class="select-box__location-address">' + loc.address + '</span>' +
+              '<span class="select-box__location-pis">Print in shop: <strong>' + loc.pisVal + '</strong></span>' +
+            '</div>' +
+            '<span class="select-box__location-distance">' + loc.distance + '</span>' +
+            '<span class="select-box__location-hours">' + loc.hours + '</span>' +
+          '</div>' +
+          '<div class="select-box__location-action">' +
+            '<button class="ds-link ds-link--body-2" type="button" onclick="event.stopPropagation();toggleDropShopMap(this)">' + (mapOpen ? 'Hide Map' : 'Show Map') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="select-box__location-map"' + (mapOpen ? '' : ' hidden') + '>' + MAP_SVG + '</div>' +
+    '</label>';
+  }
+
+  var introHtml =
+    '<p style="font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);color:var(--text-body-primary);margin:0 0 var(--space-4);">Drop your parcel off at any one of these locations.</p>' +
+    '<p style="font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);color:var(--text-body-primary);margin:0 0 var(--space-12);">Your nearest location to <strong>BL3 6BU</strong>.</p>';
+
+  var changeLink = '<a href="#" class="ds-link ds-link--body-2" onclick="event.preventDefault();cdsRender(\'change-location\')">Change location</a>';
+
+  var infoIconSvg = '<svg width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="flex-shrink:0;color:var(--color-secondary);"><path d="M20 16.667C20.442 16.667 20.866 16.843 21.179 17.155C21.491 17.468 21.667 17.891 21.667 18.333V28.333C21.667 28.775 21.491 29.199 21.179 29.512C20.866 29.824 20.442 30 20 30C19.558 30 19.134 29.824 18.821 29.512C18.509 29.199 18.333 28.775 18.333 28.333V18.333C18.333 17.891 18.509 17.468 18.821 17.155C19.134 16.843 19.558 16.667 20 16.667Z" fill="currentColor"/><path d="M20 9.167C20.883 9.167 21.729 9.517 22.357 10.144C22.984 10.771 23.333 11.617 23.333 12.5C23.333 13.383 22.984 14.229 22.357 14.856C21.729 15.484 20.883 15.833 20 15.833C19.117 15.833 18.271 15.484 17.643 14.856C17.016 14.229 16.667 13.383 16.667 12.5C16.667 11.617 17.016 10.771 17.643 10.144C18.271 9.517 19.117 9.167 20 9.167Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M20 0C31.046 0 40 8.954 40 20C40 31.046 31.046 40 20 40C8.954 40 0 31.046 0 20C0 8.954 8.954 0 20 0ZM20 4C11.163 4 4 11.163 4 20C4 28.837 11.163 36 20 36C28.837 36 36 28.837 36 20C36 11.163 28.837 4 20 4Z" fill="currentColor"/></svg>';
+
+  var VARIANTS = {
+
+    'default': {
+      label: 'Default — nearest location, click to expand',
+      description: 'Shows the nearest location to the customer\'s postcode. Click "Show more drop shops" to expand the full list, or "Change location" to search a different postcode.',
+      canvas: function () {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);width:100%;">' +
+          '<h3 class="journey-panel__heading">Choose your drop shop</h3>' +
+          '<div style="margin-bottom:var(--space-24);">' + introHtml + changeLink + '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:var(--space-16);">' +
+            makeRow(LOCS[0], 'cds-d', true, false) +
+            '<div class="cds-extra" hidden>' + makeRow(LOCS[1], 'cds-d', false, false) + '</div>' +
+            '<div class="cds-extra" hidden>' + makeRow(LOCS[2], 'cds-d', false, false) + '</div>' +
+            '<div class="cds-extra" hidden>' + makeRow(LOCS[3], 'cds-d', false, false) + '</div>' +
+            '<div class="cds-extra" hidden>' + makeRow(LOCS[4], 'cds-d', false, false) + '</div>' +
+          '</div>' +
+          '<div style="margin-top:var(--space-16);">' +
+            '<a href="#" class="ds-link ds-link--body-2" onclick="event.preventDefault();toggleDropShopMore(this)">Show more drop shops</a>' +
+          '</div>' +
+        '</div>';
+      },
+      code: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Choose your drop shop</h3>\n\n  <p>Drop your parcel off at any one of these locations.</p>\n  <p>Your nearest location to <strong>BL3 6BU</strong>.</p>\n  <a href="#" class="ds-link ds-link--body-2">Change location</a>\n\n  <div style="display:flex;flex-direction:column;gap:var(--space-16);margin-top:var(--space-24);">\n    <label class="select-box select-box--location"><!-- see Select Location --></label>\n    <!-- hidden rows revealed by Show More -->\n  </div>\n\n  <a href="#" class="ds-link ds-link--body-2">Show more drop shops</a>\n</div>'
+    },
+
+    'none-available': {
+      label: 'None available — no nearby locations found',
+      description: 'No drop shops are near the customer\'s postcode. An error alert explains this, and a "Change location" link lets them search again with a different postcode.',
+      canvas: function () {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);width:100%;">' +
+          '<h3 class="journey-panel__heading">Choose your drop shop</h3>' +
+          introHtml +
+          '<div class="alert alert--error" role="alert" style="margin:var(--space-16) 0;">' +
+            '<svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.8204 2.08505C18.8148 1.53426 19.9809 1.38065 21.084 1.65511C22.187 1.92957 23.1453 2.61174 23.7658 3.56436L23.9317 3.84023L39.4379 31.8452C39.804 32.507 39.9973 33.2505 40 34.0069C40.0027 34.7633 39.8146 35.5081 39.4532 36.1725C39.0918 36.8369 38.5688 37.3994 37.9324 37.808C37.2961 38.2166 36.567 38.4581 35.8126 38.5101L35.5049 38.5221H4.49656C3.74122 38.5221 2.99805 38.3318 2.33565 37.9687C1.67324 37.6056 1.11296 37.0814 0.706506 36.4445C0.300054 35.8077 0.0605334 35.0787 0.0100537 34.3248C-0.040426 33.5709 0.0997615 32.8165 0.417677 32.1311L0.561567 31.8452L16.0637 3.84023C16.4725 3.10212 17.0825 2.4939 17.8204 2.08505ZM17.5193 15.6365C17.426 15.1178 17.8246 14.6411 18.3516 14.6411H21.6487C22.1756 14.6411 22.5743 15.1178 22.4809 15.6365L21.012 23.7984C20.9395 24.2012 20.589 24.4942 20.1798 24.4942H19.8205C19.4112 24.4942 19.0607 24.2012 18.9882 23.7984L17.5193 15.6365ZM17.5 28.8004C17.5 30.0255 18.5515 31.2282 19.9468 31.2282C21.5126 31.2282 22.5001 30.1199 22.5001 28.8004C22.5001 27.4562 21.47 26.3007 19.9468 26.3007C18.4014 26.3007 17.5 27.6215 17.5 28.8004Z" fill="currentColor"/></svg>' +
+            '<div class="alert__content"><p class="alert__body">Unfortunately, there are no drop shops available near your location.</p></div>' +
+          '</div>' +
+          changeLink +
+        '</div>';
+      },
+      code: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Choose your drop shop</h3>\n\n  <p>Drop your parcel off at any one of these locations.</p>\n  <p>Your nearest location to <strong>BL3 6BU</strong>.</p>\n\n  <div class="alert alert--error" role="alert" style="margin:var(--space-16) 0;">\n    <!-- warning icon -->\n    <div class="alert__content">\n      <p class="alert__body">\n        Unfortunately, there are no drop shops available near your location.\n      </p>\n    </div>\n  </div>\n\n  <a href="#" class="ds-link ds-link--body-2">Change location</a>\n</div>'
+    },
+
+    'show-more': {
+      label: 'Show more — all 5 locations visible',
+      description: 'After the customer clicks "Show more drop shops", all nearby locations are shown and the heading updates to "Your nearest drop shop". Clicking "Show less" collapses back to one row.',
+      canvas: function () {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);width:100%;">' +
+          '<h3 class="journey-panel__heading">Your nearest drop shop</h3>' +
+          '<div style="margin-bottom:var(--space-24);">' + introHtml + changeLink + '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:var(--space-16);">' +
+            makeRow(LOCS[0], 'cds-sm', true, false) +
+            makeRow(LOCS[1], 'cds-sm', false, false) +
+            makeRow(LOCS[2], 'cds-sm', false, false) +
+            makeRow(LOCS[3], 'cds-sm', false, false) +
+            makeRow(LOCS[4], 'cds-sm', false, false) +
+          '</div>' +
+          '<div style="margin-top:var(--space-16);">' +
+            '<a href="#" class="ds-link ds-link--body-2" onclick="event.preventDefault()">Show less</a>' +
+          '</div>' +
+        '</div>';
+      },
+      code: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Your nearest drop shop</h3>\n  ...\n  <div style="display:flex;flex-direction:column;gap:var(--space-16);">\n    <label class="select-box select-box--location">...</label>\n    <label class="select-box select-box--location">...</label>\n    <label class="select-box select-box--location">...</label>\n    <label class="select-box select-box--location">...</label>\n    <label class="select-box select-box--location">...</label>\n  </div>\n  <a href="#" class="ds-link ds-link--body-2">Show less</a>\n</div>'
+    },
+
+    'show-map': {
+      label: 'Show map — inline map expanded on selected row',
+      description: 'The selected row has its inline map expanded. Click "Hide Map" to collapse it. Click "Show Map" on any row to expand that row\'s map instead.',
+      canvas: function () {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);width:100%;">' +
+          '<h3 class="journey-panel__heading">Choose your drop shop</h3>' +
+          '<div style="margin-bottom:var(--space-24);">' + introHtml + changeLink + '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:var(--space-16);">' +
+            makeRow(LOCS[0], 'cds-map', true, true) +
+            makeRow(LOCS[1], 'cds-map', false, false) +
+            makeRow(LOCS[2], 'cds-map', false, false) +
+          '</div>' +
+          '<div style="margin-top:var(--space-16);">' +
+            '<a href="#" class="ds-link ds-link--body-2" onclick="event.preventDefault()">Show less</a>' +
+          '</div>' +
+        '</div>';
+      },
+      code: '<!-- Map is expanded: remove the hidden attribute -->\n<label class="select-box select-box--location">\n  <div class="select-box__location-row">\n    <input type="radio" class="ds-radio" name="drop-shop" checked>\n    <div class="select-box__location-body">\n      ...\n      <div class="select-box__location-action">\n        <button class="ds-link ds-link--body-2" type="button"\n                onclick="event.stopPropagation();toggleDropShopMap(this)">\n          Hide Map\n        </button>\n      </div>\n    </div>\n  </div>\n  <!-- no hidden attribute = map is open -->\n  <div class="select-box__location-map">\n    <!-- embed map here -->\n  </div>\n</label>'
+    },
+
+    'change-location': {
+      label: 'Change location — address search input',
+      description: 'After clicking "Change location", an address search field appears. The customer enters a postcode or street name to find a new set of nearby drop shops.',
+      canvas: function () {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);width:100%;">' +
+          '<h3 class="journey-panel__heading">Choose your drop shop</h3>' +
+          introHtml +
+          '<div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-24);">' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="cds-cl-input">Address search <span class="form-label__required">*</span></label>' +
+              '<input class="form-input" type="text" id="cds-cl-input" placeholder="">' +
+              '<span class="form-hint" style="display:flex;align-items:center;gap:var(--space-8);margin-top:var(--space-4);">' +
+                infoIconSvg + 'Search by street and/or postcode' +
+              '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      },
+      code: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Choose your drop shop</h3>\n  ...\n  <div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-24);">\n    <div class="form-group">\n      <label class="form-label" for="address-search">\n        Address search <span class="form-label__required">*</span>\n      </label>\n      <input class="form-input" type="text" id="address-search">\n      <span class="form-hint">\n        <!-- info icon --> Search by street and/or postcode\n      </span>\n    </div>\n  </div>\n</div>'
+    }
+
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.querySelectorAll('.tag[data-variant]').forEach(function (b) {
+      b.classList.toggle('tag--active', b.getAttribute('data-variant') === key);
+    });
+    document.getElementById('cds-variant-description').textContent = v.description;
+    document.getElementById('cds-demo-canvas').innerHTML = v.canvas();
+    document.getElementById('cds-demo-label').textContent = v.label;
+    document.getElementById('cds-demo-code').textContent = v.code;
+  }
+
+  document.querySelectorAll('.tag[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.getAttribute('data-variant')); });
+  });
+
+  window.cdsRender = render;
+  render('default');
+})();
+</script>
+</body>
+</html>

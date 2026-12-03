@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homepage - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    /* ── Hero pattern (copied from hero.html — tokens only, no new values) ── */
+    .hero {
+      width: 100%;
+      padding: var(--layout-section-gap) var(--layout-gutter);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-24);
+    }
+    .hero--navy { background: var(--surface-brand-06); }
+    .hero__eyebrow {
+      font-size: var(--font-size-body-2);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .hero--navy .hero__eyebrow { color: var(--color-brand-logo); }
+    .hero__heading {
+      font-size: var(--font-size-h2);
+      font-weight: var(--font-weight-bold);
+      line-height: var(--line-height-h2);
+      letter-spacing: var(--letter-spacing-h2);
+      margin: 0;
+      max-width: var(--content-width-sm);
+    }
+    .hero--navy .hero__heading { color: var(--surface-base); }
+    .hero__subheading {
+      font-size: var(--font-size-body-1);
+      font-weight: var(--font-weight-regular);
+      margin: 0;
+      max-width: var(--content-width-xs);
+    }
+    .hero--navy .hero__subheading { color: rgba(255,255,255,0.8); }
+    .hero__quote { width: 100%; max-width: var(--content-width-md); }
+    .hero__quote .qb { margin-bottom: 0; }
+    .hero__trust-strip {
+      display: flex;
+      gap: var(--space-32);
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero__trustpilot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    .hero__stars { color: var(--color-brand-logo); font-size: var(--font-size-subtitle-2); letter-spacing: 2px; }
+    .hero__trustpilot-label { font-size: var(--font-size-body-2); color: rgba(255,255,255,0.7); }
+    .hero__trust-divider { width: var(--border-width-sm); height: var(--space-36); background: rgba(255,255,255,0.2); }
+    .hero__stat { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+    .hero__stat strong { font-size: var(--font-size-subtitle-1); font-weight: var(--font-weight-bold); color: var(--surface-base); }
+    .hero__stat span { font-size: var(--font-size-body-2); color: rgba(255,255,255,0.7); }
+
+    /* ── Template layout shells ── */
+    .tpl-section {
+      padding: var(--layout-section-gap) var(--layout-gutter);
+      background: var(--surface-base);
+    }
+    .tpl-section--alt {
+      background: var(--surface-brand-04);
+    }
+    .tpl-section__eyebrow {
+      font-size: var(--font-size-body-2);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-secondary);
+      text-align: center;
+      margin: 0 0 var(--space-8);
+    }
+    .tpl-section__heading {
+      font-size: var(--font-size-h3);
+      font-weight: var(--font-weight-bold);
+      line-height: var(--line-height-h3);
+      color: var(--text-heading-primary);
+      text-align: center;
+      margin: 0 0 var(--space-12);
+    }
+    .tpl-section__sub {
+      font-size: var(--font-size-body-1);
+      color: var(--text-body-primary);
+      text-align: center;
+      max-width: var(--content-width-xs);
+      margin: 0 auto var(--space-40);
+    }
+    .tpl-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-24);
+      max-width: var(--content-width-xl);
+      margin: 0 auto;
+    }
+    @media (max-width: 760px) {
+      .tpl-card-grid { grid-template-columns: 1fr; }
+      .tpl-section { padding: var(--space-40) var(--layout-gutter-mobile); }
+      .hero { padding: var(--space-40) var(--layout-gutter-mobile); }
+    }
+    .tpl-feature-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-40);
+      max-width: var(--content-width-lg);
+      margin: 0 auto;
+    }
+    .tpl-faq {
+      max-width: var(--content-width-md);
+      margin: 0 auto;
+    }
+
+    /* ── SVG placeholder images ── */
+    .tpl-placeholder-img {
+      width: 100%;
+      height: 100%;
+      background: var(--surface-brand-04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tpl-placeholder-img svg {
+      opacity: 0.35;
+    }
+  </style>
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="pages.html">Pages</a>
+        <span class="sep">/</span>
+        <span class="current">Homepage</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Homepage</h1>
+            <p class="ds-page-intro">A full marketing landing-page layout assembled entirely from existing design system patterns, components, and tokens. Use this as the starting point for any primary acquisition or category entry page — not for transactional or utility journeys.</p>
+            <a href="example-pages/homepage.html" target="_blank" class="btn btn--primary btn--lg" style="margin-top:var(--space-16);align-self:flex-start;">View live page</a>
+          </div>
+
+          <!-- ─── When to use ─── -->
+          <section class="ds-section" id="when-to-use">
+            <h2 class="ds-section__title">When to Use</h2>
+            <p class="ds-section__description">This page is appropriate when all of the following are true.</p>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use this page when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The page is the primary acquisition entry point</li>
+                  <li>There is a single dominant conversion action (quote, compare)</li>
+                  <li>The page needs to establish brand trust before converting</li>
+                  <li>You need to surface multiple service features at a glance</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use for</div>
+                <ul class="ds-do-dont__list">
+                  <li>Checkout or payment flows</li>
+                  <li>Account management pages</li>
+                  <li>Utility or help pages</li>
+                  <li>Deep-linked campaign landing pages with a single CTA</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── Live mockup ─── -->
+          <!-- ─── Composition breakdown ─── -->
+          <section class="ds-section" id="composition">
+            <h2 class="ds-section__title">Composition Breakdown</h2>
+            <p class="ds-section__description">Every section of this page is built from documented components, patterns, and tokens. No new values are introduced.</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Section</th>
+                    <th>Component / Pattern</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Header</td>
+                    <td><a href="header.html" class="ds-link ds-link--body-2">Header pattern</a> — <code>.site-header</code></td>
+                    <td>Logo, primary nav, basket icon, Sign In CTA. No changes from the pattern.</td>
+                  </tr>
+                  <tr>
+                    <td>Hero</td>
+                    <td><a href="hero.html" class="ds-link ds-link--body-2">Hero pattern</a> — <code>.hero.hero--navy</code> with <a href="quote-box.html" class="ds-link ds-link--body-2">Quote Box</a></td>
+                    <td>Dark with Quote Box variant. Eyebrow, heading, subheading, tabbed quote box, trust strip.</td>
+                  </tr>
+                  <tr>
+                    <td>Quote Box</td>
+                    <td><a href="quote-box.html" class="ds-link ds-link--body-2">Quote Box pattern</a> — <code>.qb</code> with <code>.quote-tabs</code></td>
+                    <td>Three-tab variant (UK, International, Multiple Parcels) embedded inside the hero.</td>
+                  </tr>
+                  <tr>
+                    <td>Trust strip</td>
+                    <td><a href="hero.html" class="ds-link ds-link--body-2">Hero pattern</a> — <code>.hero__trust-strip</code></td>
+                    <td>Part of the hero dark-with-quote-box variant. Trustpilot score + three stats.</td>
+                  </tr>
+                  <tr>
+                    <td>USP cards</td>
+                    <td><a href="cards.html" class="ds-link ds-link--body-2">Card component</a> — <code>.card.card--elevated</code></td>
+                    <td>Three elevated cards in a CSS grid (token-spaced). Layout shell is page-local.</td>
+                  </tr>
+                  <tr>
+                    <td>Feature blocks</td>
+                    <td><a href="cards.html" class="ds-link ds-link--body-2">Card component</a> — <code>.card--content</code> with <code>.card--image-left</code> / <code>.card--image-right</code></td>
+                    <td>Alternating image/text layout. Inline SVG placeholders replace real imagery.</td>
+                  </tr>
+                  <tr>
+                    <td>FAQ</td>
+                    <td><a href="accordions.html" class="ds-link ds-link--body-2">Accordion component</a> — <code>.ds-accordion</code> with <code>data-single="true"</code></td>
+                    <td>Single-open mode. JS from <code>docs.js</code> handles expand/collapse.</td>
+                  </tr>
+                  <tr>
+                    <td>Footer</td>
+                    <td><a href="footer.html" class="ds-link ds-link--body-2">Footer pattern</a></td>
+                    <td>Three link columns (Send, Help, Company) + legal strip. Implemented with inline styles matching the documented pattern values (<code class="ds-token-name">--surface-footer</code>, token spacing).</td>
+                  </tr>
+                  <tr>
+                    <td>Section backgrounds</td>
+                    <td><a href="../pages/tokens.html" class="ds-link ds-link--body-2">Tokens</a> — <code class="ds-token-name">--surface-base</code>, <code class="ds-token-name">--surface-brand-04</code></td>
+                    <td>Alternating base / brand-04 bands create visual rhythm without new values.</td>
+                  </tr>
+                  <tr>
+                    <td>Section headings</td>
+                    <td><a href="typography.html" class="ds-link ds-link--body-2">Typography</a> — <code class="ds-token-name">--font-size-h3</code>, <code class="ds-token-name">--font-weight-bold</code></td>
+                    <td>H3 scale used for section titles to maintain hierarchy beneath the hero H1.</td>
+                  </tr>
+                  <tr>
+                    <td>Buttons</td>
+                    <td><a href="buttons.html" class="ds-link ds-link--body-2">Button component</a> — <code>.btn--primary</code>, <code>.btn--secondary</code></td>
+                    <td>Large variant (<code>.btn--lg</code>) throughout for prominence on marketing pages.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+                  <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <!-- ─── On-page nav ─── -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">ON THIS PAGE</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#composition" class="ds-on-page-nav__link">Composition Breakdown</a>
+        </nav>
+
+      </div><!-- /ds-content-with-nav -->
+    </main>
+  </div><!-- /ds-main -->
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  /* Quote-tabs for the template mockup */
+  document.querySelectorAll('.quote-tabs[role="tablist"]').forEach(function(tablist) {
+    var tabs = Array.from(tablist.querySelectorAll('.quote-tabs__tab'));
+    function activateTab(tab) {
+      tabs.forEach(function(t) {
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        var active = t === tab;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (panel) { panel.classList.toggle('qb__panel--active', active); }
+      });
+    }
+    tabs.forEach(function(tab) { tab.addEventListener('click', function() { activateTab(tab); }); });
+    tablist.addEventListener('keydown', function(e) {
+      var idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); next.focus(); activateTab(next); }
+    });
+  });
+</script>
+</body>
+</html>

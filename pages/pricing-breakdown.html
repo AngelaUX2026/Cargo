@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Breakdown - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="order-summary-page.html">Order Summary Page</a>
+        <span class="sep">/</span>
+        <span class="current">Pricing Breakdown</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Pricing Breakdown</h1>
+            <p class="ds-page-intro">The closing block of the Order Summary page. It itemises every charge that makes up the total, offers help if the numbers raise a question, gives the customer two ways to reduce the price, and ends with the order total. Nothing is hidden — every line the customer is charged for is named.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Closing the Order Summary page, below all summary accordions</li>
+                  <li>The customer needs to see how the total was reached before paying</li>
+                  <li>Charges span multiple orders and need consolidating into one total</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>A running price is needed beside a form — use the <a href="order-summary.html" class="ds-link ds-link--body-2">Order Summary</a> sidebar</li>
+                  <li>Only one order is priced and no breakdown is needed — the summary card header carries the price</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Structure -->
+          <section class="ds-section" id="structure" data-section>
+            <h2 class="ds-section__title">Structure</h2>
+            <p class="ds-section__description">Three stacked blocks, always in this order. The breakdown explains the number, the options offer a way to lower it, and the total states it. Reversing that order would ask the customer to accept a total before they can see what it is made of.</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Block</th>
+                    <th>Class</th>
+                    <th>Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Breakdown</td>
+                    <td><code>pricing-breakdown</code></td>
+                    <td>Live Help plus the itemised charge rows</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Options</td>
+                    <td><code>order-options</code></td>
+                    <td><a href="additional-order-options.html" class="ds-link ds-link--body-2">Additional Order Options</a> — discount code and referral</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Total</td>
+                    <td><code>pricing-total</code></td>
+                    <td>The final amount, inc VAT, on the secondary-colour bar</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Pricing Breakdown variants">
+                  <button class="tag tag--active" data-variant="wide">Wide</button>
+                  <button class="tag" data-variant="stacked">Stacked</button>
+                  <button class="tag" data-variant="discounted">Discount Applied</button>
+                </div>
+                <p id="pb-variant-description" class="ds-variant-description"></p>
+                <div id="pb-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="pb-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Breakdown wrapper</td>
+                    <td><code>pricing-breakdown</code></td>
+                    <td>Subtle panel. Two-column grid — Live Help left, price rows right</td>
+                  </tr>
+                  <tr>
+                    <td>Stacked modifier</td>
+                    <td><code>pricing-breakdown--stacked</code></td>
+                    <td>Single column. Live Help sits above the rows</td>
+                  </tr>
+                  <tr>
+                    <td>Live Help</td>
+                    <td><code>pricing-breakdown__help</code></td>
+                    <td>Bordered card linking to chat. Not a price row — it is an escape hatch</td>
+                  </tr>
+                  <tr>
+                    <td>Rows wrapper</td>
+                    <td><code>pricing-breakdown__rows</code></td>
+                    <td>Vertical stack of charge lines</td>
+                  </tr>
+                  <tr>
+                    <td>Row</td>
+                    <td><code>pricing-breakdown__row</code></td>
+                    <td>Label left, value right, space between</td>
+                  </tr>
+                  <tr>
+                    <td>Value</td>
+                    <td><code>pricing-breakdown__row-value</code></td>
+                    <td>Uses <code>tabular-nums</code> so decimal points line up down the column</td>
+                  </tr>
+                  <tr>
+                    <td>Discount row</td>
+                    <td><code>pricing-breakdown__row--discount</code></td>
+                    <td>Renders in --color-success. Value is prefixed with a minus</td>
+                  </tr>
+                  <tr>
+                    <td>Total bar</td>
+                    <td><code>pricing-total</code></td>
+                    <td>Solid <code class="ds-token-name">--color-secondary</code> bar, inverse text, both sides bold</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Content rules -->
+          <section class="ds-section" id="content-rules" data-section>
+            <h2 class="ds-section__title">Content Rules</h2>
+            <ul class="ds-best-practices">
+              <li>Every charge gets its own row. Never roll extras into the base price.</li>
+              <li>Rows show amounts exc VAT. VAT is its own row, and the total is stated inc VAT.</li>
+              <li>The total always carries the <em>inc VAT</em> suffix so there is no ambiguity at the point of payment.</li>
+              <li>Zero-cost inclusions still show as <em>&pound;0.00</em> — proof they were not charged for, not a reason to hide the line.</li>
+              <li>Discounts show as a negative value in green, directly above VAT.</li>
+              <li>Row labels are Title Case and name the thing charged for, not the mechanism — <em>Full Parcel Protection</em>, not <em>Protection Uplift</em>.</li>
+            </ul>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--surface-subtle);"></span></td><td>Panel background</td></tr>
+                  <tr><td><code class="ds-token-name">--space-20</code></td><td class="ds-token-value">20px</td><td></td><td>Panel padding</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Panel radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Column gap</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Row gap</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Row text</td></tr>
+                  <tr><td><code class="ds-token-name">--color-success</code></td><td class="ds-token-value">#197A3A</td><td><span class="ds-token-swatch" style="background:var(--color-success);"></span></td><td>Discount colour</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Live Help background</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-1</code></td><td class="ds-token-value">20px</td><td></td><td>Live Help title</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Total background</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-inverse</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--text-heading-inverse);"></span></td><td>Total text</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-2</code></td><td class="ds-token-value">18px</td><td></td><td>Total size</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#structure" class="ds-on-page-nav__link">Structure</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#content-rules" class="ds-on-page-nav__link">Content Rules</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+
+  var HELP = '\n    <a href="#" class="pricing-breakdown__help">\n' +
+'      <span class="pricing-breakdown__help-icon icon icon--live-help" aria-hidden="true"></span>\n' +
+'      <span>\n' +
+'        <span class="pricing-breakdown__help-title">Live Help</span>\n' +
+'        <span class="pricing-breakdown__help-sub">Talk to an Operator</span>\n' +
+'      </span>\n' +
+'    </a>';
+
+  function priceRow(label, value, modifier) {
+    var cls = 'pricing-breakdown__row' + (modifier ? ' pricing-breakdown__row--' + modifier : '');
+    return '\n      <div class="' + cls + '">\n' +
+'        <span>' + label + '</span>\n' +
+'        <span class="pricing-breakdown__row-value">' + value + '</span>\n' +
+'      </div>';
+  }
+
+  var BASE_ROWS =
+    priceRow('Base Price', '&pound;31.18') +
+    priceRow('Full Parcel Protection', '&pound;0.00') +
+    priceRow('Delivery Guarantee', '&pound;0.00') +
+    priceRow('SMS', '&pound;0.50') +
+    priceRow('VAT', '&pound;1.08');
+
+  var DISCOUNT_ROWS =
+    priceRow('Base Price', '&pound;31.18') +
+    priceRow('Full Parcel Protection', '&pound;0.00') +
+    priceRow('Delivery Guarantee', '&pound;0.00') +
+    priceRow('SMS', '&pound;0.50') +
+    priceRow('Discount (SSTEST)', '-&pound;3.17', 'discount') +
+    priceRow('VAT', '&pound;0.85');
+
+  var STAR = '<span class="option-row__icon icon icon--star-full" aria-hidden="true"></span>';
+  var TICK = '<span class="option-row__icon option-row__icon--success icon icon--confirm-circle-fill" aria-hidden="true"></span>';
+  var PEOPLE = '<span class="option-row__icon icon icon--refer-friend" aria-hidden="true"></span>';
+
+  var OPTIONS_DEFAULT = '\n  <div class="order-options">\n' +
+'    <div class="option-row">\n      ' + STAR + '\n      <span class="option-row__body"><a href="#" class="ds-link ds-link--body-2">Click Here</a> to enter a discount code</span>\n    </div>\n' +
+'    <div class="option-row">\n      ' + PEOPLE + '\n      <span class="option-row__body"><a href="#" class="ds-link ds-link--body-2">Been Referred by a Friend?</a></span>\n    </div>\n' +
+'  </div>';
+
+  var OPTIONS_APPLIED = '\n  <div class="order-options">\n' +
+'    <div class="option-row option-row--applied" role="status">\n      ' + TICK + '\n      <span class="option-row__body">Discount code SSTEST applied</span>\n      <span class="option-row__action"><a href="#" class="ds-link ds-link--body-2">Remove</a></span>\n    </div>\n' +
+'    <div class="option-row">\n      ' + PEOPLE + '\n      <span class="option-row__body"><a href="#" class="ds-link ds-link--body-2">Been Referred by a Friend?</a></span>\n    </div>\n' +
+'  </div>';
+
+  function total(amount) {
+    return '\n  <div class="pricing-total">\n' +
+'    <span class="pricing-total__label">Total:</span>\n' +
+'    <span class="pricing-total__value">' + amount + ' inc VAT</span>\n' +
+'  </div>';
+  }
+
+  function breakdown(modifier, rows) {
+    var cls = 'pricing-breakdown' + (modifier ? ' pricing-breakdown--' + modifier : '');
+    return '\n  <div class="' + cls + '">' + HELP + '\n' +
+'    <div class="pricing-breakdown__rows">' + rows + '\n    </div>\n' +
+'  </div>';
+  }
+
+  function assemble(inner) {
+    return '<div style="display:flex; flex-direction:column; gap:var(--space-12);">' + inner + '\n</div>';
+  }
+
+  var VARIANTS = {
+    'wide': {
+      description: 'The default at full page width. Live Help sits to the left of the charge rows, filling space that would otherwise be empty beside a short list of numbers.',
+      html: assemble(breakdown(null, BASE_ROWS) + OPTIONS_DEFAULT + total('&pound;36.76'))
+    },
+    'stacked': {
+      description: 'Used in narrower containers and below 640px. Live Help moves above the rows so neither block is squeezed.',
+      html: assemble(breakdown('stacked', BASE_ROWS) + OPTIONS_DEFAULT + total('&pound;36.76'))
+    },
+    'discounted': {
+      description: 'A valid discount code adds a green negative row above VAT, and the option row resolves to its applied state. VAT and the total both recalculate.',
+      html: assemble(breakdown(null, DISCOUNT_ROWS) + OPTIONS_APPLIED + total('&pound;29.36'))
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('pb-variant-description').textContent = v.description;
+    document.getElementById('pb-demo-canvas').innerHTML = v.html;
+    document.getElementById('pb-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('wide');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_15994_47468)">
+<path d="M10 5H5V10H10V5Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H15V15H0V0ZM2.5 12.5H12.5V2.5H2.5V12.5Z" fill="#002060"/>
+<path d="M5 30H10V35H5V30Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15 25V40H0V25H15ZM12.5 27.5H2.5V37.5H12.5V27.5Z" fill="#002060"/>
+<path d="M35 5H30V10H35V5Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M40 0H25V15H40V0ZM37.5 12.5H27.5V2.5H37.5V12.5Z" fill="#002060"/>
+<path d="M0 22.5V17.5H5V20H7.5V22.5H0Z" fill="#002060"/>
+<path d="M12.5 20H7.5V17.5H12.5V20Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17.5 17.5H15V20H12.5V22.5H17.5V27.5H22.5V30H17.5V32.5H20V35H17.5V40H20V35H22.5V40H27.5V35H30V40H32.5V35H30V32.5H35V40H40V35H37.5V32.5H35V30H30V32.5H27.5V30H25V27.5H32.5V22.5H27.5V17.5H20V15H22.5V10H20V7.5H22.5V2.5H20V0H17.5V10H20V15H17.5V17.5ZM17.5 17.5V22.5H22.5V27.5H25V25H27.5V22.5H22.5V20H20V17.5H17.5ZM25 30V32.5H27.5V35H22.5V30H25Z" fill="#002060"/>
+<path d="M35 27.5V25H40V30H37.5V27.5H35Z" fill="#002060"/>
+<path d="M30 20V17.5H40V22.5H35V20H30Z" fill="#002060"/>
+</g>
+<defs>
+<clipPath id="clip0_15994_47468">
+<rect width="40" height="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>

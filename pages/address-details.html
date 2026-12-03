@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Address Details - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+  <div class="ds-layout">
+
+    <nav class="ds-sidebar" id="sidebar"></nav>
+    <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="ds-main">
+      <div class="ds-topbar">
+        <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+        <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+          <a href="../design-system/index.html">Home</a>
+          <span class="sep">/</span>
+          <span class="current">Address Details</span>
+        </nav>
+        <span class="ds-topbar__version">v1.0.0</span>
+      </div>
+
+      <main class="ds-content">
+        <div class="ds-page-header">
+          <h1>Address Details</h1>
+          <p class="ds-page-intro">Form panels used to capture and confirm customer contact and address information across the purchase journey.</p>
+          <a href="example-pages/purchase-journey-address-details.html" target="_blank" class="btn btn--primary btn--lg" style="margin-top:var(--space-16);align-self:flex-start;">View live page</a>
+        </div>
+
+        <div class="ds-quick-links">
+
+          <a href="your-details.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">👤</span>
+            <span class="ds-quick-link__title">Your Details</span>
+            <span class="ds-quick-link__desc">Captures name, email, and mobile. Includes sign-in prompt and optional marketing question.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="upsells.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">✨</span>
+            <span class="ds-quick-link__title">Upsells</span>
+            <span class="ds-quick-link__desc">Optional add-ons presented at the address details step — text confirmation, proof of delivery, and delivery guarantee.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="return-address.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">↩️</span>
+            <span class="ds-quick-link__title">Return Address</span>
+            <span class="ds-quick-link__desc">Captures where a parcel should be returned if undeliverable. Six variants covering search, saved, manual, and business flows.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="destination-address.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">📦</span>
+            <span class="ds-quick-link__title">Destination Address</span>
+            <span class="ds-quick-link__desc">Captures the recipient's contact and delivery address. Seven variants including saved addresses, postcode search, business customs fields, and multiple addresses.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="label-options.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">🏷️</span>
+            <span class="ds-quick-link__title">Label Options</span>
+            <span class="ds-quick-link__desc">Lets customers choose how they will provide or print their parcel label. Four variants covering print at shop, print at home, courier provided, and QR code.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="choose-drop-shop.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">📍</span>
+            <span class="ds-quick-link__title">Choose Drop Shop</span>
+            <span class="ds-quick-link__desc">Lets customers choose a nearby parcel drop-off location. Displays drop shops with distance, opening hours, print-in-shop status, and an inline map toggle.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="collection-date.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">📅</span>
+            <span class="ds-quick-link__title">Collection Date</span>
+            <span class="ds-quick-link__desc">Shows the scheduled collection date with an option to change it. Three variants cover the default state, inline date picker, and confirmed date.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+        </div>
+
+      <div id="ds-page-nav-auto"></div>
+      </main>
+    </div>
+
+  </div>
+  <script src="../js/nav.js"></script>
+  <script src="../js/site-header.js"></script>
+  <script src="../js/docs.js"></script>
+</body>
+</html>

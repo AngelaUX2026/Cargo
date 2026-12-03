@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-brand="smartsend">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our story - Smart Send brand guide 2026</title>
+<meta name="description" content="Why Smart Send exists, the growing UK marketplace sellers it serves, and the reasons to believe it - backed by Parcel2Go.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="brand.css">
+<style>
+  .audience-card { display: flex; flex-direction: column; gap: 10px; }
+  .audience-card .aud-icon {
+    width: 52px; height: 52px; border-radius: var(--r-md);
+    background: var(--surface-light);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .audience-card .aud-icon svg { width: 28px; height: 28px; stroke: var(--navy); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .audience-card h3 { color: var(--navy); font-size: 18px; }
+  .audience-card p { font-size: 14px; line-height: 1.55; }
+  .aud-tag { display: inline-flex; align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; padding: 3px 8px; border-radius: var(--r-sm); }
+  .aud-tag.for { background: var(--navy); color: var(--white); }
+  .aud-tag.not { background: var(--grey-100); color: var(--grey-700); }
+  .audience-card.is-for { border: 2px solid var(--navy); }
+
+  .rtb-row {
+    display: grid; grid-template-columns: 64px 1fr; gap: 24px;
+    padding: 30px 0; border-bottom: 1px solid var(--line-on-navy);
+    align-items: start;
+  }
+  .rtb-row:last-child { border-bottom: none; }
+  .rtb-num { font-size: 14px; font-weight: 600; color: var(--on-navy-faint); padding-top: 6px; font-variant-numeric: tabular-nums; }
+  .rtb-row h3 { color: var(--white); font-size: 22px; letter-spacing: -0.015em; }
+  .rtb-row p { margin-top: 8px; max-width: 580px; color: var(--on-navy-muted); line-height: 1.6; }
+  .rtb-row .small { font-size: 13px; }
+  @media (max-width: 640px) { .rtb-row { grid-template-columns: 40px 1fr; gap: 14px; } }
+
+  .seg-card { border: 1px solid var(--border-grey); border-radius: var(--r-md); background: var(--white); overflow: hidden; display: flex; flex-direction: column; }
+  .seg-card > img, .seg-card .seg-shot > img { width: 100%; height: 220px; object-fit: cover; display: block; }   /* the persona photo only - never the logos in the card */
+  .seg-card .ph-frame { min-height: 220px; border-radius: 0; border: 0; border-bottom: 1px dashed var(--grey-300); }
+  .seg-card .seg-shot { border-radius: 0; height: 220px; }
+  .seg-card .seg-shot > img { height: 220px; }
+  .quote-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .quote-shot { aspect-ratio: 1800 / 1195; box-shadow: var(--shadow-win); }
+  @media (max-width: 860px) { .quote-grid { grid-template-columns: 1fr; } }
+  .seg-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .seg-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .seg-body h3 { color: var(--navy); font-size: 20px; }
+  .seg-vol { font-size: 28px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; margin-top: 10px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .seg-vol small { font-size: 13px; font-weight: 500; color: var(--grey-600); letter-spacing: 0; margin-left: 4px; }
+  .seg-dl { margin: 14px 0 18px; display: grid; grid-template-columns: 76px 1fr; gap: 8px 12px; font-size: 14px; line-height: 1.5; }
+  .seg-dl dt { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--grey-600); padding-top: 2px; }
+  .seg-dl dd { color: var(--grey-700); }
+  .seg-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg-plan { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border-grey); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--grey-600); }
+  .seg-plan b { color: var(--navy); font-weight: 600; }
+  .tier-mark .marks i { width: 5px; }
+  .tier-mark .marks i:nth-child(1) { height: 10px; } .tier-mark .marks i:nth-child(2) { height: 15px; } .tier-mark .marks i:nth-child(3) { height: 20px; }
+
+  .arch-card { position: relative; }
+  .arch-card .arch-tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: var(--r-sm); margin-bottom: 14px;
+  }
+  .arch-this { border: 2px solid var(--navy); }
+  .arch-this .arch-tag { background: var(--navy); color: var(--white); }
+  .arch-other .arch-tag { background: var(--surface-mid); color: var(--text-body); }
+  .arch-card h3 { color: var(--navy); font-size: 20px; }
+  .arch-card p { font-size: 14px; line-height: 1.55; margin-top: 8px; }
+  .lend-list { list-style: none; margin-top: 12px; }
+  .lend-list li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--border-grey); font-size: 14px; line-height: 1.5; }
+  .lend-list li:last-child { border-bottom: none; }
+  .lend-list .mk { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+  .lend-list.yes .mk { color: var(--navy); }
+  .lend-list.no .mk { color: var(--error); }
+
+  .value-pill {
+    padding: var(--s-5);
+    border: 1px solid var(--border-grey); border-radius: var(--r-md);
+    background: var(--white);
+  }
+  .value-pill h3 { color: var(--navy); font-size: 18px; margin-bottom: 6px; }
+  .value-pill p { font-size: 14px; line-height: 1.55; }
+
+  .pull-quote {
+    font-size: clamp(28px, 4vw, 44px); font-weight: 700;
+    line-height: 1.2; letter-spacing: -0.02em;
+    color: var(--on-hero-muted); max-width: 22ch;
+  }
+  .pull-quote .q-strong { color: var(--white); }
+  .quote-band blockquote { margin: 0; }
+  .quote-band .q { font-size: clamp(24px, 3.4vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: var(--white); max-width: 26ch; }
+  .quote-band .cite { margin-top: 16px; font-size: 15px; color: var(--on-navy-muted); }
+  .quote-band .cite b { color: var(--white); font-weight: 600; }
+  .mk { width: 16px; height: 16px; display: inline-block; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+  <!-- Site header: js/site-header.js (shared with the design system) -->
+
+<!-- ============ Opening: why we exist ============ -->
+<header class="section on-grid" data-grid-pulse="3" style="padding-top:clamp(72px,10vw,120px);padding-bottom:clamp(64px,9vw,110px)">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">01 - Our story</p>
+    <h1 class="pull-quote reveal reveal-d1" style="margin-top:24px">For a seller, a late parcel isn't a missed gift. It's a bad review. <span class="q-strong">So we ship like it's your <span class="hl-box">business.</span></span></h1>
+    <p class="lede reveal reveal-d2" style="margin-top:28px">A growing seller has built something out of evenings and weekends, and every parcel carries a piece of it. Smart Send exists to take the shipping admin off their hands - orders in from every shop, the right service chosen by their own rules, every label printed in one go, tracking sent straight back - so they stay in control without it eating their time.</p>
+  </div>
+</header>
+
+<!-- ============ Where we're heading ============ -->
+<section class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Where we're heading</p>
+    <h2 class="t-h1 reveal reveal-d1" style="margin-top:16px;max-width:22ch;color:var(--navy)">Parcel2Go's advanced tooling. Built for the business you're building.</h2>
+    <div class="grid-2 mt-7">
+      <div class="reveal">
+        <h3 class="t-sub1" style="color:var(--navy)">What stays</h3>
+        <p class="t-body mt-2">Parcel2Go's trust, its negotiated courier rates and the navy and green of the family. A seller moving across from Parcel2Go should recognise where they are in seconds - their history comes with them, and so does the "by Parcel2Go" on every first contact.</p>
+      </div>
+      <div class="reveal reveal-d1">
+        <h3 class="t-sub1" style="color:var(--navy)">What changes</h3>
+        <p class="t-body mt-2">Smart Send is more capable than the main Parcel2Go journey, and it should look it. Orders from 25 marketplaces and shop platforms in one list, rules that pick the service, bulk labels, analytics. It is the moment the relationship becomes a business relationship - so it reads as software, not logistics, and as a deliberate step up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Who we're for ============ -->
+<section class="section on-light">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Who we're for</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px;max-width:26ch">The growing UK marketplace seller.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:18px">Micro SMEs (mSMEs) selling across eBay, Amazon, Shopify, Etsy, TikTok Shop and more, and outgrowing manual booking. They are defined by behaviour and trigger, not company size. What they need most isn't price - it's confidence: in control of fulfilment without it taking over their evenings.</p>
+    <div class="grid-4 mt-7">
+      <div class="card audience-card is-for reveal">
+        <span class="aud-tag for">For</span>
+        <div class="aud-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11v9h16v-9"/><path d="M3 11l1.6-6h14.8L21 11"/><path d="M3 11a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></div>
+        <h3>Growing marketplace sellers</h3>
+        <p>From a first few orders a week to 1,000+ a month across several shops. The three segments below.</p>
+      </div>
+      <div class="card audience-card reveal reveal-d1">
+        <span class="aud-tag not">Not for</span>
+        <div class="aud-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 8.3L12 13l8.7-4.7M12 13v9"/></svg></div>
+        <h3>Occasional senders</h3>
+        <p>A gift, a return, the odd sale. That's Parcel2Go - warm, simple, and on their side.</p>
+      </div>
+      <div class="card audience-card reveal reveal-d2">
+        <span class="aud-tag not">Not for</span>
+        <div class="aud-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
+        <h3>Social-commerce lifestyle sellers</h3>
+        <p>Selling as a creator first, shipping second. That's Parcel Monkey's audience and voice.</p>
+      </div>
+      <div class="card audience-card reveal reveal-d3">
+        <span class="aud-tag not">Not for</span>
+        <div class="aud-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M13.5 4.5l-3 15"/></svg></div>
+        <h3>Enterprise, on an API</h3>
+        <p>1,000+ parcels a month through a direct integration. That's API territory, not Smart Send's screens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Reasons to believe ============ -->
+<section class="section on-navy">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Reasons to believe</p>
+    <h2 class="t-h2 reveal reveal-d1" style="color:var(--white);margin-top:14px">Not claims. The product, working.</h2>
+    <div class="mt-6">
+      <div class="rtb-row reveal">
+        <span class="rtb-num">01</span>
+        <div>
+          <h3>25 marketplaces and shop platforms</h3>
+          <p>eBay, Amazon, Shopify, Etsy, TikTok Shop, WooCommerce, Temu, Wix and more - with more than one account per channel, and CSV import for everything else.</p>
+        </div>
+      </div>
+      <div class="rtb-row reveal">
+        <span class="rtb-num">02</span>
+        <div>
+          <h3>Orders in. Labels out. Tracking back.</h3>
+          <p>Orders import automatically. Rule Manager picks the service, weight or package from the seller's own if-then rules. Labels print in bulk, and tracking flows back to the marketplace when the order is booked.</p>
+        </div>
+      </div>
+      <div class="rtb-row reveal">
+        <span class="rtb-num">03</span>
+        <div>
+          <h3>18 couriers at Parcel2Go's rates</h3>
+          <p>One price panel across 18 couriers at Parcel2Go's negotiated rates - and Royal Mail OBA rates for eBay sellers.</p>
+        </div>
+      </div>
+      <div class="rtb-row reveal">
+        <span class="rtb-num">04</span>
+        <div>
+          <h3>Free plan. No subscription needed.</h3>
+          <p>Quoting and booking, multi-store integrations, bulk labels, Rule Manager and 24/7 support, free. Essential and Pro add to it from autumn 2026; nothing in Free is taken away.</p>
+        </div>
+      </div>
+      <div class="rtb-row reveal">
+        <span class="rtb-num">05</span>
+        <div>
+          <h3>Backed by Parcel2Go</h3>
+          <p class="small">4.4/5 on Trustpilot from 200,000+ reviews. Shown small, as the endorsement - never the lead.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ The audience ============ -->
+<section class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">The sellers, up close</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Three segments we design for.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">Segments, not named people - defined by volume, channel and the moment they go looking for something better. The same seller can sit in more than one depending on the channel. Each maps to a plan, so the ladder is a growth path, not a price list.</p>
+    <div class="grid-3 mt-7">
+      <div class="seg-card reveal">
+        <div class="fui-stage fui-anim seg-shot"><img src="imagery/space-garage.jpg" width="1800" height="1195" alt="A young trainer reseller taping a parcel on a bench in his garage" style="object-position:center 30%" loading="lazy"><div class="fui light" style="left:5%;bottom:10%"><span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#002060" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9"/></svg></span>Label printed - <img class="clg" src="courier-logos/evri.svg" alt="Evri" width="54" height="18">48</span></div><span class="fui-demo" style="left:auto;right:12px">Demo data</span></div>
+        <div class="seg-body">
+          <div class="seg-top"><h3>Emerging Seller</h3></div>
+          <div class="seg-vol">1-50<small>parcels a month</small></div>
+          <dl class="seg-dl">
+            <dt>Sells on</dt><dd class="seg-chips"><span class="lg"><img src="partner-logos/etsy.svg" alt="Etsy"></span><span class="lg"><img src="partner-logos/tiktok.svg" alt="TikTok Shop"></span><span class="lg w"><img src="partner-logos/ebay.svg" alt="eBay"></span></dd>
+            <dt>Works</dt><dd>Manually, from a spreadsheet. Overwhelmed by choice, worried about getting it wrong.</dd>
+            <dt>Trigger</dt><dd>The first bad review or delivery complaint.</dd>
+          </dl>
+          <div class="seg-plan"><span>Plan</span><span class="tier-mark"><span class="marks"><i></i></span><b>Free</b></span></div>
+        </div>
+      </div>
+      <div class="seg-card reveal reveal-d1">
+        <div class="fui-stage fui-anim seg-shot"><img src="imagery/space-shop.jpg" width="1800" height="1195" alt="A shop owner in a homeware backroom wrapping an order in a paper mailer" style="object-position:center 35%" loading="lazy"><div class="fui light" style="right:5%;top:10%"><span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#002060" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9"/></svg></span>Tracking sent to Shopify</span></div><span class="fui-demo">Demo data</span></div>
+        <div class="seg-body">
+          <div class="seg-top"><h3>Scaling Seller</h3></div>
+          <div class="seg-vol">50-500<small>parcels a month</small></div>
+          <dl class="seg-dl">
+            <dt>Sells on</dt><dd class="seg-chips"><span class="lg"><img src="partner-logos/shopify.svg" alt="Shopify"></span><span class="lg w"><img src="partner-logos/woocommerce.svg" alt="WooCommerce"></span><span class="lg"><img src="partner-logos/amazon.svg" alt="Amazon"></span></dd>
+            <dt>Works</dt><dd>Multi-channel. The manual process is becoming unmanageable and fees are biting. Wants automation and better rates.</dd>
+            <dt>Trigger</dt><dd>Losing evenings and weekends to shipping.</dd>
+          </dl>
+          <div class="seg-plan"><span>Plan</span><span class="tier-mark"><span class="marks"><i></i><i></i></span><b>Essential</b></span></div>
+        </div>
+      </div>
+      <div class="seg-card reveal reveal-d2">
+        <div class="fui-stage fui-anim seg-shot"><img src="imagery/space-unit.jpg" width="1800" height="1195" alt="Two people in hi-vis loading a trolley with parcels in a small unit" style="object-position:center 35%" loading="lazy"><div class="fui dark" style="right:5%;top:9%;white-space:nowrap"><div class="k">Orders in transit</div><div class="big">214</div></div><span class="fui-demo">Demo data</span></div>
+        <div class="seg-body">
+          <div class="seg-top"><h3>Established mSME</h3></div>
+          <div class="seg-vol">500-1,000+<small>parcels a month</small></div>
+          <dl class="seg-dl">
+            <dt>Sells on</dt><dd class="seg-chips"><span class="fchip">Several marketplaces</span><span class="fchip">International</span></dd>
+            <dt>Works</dt><dd>Risk-averse - protecting marketplace ratings matters. Listens to other sellers.</dd>
+            <dt>Trigger</dt><dd>A price hike, a courier failure, or a competitor's win.</dd>
+          </dl>
+          <div class="seg-plan"><span>Plan</span><span class="tier-mark"><span class="marks"><i></i><i></i><i class="accent"></i></span><b>Pro</b></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="t-caption mt-4 reveal" style="color:var(--grey-600)">Imagery: each segment in its own sending space - the garage, the shop backroom, the small unit - with one card from the real product. See <a href="brand-guide.html#photo" style="text-decoration:underline">the imagery system</a>.</p>
+  </div>
+</section>
+
+<!-- ============ Seller voice ============ -->
+<section class="section on-navy2 quote-band">
+  <div class="section-inner">
+    <div class="quote-grid">
+      <div>
+        <p class="t-eyebrow reveal">In a seller's words</p>
+        <blockquote class="reveal reveal-d1" style="margin-top:18px">
+          <p class="q">"I used to spend an hour a day on shipping. Now it's 10 minutes."</p>
+          <p class="cite"><b>Linzi</b> - TikTok, eBay and Amazon seller</p>
+        </blockquote>
+      </div>
+      <div class="fui-stage fui-anim quote-shot reveal reveal-d2"><img src="imagery/space-trolley-dusk.jpg" width="1800" height="1195" alt="A loaded parcel trolley at an open roller door at dusk, van lights outside" loading="lazy"><div class="fui light" style="left:5%;top:9%"><span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#002060" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9"/></svg></span>Tracking sent to eBay</span></div><span class="fui-demo">Demo data</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Brand architecture ============ -->
+<section class="section on-light">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Brand architecture</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Smart Send by Parcel2Go. An endorsed sub-brand.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">Not a spin-off, not a tab on the Parcel2Go site, not a product tier. Parcel2Go lends Smart Send its trust and its courier rates - not its look and not its consumer voice.</p>
+    <div class="grid-3 mt-7">
+      <div class="card arch-card arch-other reveal">
+        <span class="arch-tag">The parent</span>
+        <h3>Parcel2Go</h3>
+        <p>The UK's trusted shipping platform for people sending parcels. White heroes, custom parcels, a warm human voice. Its own guide.</p>
+      </div>
+      <div class="card arch-card arch-this reveal reveal-d1">
+        <span class="arch-tag">This guide</span>
+        <h3>Smart Send by Parcel2Go</h3>
+        <p>Shipping software for growing marketplace sellers. Navy that darkens with the grid on top, the product as the hero - or the seller's sending space with the product floating in it - and a direct businesslike voice. The endorsement travels in the logo.</p>
+      </div>
+      <div class="card arch-card arch-other reveal reveal-d2">
+        <span class="arch-tag">A sister brand</span>
+        <h3>Parcel Monkey</h3>
+        <p>Social-commerce sellers who are creators first. Its own identity and voice. Smart Send never borrows it.</p>
+      </div>
+    </div>
+
+    <div class="grid-3 mt-6">
+      <div class="value-pill reveal">
+        <h3>Inherit trust</h3>
+        <p>A returning Parcel2Go customer recognises the family within seconds - the navy, the green, the endorsement line.</p>
+      </div>
+      <div class="value-pill reveal reveal-d1">
+        <h3>Signal a step up</h3>
+        <p>A growing seller should feel it was built for them, not repurposed from the consumer journey. More capable, and visibly so.</p>
+      </div>
+      <div class="value-pill reveal reveal-d2">
+        <h3>Software, not logistics</h3>
+        <p>Clean, systemised, dashboard-native - in the company of Shopify, Klaviyo and Xero, but well short of cold enterprise software.</p>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-6">
+      <div class="card reveal">
+        <h3 class="t-sub2" style="color:var(--navy)">What Parcel2Go lends</h3>
+        <ul class="lend-list yes">
+          <li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Trust - "Backed by Parcel2Go", and the rating, shown small</li>
+          <li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Negotiated rates across 18 couriers</li>
+          <li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>The family palette - navy and green</li>
+          <li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>The endorsement line, built into the logo</li>
+        </ul>
+      </div>
+      <div class="card reveal reveal-d1">
+        <h3 class="t-sub2" style="color:var(--navy)">What it doesn't</h3>
+        <ul class="lend-list no">
+          <li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Its white hero and soft blue-grey gradient</li>
+          <li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Custom parcels and feelings as the lead, or its warm golden-hour photography</li>
+          <li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Its consumer voice - "No printer? No problem."</li>
+          <li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Its typeface, the go mark, or its logo beside ours</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ What we stand on ============ -->
+<section class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">What we stand on</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Four principles. Every decision.</h2>
+    <div class="grid-4 mt-7">
+      <div class="value-pill reveal">
+        <h3>Free is the full product</h3>
+        <p>Not a trial and not the reduced version. It gets the same polish, the same words and the same care as every plan above it.</p>
+      </div>
+      <div class="value-pill reveal reveal-d1">
+        <h3>Your time is the product</h3>
+        <p>Every screen, rule and sentence is judged by the minutes it gives back to the seller.</p>
+      </div>
+      <div class="value-pill reveal reveal-d2">
+        <h3>Show the work, not the claim</h3>
+        <p>Real screens, real marketplaces, real numbers. If we can't show it working, we don't say it.</p>
+      </div>
+      <div class="value-pill reveal reveal-d3">
+        <h3>Backed by Parcel2Go</h3>
+        <p>The family's trust and rates stand behind every label. We carry the name with care, and never lean on it to lead.</p>
+      </div>
+    </div>
+    <div class="mt-7 reveal">
+      <a class="btn btn-secondary btn-sm" href="brand-guide.html">Next: the brand guide &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer">
+  <div class="footer-inner">
+    <img src="logo-white.svg" alt="Smart Send by Parcel2Go" style="height:26px;width:auto">
+    <span>Brand guide 2026 - internal reference. Ship like it's your business.</span>
+    <span><a href="../../design-system/index.html">Design system</a> &middot; <a href="brand-guide.html">Brand guide</a></span>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<script src="../../js/site-header.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filter - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="quote-results.html">Quote Results</a>
+        <span class="sep">/</span>
+        <span class="current">Filter</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Filter</h1>
+            <p class="ds-page-intro">The left-hand column of Quote Results. It confirms what is being quoted, lets the customer change the quote without starting again, and narrows the list by service type, speed, rating, label printing and extras. On tablet and mobile it moves into a drawer.</p>
+          </div>
+
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Narrowing a list of quote results</li>
+                  <li>The customer needs to change the route or parcel size and see new prices straight away</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Filtering a short list of fewer than five options - show them all</li>
+                  <li>Filtering outside the Quote Results page - use <a href="checkboxes-radio.html" class="ds-link ds-link--body-2">Checkboxes &amp; Radio</a> in a form</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Filter variants">
+                  <button class="tag tag--active" data-variant="default">Default</button>
+                  <button class="tag" data-variant="applied">Filters Applied</button>
+                  <button class="tag" data-variant="edit">Edit Quote</button>
+                  <button class="tag" data-variant="collapsed">Collapsed</button>
+                </div>
+                <p id="qf-variant-description" class="ds-variant-description"></p>
+                <div id="qf-demo-canvas" style="min-width:0; max-width:calc(var(--space-80) * 4);"></div>
+              </div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="qf-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <section class="ds-section" id="behaviour" data-section>
+            <h2 class="ds-section__title">Behaviour</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Control</th><th>Component</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td>Show VAT</td><td><code>toggle</code></td><td>Switches every price on the page between exc VAT and inc VAT. On by default</td></tr>
+                  <tr><td>Edit Quote</td><td><code>quote-filter__edit</code></td><td>Swaps the summary for editable fields. Update Quote closes it and refreshes the results</td></tr>
+                  <tr><td>Sort By</td><td><code>form-select</code></td><td>The standard Select from the Forms page. Price (Low to High) is the default</td></tr>
+                  <tr><td>Service Type</td><td><code>ds-radio</code></td><td>One choice only - a parcel is either collected or dropped off</td></tr>
+                  <tr><td>Other groups</td><td><code>ds-checkbox</code></td><td>Any combination. Each ticked box adds one to the Applied count</td></tr>
+                  <tr><td>Clear Filter</td><td><code>btn btn--secondary btn--sm</code></td><td>Unticks every group. Leaves the quote, Sort By and Show VAT as they are</td></tr>
+                  <tr><td>Drawer</td><td><code>drawer</code></td><td>At 960px and below the filter opens from Customise Results in a drawer, using the same markup</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Element</th><th>Class</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td>Wrapper</td><td><code>quote-filter</code></td><td>Add <code>quote-filter--collapsed</code> to show only the heading and trigger</td></tr>
+                  <tr><td>Heading</td><td><code>quote-filter__heading</code></td><td>Title plus the live Applied count</td></tr>
+                  <tr><td>Panel</td><td><code>quote-filter__panel</code></td><td>White, large radius. A <code>&lt;form&gt;</code> holding every control</td></tr>
+                  <tr><td>Quote summary</td><td><code>quote-filter__details</code></td><td>From, To and Parcel, with the Edit Quote link</td></tr>
+                  <tr><td>Form fields</td><td><code>form-group</code></td><td>The standard Select and Unit Input from the <a href="forms.html" class="ds-link ds-link--body-2">Forms</a> page, label above the field</td></tr>
+                  <tr><td>Group</td><td><code>quote-filter__group</code></td><td>A <code>&lt;fieldset&gt;</code> with a <code>quote-filter__legend</code>, so screen readers announce the group name</td></tr>
+                  <tr><td>Star option</td><td><code>quote-filter__stars</code></td><td>Star row plus &amp; Up. The row has an accessible name, for example 4 stars</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="ds-section" id="content-rules" data-section>
+            <h2 class="ds-section__title">Content Rules</h2>
+            <ul class="ds-best-practices">
+              <li>Group names and options are Title Case: <em>Delivery Speed</em>, <em>Next Day+</em>.</li>
+              <li>The count always reads <em>(N Applied)</em>, including <em>(0 Applied)</em>.</li>
+              <li>The summary says <em>From</em> and <em>To</em>. Never show the destination as From.</li>
+              <li>Required fields end in an asterisk: <em>Send From*</em>.</li>
+            </ul>
+          </section>
+
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Panel background</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-lg</code></td><td class="ds-token-value">16px</td><td></td><td>Panel radius</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Heading text</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-muted</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-heading-muted);"></span></td><td>Applied count</td></tr>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Dividers</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-star</code></td><td class="ds-token-value">#FFC700</td><td><span class="ds-token-swatch" style="background:var(--icon-star);"></span></td><td>Rating stars</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#behaviour" class="ds-on-page-nav__link">Behaviour</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#content-rules" class="ds-on-page-nav__link">Content Rules</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  var PREFIX = 'qf';
+  /* ─── Filter builder ─── */
+  var FSTAR = '<span class="icon icon--star-full" aria-hidden="true"></span>';
+  var FOUT = '<span class="icon icon--star-outline" aria-hidden="true"></span>';
+  function stars(n) {
+    var s = ''; for (var i = 0; i < 5; i++) s += i < n ? FSTAR : FOUT;
+    return '<span class="quote-filter__stars"><span class="quote-filter__stars-row" role="img" aria-label="' + n + ' stars">' + s + '</span><span class="quote-filter__stars-text">&amp; Up</span></span>';
+  }
+  function opt(type, name, label, checked) {
+    var cls = type === 'radio' ? 'ds-radio' : 'ds-checkbox';
+    return '\n          <label class="ds-form-check"><input type="' + type + '" name="' + name + '" class="' + cls + '"' + (checked ? ' checked' : '') + '><span class="ds-form-check__body"><span class="ds-form-check__label">' + label + '</span></span></label>';
+  }
+  function group(legend, type, name, items, picked) {
+    picked = picked || [];
+    return '\n      <fieldset class="quote-filter__group">\n        <legend class="quote-filter__legend">' + legend + '</legend>\n        <div class="quote-filter__options">' +
+      items.map(function (it, i) { return opt(type, name, it, picked.indexOf(i) > -1); }).join('') + '\n        </div>\n      </fieldset>';
+  }
+  /* Standard form fields from the Forms page: label above, select or unit input below */
+  function selectField(id, label, options, attrs) {
+    return '\n      <div class="form-group"><label class="form-label" for="' + id + '">' + label + '</label><select class="form-input form-select" id="' + id + '"' + (attrs || '') + '>' +
+      options.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></div>';
+  }
+  function unitField(id, label, value, unit) {
+    return '\n          <div class="form-group" style="flex:1;"><label class="form-label" for="' + id + '">' + label + '</label><div class="form-field"><input class="form-input--bare" id="' + id + '" type="text" inputmode="decimal" value="' + value + '"><span class="form-field-suffix" aria-hidden="true">' + unit + '</span></div></div>';
+  }
+  function filter(o) {
+    o = o || {};
+    var p = o.picked || {};
+    var count = o.count || 0;
+    var cls = 'quote-filter' + (o.mod ? ' quote-filter--' + o.mod : '');
+    var edit = '\n      <div class="quote-filter__edit form-stack"' + (o.editing ? '' : ' hidden') + '>' +
+      selectField('qf-from', 'Send From*', [['uk', 'UK - Mainland'], ['ni', 'Northern Ireland']]) +
+      selectField('qf-to', 'Send To*', [['de', 'Germany'], ['fr', 'France'], ['uk', 'UK - Mainland']]) +
+      '\n        <div class="form-stack form-stack--row">' + unitField('qf-length', 'Length*', '34', 'cm') + unitField('qf-width', 'Width*', '20', 'cm') + '\n        </div>' +
+      '\n        <div class="form-stack form-stack--row">' + unitField('qf-height', 'Height*', '10', 'cm') + unitField('qf-weight', 'Weight*', '1', 'kg') + '\n        </div>' +
+      '\n        <button type="button" class="btn btn--primary btn--sm btn--full" data-qf-update>Update Quote</button>\n      </div>';
+    return '<div class="' + cls + '">\n' +
+'  <div class="quote-filter__heading">\n    <h2 class="quote-filter__title">Filters</h2>\n    <span class="quote-filter__count" data-qf-count>(' + count + ' Applied)</span>\n' +
+'    <button type="button" class="btn btn--tertiary btn--sm quote-filter__trigger" data-qf-open><span class="icon icon--filter" aria-hidden="true"></span>Customise Results</button>\n  </div>\n' +
+'  <form class="quote-filter__panel" onsubmit="return false;">\n' +
+(o.vatToggle === false ? '' : '    <div class="quote-filter__vat">\n      <label class="toggle"><input type="checkbox" data-qf-vat' + (o.vat === false ? '' : ' checked') + '><div class="toggle__track"><div class="toggle__thumb"></div></div><span class="quote-filter__vat-label">Show VAT</span></label>\n    </div>\n') +
+'    <div class="quote-filter__details"' + (o.editing ? ' hidden' : '') + '>\n      <p><span class="quote-card__strong">From:</span> UK - Mainland</p>\n      <p><span class="quote-card__strong">To:</span> Germany</p>\n      <p><span class="quote-card__strong">Parcel:</span> 1kg | 34cm x 20cm x 10cm</p>\n      <a href="#" class="ds-link ds-link--body-2" data-qf-edit>Edit Quote</a>\n    </div>' + edit + '\n' +
+'    <hr class="quote-filter__divider">\n' +
+selectField('qf-sort', 'Sort By', [['price', 'Price (Low to High)'], ['price-desc', 'Price (High to Low)'], ['rating', 'Star Rating'], ['speed', 'Delivery Speed']], ' data-qf-sort').replace(/^\n {6}/, '    ') + '\n' +
+group('Service Type', 'radio', 'qf-service', ['Collection', 'Drop Off', 'Lockers', 'Same Day', 'Shop to Shop'], p.service) +
+group('Delivery Speed', 'checkbox', 'qf-speed', ['Next Day+', '2+ Days', '3+ Days'], p.speed) +
+group('Star Rating', 'checkbox', 'qf-stars', [stars(4), stars(3), stars(2)], p.stars) +
+group('Label Printing', 'checkbox', 'qf-label', ['Print Own Labels', 'Print at Drop Off Location', 'Courier Supplies the Labels'], p.label) +
+group('Additional Features', 'checkbox', 'qf-extras', ['&pound;20 Protection', 'Delivery Guarantee', 'SMS', 'Proof of Delivery'], p.extras) + '\n' +
+'    <div class="quote-filter__actions"><button type="button" class="btn btn--secondary btn--sm" data-qf-clear>Clear Filter</button></div>\n  </form>\n</div>';
+  }
+  /* Wires up the count, Edit Quote and Clear Filter on any filter inside root */
+  function wireFilter(root, onChange) {
+    root.querySelectorAll('.quote-filter').forEach(function (f) {
+      var count = f.querySelector('[data-qf-count]');
+      function recount() {
+        var groups = {};
+        f.querySelectorAll('.quote-filter__group input:checked').forEach(function (i) { groups[i.name] = (groups[i.name] || 0) + 1; });
+        var n = 0; Object.keys(groups).forEach(function (k) { n += groups[k]; });
+        count.textContent = '(' + n + ' Applied)';
+        if (onChange) onChange(f);
+      }
+      f.addEventListener('change', recount);
+      var edit = f.querySelector('[data-qf-edit]');
+      var details = f.querySelector('.quote-filter__details');
+      var editor = f.querySelector('.quote-filter__edit');
+      if (edit) edit.addEventListener('click', function (e) { e.preventDefault(); details.hidden = true; editor.hidden = false; f.querySelector('#qf-from').focus(); });
+      var upd = f.querySelector('[data-qf-update]');
+      if (upd) upd.addEventListener('click', function () { editor.hidden = true; details.hidden = false; edit.focus(); });
+      var clear = f.querySelector('[data-qf-clear]');
+      if (clear) clear.addEventListener('click', function () { f.querySelectorAll('.quote-filter__group input').forEach(function (i) { i.checked = false; }); recount(); });
+    });
+  }
+
+  var VARIANTS = {
+    default: { d: 'Nothing filtered yet. The summary confirms the quote and every option is clear.', html: function () { return filter(); }, after: function (c) { wireFilter(c); } },
+    applied: { d: 'Four filters ticked. The count in the heading updates as boxes are ticked or cleared.', html: function () { return filter({ count: 4, picked: { service: [0], speed: [0], stars: [0], label: [1] } }); }, after: function (c) { wireFilter(c); } },
+    edit: { d: 'Edit Quote is open. The customer changes the route or parcel and presses Update Quote.', html: function () { return filter({ editing: true, count: 4, picked: { service: [0], speed: [0], stars: [0], label: [1] } }); }, after: function (c) { wireFilter(c); } },
+    collapsed: { d: 'Tablet and mobile. Only the heading shows, with Customise Results to open the filter in a drawer.', html: function () { return filter({ mod: 'collapsed', count: 4 }); } }
+  };
+  var canvas = document.getElementById(PREFIX + '-demo-canvas');
+  var desc = document.getElementById(PREFIX + '-variant-description');
+  var code = document.getElementById(PREFIX + '-demo-code');
+  var btns = document.querySelectorAll('[data-variant]');
+  function render(key) {
+    var v = VARIANTS[key];
+    var html = v.html();
+    desc.textContent = v.d;
+    canvas.innerHTML = html;
+    code.textContent = html;
+    if (v.after) v.after(canvas);
+    btns.forEach(function (b) { b.classList.toggle('tag--active', b.getAttribute('data-variant') === key); });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { render(b.getAttribute('data-variant')); }); });
+  render(Object.keys(VARIANTS)[0]);
+})();
+</script>
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

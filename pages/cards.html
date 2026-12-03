@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cards - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Cards</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+      <div class="ds-page-header">
+        <h1>Cards</h1>
+        <p class="ds-page-intro">Cards group related content into a contained surface. Use them to present choices, summaries, or actions - not as a generic wrapper for every block of content. Content cards extend the base card with an image pane for editorial and promotional layouts.</p>
+      </div>
+
+      <!-- Anatomy -->
+      <section class="ds-section" id="anatomy" data-section>
+        <h2 class="ds-section__title">Anatomy</h2>
+        <p class="ds-section__description">Token values that make up card container components.</p>
+        <div class="table-wrapper">
+          <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td>Border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code></td><td class="ds-token-value">1px</td><td>Border width</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td>Card body padding</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-2</code></td><td class="ds-token-value">18px</td><td>Title font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td>Title font weight</td></tr>
+                </tbody>
+              </table>
+        </div>
+      </section>
+
+      <!-- Variants -->
+      <section class="ds-section" id="variants" data-section>
+        <h2 class="ds-section__title">Variants</h2>
+        <p class="ds-section__description">Four card variants cover the full range of surfaces and use cases. All share the same base structure - only the modifier class changes.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="gap:var(--space-24);align-items:flex-start;flex-wrap:wrap;">
+            <div class="card" style="width:220px;">
+              <div class="card__body">
+                <p class="card__title">Default</p>
+                <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:var(--space-8) 0 0;">White background with a subtle border.</p>
+              </div>
+            </div>
+            <div class="card card--elevated" style="width:220px;">
+              <div class="card__body">
+                <p class="card__title">Elevated</p>
+                <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:var(--space-8) 0 0;">Shadow instead of border. Use when a card needs more visual prominence.</p>
+              </div>
+            </div>
+            <div class="card card--brand" style="width:220px;">
+              <div class="card__body">
+                <p class="card__title">Brand</p>
+                <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:var(--space-8) 0 0;">Brand tint background for promotional content.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ds-demo__label">Default, elevated, and brand variants</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- Default --&gt;
+&lt;div class="card"&gt;
+  &lt;div class="card__body"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Elevated --&gt;
+&lt;div class="card card--elevated"&gt;
+  &lt;div class="card__body"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Brand --&gt;
+&lt;div class="card card--brand"&gt;
+  &lt;div class="card__body"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Content Cards — Overview -->
+      <section class="ds-section" id="content-cards" data-section>
+        <h2 class="ds-section__title">Content Cards</h2>
+        <p class="ds-section__description">Content cards combine an image pane with a content pane using <code>card--content</code> plus a direction modifier. Use for feature sections, promotional content, and information hubs.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="flex-direction:column;gap:var(--space-16);align-items:stretch;">
+            <div class="card card--content card--image-left" style="max-width:var(--content-width-xs);">
+              <div class="card__image">
+                <svg viewBox="0 0 280 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="280" height="200" fill="#c5dfef"/><text x="140" y="100" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#0054a9">Image</text></svg>
+              </div>
+              <div class="card__content">
+                <p class="card__heading">Image Left</p>
+                <p class="card__text">card--content card--image-left</p>
+              </div>
+            </div>
+            <div class="card card--content card--image-right" style="max-width:var(--content-width-xs);">
+              <div class="card__image">
+                <svg viewBox="0 0 280 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="280" height="200" fill="#c5dfef"/><text x="140" y="100" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#0054a9">Image</text></svg>
+              </div>
+              <div class="card__content">
+                <p class="card__heading">Image Right</p>
+                <p class="card__text">card--content card--image-right</p>
+              </div>
+            </div>
+            <div class="card card--content card--image-top" style="max-width:280px;">
+              <div class="card__image">
+                <svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="300" height="160" fill="#c5dfef"/><text x="150" y="80" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#0054a9">Image</text></svg>
+              </div>
+              <div class="card__content">
+                <p class="card__heading">Image Top</p>
+                <p class="card__text">card--content card--image-top</p>
+              </div>
+            </div>
+          </div>
+          <div class="ds-demo__label">Content card direction variants</div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr><th>Class</th><th>Layout</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>card--content card--image-left</code></td><td>Image left, content right</td></tr>
+              <tr><td><code>card--content card--image-right</code></td><td>Content left, image right</td></tr>
+              <tr><td><code>card--content card--image-top</code></td><td>Image above, content below</td></tr>
+              <tr><td><code>card--content card--image-bottom</code></td><td>Content above, image below</td></tr>
+              <tr><td><code>card__image--separate</code></td><td>Padded image box for logos and illustrations</td></tr>
+              <tr><td><code>card-grid card-grid--2/3/4</code></td><td>Multi-column grid wrapper</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Horizontal layouts -->
+      <section class="ds-section" id="horizontal" data-section>
+        <h2 class="ds-section__title">Horizontal Layouts</h2>
+        <p class="ds-section__description">Image and content sit side by side. Use <code>card--image-left</code> as the default; alternate with <code>card--image-right</code> to create rhythm in stacked layouts. On screens below 600px both collapse to a vertical stack.</p>
+
+        <div style="display:flex; flex-direction:column; gap:var(--space-24); margin-bottom:var(--space-24);">
+          <div class="card card--content card--image-left">
+            <div class="card__image">
+              <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="240" fill="#c5dfef"/><text x="160" y="120" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#0054a9">Image</text></svg>
+            </div>
+            <div class="card__content">
+              <p class="card__heading">Shipping made simple</p>
+              <p class="card__subheading">From £2.99</p>
+              <p class="card__text">Compare prices from the UK's most trusted couriers and book in minutes.</p>
+              <div class="card__cta"><button class="btn btn--primary btn--lg">Get a Quote</button></div>
+            </div>
+          </div>
+          <div class="card card--content card--image-right">
+            <div class="card__image">
+              <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="240" fill="#c5dfef"/><text x="160" y="120" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#0054a9">Image</text></svg>
+            </div>
+            <div class="card__content">
+              <p class="card__heading">Track your parcel</p>
+              <p class="card__text">Live tracking updates from collection to delivery, straight to your phone.</p>
+              <div class="card__cta"><button class="btn btn--secondary btn--lg">Track Now</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- Image left — heading + subheading + body + CTA --&gt;
+&lt;div class="card card--content card--image-left"&gt;
+  &lt;div class="card__image"&gt;
+    &lt;img src="..." alt="..."&gt;
+  &lt;/div&gt;
+  &lt;div class="card__content"&gt;
+    &lt;p class="card__heading"&gt;Shipping made simple&lt;/p&gt;
+    &lt;p class="card__subheading"&gt;From £2.99&lt;/p&gt;
+    &lt;p class="card__text"&gt;Compare prices from the UK's most trusted couriers.&lt;/p&gt;
+    &lt;div class="card__cta"&gt;&lt;button class="btn btn--primary btn--lg"&gt;Get a quote&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Image right — heading + body + CTA --&gt;
+&lt;div class="card card--content card--image-right"&gt;
+  &lt;div class="card__image"&gt;
+    &lt;img src="..." alt="..."&gt;
+  &lt;/div&gt;
+  &lt;div class="card__content"&gt;
+    &lt;p class="card__heading"&gt;Track your parcel&lt;/p&gt;
+    &lt;p class="card__text"&gt;Live tracking updates from collection to delivery.&lt;/p&gt;
+    &lt;div class="card__cta"&gt;&lt;button class="btn btn--secondary btn--lg"&gt;Track now&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Vertical layouts -->
+      <section class="ds-section" id="vertical" data-section>
+        <h2 class="ds-section__title">Vertical Layouts</h2>
+        <p class="ds-section__description">Image and content stack vertically. <code>card--image-top</code> is the most common - pair it with a grid for equal-height columns. <code>card--image-bottom</code> is used when the text is the primary focus and the image is decorative.</p>
+
+        <div class="card-grid card-grid--3" style="margin-bottom:var(--space-24);">
+          <div class="card card--content card--image-top">
+            <div class="card__image">
+              <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="300" height="180" fill="#c5dfef"/><text x="150" y="90" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#0054a9">Image</text></svg>
+            </div>
+            <div class="card__content">
+              <p class="card__heading">Evri</p>
+              <p class="card__text">Budget-friendly delivery from £2.99.</p>
+              <div class="card__cta"><button class="btn btn--primary btn--sm">Get a Quote</button></div>
+            </div>
+          </div>
+          <div class="card card--content card--image-top">
+            <div class="card__image">
+              <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="300" height="180" fill="#c5dfef"/><text x="150" y="90" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#0054a9">Image</text></svg>
+            </div>
+            <div class="card__content">
+              <p class="card__heading">DPD</p>
+              <p class="card__text">Next-day tracked delivery with one-hour window.</p>
+              <div class="card__cta"><button class="btn btn--primary btn--sm">Get a Quote</button></div>
+            </div>
+          </div>
+          <div class="card card--content card--image-top">
+            <div class="card__image">
+              <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="300" height="180" fill="#c5dfef"/><text x="150" y="90" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#0054a9">Image</text></svg>
+            </div>
+            <div class="card__content">
+              <p class="card__heading">DHL</p>
+              <p class="card__text">International shipping to 220+ countries.</p>
+              <div class="card__cta"><button class="btn btn--primary btn--sm">Get a Quote</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- Image top in a grid --&gt;
+&lt;div class="card-grid card-grid--3"&gt;
+  &lt;div class="card card--content card--image-top"&gt;
+    &lt;div class="card__image"&gt;
+      &lt;img src="..." alt="..."&gt;
+    &lt;/div&gt;
+    &lt;div class="card__content"&gt;
+      &lt;p class="card__heading"&gt;Evri&lt;/p&gt;
+      &lt;p class="card__text"&gt;Budget-friendly delivery from £2.99.&lt;/p&gt;
+      &lt;div class="card__cta"&gt;&lt;button class="btn btn--primary btn--sm"&gt;Get a quote&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- repeat for each card --&gt;
+&lt;/div&gt;
+
+&lt;!-- Image bottom --&gt;
+&lt;div class="card card--content card--image-bottom"&gt;
+  &lt;div class="card__content"&gt;
+    &lt;p class="card__heading"&gt;Ship internationally&lt;/p&gt;
+    &lt;p class="card__text"&gt;Send to over 220 countries.&lt;/p&gt;
+    &lt;div class="card__cta"&gt;&lt;button class="btn btn--primary btn--sm"&gt;Get a quote&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card__image"&gt;
+    &lt;img src="..." alt="..."&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Separate image -->
+      <section class="ds-section" id="image-separate" data-section>
+        <h2 class="ds-section__title">Separate Image Style</h2>
+        <p class="ds-section__description">Add <code>card__image--separate</code> to pad the image inside its own box with rounded corners. Use when the image is a logo, icon, or illustration rather than a full-bleed photo.</p>
+
+        <div class="card card--content card--image-left" style="margin-bottom:var(--space-24);">
+          <div class="card__image card__image--separate">
+            <svg viewBox="0 0 280 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="border-radius:var(--radius-sm);"><rect width="280" height="200" fill="#f1f6fe"/><text x="140" y="100" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#0054a9">Logo</text></svg>
+          </div>
+          <div class="card__content">
+            <p class="card__heading">Evri courier</p>
+            <p class="card__text">The UK's most flexible home delivery network, with drop-off at 8,000+ locations.</p>
+          </div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;div class="card card--content card--image-left"&gt;
+  &lt;div class="card__image card__image--separate"&gt;
+    &lt;img src="..." alt="..."&gt;
+  &lt;/div&gt;
+  &lt;div class="card__content"&gt;
+    &lt;p class="card__heading"&gt;Evri courier&lt;/p&gt;
+    &lt;p class="card__text"&gt;The UK's most flexible home delivery network.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Card grid -->
+      <section class="ds-section" id="card-grid" data-section>
+        <h2 class="ds-section__title">Card Grid</h2>
+        <p class="ds-section__description">Use <code>card-grid</code> with a column modifier to lay out multiple cards side by side. Collapses to 2 columns below 900px and 1 column below 600px.</p>
+
+        <div class="card-grid card-grid--2" style="margin-bottom:var(--space-24);">
+          <div class="card card--content card--image-top">
+            <div class="card__image">
+              <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="200" fill="#c5dfef"/><text x="200" y="100" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#0054a9">Image</text></svg>
+            </div>
+            <div class="card__content">
+              <p class="card__heading">Same-day delivery</p>
+              <p class="card__text">Order before 10am for guaranteed same-day delivery in selected postcodes.</p>
+              <div class="card__cta"><button class="btn btn--primary btn--sm">Get a Quote</button></div>
+            </div>
+          </div>
+          <div class="card card--content card--image-top">
+            <div class="card__image">
+              <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="200" fill="#c5dfef"/><text x="200" y="100" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#0054a9">Image</text></svg>
+            </div>
+            <div class="card__content">
+              <p class="card__heading">International shipping</p>
+              <p class="card__text">Send to over 220 countries with full customs documentation support.</p>
+              <div class="card__cta"><button class="btn btn--primary btn--sm">Get a Quote</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;!-- 2 columns --&gt;
+&lt;div class="card-grid card-grid--2"&gt; ... &lt;/div&gt;
+
+&lt;!-- 3 columns --&gt;
+&lt;div class="card-grid card-grid--3"&gt; ... &lt;/div&gt;
+
+&lt;!-- 4 columns --&gt;
+&lt;div class="card-grid card-grid--4"&gt; ... &lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Promo panel -->
+      <section class="ds-section" id="promo-panel" data-section>
+        <h2 class="ds-section__title">Promo Panel</h2>
+        <p class="ds-section__description">A courier-branded Content Card used on Quote Results. It is <code>card--image-top</code> with the courier band in the image slot; the Large version uses <code>card--image-left</code>. Full guidance, including the Large, Services From and Banner versions, is on the <a href="promo-panel.html" class="ds-link ds-link--body-2">Promo Panel</a> page.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="display:block;background:var(--surface-bg);">
+            <div class="card-grid card-grid--2">
+<div class="card card--content card--image-top promo-panel promo-panel--fedex">
+  <div class="card__image promo-panel__brand"><img class="promo-panel__logo" src="../assets/partners/couriers/FedEx.svg" alt="FedEx"></div>
+  <div class="card__content promo-panel__body">
+    <h3 class="promo-panel__title"><span data-theme-name>Parcel2Go</span> Recommended</h3>
+    <ul class="promo-panel__points">
+      <li>Next Day Delivery</li>
+      <li>Drop Off Service</li>
+      <li>&pound;20 Protection Included</li>
+    </ul>
+    <hr class="promo-panel__divider">
+    <div class="promo-panel__price">
+      <div class="promo-panel__price-main"><span class="promo-panel__amount">&pound;5.49</span></div>
+      <span class="promo-panel__vat">&pound;6.59 Inc VAT</span>
+    </div>
+    <div class="card__cta promo-panel__cta"><button type="button" class="btn btn--primary btn--sm btn--full">Book</button></div>
+  </div>
+</div>
+<div class="card card--content card--image-top promo-panel promo-panel--evri">
+  <div class="card__image promo-panel__brand"><img class="promo-panel__logo" src="../assets/partners/couriers/Evri.svg" alt="Evri"></div>
+  <div class="card__content promo-panel__body">
+    <h3 class="promo-panel__title"><span data-theme-name>Parcel2Go</span> Recommended</h3>
+    <ul class="promo-panel__points">
+      <li>Next Day Delivery</li>
+      <li>Drop Off Service</li>
+      <li>&pound;20 Protection Included</li>
+    </ul>
+    <hr class="promo-panel__divider">
+    <div class="promo-panel__price">
+      <div class="promo-panel__price-main"><span class="promo-panel__amount">&pound;2.99</span></div>
+      <span class="promo-panel__vat">&pound;3.59 Inc VAT</span>
+    </div>
+    <div class="card__cta promo-panel__cta"><button type="button" class="btn btn--primary btn--sm btn--full">Book</button></div>
+  </div>
+</div>
+            </div>
+          </div>
+          <div class="ds-demo__label">Small promo panels in a two-column card grid</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>&lt;div class=&quot;card card--content card--image-top promo-panel promo-panel--fedex&quot;&gt;
+  &lt;div class=&quot;card__image promo-panel__brand&quot;&gt;&lt;img class=&quot;promo-panel__logo&quot; src=&quot;../assets/partners/couriers/FedEx.svg&quot; alt=&quot;FedEx&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;card__content promo-panel__body&quot;&gt;
+    &lt;h3 class=&quot;promo-panel__title&quot;&gt;&lt;span data-theme-name&gt;Parcel2Go&lt;/span&gt; Recommended&lt;/h3&gt;
+    &lt;ul class=&quot;promo-panel__points&quot;&gt;
+      &lt;li&gt;Next Day Delivery&lt;/li&gt;
+      &lt;li&gt;Drop Off Service&lt;/li&gt;
+      &lt;li&gt;&amp;pound;20 Protection Included&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;hr class=&quot;promo-panel__divider&quot;&gt;
+    &lt;div class=&quot;promo-panel__price&quot;&gt;
+      &lt;div class=&quot;promo-panel__price-main&quot;&gt;&lt;span class=&quot;promo-panel__amount&quot;&gt;&amp;pound;5.49&lt;/span&gt;&lt;/div&gt;
+      &lt;span class=&quot;promo-panel__vat&quot;&gt;&amp;pound;6.59 Inc VAT&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card__cta promo-panel__cta&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn--primary btn--sm btn--full&quot;&gt;Book&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- When to use -->
+      <section class="ds-section" id="when-to-use" data-section>
+        <h2 class="ds-section__title">When to Use</h2>
+        <p class="ds-section__description">Choose the right card variant based on context and content type.</p>
+
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr><th>Variant</th><th>When to Use</th><th>When Not to Use</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>card</code></td>
+                <td>Most content grouping. Works on any background.</td>
+                <td>When there's no meaningful reason to group the content.</td>
+              </tr>
+              <tr>
+                <td><code>card--elevated</code></td>
+                <td>Cards that need more visual prominence, or on white page surfaces.</td>
+                <td>Stacking many elevated cards - too much visual noise.</td>
+              </tr>
+              <tr>
+                <td><code>card--brand</code></td>
+                <td>Promotional or featured content that needs to stand out.</td>
+                <td>Body content or repeated list items - use sparingly.</td>
+              </tr>
+              <tr>
+                <td><code>card--content</code></td>
+                <td>Promoting a feature or service with a visual and a CTA. Editorial or information hub layouts.</td>
+                <td>When there is no image - use a standard card instead. Avoid for data-heavy or form content.</td>
+              </tr>
+              <tr>
+                <td><code>card-grid</code></td>
+                <td>Displaying a grid of equal-height items with images (carriers, services).</td>
+                <td>Layouts where cards have very different content lengths - equal height can look unbalanced.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert--info" role="alert">
+          <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+          <div class="alert__content">
+            <p class="alert__body"><strong>Don't nest cards.</strong> A card inside a card creates visual confusion and breaks the hierarchy. Use spacing and typography to create structure within a single card instead.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CSS tokens -->
+      <section class="ds-section" id="tokens" data-section>
+        <h2 class="ds-section__title">CSS Tokens</h2>
+        <p class="ds-section__description">Variant-specific tokens used across card types. Changing a token updates all card variants that reference it.</p>
+
+        <div class="table-wrapper">
+          <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Default, elevated</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Brand card background</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-bg</code></td><td class="ds-token-value">#F4F5F7</td><td><span class="ds-token-swatch" style="background:var(--surface-bg);"></span></td><td>Separate image box background</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-04</code></td><td class="ds-token-value">#C5DFEF</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-04);"></span></td><td>Content card image placeholder</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Default card border</td></tr>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Brand card border</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-card</code></td><td class="ds-token-value">0 2px 8px 0 rgba(70, 70, 70, 0.12)</td><td></td><td>Elevated card</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-soft</code></td><td class="ds-token-value">0 0 10px 0 rgba(70, 70, 70, 0.15)</td><td></td><td>Card hover state</td></tr>
+                </tbody>
+              </table>
+        </div>
+      </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#content-cards" class="ds-on-page-nav__link">Content Cards</a>
+          <a href="#horizontal" class="ds-on-page-nav__link">Horizontal Layouts</a>
+          <a href="#vertical" class="ds-on-page-nav__link">Vertical Layouts</a>
+          <a href="#image-separate" class="ds-on-page-nav__link">Separate Image Style</a>
+          <a href="#card-grid" class="ds-on-page-nav__link">Card Grid</a>
+          <a href="#promo-panel" class="ds-on-page-nav__link">Promo Panel</a>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+    </main>
+  </div>
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

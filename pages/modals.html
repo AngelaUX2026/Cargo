@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modals - Cargo Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    /* Inline modals for documentation demos - not fixed, relative to container */
+    .demo-modal-wrap {
+      position: relative;
+      background: var(--surface-overlay);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-24);
+      min-height: 280px;
+    }
+    .demo-modal {
+      background: var(--surface-base);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      width: 100%;
+      max-width: var(--content-width-xs);
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-24);
+      gap: var(--space-16);
+    }
+    .demo-modal--sm { max-width: var(--content-width-form); }
+    .demo-modal--lg { max-width: var(--content-width-md); }
+  </style>
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Modals</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Modals</h1>
+            <p class="ds-page-intro">Modals focus the user's attention on a single task or piece of information by overlaying the page. They interrupt the current flow deliberately, so use them sparingly for actions that require immediate input or confirmation.</p>
+          </div>
+
+          <!-- Section: Demo -->
+          <section class="ds-section" id="sizes" data-section="sizes">
+            <h2 class="ds-section__title">Demo</h2>
+            <p class="ds-section__description">Open each size to see it rendered in the full-screen overlay.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="gap:var(--space-12);padding:var(--space-40);">
+                <button class="btn btn--tertiary btn--sm" onclick="openModal('modal-sm')">Small</button>
+                <button class="btn btn--secondary btn--sm" onclick="openModal('modal-default')">Default</button>
+                <button class="btn btn--tertiary btn--sm" onclick="openModal('modal-lg')">Large</button>
+                <button class="btn btn--danger btn--sm" onclick="openModal('modal-danger')">Danger</button>
+              </div>
+              <div class="ds-demo__label">Click to open each size and variant</div>
+            </div>
+
+            <!-- Small modal -->
+            <div class="modal-backdrop" id="modal-sm" role="dialog" aria-modal="true" aria-labelledby="modal-sm-title" style="display:none;" onclick="handleBackdropClick(event, 'modal-sm')">
+              <div class="modal modal--sm" role="document">
+                <div class="modal__header">
+                  <h2 class="modal__title" id="modal-sm-title">Remove Saved Address?</h2>
+                  <button class="modal__close" aria-label="Close modal" onclick="closeModal('modal-sm')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                </div>
+                <div class="modal__body">
+                  <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">This address will be removed from your account. You can add it again later if needed.</p>
+                </div>
+                <div class="modal__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeModal('modal-sm')">Keep address</button>
+                  <button class="btn btn--primary btn--lg" onclick="closeModal('modal-sm')">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Default modal -->
+            <div class="modal-backdrop" id="modal-default" role="dialog" aria-modal="true" aria-labelledby="modal-default-title" style="display:none;" onclick="handleBackdropClick(event, 'modal-default')">
+              <div class="modal" role="document">
+                <div class="modal__header">
+                  <h2 class="modal__title" id="modal-default-title">Book Your Collection</h2>
+                  <button class="modal__close" aria-label="Close modal" onclick="closeModal('modal-default')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                </div>
+                <div class="modal__body">
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Your parcel will be collected on the next available working day. Make sure it is packaged and labelled before the courier arrives.</p>
+                  <div style="background:var(--surface-bg);border-radius:var(--radius-md);padding:var(--space-16);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);color:var(--text-body-primary);">
+                    <strong>Collection address</strong><br>
+                    14 Millstone Lane, Manchester, M1 3LH
+                  </div>
+                </div>
+                <div class="modal__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeModal('modal-default')">Cancel</button>
+                  <button class="btn btn--primary btn--lg" onclick="closeModal('modal-default')">Confirm collection</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Large modal -->
+            <div class="modal-backdrop" id="modal-lg" role="dialog" aria-modal="true" aria-labelledby="modal-lg-title" style="display:none;" onclick="handleBackdropClick(event, 'modal-lg')">
+              <div class="modal modal--lg" role="document">
+                <div class="modal__header">
+                  <h2 class="modal__title" id="modal-lg-title">Parcel Details</h2>
+                  <button class="modal__close" aria-label="Close modal" onclick="closeModal('modal-lg')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                </div>
+                <div class="modal__body">
+                  <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Use the large size for content that needs more room to breathe - detailed summaries, side-by-side comparisons, or a short form with several fields.</p>
+                </div>
+                <div class="modal__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeModal('modal-lg')">Edit details</button>
+                  <button class="btn btn--primary btn--lg" onclick="closeModal('modal-lg')">Continue to checkout</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Danger modal -->
+            <div class="modal-backdrop" id="modal-danger" role="dialog" aria-modal="true" aria-labelledby="modal-danger-title" style="display:none;" onclick="handleBackdropClick(event, 'modal-danger')">
+              <div class="modal modal--sm modal--danger" role="document">
+                <div class="modal__header">
+                  <h2 class="modal__title" id="modal-danger-title">Cancel Your Booking?</h2>
+                  <button class="modal__close" aria-label="Close modal" onclick="closeModal('modal-danger')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                </div>
+                <div class="modal__body">
+                  <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">This cannot be undone. Your booking will be cancelled and any refund will be processed within 5 working days.</p>
+                </div>
+                <div class="modal__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeModal('modal-danger')">Keep booking</button>
+                  <button class="btn btn--danger btn--lg" onclick="closeModal('modal-danger')">Cancel Booking</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: Anatomy -->
+          <section class="ds-section" id="anatomy" data-section="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">A modal has three regions. The footer is optional - omit it when no explicit action is required.</p>
+
+            <div class="ds-demo">
+              <div class="demo-modal-wrap">
+                <div class="demo-modal" style="pointer-events:none;">
+                  <div class="modal__header">
+                    <h2 class="modal__title">Modal Title</h2>
+                    <button class="modal__close" style="pointer-events:none;" aria-label="Close">
+                      <span class="icon icon--close" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="modal__body">
+                    <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Body content goes here. This area can contain text, form fields, or other components needed to complete the task.</p>
+                  </div>
+                  <div class="modal__footer">
+                    <button class="btn btn--secondary btn--lg" style="pointer-events:none;">Cancel</button>
+                    <button class="btn btn--primary btn--lg" style="pointer-events:none;">Confirm</button>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Modal anatomy - header, body, and optional footer</div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Background</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-lg</code></td><td class="ds-token-value">16px</td><td></td><td>Border Radius</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-modal</code></td><td class="ds-token-value">0 8px 32px 0 rgba(0, 32, 96, 0.16)</td><td></td><td>Shadow</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-overlay</code></td><td class="ds-token-value">color-mix(in srgb, var(--tint-neutral-800) 50%, transparent)</td><td><span class="ds-token-swatch" style="background:var(--surface-overlay);"></span></td><td>Backdrop colour</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Backdrop padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Modal padding (all sides, on <code>.modal</code> itself)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Gap between header/body/footer</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-1</code></td><td class="ds-token-value">20px</td><td></td><td>Title font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Title font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Body content font size</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code></td><td class="ds-token-value">12px</td><td></td><td>Footer gap (buttons)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Variants -->
+          <section class="ds-section" id="variants" data-section="variants">
+            <h2 class="ds-section__title">Variants</h2>
+            <p class="ds-section__description">Choose the variant that matches the intent and the amount of content.</p>
+
+            <div style="display:flex;flex-direction:column;gap:var(--space-24);">
+
+              <!-- Default -->
+              <div class="ds-demo">
+                <div class="demo-modal-wrap" style="min-height:260px;">
+                  <div class="demo-modal" style="pointer-events:none;">
+                    <div class="modal__header">
+                      <h2 class="modal__title">Book Your Collection</h2>
+                      <button class="modal__close" style="pointer-events:none;" aria-label="Close"><span class="icon icon--close" aria-hidden="true"></span></button>
+                    </div>
+                    <div class="modal__body">
+                      <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Your parcel will be collected on the next available working day. Make sure it is packaged and labelled before the courier arrives.</p>
+                    </div>
+                    <div class="modal__footer">
+                      <button class="btn btn--secondary btn--lg" style="pointer-events:none;">Cancel</button>
+                      <button class="btn btn--primary btn--lg" style="pointer-events:none;">Confirm collection</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-demo__label">Default - max-width 560px. Use for most interactions.</div>
+              </div>
+
+              <!-- Small -->
+              <div class="ds-demo">
+                <div class="demo-modal-wrap" style="min-height:220px;">
+                  <div class="demo-modal demo-modal--sm" style="pointer-events:none;">
+                    <div class="modal__header">
+                      <h2 class="modal__title">Remove Saved Address?</h2>
+                      <button class="modal__close" style="pointer-events:none;" aria-label="Close"><span class="icon icon--close" aria-hidden="true"></span></button>
+                    </div>
+                    <div class="modal__body">
+                      <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">This address will be removed from your account. You can add it again later if needed.</p>
+                    </div>
+                    <div class="modal__footer">
+                      <button class="btn btn--secondary btn--lg" style="pointer-events:none;">Keep address</button>
+                      <button class="btn btn--primary btn--lg" style="pointer-events:none;">Remove</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-demo__label">Small (.modal--sm) - max-width 400px. Use for brief confirmations with minimal content.</div>
+              </div>
+
+              <!-- Large -->
+              <div class="ds-demo">
+                <div class="demo-modal-wrap" style="min-height:260px;">
+                  <div class="demo-modal demo-modal--lg" style="pointer-events:none;">
+                    <div class="modal__header">
+                      <h2 class="modal__title">Parcel Details</h2>
+                      <button class="modal__close" style="pointer-events:none;" aria-label="Close"><span class="icon icon--close" aria-hidden="true"></span></button>
+                    </div>
+                    <div class="modal__body">
+                      <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Use the large size for content that needs more room to breathe - detailed summaries, side-by-side comparisons, or a short form with several fields.</p>
+                    </div>
+                    <div class="modal__footer">
+                      <button class="btn btn--secondary btn--lg" style="pointer-events:none;">Edit details</button>
+                      <button class="btn btn--primary btn--lg" style="pointer-events:none;">Continue to checkout</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-demo__label">Large (.modal--lg) - max-width 720px. Use for complex content, forms, or side-by-side layouts.</div>
+              </div>
+
+              <!-- Danger/destructive -->
+              <div class="ds-demo">
+                <div class="demo-modal-wrap" style="min-height:220px;">
+                  <div class="demo-modal demo-modal--sm" style="pointer-events:none;">
+                    <div class="modal__header">
+                      <h2 class="modal__title" style="color:var(--color-error);">Cancel Your Booking?</h2>
+                      <button class="modal__close" style="pointer-events:none;" aria-label="Close"><span class="icon icon--close" aria-hidden="true"></span></button>
+                    </div>
+                    <div class="modal__body">
+                      <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">This cannot be undone. Your booking will be cancelled and any refund will be processed within 5 working days.</p>
+                    </div>
+                    <div class="modal__footer">
+                      <button class="btn btn--secondary btn--lg" style="pointer-events:none;">Keep booking</button>
+                      <button class="btn btn--danger btn--lg" style="pointer-events:none;">Cancel Booking</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-demo__label">Danger (.modal--danger) - Use for irreversible or destructive actions. Pair with .btn--danger in the footer.</div>
+              </div>
+
+              <!-- Informational (no footer) -->
+              <div class="ds-demo">
+                <div class="demo-modal-wrap" style="min-height:220px;">
+                  <div class="demo-modal" style="pointer-events:none;">
+                    <div class="modal__header">
+                      <h2 class="modal__title">What is Parcel Protection?</h2>
+                      <button class="modal__close" style="pointer-events:none;" aria-label="Close"><span class="icon icon--close" aria-hidden="true"></span></button>
+                    </div>
+                    <div class="modal__body">
+                      <p style="margin:0 0 var(--space-12);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Parcel Protection covers you if your parcel is lost or damaged in transit. Compensation is based on the declared value of the contents.</p>
+                      <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Cover is included automatically for most services, or can be upgraded when you book.</p>
+                    </div>
+                    <div class="modal__footer">
+                      <button class="btn btn--secondary btn--lg" style="pointer-events:none;">Close</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-demo__label">Informational - single Close button. Use when no action is required beyond reading and closing.</div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- Section: Close button states -->
+          <section class="ds-section" id="states" data-section="states">
+            <h2 class="ds-section__title">Close Button States</h2>
+            <p class="ds-section__description">The close button sits in the top-right corner of the header and must always be present.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="padding:var(--space-32);gap:var(--space-24);">
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <button class="modal__close" style="pointer-events:none;position:static;" aria-label="Close">
+                    <span class="icon icon--close" aria-hidden="true"></span>
+                  </button>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);">Default</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <button class="modal__close" style="pointer-events:none;position:static;background:var(--surface-bg);color:var(--text-body-primary);" aria-label="Close">
+                    <span class="icon icon--close" aria-hidden="true"></span>
+                  </button>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);">Hover</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <button class="modal__close" style="pointer-events:none;position:static;outline:var(--border-width-lg) solid var(--color-focus-ring);outline-offset:var(--space-2);" aria-label="Close">
+                    <span class="icon icon--close" aria-hidden="true"></span>
+                  </button>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);">Focus</span>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Close Button States</div>
+            </div>
+          </section>
+
+          <!-- Section: Tokens -->
+          <section class="ds-section" id="tokens" data-section="tokens">
+            <h2 class="ds-section__title">Tokens</h2>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-overlay</code></td><td class="ds-token-value">color-mix(in srgb, var(--tint-neutral-800) 50%, transparent)</td><td><span class="ds-token-swatch" style="background:var(--surface-overlay);"></span></td><td>Backdrop overlay: the darkest neutral at 50%, the same in every theme</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Modal panel background</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-modal</code></td><td class="ds-token-value">0 8px 32px 0 rgba(0, 32, 96, 0.16)</td><td></td><td>Elevation shadow on the modal panel</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-lg</code></td><td class="ds-token-value">16px</td><td></td><td>Modal panel border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Modal title colour</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-1</code></td><td class="ds-token-value">20px</td><td></td><td>Modal title font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Body content font size</td></tr>
+                  <tr><td><code class="ds-token-name">--content-width-xs</code></td><td class="ds-token-value">560px</td><td></td><td>Standard modal width</td></tr>
+                  <tr><td><code class="ds-token-name">--content-width-form</code> (400px) (.modal<code class="ds-token-name">--sm</code>)</td><td class="ds-token-value">400px (400px) (.modal--sm)</td><td></td><td>Compact modal for short confirmations</td></tr>
+                  <tr><td><code class="ds-token-name">--content-width-md</code> (720px) (.modal<code class="ds-token-name">--lg</code>)</td><td class="ds-token-value">720px (720px) (.modal--lg)</td><td></td><td>Wide modal for complex content</td></tr>
+                  <tr><td><code class="ds-token-name">--color-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--color-error);"></span></td><td>Danger variant title colour (<code>.modal--danger</code>)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Padding on all sides of the modal (owned by <code>.modal</code>, not the individual sections - so it holds even when a section is omitted)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Gap between header, body, and footer (only applied between sections that are actually present)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Code -->
+          <section class="ds-section" id="code" data-section="code">
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">The backdrop is a fixed overlay that wraps the modal panel. Use <code>aria-modal="true"</code> and <code>aria-labelledby</code> to identify the title. Toggle <code>display:none</code> / <code>display:flex</code> to show and hide.</p>
+
+            <div class="ds-card">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span>HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;!-- Trigger --&gt;
+&lt;button class="btn btn--secondary" onclick="openModal('my-modal')"&gt;
+  Open modal
+&lt;/button&gt;
+
+&lt;!-- Modal --&gt;
+&lt;div class="modal-backdrop"
+     id="my-modal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="my-modal-title"
+     style="display:none;"
+     onclick="handleBackdropClick(event, 'my-modal')"&gt;
+  &lt;div class="modal" role="document"&gt;
+
+    &lt;div class="modal__header"&gt;
+      &lt;h2 class="modal__title" id="my-modal-title"&gt;Modal Title&lt;/h2&gt;
+      &lt;button class="modal__close"
+              aria-label="Close modal"
+              onclick="closeModal('my-modal')"&gt;
+        &lt;span class="icon icon--close" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class="modal__body"&gt;
+      &lt;p&gt;Body content here.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Optional footer --&gt;
+    &lt;div class="modal__footer"&gt;
+      &lt;button class="btn btn--secondary btn--lg"
+              onclick="closeModal('my-modal')"&gt;Cancel&lt;/button&gt;
+      &lt;button class="btn btn--primary btn--lg"
+              onclick="closeModal('my-modal')"&gt;Confirm&lt;/button&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Modifier classes --&gt;
+&lt;!-- .modal--sm   → max-width:var(--content-width-form) --&gt;
+&lt;!-- .modal--lg   → max-width:var(--content-width-md) --&gt;
+&lt;!-- .modal--danger → red title --&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="ds-card" style="margin-top:var(--space-16);">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span>JavaScript</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>function openModal(id) {
+  const backdrop = document.getElementById(id);
+  backdrop.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  // Move focus to the modal
+  const modal = backdrop.querySelector('[role="document"]');
+  modal.setAttribute('tabindex', '-1');
+  modal.focus();
+}
+
+function closeModal(id) {
+  const backdrop = document.getElementById(id);
+  backdrop.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function handleBackdropClick(e, id) {
+  // Close only if the click landed on the backdrop, not the panel
+  if (e.target === e.currentTarget) closeModal(id);
+}
+
+// Close on Escape key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-backdrop').forEach(el => {
+      if (el.style.display !== 'none') closeModal(el.id);
+    });
+  }
+});</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: Accessibility -->
+          <section class="ds-section" id="accessibility" data-section="accessibility">
+            <h2 class="ds-section__title">Accessibility</h2>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Dialog role</td>
+                    <td>Apply <code>role="dialog"</code> and <code>aria-modal="true"</code> to the backdrop element so screen readers announce it as a dialog and suppress the background content</td>
+                  </tr>
+                  <tr>
+                    <td>Title association</td>
+                    <td>Link the modal title with <code>aria-labelledby</code> on the backdrop pointing to the <code>id</code> of the <code>.modal__title</code> element</td>
+                  </tr>
+                  <tr>
+                    <td>Focus management</td>
+                    <td>On open, move focus into the modal panel. On close, return focus to the element that triggered the modal</td>
+                  </tr>
+                  <tr>
+                    <td>Focus trap</td>
+                    <td>Tab and Shift+Tab must cycle focus only within the open modal. Implement a focus trap to prevent keyboard users from reaching the background page</td>
+                  </tr>
+                  <tr>
+                    <td>Escape key</td>
+                    <td>Pressing Escape must close the modal - do not disable this behaviour</td>
+                  </tr>
+                  <tr>
+                    <td>Backdrop click</td>
+                    <td>Clicking outside the modal panel should close it, but only when the action is non-destructive. For destructive confirmations, consider requiring an explicit button press</td>
+                  </tr>
+                  <tr>
+                    <td>Scroll lock</td>
+                    <td>Set <code>overflow: hidden</code> on <code>body</code> when the modal is open to prevent background scroll</td>
+                  </tr>
+                  <tr>
+                    <td>Close button label</td>
+                    <td>The close button must have <code>aria-label="Close modal"</code> - the icon alone is not sufficient for screen readers</td>
+                  </tr>
+                  <tr>
+                    <td>Focus visibility</td>
+                    <td>All interactive elements inside the modal must show the yellow focus ring on keyboard focus</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Guidelines -->
+          <section class="ds-section" id="guidelines" data-section="guidelines">
+            <h2 class="ds-section__title">When to Use</h2>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use modals when</div>
+                <ul class="ds-do-dont__list">
+                  <li>You need explicit confirmation before a destructive or irreversible action (e.g. cancelling a booking, deleting an address)</li>
+                  <li>A task requires focused input that should not navigate the user away from the current page</li>
+                  <li>You need to surface additional detail or help content without leaving the current flow</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use modals when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The content or task is complex enough to warrant its own page - use a full page instead</li>
+                  <li>The modal would contain a large form (more than 3-4 fields) - consider a drawer or dedicated page</li>
+                  <li>The information is non-critical - use an inline message or alert instead</li>
+                  <li>You want to show a modal on page load unprompted - this is almost always unexpected and disruptive</li>
+                  <li>You need to stack multiple modals - redesign the flow to avoid nested dialogs</li>
+                </ul>
+              </div>
+            </div>
+
+          </section>
+
+          <section class="ds-section" id="button-order" data-section="button-order">
+            <h2 class="ds-section__title">Button Order</h2>
+            <div class="card card--elevated">
+              <div class="card__body">
+                <ul class="ds-best-practices">
+                  <li>Destructive or dismissive action on the left (Cancel, Keep booking)</li>
+                  <li>Confirming or primary action on the right (Confirm, Continue)</li>
+                  <li>For danger modals the primary action is .btn--danger, not .btn--primary</li>
+                  <li>At ≤480px, footer buttons stack full-width in a single column (destructive/dismissive action still first, primary last) instead of sitting side by side</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page navigation -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#sizes" class="ds-on-page-nav__link">Demo</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#states" class="ds-on-page-nav__link">Close Button States</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#guidelines" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#button-order" class="ds-on-page-nav__link">Button Order</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  function openModal(id) {
+    const backdrop = document.getElementById(id);
+    backdrop.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    const panel = backdrop.querySelector('[role="document"]');
+    panel.setAttribute('tabindex', '-1');
+    panel.focus();
+  }
+
+  function closeModal(id) {
+    const backdrop = document.getElementById(id);
+    backdrop.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  function handleBackdropClick(e, id) {
+    if (e.target === e.currentTarget) closeModal(id);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop').forEach(el => {
+        if (el.style.display !== 'none') closeModal(el.id);
+      });
+    }
+  });
+
+  function copyCode(btn) {
+    const code = btn.closest('.ds-code-block').querySelector('code');
+    navigator.clipboard.writeText(code.textContent).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+  }
+</script>
+</body>
+</html>

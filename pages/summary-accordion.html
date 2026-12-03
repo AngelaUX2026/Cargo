@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summary Accordion - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="order-summary-page.html">Order Summary Page</a>
+        <span class="sep">/</span>
+        <span class="current">Summary Accordion</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Summary Accordion</h1>
+            <p class="ds-page-intro">An expandable card that wraps a single order on the Order Summary page. The header always stays visible so the customer can scan courier, service, and price across multiple orders. Expanding reveals the delivery overview, listed items, and inclusions. Also used on Order Complete (Step 4), where the edit and delete actions are removed.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The customer is reviewing one or more orders before payment</li>
+                  <li>Multiple orders need to be compared without scrolling through every detail</li>
+                  <li>Confirming a completed booking on Order Complete</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>A persistent price reference is needed alongside a form — use the <a href="order-summary.html" class="ds-link ds-link--body-2">Order Summary</a> sidebar instead</li>
+                  <li>The content is plain text or FAQ-style — use <a href="accordions.html" class="ds-link ds-link--body-2">Accordions</a></li>
+                  <li>There are 5 or more orders — stacking a full card per order gets too long. Shown inside a collapsible table row instead, reusing this component unchanged - see <a href="tables.html#collapsible-rows" class="ds-link ds-link--body-2">Collapsible Rows</a> on Tables</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Summary Accordion variants">
+                  <button class="tag tag--active" data-variant="collapsed">Collapsed</button>
+                  <button class="tag" data-variant="expanded">Expanded</button>
+                  <button class="tag" data-variant="no-actions">No Actions</button>
+                  <button class="tag" data-variant="narrow">Narrow</button>
+                </div>
+                <p id="sa-variant-description" class="ds-variant-description"></p>
+                <div id="sa-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="sa-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Card wrapper</td>
+                    <td><code>summary-card</code></td>
+                    <td>Card with border, card shadow, and rounded corners</td>
+                  </tr>
+                  <tr>
+                    <td>Header</td>
+                    <td><code>summary-card__header</code></td>
+                    <td>A plain <code>&lt;div&gt;</code> row, always visible. Not a button — it contains its own controls, which cannot legally nest inside one</td>
+                  </tr>
+                  <tr>
+                    <td>Toggle</td>
+                    <td><code>summary-card__toggle</code></td>
+                    <td>The <code>&lt;button&gt;</code> that opens and closes the body. Carries <code>aria-expanded</code>, <code>aria-controls</code>, and an <code>aria-label</code></td>
+                  </tr>
+                  <tr>
+                    <td>Courier logo</td>
+                    <td><code>summary-card__logo</code></td>
+                    <td>Fixed height, auto width. Supplied per courier</td>
+                  </tr>
+                  <tr>
+                    <td>Summary line</td>
+                    <td><code>summary-card__summary</code></td>
+                    <td>Item count plus service name. Service name wrapped in <code>summary-card__service</code> for bold emphasis</td>
+                  </tr>
+                  <tr>
+                    <td>Price</td>
+                    <td><code>summary-card__price</code></td>
+                    <td>Order price, always shown inc VAT</td>
+                  </tr>
+                  <tr>
+                    <td>Actions</td>
+                    <td><code>summary-card__actions</code></td>
+                    <td>Wraps the Edit Parcel button and delete control. Omitted on Order Complete</td>
+                  </tr>
+                  <tr>
+                    <td>Delete</td>
+                    <td><code>summary-card__delete</code></td>
+                    <td>Icon-only button. Needs an <code>aria-label</code></td>
+                  </tr>
+                  <tr>
+                    <td>Chevron</td>
+                    <td><code>summary-card__chevron</code></td>
+                    <td>Sits inside the toggle. Rotates 180&deg; when expanded. Marked <code>aria-hidden</code></td>
+                  </tr>
+                  <tr>
+                    <td>Body</td>
+                    <td><code>summary-card__body</code></td>
+                    <td>Hidden until <code>is-open</code> is applied</td>
+                  </tr>
+                  <tr>
+                    <td>Split body</td>
+                    <td><code>summary-card__body--split</code></td>
+                    <td>Two-column grid. Delivery Overview and Listed Items left, Inclusions &amp; Extras right</td>
+                  </tr>
+                  <tr>
+                    <td>Column</td>
+                    <td><code>summary-card__col</code></td>
+                    <td>Second column gains a left divider on desktop</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Errors -->
+          <section class="ds-section" id="errors" data-section>
+            <h2 class="ds-section__title">Error States</h2>
+            <p class="ds-section__description">When an order cannot proceed, an <code>alert alert--error</code> is placed inside the card body. It carries a title, a short description of what the customer must do, a Resolve button, and a supporting link. Place it in the column the problem relates to — a missing drop shop sits under Delivery Overview, a prohibited item sits under Listed Items.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg); padding:var(--space-32);">
+                <div class="alert alert--error" role="alert">
+                  <svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+                  <div class="alert__content">
+                    <div class="alert__title">Where Will You Drop Off Your Parcel?</div>
+                    <div class="alert__body">A drop off shop needs to be chosen for this service before you can continue.</div>
+                    <div class="alert__actions">
+                      <button class="btn btn--primary btn--sm">Resolve</button>
+                      <a href="#" class="ds-link ds-link--body-2">Choose a Drop Shop</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Error placed inside the card body</div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Error</th>
+                    <th>Placement</th>
+                    <th>Resolution</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>No drop shop chosen</td>
+                    <td>Left column, below Delivery Overview</td>
+                    <td>Resolve opens drop shop selection</td>
+                  </tr>
+                  <tr>
+                    <td>Generic service problem</td>
+                    <td>Right column, above Inclusions &amp; Extras</td>
+                    <td>Resolve opens the relevant step</td>
+                  </tr>
+                  <tr>
+                    <td>Prohibited item on this service</td>
+                    <td>Right column, or full width below Listed Items</td>
+                    <td>Links back to Parcel Details, or to choose another service</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Behaviour -->
+          <section class="ds-section" id="behaviour" data-section>
+            <h2 class="ds-section__title">Behaviour</h2>
+            <ul class="ds-best-practices">
+              <li>Cards open and close independently — opening one never closes another.</li>
+              <li>When a card contains an error, it opens by default so the problem is visible without interaction.</li>
+              <li>The first card is expanded on load; subsequent cards start collapsed.</li>
+              <li>Delete asks for confirmation before removing the order.</li>
+              <li>On Order Complete, Edit Parcel and delete are removed — the card becomes read-only.</li>
+            </ul>
+          </section>
+
+          <!-- Accessibility -->
+          <section class="ds-section" id="accessibility" data-section>
+            <h2 class="ds-section__title">Accessibility</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Toggle semantics</td>
+                    <td>A dedicated <code>&lt;button&gt;</code> with <code>aria-expanded</code> and <code>aria-controls</code> pointing at the body id</td>
+                  </tr>
+                  <tr>
+                    <td>No nested buttons</td>
+                    <td>The header row is a <code>&lt;div&gt;</code>. Making it a button would nest Edit Parcel, delete, and the toggle inside it — invalid HTML that browsers silently reflow, breaking both layout and keyboard order</td>
+                  </tr>
+                  <tr>
+                    <td>Body association</td>
+                    <td>Body has a unique <code>id</code> and <code>role="region"</code> with <code>aria-labelledby</code> referencing the summary line</td>
+                  </tr>
+                  <tr>
+                    <td>Icon-only controls</td>
+                    <td>Delete and toggle both carry an <code>aria-label</code>. The toggle label switches between Show and Hide order details</td>
+                  </tr>
+                  <tr>
+                    <td>Decorative icons</td>
+                    <td>Chevron and row icons are <code>aria-hidden="true"</code></td>
+                  </tr>
+                  <tr>
+                    <td>Focus</td>
+                    <td>Toggle shows a visible focus ring using <code class="ds-token-name">--color-focus-ring</code></td>
+                  </tr>
+                  <tr>
+                    <td>Errors</td>
+                    <td>Error alerts use <code>role="alert"</code> so they are announced when injected</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Card background</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Card border</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Card radius</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-card</code></td><td class="ds-token-value">0 2px 8px 0 rgba(70, 70, 70, 0.12)</td><td></td><td>Card shadow</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code> / <code class="ds-token-name">--space-20</code></td><td class="ds-token-value">16px / 20px</td><td></td><td>Header padding</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Header hover</td></tr>
+                  <tr><td><code class="ds-token-name">--space-20</code></td><td class="ds-token-value">20px</td><td></td><td>Body padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Column gap</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Service name colour</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--icon-primary);"></span></td><td>Chevron / delete icon</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-size-md</code></td><td class="ds-token-value">20px</td><td></td><td>Icon size</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#errors" class="ds-on-page-nav__link">Error States</a>
+          <a href="#behaviour" class="ds-on-page-nav__link">Behaviour</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+
+  var LOGO = '<img src="../assets/partners/couriers/Evri.svg" alt="Evri" class="summary-card__logo">';
+
+  var CHEVRON = '<span class="summary-card__chevron icon icon--chevron-lg-down" aria-hidden="true"></span>';
+
+  var BIN = '<button class="summary-card__delete" aria-label="Remove this order"><span class="icon icon--delete-bin" aria-hidden="true"></span></button>';
+
+  var DELIVERY = '\n      <div class="delivery-overview">\n' +
+'        <div class="delivery-overview__row">\n' +
+'          <span class="delivery-overview__icon delivery-overview__icon--return icon icon--arrow-left" aria-hidden="true"></span>\n' +
+'          <div class="delivery-overview__content">\n' +
+'            <span class="delivery-overview__label">Return Details:</span>\n' +
+'            <span class="delivery-overview__value">Angela Welsby, The Cube Parcel2Go, Bolton, BL3 6BU, UK - Mainland</span>\n' +
+'            <a href="#" class="ds-link ds-link--body-2">Edit Details</a>\n' +
+'          </div>\n' +
+'        </div>\n' +
+'        <div class="delivery-overview__row">\n' +
+'          <span class="delivery-overview__icon delivery-overview__icon--send icon icon--arrow-right" aria-hidden="true"></span>\n' +
+'          <div class="delivery-overview__content">\n' +
+'            <span class="delivery-overview__label">Delivery Details:</span>\n' +
+'            <span class="delivery-overview__value">Amy White, 414 Sheffield Street, Sheffield, Yorkshire, S1 1DA, UK - Mainland</span>\n' +
+'            <a href="#" class="ds-link ds-link--body-2">Edit Details</a>\n' +
+'          </div>\n' +
+'        </div>\n' +
+'        <div class="delivery-overview__row">\n' +
+'          <span class="delivery-overview__icon icon icon--map-marker" aria-hidden="true"></span>\n' +
+'          <div class="delivery-overview__content">\n' +
+'            <span class="delivery-overview__label">Chosen Drop Off Shop: BL2 6HP</span>\n' +
+'            <span class="delivery-overview__value">Nisa Bury, Bury Road, Breightmet, BL2 6HP - Distance: 0.5 miles</span>\n' +
+'            <a href="#" class="ds-link ds-link--body-2">Change Location</a>\n' +
+'          </div>\n' +
+'        </div>\n' +
+'        <div class="delivery-overview__row">\n' +
+'          <span class="delivery-overview__icon delivery-overview__icon--success icon icon--confirm-circle" aria-hidden="true"></span>\n' +
+'          <div class="delivery-overview__content">\n' +
+'            <span class="delivery-overview__label">Estimated Delivery:</span>\n' +
+'            <span class="delivery-overview__value">Mon, 27th - Wed, 29th June</span>\n' +
+'          </div>\n' +
+'        </div>\n' +
+'      </div>';
+
+  var ITEMS = '\n      <div class="listed-items">\n' +
+'        <h4 class="listed-items__title">Parcels</h4>\n' +
+'        <div class="listed-items__box">\n' +
+'          <div class="listed-items__row">\n' +
+'            <span class="listed-items__icon icon icon--clipboard" aria-hidden="true"></span>\n' +
+'            <span class="listed-items__name">Apple 2022 10.9-inch iPad (Wi-Fi, 64GB) - Blue (10th generation)</span>\n' +
+'          </div>\n' +
+'          <div class="listed-items__row">\n' +
+'            <span class="listed-items__icon icon icon--clipboard" aria-hidden="true"></span>\n' +
+'            <span class="listed-items__name">Speck IPAD 10.9 Inch and 11 Inch PRO BALANCE FOLIO W/MB - BLACK/BLACK</span>\n' +
+'          </div>\n' +
+'          <div class="listed-items__row listed-items__spec">\n' +
+'            <span class="listed-items__icon icon icon--parcel" aria-hidden="true"></span>\n' +
+'            <div class="ds-links">\n' +
+'              <span class="ds-link-plain ds-link--body-2">32 x 21 x 10 cm</span>\n' +
+'              <span class="ds-links__sep ds-link--body-2">|</span>\n' +
+'              <span class="ds-link-plain ds-link--body-2">2 kg</span>\n' +
+'              <span class="ds-links__sep ds-link--body-2">|</span>\n' +
+'              <a href="#" class="ds-link ds-link--body-2">Delete Parcel</a>\n' +
+'            </div>\n' +
+'          </div>\n' +
+'        </div>\n' +
+'      </div>';
+
+  function statusRow(label, iconClass, state) {
+    var markClass = state === 'included' ? 'icon--confirm-circle-fill' : 'icon--add-circle-fill';
+    var srText = state === 'included' ? 'Included' : 'Available to add';
+    return '\n          <div class="inclusions__row">\n' +
+'            <span class="inclusions__icon icon ' + iconClass + '" aria-hidden="true"></span>\n' +
+'            <span class="inclusions__label">' + label + '</span>\n' +
+'            <span class="inclusions__status inclusions__status--' + state + ' icon ' + markClass + '" role="img" aria-label="' + srText + '"></span>\n' +
+'          </div>';
+  }
+
+  var SHIELD = 'icon--protection';
+  var PHONE  = 'icon--mobile';
+  var CLOCK  = 'icon--delivery-guarantee';
+  var PRINT  = 'icon--printer';
+
+  var INCLUSIONS = '\n      <div class="inclusions">' +
+    statusRow('Add Parcel Protection for &pound;0.79 exc VAT', SHIELD, 'available') +
+    statusRow('Add Text for &pound;0.30 exc VAT', PHONE, 'available') +
+    statusRow('Delivery Guarantee', CLOCK, 'included') +
+    statusRow('Print your label in shop for &pound;0.00', PRINT, 'included') +
+'\n      </div>';
+
+  function header(opts) {
+    var actions = '';
+    if (opts.actions !== false) {
+      actions = '\n    <div class="summary-card__actions">\n      <a href="#" class="btn btn--secondary btn--sm">Edit Parcel</a>\n    </div>';
+    }
+    var bin = opts.actions !== false ? '\n    ' + BIN : '';
+    return '\n  <div class="summary-card__header">\n' +
+'    ' + LOGO + '\n' +
+'    <span class="summary-card__summary" id="summary-header-1">1 item(s) being sent with <span class="summary-card__service">Evri Postable Next Day</span></span>' +
+actions + '\n' +
+'    <span class="summary-card__price">&pound;31.41 inc VAT</span>' +
+bin + '\n' +
+'    <button class="summary-card__toggle" aria-expanded="' + (opts.open ? 'true' : 'false') + '" aria-controls="summary-body-1" aria-label="Show order details">\n' +
+'      ' + CHEVRON + '\n' +
+'    </button>\n' +
+'  </div>';
+  }
+
+  function body(open) {
+    return '\n  <div class="summary-card__body summary-card__body--split' + (open ? ' is-open' : '') + '" id="summary-body-1" role="region" aria-labelledby="summary-header-1">\n' +
+'    <div class="summary-card__col">' + DELIVERY + ITEMS + '\n    </div>\n' +
+'    <div class="summary-card__col">' + INCLUSIONS + '\n    </div>\n' +
+'  </div>';
+  }
+
+  var VARIANTS = {
+    'collapsed': {
+      description: 'Only the header is shown. Courier, item count, service, and price stay scannable when several orders are stacked.',
+      html: '<div class="summary-card">' + header({ open: false }) + body(false) + '\n</div>'
+    },
+    'expanded': {
+      description: 'The body is open, showing Delivery Overview and Listed Items on the left, and Inclusions & Extras on the right.',
+      html: '<div class="summary-card">' + header({ open: true }) + body(true) + '\n</div>'
+    },
+    'no-actions': {
+      description: 'Read-only card used on Order Complete (Step 4). Edit Parcel and the delete control are removed — the order can no longer be changed.',
+      html: '<div class="summary-card">' + header({ open: true, actions: false }) + body(true) + '\n</div>'
+    },
+    'narrow': {
+      description: 'Applied below 960px, or wherever the card sits in a constrained column. The header wraps and the body collapses to a single column.',
+      html: '<div class="summary-card summary-card--narrow" style="max-width:var(--content-width-form);">' + header({ open: true }) + body(true) + '\n</div>'
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('sa-variant-description').textContent = v.description;
+    document.getElementById('sa-demo-canvas').innerHTML = v.html;
+    document.getElementById('sa-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+    // Make the rendered demo card interactive
+    var toggle = document.querySelector('#sa-demo-canvas .summary-card__toggle');
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.setAttribute('aria-label', expanded ? 'Show order details' : 'Hide order details');
+        var target = document.getElementById(toggle.getAttribute('aria-controls'));
+        if (target) target.classList.toggle('is-open', !expanded);
+      });
+    }
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('collapsed');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

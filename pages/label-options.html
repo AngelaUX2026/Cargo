@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Label Options - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="address-details.html">Address Details</a>
+        <span class="sep">/</span>
+        <span class="current">Label Options</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Label Options</h1>
+            <p class="ds-page-intro">Lets customers choose how they will provide or print their parcel label. Displayed as two side-by-side select boxes within the address details step.</p>
+          </div>
+
+          <!-- ─── Section: When to Use ─── -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <p class="ds-section__description">Show Label Options when the chosen courier requires the customer to make an active labelling choice.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The courier supports multiple label formats</li>
+                  <li>The customer must actively choose how to produce their label</li>
+                  <li>There are exactly two label options available</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Only one label option is available — show it as informational text instead</li>
+                  <li>There are more than two options — use a dropdown or radio list</li>
+                  <li>The label method is automatically determined by the courier</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── Section: Variants ─── -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+            <p class="ds-section__description">Four variants cover the label options available across different courier types.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;align-items:stretch;background:var(--surface-bg);padding:var(--space-32);gap:0;">
+
+                <div style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-16);" role="toolbar" aria-label="Label Options variants">
+                  <button class="tag tag--active" data-variant="print-at-shop">Print at Shop</button>
+                  <button class="tag" data-variant="print-at-home">Print at Home</button>
+                  <button class="tag" data-variant="courier-provided">Courier Provided</button>
+                  <button class="tag" data-variant="use-qr-code">Use QR Code</button>
+                </div>
+
+                <p id="lo-variant-description" class="ds-variant-description"></p>
+
+                <div id="lo-demo-canvas"></div>
+
+              </div>
+              <div class="ds-demo__label" id="lo-demo-label"></div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="lo-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- ─── Section: Code ─── -->
+          <section class="ds-section" id="code" data-section>
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">The component sits inside a <code>journey-panel</code>. Use <code>select-box</code> (One Line variant) for each option. Set the default selection with the <code>checked</code> attribute on the relevant radio input.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr><th>Element</th><th>Class</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Panel wrapper</td><td><code>journey-panel</code></td><td>Standard journey panel with card shadow</td></tr>
+                  <tr><td>Panel title</td><td><code>journey-panel__heading</code></td><td>H3 — "Label Options"</td></tr>
+                  <tr><td>Description</td><td>—</td><td>Body 2 paragraph below the heading</td></tr>
+                  <tr><td>Options row</td><td>—</td><td>Flex row with <code>gap: var(--space-16)</code></td></tr>
+                  <tr><td>Each option</td><td><code>select-box</code></td><td>One Line variant with <code>input[type="radio"]</code></td></tr>
+                  <tr><td>Option label</td><td><code>select-box__label</code></td><td>Text label inside the select box</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </main><!-- /ds-main -->
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+(function () {
+  var VARIANTS = {
+    'print-at-shop': {
+      label: 'Print at Shop selected',
+      description: 'Default state. Customer can print at a local shop for a small fee, or choose to print at home.',
+      canvas: function () {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);width:100%;">' +
+          '<h3 class="journey-panel__heading">Label Options</h3>' +
+          '<p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">How will you be printing your labels?</p>' +
+          '<div class="form-stack form-stack--row">' +
+            '<label class="select-box" style="flex:1;">' +
+              '<input type="radio" class="ds-radio" name="lo-pas" checked>' +
+              '<span class="select-box__label">Print at Shop (+ £0.30)</span>' +
+            '</label>' +
+            '<label class="select-box" style="flex:1;">' +
+              '<input type="radio" class="ds-radio" name="lo-pas">' +
+              '<span class="select-box__label">Print at Home</span>' +
+            '</label>' +
+          '</div>' +
+        '</div>';
+      },
+      code: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Label Options</h3>\n  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">\n    How will you be printing your labels?\n  </p>\n  <div class="form-stack form-stack--row">\n    <label class="select-box" style="flex:1;">\n      <input type="radio" class="ds-radio" name="label-option" checked>\n      <span class="select-box__label">Print at Shop (+ £0.30)</span>\n    </label>\n    <label class="select-box" style="flex:1;">\n      <input type="radio" class="ds-radio" name="label-option">\n      <span class="select-box__label">Print at Home</span>\n    </label>\n  </div>\n</div>'
+    },
+    'print-at-home': {
+      label: 'Print at Home selected',
+      description: 'Customer has chosen to print at home. Print at Home is the active selection.',
+      canvas: function () {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);width:100%;">' +
+          '<h3 class="journey-panel__heading">Label Options</h3>' +
+          '<p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">How will you be printing your labels?</p>' +
+          '<div class="form-stack form-stack--row">' +
+            '<label class="select-box" style="flex:1;">' +
+              '<input type="radio" class="ds-radio" name="lo-pah">' +
+              '<span class="select-box__label">Print at Shop (+ £0.30)</span>' +
+            '</label>' +
+            '<label class="select-box" style="flex:1;">' +
+              '<input type="radio" class="ds-radio" name="lo-pah" checked>' +
+              '<span class="select-box__label">Print at Home</span>' +
+            '</label>' +
+          '</div>' +
+        '</div>';
+      },
+      code: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Label Options</h3>\n  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">\n    How will you be printing your labels?\n  </p>\n  <div class="form-stack form-stack--row">\n    <label class="select-box" style="flex:1;">\n      <input type="radio" class="ds-radio" name="label-option">\n      <span class="select-box__label">Print at Shop (+ £0.30)</span>\n    </label>\n    <label class="select-box" style="flex:1;">\n      <input type="radio" class="ds-radio" name="label-option" checked>\n      <span class="select-box__label">Print at Home</span>\n    </label>\n  </div>\n</div>'
+    },
+    'courier-provided': {
+      label: 'Courier Provided selected',
+      description: 'The courier can bring a label at collection. Driver brings your labels is selected by default.',
+      canvas: function () {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);width:100%;">' +
+          '<h3 class="journey-panel__heading">Label Options</h3>' +
+          '<p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">You can choose to either print your label(s) or have the driver provide one when collecting your parcel(s).</p>' +
+          '<div class="form-stack form-stack--row">' +
+            '<label class="select-box" style="flex:1;">' +
+              '<input type="radio" class="ds-radio" name="lo-cp" checked>' +
+              '<span class="select-box__label">Driver brings your labels (Free)</span>' +
+            '</label>' +
+            '<label class="select-box" style="flex:1;">' +
+              '<input type="radio" class="ds-radio" name="lo-cp">' +
+              '<span class="select-box__label">Print your own labels</span>' +
+            '</label>' +
+          '</div>' +
+        '</div>';
+      },
+      code: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Label Options</h3>\n  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">\n    You can choose to either print your label(s) or have the driver provide one when collecting your parcel(s).\n  </p>\n  <div class="form-stack form-stack--row">\n    <label class="select-box" style="flex:1;">\n      <input type="radio" class="ds-radio" name="label-option" checked>\n      <span class="select-box__label">Driver brings your labels (Free)</span>\n    </label>\n    <label class="select-box" style="flex:1;">\n      <input type="radio" class="ds-radio" name="label-option">\n      <span class="select-box__label">Print your own labels</span>\n    </label>\n  </div>\n</div>'
+    },
+    'use-qr-code': {
+      label: 'Use QR Code selected',
+      description: 'Used for drop-off services that support QR code scanning. No printer needed — Use QR Code is selected by default.',
+      canvas: function () {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);width:100%;">' +
+          '<h3 class="journey-panel__heading">Label Options</h3>' +
+          '<p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">If you choose to print at home, please print your label. Otherwise, no printer is required—use your QR code to obtain your label at a drop-off location.</p>' +
+          '<div class="form-stack form-stack--row">' +
+            '<label class="select-box" style="flex:1;">' +
+              '<input type="radio" class="ds-radio" name="lo-qr">' +
+              '<span class="select-box__label">Print at Home</span>' +
+            '</label>' +
+            '<label class="select-box" style="flex:1;">' +
+              '<input type="radio" class="ds-radio" name="lo-qr" checked>' +
+              '<span class="select-box__label">Use QR Code</span>' +
+            '</label>' +
+          '</div>' +
+        '</div>';
+      },
+      code: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Label Options</h3>\n  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">\n    If you choose to print at home, please print your label. Otherwise, no printer is required—use your QR code to obtain your label at a drop-off location.\n  </p>\n  <div class="form-stack form-stack--row">\n    <label class="select-box" style="flex:1;">\n      <input type="radio" class="ds-radio" name="label-option">\n      <span class="select-box__label">Print at Home</span>\n    </label>\n    <label class="select-box" style="flex:1;">\n      <input type="radio" class="ds-radio" name="label-option" checked>\n      <span class="select-box__label">Use QR Code</span>\n    </label>\n  </div>\n</div>'
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('lo-variant-description').textContent = v.description;
+    document.getElementById('lo-demo-canvas').innerHTML = v.canvas();
+    document.getElementById('lo-demo-label').textContent = v.label;
+    document.getElementById('lo-demo-code').textContent = v.code;
+  }
+
+  document.querySelectorAll('.tag[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tag[data-variant]').forEach(function (b) { b.classList.remove('tag--active'); });
+      btn.classList.add('tag--active');
+      render(btn.getAttribute('data-variant'));
+    });
+  });
+
+  render('print-at-shop');
+})();
+</script>
+</body>
+</html>

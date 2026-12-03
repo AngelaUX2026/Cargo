@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Future Concepts is unlisted: reached only by its direct address, and kept out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>No Matching Services - Future Concepts</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body class="ds-fc-page">
+<main class="ds-fc">
+  <nav class="ds-fc__crumbs" aria-label="Breadcrumb"><a href="index.html" class="ds-link ds-link--body-2">Future Concepts</a> <span aria-hidden="true">/</span> <span>No Matching Services</span></nav>
+  <article class="ds-concept" id="concept-2026-10-12-no-matching-services">
+            <div class="ds-concept__header">
+              <div>
+                <p class="ds-concept__component">Pattern · Quote Results</p>
+                <h1 class="ds-concept__title">No Matching Services</h1>
+              </div>
+              <span class="badge badge--primary">Shipped</span>
+            </div>
+
+            <dl class="ds-concept__meta">
+              <div><dt>Author</dt><dd>Sam Example</dd></div>
+              <div><dt>Role</dt><dd>Product Designer</dd></div>
+              <div><dt>Date Added</dt><dd>12 Oct 2026</dd></div>
+              <div><dt>Figma</dt><dd><a href="#" class="ds-link ds-link--body-2">View Design</a></dd></div>
+            </dl>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">Current vs Proposed</h2>
+              <div class="ds-concept__compare">
+                <div class="ds-demo">
+                  <div class="ds-demo__canvas">
+                    <p class="ds-fc-plain">0 results</p>
+                  </div>
+                  <div class="ds-demo__label">Current - a bare count</div>
+                </div>
+                <div class="ds-demo">
+                  <div class="ds-demo__canvas">
+                    <div class="empty-state ds-fc-empty">
+                      <span class="icon icon--parcel ds-fc-empty__icon" aria-hidden="true"></span>
+                      <p class="empty-state__title">No Services Match These Filters</p>
+                      <p class="empty-state__body">Try removing a filter, or clear them all to see every service.</p>
+                      <button type="button" class="btn btn--secondary btn--sm">Clear All Filters</button>
+                    </div>
+                  </div>
+                  <div class="ds-demo__label">Proposed - empty state with a way out</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">Explanation</h2>
+              <p>When the filters leave no services, the results list shows the existing Empty State component: a parcel icon, a plain-English title, one line of help and a Clear All Filters button.</p>
+            </div>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">Reasoning</h2>
+              <p>Shipped 16 Oct 2026 on the Quote Results example page. Before, the list simply emptied and showed "0 results", and customers assumed no courier could take their parcel. Telling them it is the filters, and giving them a one-click fix, keeps them in the journey.</p>
+            </div>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">What's Changed</h2>
+              <div class="table-wrapper">
+                <table class="table">
+                  <thead><tr><th>Area</th><th>Current</th><th>Proposed</th></tr></thead>
+                  <tbody>
+                    <tr><td>Message</td><td>"0 results"</td><td>"No Services Match These Filters" plus help text</td></tr>
+                    <tr><td>Action</td><td>None</td><td>Clear All Filters button</td></tr>
+                    <tr><td>Component</td><td>-</td><td>Existing Empty State</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">Cargo Check</h2>
+              <div class="table-wrapper">
+                <table class="table">
+                  <thead><tr><th>Rule</th><th>Result</th></tr></thead>
+                  <tbody>
+                    <tr><td>Tokens only, no hardcoded values</td><td><span class="badge badge--success">Pass</span></td></tr>
+                    <tr><td>Title Case labels</td><td><span class="badge badge--success">Pass</span></td></tr>
+                    <tr><td>Reuses an existing component</td><td><span class="badge badge--success">Pass</span> Empty State, Button, Icons</td></tr>
+                    <tr><td>Works in both brand themes</td><td><span class="badge badge--success">Pass</span></td></tr>
+                    <tr><td>Accessibility</td><td><span class="badge badge--success">Pass</span> Announced with <code>role="status"</code> when the list empties</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">Code</h2>
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span class="ds-code-block__lang">HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;div class="empty-state" role="status"&gt;
+  &lt;span class="icon icon--parcel" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;p class="empty-state__title"&gt;No Services Match These Filters&lt;/p&gt;
+  &lt;p class="empty-state__body"&gt;Try removing a filter, or clear them all to see every service.&lt;/p&gt;
+  &lt;button type="button" class="btn btn--secondary btn--sm"&gt;Clear All Filters&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+          </article>
+</main>
+<script>
+/* Demo behaviour for the concepts on this page */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-fc-copy]').forEach(function (btn) {
+    btn.setAttribute('aria-live', 'polite');
+    btn.addEventListener('click', function () {
+      btn.innerHTML = '<span class="icon icon--confirm-circle-fill ds-fc-copy__tick" aria-hidden="true"></span><span class="ds-fc-copy__label">Copied</span>';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.innerHTML = '<span class="ds-fc-copy__label">Copy</span>'; }, 2000);
+    });
+  });
+  document.querySelectorAll('[data-fc-step]').forEach(function (btn) {
+    var stepper = btn.previousElementSibling;
+    btn.addEventListener('click', function () {
+      var steps = stepper.querySelectorAll('.stepper__step');
+      var active = stepper.querySelector('.stepper__step--active');
+      var i = Array.prototype.indexOf.call(steps, active);
+      if (i === -1 || i === steps.length - 1) {
+        steps.forEach(function (s, n) { s.className = 'stepper__step' + (n === 0 ? ' stepper__step--complete' : n === 1 ? ' stepper__step--active' : ''); });
+        return;
+      }
+      active.className = 'stepper__step stepper__step--complete';
+      steps[i + 1].className = 'stepper__step stepper__step--active';
+    });
+  });
+})();
+</script>
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

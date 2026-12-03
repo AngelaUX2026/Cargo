@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spacing - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    /* ─── Base unit visual ─── */
+    .ds-base-unit-row {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-16);
+      flex-wrap: wrap;
+    }
+    .ds-base-unit-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-8);
+    }
+    .ds-base-unit-block__box {
+      background: var(--surface-brand-03);
+      border: var(--border-width-sm) solid var(--color-info);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .ds-base-unit-block__label {
+      font-size: var(--font-size-caption);
+      font-family: 'Courier New', monospace;
+      color: var(--text-body-disabled);
+      white-space: nowrap;
+    }
+
+    /* ─── Spacing scale rows ─── */
+    .ds-spacing-row td { white-space: nowrap; }
+
+    /* ─── Radius swatches ─── */
+    .ds-radius-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-24);
+      margin-bottom: var(--space-24);
+    }
+    .ds-radius-swatch {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-12);
+      align-items: flex-start;
+    }
+    .ds-radius-swatch__box {
+      width: 96px;
+      height: 96px;
+      background: var(--surface-brand-03);
+      border: var(--border-width-md) solid var(--color-secondary);
+    }
+    .ds-radius-swatch__name {
+      font-size: var(--font-size-body-2);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-body-primary);
+      font-family: 'Courier New', monospace;
+    }
+    .ds-radius-swatch__value {
+      font-size: var(--font-size-caption);
+      color: var(--text-body-disabled);
+    }
+    .ds-radius-swatch__usage {
+      font-size: var(--font-size-caption);
+      color: var(--text-body-disabled);
+      max-width: 160px;
+      line-height: 1.5;
+    }
+
+    /* ─── Shadow examples ─── */
+    .ds-shadow-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-32);
+      padding: var(--space-32);
+    }
+    .ds-shadow-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-12);
+      align-items: flex-start;
+    }
+    .ds-shadow-card__box {
+      width: 160px;
+      height: 96px;
+      background: var(--surface-base);
+      border-radius: var(--radius-md);
+    }
+    .ds-shadow-card__name {
+      font-size: var(--font-size-body-2);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-body-primary);
+      font-family: 'Courier New', monospace;
+    }
+    .ds-shadow-card__value {
+      font-size: var(--font-size-caption);
+      color: var(--text-body-disabled);
+      font-family: 'Courier New', monospace;
+      max-width: 200px;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+    .ds-shadow-card__usage {
+      font-size: var(--font-size-caption);
+      color: var(--text-body-disabled);
+    }
+
+    @media (max-width: 700px) {
+      .ds-base-unit-row { gap: var(--space-12); }
+    }
+  </style>
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="foundations.html">Foundations</a>
+        <span class="sep">/</span>
+        <span class="current">Spacing</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Spacing</h1>
+            <p class="ds-page-intro">Our spacing system is built on a 4px base unit, with 8px as the primary grid unit. Every space value is a multiple of 4, creating consistent rhythm throughout the UI. The 2px value is a documented micro-exception for fine-detail adjustments only.</p>
+          </div>
+
+          <!-- Section: Base unit -->
+          <section class="ds-section" id="base" data-section>
+            <h2 class="ds-section__title">Base Unit</h2>
+            <p class="ds-section__description">All spacing values are multiples of 4px, with 8px as the primary grid unit. This creates consistent rhythm and alignment across the entire UI.</p>
+
+            <div class="alert alert--info" role="alert" style="margin-top:var(--space-24);margin-bottom:var(--space-24);">
+              <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+              <div class="alert__content">
+                <p class="alert__body"><strong>One rule: stick to the scale.</strong> All spacing values are multiples of 4px. The primary grid unit is 8px. Use only the values in this scale - never arbitrary pixel values like 7px, 13px, or 22px.</p>
+              </div>
+            </div>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="align-items: flex-end; gap: var(--space-24); flex-wrap: wrap;">
+                <div class="ds-base-unit-row">
+                  <!-- 4px -->
+                  <div class="ds-base-unit-block">
+                    <div class="ds-base-unit-block__box" style="width:4px; height:4px;"></div>
+                    <span class="ds-base-unit-block__label">4px</span>
+                  </div>
+                  <!-- 8px -->
+                  <div class="ds-base-unit-block">
+                    <div class="ds-base-unit-block__box" style="width:8px; height:8px;"></div>
+                    <span class="ds-base-unit-block__label">8px</span>
+                  </div>
+                  <!-- 12px -->
+                  <div class="ds-base-unit-block">
+                    <div class="ds-base-unit-block__box" style="width:12px; height:12px;"></div>
+                    <span class="ds-base-unit-block__label">12px</span>
+                  </div>
+                  <!-- 16px -->
+                  <div class="ds-base-unit-block">
+                    <div class="ds-base-unit-block__box" style="width:16px; height:16px;"></div>
+                    <span class="ds-base-unit-block__label">16px</span>
+                  </div>
+                  <!-- 24px -->
+                  <div class="ds-base-unit-block">
+                    <div class="ds-base-unit-block__box" style="width:24px; height:24px;"></div>
+                    <span class="ds-base-unit-block__label">24px</span>
+                  </div>
+                  <!-- 32px -->
+                  <div class="ds-base-unit-block">
+                    <div class="ds-base-unit-block__box" style="width:32px; height:32px;"></div>
+                    <span class="ds-base-unit-block__label">32px</span>
+                  </div>
+                  <!-- 48px -->
+                  <div class="ds-base-unit-block">
+                    <div class="ds-base-unit-block__box" style="width:48px; height:48px;"></div>
+                    <span class="ds-base-unit-block__label">48px</span>
+                  </div>
+                  <!-- 64px -->
+                  <div class="ds-base-unit-block">
+                    <div class="ds-base-unit-block__box" style="width:64px; height:64px;"></div>
+                    <span class="ds-base-unit-block__label">64px</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Scale visualisation - each box is sized by its own spacing value</div>
+            </div>
+          </section>
+
+          <!-- Section: Spacing scale -->
+          <section class="ds-section" id="scale" data-section>
+            <h2 class="ds-section__title">Spacing Scale</h2>
+            <p class="ds-section__description">Click any row to copy the CSS token to your clipboard.</p>
+
+            <div class="table-wrapper" style="margin-bottom:var(--space-32);">
+              <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--space-2</code></td><td class="ds-token-value">2px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-4</code></td><td class="ds-token-value">4px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code></td><td class="ds-token-value">12px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-20</code></td><td class="ds-token-value">20px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-32</code></td><td class="ds-token-value">32px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-40</code></td><td class="ds-token-value">40px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-48</code></td><td class="ds-token-value">48px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-64</code></td><td class="ds-token-value">64px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-80</code></td><td class="ds-token-value">80px</td><td></td></tr>
+                  <tr><td><code class="ds-token-name">--space-96</code></td><td class="ds-token-value">96px</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">CSS</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>/* Spacing tokens — use these, not raw px values */
+.card {
+  padding: var(--space-24);
+  margin-bottom: var(--space-32);
+}
+
+.form-group {
+  gap: var(--space-20);
+}
+
+.page-section {
+  padding: var(--space-48) 0;
+  margin-bottom: var(--space-64);
+}</code></pre>
+            </div>
+          </section>
+
+          <!-- Section: Border radius -->
+          <section class="ds-section" id="radius" data-section>
+            <h2 class="ds-section__title">Border Radius</h2>
+            <p class="ds-section__description">Consistent corner radius values maintain visual coherence across components.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="gap: var(--space-32); flex-wrap: wrap; align-items: flex-start;">
+                <!-- radius-none -->
+                <div class="ds-radius-swatch">
+                  <div class="ds-radius-swatch__box" style="border-radius: 0;"></div>
+                  <code class="ds-radius-swatch__name">--radius-none</code>
+                  <span class="ds-radius-swatch__value">0px</span>
+                  <span class="ds-radius-swatch__usage">Media, tables</span>
+                </div>
+                <!-- radius-sm -->
+                <div class="ds-radius-swatch">
+                  <div class="ds-radius-swatch__box" style="border-radius: var(--radius-sm);"></div>
+                  <code class="ds-radius-swatch__name">--radius-sm</code>
+                  <span class="ds-radius-swatch__value">4px</span>
+                  <span class="ds-radius-swatch__usage">Buttons, inputs</span>
+                </div>
+                <!-- radius-md -->
+                <div class="ds-radius-swatch">
+                  <div class="ds-radius-swatch__box" style="border-radius: var(--radius-md);"></div>
+                  <code class="ds-radius-swatch__name">--radius-md</code>
+                  <span class="ds-radius-swatch__value">8px</span>
+                  <span class="ds-radius-swatch__usage">Inner cards, alerts</span>
+                </div>
+                <!-- radius-lg -->
+                <div class="ds-radius-swatch">
+                  <div class="ds-radius-swatch__box" style="border-radius: var(--radius-lg);"></div>
+                  <code class="ds-radius-swatch__name">--radius-lg</code>
+                  <span class="ds-radius-swatch__value">16px</span>
+                  <span class="ds-radius-swatch__usage">Cards, drawers</span>
+                </div>
+                <!-- radius-full -->
+                <div class="ds-radius-swatch">
+                  <div class="ds-radius-swatch__box" style="border-radius: var(--radius-full);"></div>
+                  <code class="ds-radius-swatch__name">--radius-full</code>
+                  <span class="ds-radius-swatch__value">9999px</span>
+                  <span class="ds-radius-swatch__usage">Badges, chips, pills, toggles</span>
+                </div>
+              </div>
+              <div class="ds-demo__label">Border radius tokens</div>
+            </div>
+
+            <div class="table-wrapper">
+            <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--radius-none</code></td><td class="ds-token-value">0</td><td>Media, tables</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-sm</code></td><td class="ds-token-value">4px</td><td>Buttons, inputs</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td>Inner cards, alerts</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-lg</code></td><td class="ds-token-value">16px</td><td>Cards, drawers</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-full</code></td><td class="ds-token-value">9999px</td><td>Badges, chips, pills, toggles</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Border width -->
+          <section class="ds-section" id="border-width" data-section>
+            <h2 class="ds-section__title">Border Width</h2>
+            <p class="ds-section__description">Three border width values cover every component use case. Use the token rather than a hardcoded pixel value.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="gap: var(--space-32); flex-wrap: wrap; align-items: flex-start;">
+                <div class="ds-radius-swatch">
+                  <div class="ds-radius-swatch__box" style="border: var(--border-width-sm) solid var(--color-secondary); border-radius: var(--radius-sm);"></div>
+                  <code class="ds-radius-swatch__name">--border-width-sm</code>
+                  <span class="ds-radius-swatch__value">1px</span>
+                  <span class="ds-radius-swatch__usage">Cards, inputs</span>
+                </div>
+                <div class="ds-radius-swatch">
+                  <div class="ds-radius-swatch__box" style="border: var(--border-width-md) solid var(--color-secondary); border-radius: var(--radius-sm);"></div>
+                  <code class="ds-radius-swatch__name">--border-width-md</code>
+                  <span class="ds-radius-swatch__value">2px</span>
+                  <span class="ds-radius-swatch__usage">Buttons, alerts, checkboxes</span>
+                </div>
+                <div class="ds-radius-swatch">
+                  <div class="ds-radius-swatch__box" style="border: var(--border-width-lg) solid var(--color-secondary); border-radius: var(--radius-sm);"></div>
+                  <code class="ds-radius-swatch__name">--border-width-lg</code>
+                  <span class="ds-radius-swatch__value">3px</span>
+                  <span class="ds-radius-swatch__usage">Active tab indicator</span>
+                </div>
+              </div>
+              <div class="ds-demo__label">Border width tokens</div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code></td><td class="ds-token-value">1px</td><td>Cards, form inputs</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-md</code></td><td class="ds-token-value">2px</td><td>Buttons, alerts, checkboxes, radio buttons</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-lg</code></td><td class="ds-token-value">3px</td><td>Active tab indicator</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Shadows -->
+          <section class="ds-section" id="shadows" data-section>
+            <h2 class="ds-section__title">Shadows</h2>
+            <p class="ds-section__description">Shadows add depth and indicate elevation. Use them deliberately - not every element needs a shadow.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="gap: var(--space-40); flex-wrap: wrap; align-items: flex-start;">
+
+                <!-- shadow-soft -->
+                <div class="ds-shadow-card">
+                  <div class="ds-shadow-card__box" style="box-shadow: 0 0 10px rgba(70,70,70,0.15);"></div>
+                  <code class="ds-shadow-card__name">--shadow-soft</code>
+                  <span class="ds-shadow-card__value">0 0 10px rgba(70,70,70,0.15)</span>
+                  <span class="ds-shadow-card__usage">Card hover state</span>
+                </div>
+
+                <!-- shadow-card -->
+                <div class="ds-shadow-card">
+                  <div class="ds-shadow-card__box" style="box-shadow: 0 2px 8px rgba(70,70,70,0.12);"></div>
+                  <code class="ds-shadow-card__name">--shadow-card</code>
+                  <span class="ds-shadow-card__value">0 2px 8px rgba(70,70,70,0.12)</span>
+                  <span class="ds-shadow-card__usage">Elevated cards</span>
+                </div>
+
+                <!-- shadow-modal -->
+                <div class="ds-shadow-card">
+                  <div class="ds-shadow-card__box" style="box-shadow: 0 8px 32px rgba(0,32,96,0.16);"></div>
+                  <code class="ds-shadow-card__name">--shadow-modal</code>
+                  <span class="ds-shadow-card__value">0 8px 32px rgba(0,32,96,0.16)</span>
+                  <span class="ds-shadow-card__usage">Modal overlays</span>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Shadow tokens - shown on white boxes against grey background</div>
+            </div>
+
+            <div class="table-wrapper">
+            <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--shadow-soft</code></td><td class="ds-token-value">0 0 10px 0 rgba(70, 70, 70, 0.15)</td><td>Card hover state</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-card</code></td><td class="ds-token-value">0 2px 8px 0 rgba(70, 70, 70, 0.12)</td><td>Elevated cards</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-modal</code></td><td class="ds-token-value">0 8px 32px 0 rgba(0, 32, 96, 0.16)</td><td>Modal overlays</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">CSS</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>/* Shadows */
+.card {
+  box-shadow: var(--shadow-card);
+}
+.card:hover {
+  box-shadow: var(--shadow-soft);
+}
+.modal {
+  box-shadow: var(--shadow-modal);
+}
+
+/* Border radius */
+.btn {
+  border-radius: var(--radius-md);
+}
+.badge {
+  border-radius: var(--radius-full);
+}
+.checkbox {
+  border-radius: var(--radius-sm);
+}</code></pre>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page nav -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#base" class="ds-on-page-nav__link">Base Unit</a>
+          <a href="#scale" class="ds-on-page-nav__link">Spacing Scale</a>
+          <a href="#radius" class="ds-on-page-nav__link">Border Radius</a>
+          <a href="#border-width" class="ds-on-page-nav__link">Border Width</a>
+          <a href="#shadows" class="ds-on-page-nav__link">Shadows</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  function copySpacingToken(row, token) {
+    navigator.clipboard.writeText(token).then(() => {
+      row.classList.add('ds-spacing-row--copied');
+      const hint = row.querySelector('.ds-spacing-copy-hint');
+      const originalHint = hint ? hint.textContent : '';
+      if (hint) hint.textContent = 'Copied!';
+      setTimeout(() => {
+        row.classList.remove('ds-spacing-row--copied');
+        if (hint) hint.textContent = originalHint;
+      }, 1800);
+    });
+  }
+</script>
+</body>
+</html>

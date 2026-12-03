@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My account - Parcel2Go example page</title>
+<link rel="stylesheet" href="../../../css/tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="app-body">
+
+<div class="guide-ribbon">Example page - placeholder mockup · <a href="../examples.html">← Back to all examples</a></div>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="logo" href="journey/homepage.html" aria-label="Parcel2Go"><img src="../logo-default.svg" alt="Parcel2Go"></a>
+    <nav class="app-nav"><a href="#">Send a parcel</a><a href="#">Track</a><a href="#">Business</a><a href="#">Help</a></nav>
+    <div class="app-header-right"><button class="icon-btn" aria-label="Basket"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></button><span style="width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">PS</span></div>
+  </div>
+</header>
+
+<div class="app-wrap">
+  <h1 class="app-h" style="font-size:26px">Hi Priya</h1>
+  <p class="t-body2" style="color:var(--text-disabled);margin-top:4px">Welcome back. Here's everything you've sent.</p>
+
+  <div style="display:grid;grid-template-columns:220px 1fr;gap:24px;margin-top:24px" class="acc-grid">
+    <!-- Sidebar -->
+    <aside>
+      <nav style="background:var(--navy-gradient);border-radius:var(--r-md);padding:12px;position:sticky;top:88px;box-shadow:var(--elev-2)">
+        <a href="#" style="display:block;padding:11px 14px;border-radius:var(--r-sm);background:rgba(255,255,255,0.1);color:#fff;font-weight:700;font-size:14px">My orders</a>
+        <a href="#" style="display:block;padding:11px 14px;border-radius:var(--r-sm);color:var(--on-navy-muted);font-weight:600;font-size:14px;margin-top:4px">Addresses</a>
+        <a href="#" style="display:block;padding:11px 14px;border-radius:var(--r-sm);color:var(--on-navy-muted);font-weight:600;font-size:14px;margin-top:4px">Payment</a>
+        <a href="#" style="display:block;padding:11px 14px;border-radius:var(--r-sm);color:var(--on-navy-muted);font-weight:600;font-size:14px;margin-top:4px">Claims</a>
+        <a href="#" style="display:block;padding:11px 14px;border-radius:var(--r-sm);color:var(--on-navy-muted);font-weight:600;font-size:14px;margin-top:4px">Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Orders -->
+    <div>
+      <div class="p-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <h2 class="t-sub1" style="color:var(--navy)">Recent orders</h2>
+          <a class="btn btn-primary btn-sm" href="journey/quote-results.html">Send another</a>
+        </div>
+        <div style="overflow-x:auto;margin-top:16px">
+          <table style="width:100%;border-collapse:collapse;font-size:14px">
+            <thead><tr>
+              <th style="text-align:left;padding:10px 12px;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled);background:var(--surface-bg)">Reference</th>
+              <th style="text-align:left;padding:10px 12px;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled);background:var(--surface-bg)">To</th>
+              <th style="text-align:left;padding:10px 12px;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled);background:var(--surface-bg)">Status</th>
+              <th style="text-align:left;padding:10px 12px;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled);background:var(--surface-bg)"></th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="padding:12px;border-top:1px solid var(--border-grey)">P2G-8841207</td><td style="padding:12px;border-top:1px solid var(--border-grey)">Bristol</td><td style="padding:12px;border-top:1px solid var(--border-grey)"><span class="badge badge-warn" style="background:#fff4ea;color:#b45000;padding:4px 12px;border-radius:var(--r-full);font-size:12px;font-weight:700">In transit</span></td><td style="padding:12px;border-top:1px solid var(--border-grey)"><a href="tracking.html" style="color:var(--blue);font-weight:700">Track</a></td></tr>
+              <tr><td style="padding:12px;border-top:1px solid var(--border-grey)">P2G-8840998</td><td style="padding:12px;border-top:1px solid var(--border-grey)">Leeds</td><td style="padding:12px;border-top:1px solid var(--border-grey)"><span class="badge badge-ok" style="background:#eef7ee;color:#346917;padding:4px 12px;border-radius:var(--r-full);font-size:12px;font-weight:700">Delivered</span></td><td style="padding:12px;border-top:1px solid var(--border-grey)"><a href="#" style="color:var(--blue);font-weight:700">Details</a></td></tr>
+              <tr><td style="padding:12px;border-top:1px solid var(--border-grey)">P2G-8840712</td><td style="padding:12px;border-top:1px solid var(--border-grey)">Glasgow</td><td style="padding:12px;border-top:1px solid var(--border-grey)"><span class="badge badge-ok" style="background:#eef7ee;color:#346917;padding:4px 12px;border-radius:var(--r-full);font-size:12px;font-weight:700">Delivered</span></td><td style="padding:12px;border-top:1px solid var(--border-grey)"><a href="#" style="color:var(--blue);font-weight:700">Details</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager" style="justify-content:center;margin-top:20px">
+          <button disabled>‹</button><button class="active">1</button><button>2</button><button>›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="app-footer">
+  <div class="app-footer-inner">
+    <img src="../logo-white.svg" alt="Parcel2Go">
+    <span>Ship like it matters. © Parcel2Go 2026 - example page.</span>
+    <span>Trustpilot 4.4/5 · 200,000+ reviews</span>
+  </div>
+</footer>
+
+<style>
+  @media (max-width: 780px) { .acc-grid { grid-template-columns: 1fr !important; } }
+  .acc-grid > * { min-width: 0; }
+  @media (max-width: 780px) { .acc-grid aside nav { position: static !important; display: flex; gap: 4px; overflow-x: auto; } .acc-grid aside nav a { margin-top: 0 !important; white-space: nowrap; flex-shrink: 0; } }
+</style>
+</body>
+</html>

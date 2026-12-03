@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tables - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    /* ─── Sortable column affordance ─── */
+    .table th[aria-sort] {
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .table th[aria-sort]::after {
+      content: '';
+      display: inline-block;
+      width: 0;
+      height: 0;
+      margin-left: var(--space-6);
+      vertical-align: middle;
+    }
+
+    .table th[aria-sort="ascending"]::after {
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 5px solid var(--color-secondary);
+    }
+
+    .table th[aria-sort="descending"]::after {
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid var(--color-secondary);
+    }
+
+    .table th[aria-sort="none"]::after {
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 4px solid var(--text-body-disabled, #9aacba);
+      opacity: 0.5;
+    }
+
+    /* ─── Numeric alignment ─── */
+    .table td.num,
+    .table th.num {
+      text-align: right;
+    }
+
+    /* ─── Empty state ─── */
+    .empty-state {
+      background: var(--surface-bg);
+      border: var(--border-width-sm) solid var(--border-subtle);
+      border-top: none;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      padding: var(--space-48) var(--space-32);
+      text-align: center;
+    }
+
+    .empty-state__title {
+      font-size: var(--font-size-subtitle-2);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-heading-primary);
+      margin-bottom: var(--space-8);
+    }
+
+    .empty-state__body {
+      font-size: var(--font-size-body-2);
+      color: var(--text-body-disabled);
+      margin-bottom: var(--space-20);
+      margin-top: 0;
+    }
+
+
+    /* ─── Caption text ─── */
+    .caption {
+      font-size: var(--font-size-caption);
+      color: var(--text-body-disabled);
+      margin-top: var(--space-8);
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Topbar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Tables</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+      <!-- Page header -->
+      <div class="ds-page-header">
+        <h1>Tables</h1>
+        <p class="ds-page-intro">Tables display structured data. Keep them scannable - only show columns that help users make decisions.</p>
+      </div>
+
+      <!-- Section: Anatomy -->
+      <section class="ds-section" id="anatomy">
+        <h2 class="ds-section__title">Anatomy</h2>
+        <p class="ds-section__description">Token values that make up table container, header, and cell components.</p>
+        <div class="table-wrapper">
+          <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Header background</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Header font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Header font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code> <code class="ds-token-name">--space-16</code></td><td class="ds-token-value">12px 16px</td><td></td><td>Header padding</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code> <code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">1px #AFC2D3</td><td></td><td>Header border-bottom</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code> <code class="ds-token-name">--space-16</code></td><td class="ds-token-value">12px 16px</td><td></td><td>Cell padding</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Cell font size</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Row border colour</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-sm</code></td><td class="ds-token-value">4px</td><td></td><td>Container border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-bg</code></td><td class="ds-token-value">#F4F5F7</td><td><span class="ds-token-swatch" style="background:var(--surface-bg);"></span></td><td>Striped row background</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Hover row background</td></tr>
+                  <tr class="table__subheader"><td colspan="4">SUBHEADER ROW</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Subheader background</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Subheader text colour</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-caption</code></td><td class="ds-token-value">12px</td><td></td><td>Subheader font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Subheader font weight</td></tr>
+                </tbody>
+              </table>
+        </div>
+      </section>
+
+      <!-- Section: Default table -->
+      <section class="ds-section" id="default">
+        <h2 class="ds-section__title">Default Table</h2>
+        <p class="ds-section__description">The standard table for displaying tabular data.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Carrier</th>
+                    <th>Service</th>
+                    <th>Delivery</th>
+                    <th class="num">Price</th>
+                    <th scope="col" aria-label="Actions"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Evri</strong></td>
+                    <td>Standard</td>
+                    <td>3-5 days</td>
+                    <td class="num"><strong>£2.99</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>DPD</strong></td>
+                    <td>Next day</td>
+                    <td>Next working day</td>
+                    <td class="num"><strong>£5.49</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>DHL</strong></td>
+                    <td>Standard</td>
+                    <td>2-3 days</td>
+                    <td class="num"><strong>£3.79</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Parcelforce</strong></td>
+                    <td>Express</td>
+                    <td>Next day by 12pm</td>
+                    <td class="num"><strong>£7.99</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="caption">*exc VAT</p>
+          </div>
+          <div class="ds-demo__label">Default table with action column</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre>&lt;div class="table-wrapper"&gt;
+  &lt;table class="table"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Carrier&lt;/th&gt;
+        &lt;th&gt;Service&lt;/th&gt;
+        &lt;th&gt;Delivery&lt;/th&gt;
+        &lt;th&gt;Price&lt;/th&gt;
+        &lt;th&gt;&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;&lt;strong&gt;Evri&lt;/strong&gt;&lt;/td&gt;
+        &lt;td&gt;Standard&lt;/td&gt;
+        &lt;td&gt;3-5 days&lt;/td&gt;
+        &lt;td&gt;&lt;strong&gt;£2.99&lt;/strong&gt;*&lt;/td&gt;
+        &lt;td&gt;&lt;a href="#" class="btn btn--primary btn--sm"&gt;Book&lt;/a&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</pre>
+        </div>
+      </section>
+
+      <!-- Section: Elevated -->
+      <section class="ds-section" id="elevated">
+        <h2 class="ds-section__title">Elevated Table</h2>
+        <p class="ds-section__description">Add <code>.table-wrapper--elevated</code> when the table sits directly on a page background. Replaces the border with <code>--shadow-card</code> to lift it off the surface — the same shadow used by <code>.card--elevated</code>.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="table-wrapper table-wrapper--elevated">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Carrier</th>
+                    <th>Service</th>
+                    <th>Delivery</th>
+                    <th class="num">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Evri</strong></td>
+                    <td>Standard</td>
+                    <td>3-5 days</td>
+                    <td class="num"><strong>£2.99</strong>*</td>
+                  </tr>
+                  <tr>
+                    <td><strong>DPD</strong></td>
+                    <td>Next day</td>
+                    <td>Next working day</td>
+                    <td class="num"><strong>£5.49</strong>*</td>
+                  </tr>
+                  <tr>
+                    <td><strong>DHL</strong></td>
+                    <td>Standard</td>
+                    <td>2-3 days</td>
+                    <td class="num"><strong>£3.79</strong>*</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="caption">*exc VAT</p>
+          </div>
+          <div class="ds-demo__label">Elevated — use on page backgrounds</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre>&lt;div class="table-wrapper table-wrapper--elevated"&gt;
+  &lt;table class="table"&gt;
+    ...
+  &lt;/table&gt;
+&lt;/div&gt;</pre>
+        </div>
+      </section>
+
+      <!-- Section: Striped rows -->
+      <section class="ds-section" id="striped">
+        <h2 class="ds-section__title">Striped Rows</h2>
+        <p class="ds-section__description">Add <code>.table--striped</code> for alternating row backgrounds. Useful for wide tables with many rows.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="table-wrapper">
+              <table class="table table--striped">
+                <thead>
+                  <tr>
+                    <th>Carrier</th>
+                    <th>Service</th>
+                    <th>Delivery</th>
+                    <th class="num">Price</th>
+                    <th scope="col" aria-label="Actions"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Evri</strong></td>
+                    <td>Standard</td>
+                    <td>3-5 days</td>
+                    <td class="num"><strong>£2.99</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>DPD</strong></td>
+                    <td>Next day</td>
+                    <td>Next working day</td>
+                    <td class="num"><strong>£5.49</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>DHL</strong></td>
+                    <td>Standard</td>
+                    <td>2-3 days</td>
+                    <td class="num"><strong>£3.79</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Parcelforce</strong></td>
+                    <td>Express</td>
+                    <td>Next day by 12pm</td>
+                    <td class="num"><strong>£7.99</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="caption">*exc VAT</p>
+          </div>
+          <div class="ds-demo__label">Striped variant - alternating row backgrounds aid scanning</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre>&lt;!-- Add .table--striped to the table element --&gt;
+&lt;table class="table table--striped"&gt;
+  ...
+&lt;/table&gt;</pre>
+        </div>
+      </section>
+
+      <!-- Section: Subheader rows -->
+      <section class="ds-section" id="subheader">
+        <h2 class="ds-section__title">Subheader Rows</h2>
+        <p class="ds-section__description">Use <code>.table__subheader</code> on a <code>&lt;tr&gt;</code> to insert a labelled divider between groups of rows. The single <code>&lt;td&gt;</code> inside should span all columns using <code>colspan</code>.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Carrier</th>
+                    <th>Service</th>
+                    <th>Delivery</th>
+                    <th class="num">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="table__subheader">
+                    <td colspan="4">DOMESTIC</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Evri</strong></td>
+                    <td>Standard</td>
+                    <td>3-5 days</td>
+                    <td class="num"><strong>£2.99</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>DPD</strong></td>
+                    <td>Next day</td>
+                    <td>Next working day</td>
+                    <td class="num"><strong>£5.49</strong></td>
+                  </tr>
+                  <tr class="table__subheader">
+                    <td colspan="4">INTERNATIONAL</td>
+                  </tr>
+                  <tr>
+                    <td><strong>DHL</strong></td>
+                    <td>Express</td>
+                    <td>3-5 days</td>
+                    <td class="num"><strong>£9.99</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Parcelforce</strong></td>
+                    <td>Global Priority</td>
+                    <td>5-7 days</td>
+                    <td class="num"><strong>£14.99</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ds-demo__label">Subheader rows grouping carriers by service type</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre>&lt;table class="table"&gt;
+  &lt;thead&gt;...&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr class="table__subheader"&gt;
+      &lt;td colspan="4"&gt;GROUP LABEL&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;...&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+        </div>
+      </section>
+
+      <!-- Section: Collapsible rows -->
+      <section class="ds-section" id="collapsible-rows">
+        <h2 class="ds-section__title">Collapsible Rows</h2>
+        <p class="ds-section__description">Each row can expand to reveal a second row directly beneath it, using the same colspan pattern as <a href="#subheader" class="ds-link ds-link--body-2">Subheader Rows</a>. The expanded cell can hold anything - here it holds a <a href="summary-accordion.html" class="ds-link ds-link--body-2">Summary Accordion</a> card, reused whole. Used on <a href="order-summary-page.html" class="ds-link ds-link--body-2">Order Summary Page</a> when 5 or more orders make stacking a full Summary Accordion per order too long a page. The Items and Price columns drop below 700px so the row stays scannable by number, destination, and the toggle.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Destination</th>
+                    <th class="table__col--optional">Items</th>
+                    <th>Courier</th>
+                    <th class="num table__col--optional">Price</th>
+                    <th scope="col" aria-label="Toggle"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Amy White - UK, Mainland</td>
+                    <td class="table__col--optional">1</td>
+                    <td>Evri Collection</td>
+                    <td class="num table__col--optional">£31.41 inc VAT</td>
+                    <td>
+                      <button class="summary-card__toggle table__row-toggle" type="button" aria-expanded="true" aria-controls="row-detail-1" aria-label="Hide order details">
+                        <span class="ds-link ds-link--body-2" aria-hidden="true">View</span>
+                        <span class="summary-card__chevron icon icon--chevron-lg-down" aria-hidden="true"></span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="table__detail-row is-open" id="row-detail-1">
+                    <td colspan="6">
+                      <div class="summary-card">
+                        <div class="summary-card__header">
+                          <img src="../assets/partners/couriers/Evri.svg" alt="Evri" class="summary-card__logo">
+                          <span class="summary-card__summary">1 item(s) being sent with <span class="summary-card__service">Evri Postable Next Day</span></span>
+                          <div class="summary-card__actions"><a href="#" class="btn btn--secondary btn--sm">Edit Parcel</a></div>
+                          <span class="summary-card__price">£31.41 inc VAT</span>
+                        </div>
+                        <div class="summary-card__body summary-card__body--split is-open">
+                          <div class="summary-card__col">
+                            <div class="delivery-overview">
+                              <div class="delivery-overview__row">
+                                <span class="delivery-overview__icon delivery-overview__icon--send icon icon--arrow-right" aria-hidden="true"></span>
+                                <div class="delivery-overview__content">
+                                  <span class="delivery-overview__label">Delivery Details:</span>
+                                  <span class="delivery-overview__value">Amy White, 414 Sheffield Street, Sheffield, Yorkshire, S1 1DA, UK - Mainland</span>
+                                </div>
+                              </div>
+                              <div class="delivery-overview__row">
+                                <span class="delivery-overview__icon icon icon--confirm-circle" aria-hidden="true"></span>
+                                <div class="delivery-overview__content">
+                                  <span class="delivery-overview__label">Estimated Delivery:</span>
+                                  <span class="delivery-overview__value">Mon, 27th - Wed, 29th June</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="listed-items">
+                              <h4 class="listed-items__title">Parcels</h4>
+                              <div class="listed-items__box">
+                                <div class="listed-items__row">
+                                  <span class="listed-items__icon icon icon--clipboard" aria-hidden="true"></span>
+                                  <span class="listed-items__name">Apple 2022 10.9-inch iPad (Wi-Fi, 64GB) - Blue</span>
+                                </div>
+                                <div class="listed-items__row listed-items__spec">
+                                  <span class="listed-items__icon icon icon--parcel" aria-hidden="true"></span>
+                                  <span>32 x 21 x 10 cm | 2.4 kg</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="summary-card__col">
+                            <div class="inclusions">
+                              <div class="inclusions__row">
+                                <span class="inclusions__icon icon icon--delivery-guarantee" aria-hidden="true"></span>
+                                <span class="inclusions__label">Delivery Guarantee</span>
+                                <span class="inclusions__status inclusions__status--included icon icon--confirm-circle-fill" role="img" aria-label="Included"></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Dean Grainger - UK, Mainland</td>
+                    <td class="table__col--optional">2</td>
+                    <td>Evri Collection</td>
+                    <td class="num table__col--optional">£24.10 inc VAT</td>
+                    <td>
+                      <button class="summary-card__toggle table__row-toggle" type="button" aria-expanded="false" aria-controls="row-detail-2" aria-label="Show order details">
+                        <span class="ds-link ds-link--body-2" aria-hidden="true">View</span>
+                        <span class="summary-card__chevron icon icon--chevron-lg-down" aria-hidden="true"></span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="table__detail-row" id="row-detail-2">
+                    <td colspan="6">
+                      <div class="summary-card">
+                        <div class="summary-card__header">
+                          <img src="../assets/partners/couriers/Evri.svg" alt="Evri" class="summary-card__logo">
+                          <span class="summary-card__summary">2 item(s) being sent with <span class="summary-card__service">Evri Collection</span></span>
+                          <div class="summary-card__actions"><a href="#" class="btn btn--secondary btn--sm">Edit Parcel</a></div>
+                          <span class="summary-card__price">£24.10 inc VAT</span>
+                        </div>
+                        <div class="summary-card__body summary-card__body--split is-open">
+                          <div class="summary-card__col">
+                            <div class="delivery-overview">
+                              <div class="delivery-overview__row">
+                                <span class="delivery-overview__icon delivery-overview__icon--send icon icon--arrow-right" aria-hidden="true"></span>
+                                <div class="delivery-overview__content">
+                                  <span class="delivery-overview__label">Delivery Details:</span>
+                                  <span class="delivery-overview__value">Dean Grainger, 38 Acre Way, Malton, UK - Mainland</span>
+                                </div>
+                              </div>
+                              <div class="delivery-overview__row">
+                                <span class="delivery-overview__icon icon icon--confirm-circle" aria-hidden="true"></span>
+                                <div class="delivery-overview__content">
+                                  <span class="delivery-overview__label">Estimated Delivery:</span>
+                                  <span class="delivery-overview__value">Tue, 28th - Thu, 30th June</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="listed-items">
+                              <h4 class="listed-items__title">Parcels</h4>
+                              <div class="listed-items__box">
+                                <div class="listed-items__row">
+                                  <span class="listed-items__icon icon icon--clipboard" aria-hidden="true"></span>
+                                  <span class="listed-items__name">Nike Air Max Trainers - Size 9</span>
+                                </div>
+                                <div class="listed-items__row listed-items__spec">
+                                  <span class="listed-items__icon icon icon--parcel" aria-hidden="true"></span>
+                                  <span>28 x 18 x 12 cm | 1.1 kg</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="summary-card__col">
+                            <div class="inclusions">
+                              <div class="inclusions__row">
+                                <span class="inclusions__icon icon icon--delivery-guarantee" aria-hidden="true"></span>
+                                <span class="inclusions__label">Delivery Guarantee</span>
+                                <span class="inclusions__status inclusions__status--included icon icon--confirm-circle-fill" role="img" aria-label="Included"></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Angela Welsby - Germany</td>
+                    <td class="table__col--optional">1</td>
+                    <td>Parcelforce Worldwide Express</td>
+                    <td class="num table__col--optional">£18.42 inc VAT</td>
+                    <td>
+                      <button class="summary-card__toggle table__row-toggle" type="button" aria-expanded="false" aria-controls="row-detail-3" aria-label="Show order details">
+                        <span class="ds-link ds-link--body-2" aria-hidden="true">View</span>
+                        <span class="summary-card__chevron icon icon--chevron-lg-down" aria-hidden="true"></span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="table__detail-row" id="row-detail-3">
+                    <td colspan="6">
+                      <div class="summary-card">
+                        <div class="summary-card__header">
+                          <img src="../assets/partners/couriers/Parcelforce.svg" alt="Parcelforce" class="summary-card__logo">
+                          <span class="summary-card__summary">1 item(s) being sent with <span class="summary-card__service">Parcelforce Worldwide Express</span></span>
+                          <div class="summary-card__actions"><a href="#" class="btn btn--secondary btn--sm">Edit Parcel</a></div>
+                          <span class="summary-card__price">£18.42 inc VAT</span>
+                        </div>
+                        <div class="summary-card__body summary-card__body--split is-open">
+                          <div class="summary-card__col">
+                            <div class="delivery-overview">
+                              <div class="delivery-overview__row">
+                                <span class="delivery-overview__icon delivery-overview__icon--send icon icon--arrow-right" aria-hidden="true"></span>
+                                <div class="delivery-overview__content">
+                                  <span class="delivery-overview__label">Delivery Details:</span>
+                                  <span class="delivery-overview__value">Johanna Lindman, Berliner Platz, 15, 70174 Stuttgart, Germany</span>
+                                </div>
+                              </div>
+                              <div class="delivery-overview__row">
+                                <span class="delivery-overview__icon icon icon--confirm-circle" aria-hidden="true"></span>
+                                <div class="delivery-overview__content">
+                                  <span class="delivery-overview__label">Estimated Delivery:</span>
+                                  <span class="delivery-overview__value">Wed, 29th - Fri, 1st July</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="listed-items">
+                              <h4 class="listed-items__title">Parcels</h4>
+                              <div class="listed-items__box">
+                                <div class="listed-items__row">
+                                  <span class="listed-items__icon icon icon--clipboard" aria-hidden="true"></span>
+                                  <span class="listed-items__name">Ceramic Vase - Handmade</span>
+                                </div>
+                                <div class="listed-items__row listed-items__spec">
+                                  <span class="listed-items__icon icon icon--parcel" aria-hidden="true"></span>
+                                  <span>20 x 20 x 30 cm | 3.0 kg</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="summary-card__col">
+                            <div class="inclusions">
+                              <div class="inclusions__row">
+                                <span class="inclusions__icon icon icon--parcel" aria-hidden="true"></span>
+                                <span class="inclusions__label">Full Parcel Protection</span>
+                                <span class="inclusions__status inclusions__status--included icon icon--confirm-circle-fill" role="img" aria-label="Included"></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ds-demo__label">Row 1 expanded - reveals a full Summary Accordion card in the detail row</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre><code>&lt;table class="table"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;#&lt;/th&gt;
+      &lt;th&gt;Destination&lt;/th&gt;
+      &lt;th class="table__col--optional"&gt;Items&lt;/th&gt;
+      &lt;th&gt;Courier&lt;/th&gt;
+      &lt;th class="num table__col--optional"&gt;Price&lt;/th&gt;
+      &lt;th scope="col" aria-label="Toggle"&gt;&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;1&lt;/td&gt;
+      &lt;td&gt;Amy White - UK, Mainland&lt;/td&gt;
+      &lt;td class="table__col--optional"&gt;1&lt;/td&gt;
+      &lt;td&gt;Evri Collection&lt;/td&gt;
+      &lt;td class="num table__col--optional"&gt;£31.41 inc VAT&lt;/td&gt;
+      &lt;td&gt;
+        &lt;button class="summary-card__toggle table__row-toggle" type="button"
+                aria-expanded="false" aria-controls="row-detail-1" aria-label="Show order details"&gt;
+          &lt;span class="ds-link ds-link--body-2" aria-hidden="true"&gt;View&lt;/span&gt;
+          &lt;span class="summary-card__chevron icon icon--chevron-lg-down" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+
+    &lt;!-- Detail row - hidden until its toggle is clicked --&gt;
+    &lt;tr class="table__detail-row" id="row-detail-1"&gt;
+      &lt;td colspan="6"&gt;
+        &lt;div class="summary-card"&gt;...&lt;/div&gt; &lt;!-- Summary Accordion, reused whole --&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;script&gt;
+  document.querySelectorAll('.table__row-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      btn.setAttribute('aria-label', expanded ? 'Show order details' : 'Hide order details');
+      document.getElementById(btn.getAttribute('aria-controls'))
+        .classList.toggle('is-open', !expanded);
+    });
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Section: Sortable columns -->
+      <section class="ds-section" id="sortable">
+        <h2 class="ds-section__title">Sortable Columns</h2>
+        <p class="ds-section__description">Add <code>aria-sort</code> attributes and a sort cursor via CSS. Sorting logic is implemented by the application.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Carrier</th>
+                    <th>Service</th>
+                    <th>Delivery</th>
+                    <th class="num" aria-sort="ascending" tabindex="0" role="columnheader">Price</th>
+                    <th scope="col" aria-label="Actions"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Evri</strong></td>
+                    <td>Standard</td>
+                    <td>3-5 days</td>
+                    <td class="num"><strong>£2.99</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>DHL</strong></td>
+                    <td>Standard</td>
+                    <td>2-3 days</td>
+                    <td class="num"><strong>£3.79</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>DPD</strong></td>
+                    <td>Next day</td>
+                    <td>Next working day</td>
+                    <td class="num"><strong>£5.49</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Parcelforce</strong></td>
+                    <td>Express</td>
+                    <td>Next day by 12pm</td>
+                    <td class="num"><strong>£7.99</strong>*</td>
+                    <td><a href="#" class="btn btn--primary btn--sm">Book</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="caption">*exc VAT - sorted by price, lowest first</p>
+          </div>
+          <div class="ds-demo__label">Price column sorted ascending - arrow indicator rendered via CSS</div>
+        </div>
+
+        <div class="alert alert--info" role="alert" style="margin-top:var(--space-24);margin-bottom:var(--space-24);">
+          <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+          <div class="alert__content">
+            <p class="alert__body">Always implement client-side or server-side sort logic. The component provides the visual affordance only. Update <code>aria-sort</code> on the active column to reflect the current state (<code>ascending</code>, <code>descending</code>, or <code>none</code>).</p>
+          </div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre>&lt;!-- Set aria-sort on the active column header --&gt;
+&lt;th aria-sort="ascending" tabindex="0" role="columnheader"&gt;Price&lt;/th&gt;
+
+&lt;!-- Other sortable columns use aria-sort="none" --&gt;
+&lt;th aria-sort="none" tabindex="0" role="columnheader"&gt;Carrier&lt;/th&gt;
+
+&lt;!-- Toggle on click --&gt;
+&lt;script&gt;
+  document.querySelectorAll('th[aria-sort]').forEach(th =&gt; {
+    th.addEventListener('click', () =&gt; {
+      const current = th.getAttribute('aria-sort');
+      // Reset all columns
+      document.querySelectorAll('th[aria-sort]').forEach(t =&gt;
+        t.setAttribute('aria-sort', 'none')
+      );
+      // Set new direction
+      th.setAttribute('aria-sort',
+        current === 'ascending' ? 'descending' : 'ascending'
+      );
+      // Apply your sort logic here
+    });
+  });
+&lt;/script&gt;</pre>
+        </div>
+      </section>
+
+      <!-- Section: Empty state -->
+      <section class="ds-section" id="empty">
+        <h2 class="ds-section__title">Empty State</h2>
+        <p class="ds-section__description">When a table has no data to display, show a helpful message.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Carrier</th>
+                    <th>Service</th>
+                    <th>Delivery</th>
+                    <th class="num">Price</th>
+                    <th scope="col" aria-label="Actions"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- No rows -->
+                </tbody>
+              </table>
+            </div>
+            <div class="empty-state">
+              <div class="empty-state__title">No results found</div>
+              <p class="empty-state__body">Try adjusting your filters or entering a different postcode.</p>
+              <button class="btn btn--secondary btn--sm">Clear Filters</button>
+            </div>
+          </div>
+          <div class="ds-demo__label">Empty state - sits directly below the table header</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre>&lt;div class="table-wrapper"&gt;
+  &lt;table class="table"&gt;
+    &lt;thead&gt;...&lt;/thead&gt;
+    &lt;tbody&gt;&lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+&lt;div class="empty-state"&gt;
+  &lt;div class="empty-state__title"&gt;No results found&lt;/div&gt;
+  &lt;p class="empty-state__body"&gt;Try adjusting your filters or entering a different postcode.&lt;/p&gt;
+  &lt;button class="btn btn--secondary btn--sm"&gt;Clear filters&lt;/button&gt;
+&lt;/div&gt;</pre>
+        </div>
+      </section>
+
+      <!-- Section: With status badges -->
+      <section class="ds-section" id="with-badges">
+        <h2 class="ds-section__title">With Status Badges</h2>
+        <p class="ds-section__description">Combine status badges with tables for tracking views.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Tracking ID</th>
+                    <th>Carrier</th>
+                    <th>Status</th>
+                    <th>Last Update</th>
+                    <th scope="col" aria-label="Actions"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>EV294830571GB</code></td>
+                    <td><strong>Evri</strong></td>
+                    <td><span class="badge badge--primary">In transit</span></td>
+                    <td>18 Jun, 09:42</td>
+                    <td><a href="#" class="btn btn--tertiary btn--sm">Track</a></td>
+                  </tr>
+                  <tr>
+                    <td><code>DP102938475GB</code></td>
+                    <td><strong>DPD</strong></td>
+                    <td><span class="badge badge--success">Delivered</span></td>
+                    <td>17 Jun, 14:15</td>
+                    <td><a href="#" class="btn btn--tertiary btn--sm">Track</a></td>
+                  </tr>
+                  <tr>
+                    <td><code>PF884710293GB</code></td>
+                    <td><strong>Parcelforce</strong></td>
+                    <td><span class="badge badge--warning">Delayed</span></td>
+                    <td>18 Jun, 07:03</td>
+                    <td><a href="#" class="btn btn--tertiary btn--sm">Track</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ds-demo__label">Shipment tracking table using primary, success, and warning badge variants</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre>&lt;td&gt;&lt;span class="badge badge--primary"&gt;In transit&lt;/span&gt;&lt;/td&gt;
+&lt;td&gt;&lt;span class="badge badge--success"&gt;Delivered&lt;/span&gt;&lt;/td&gt;
+&lt;td&gt;&lt;span class="badge badge--warning"&gt;Delayed&lt;/span&gt;&lt;/td&gt;
+&lt;td&gt;&lt;span class="badge badge--error"&gt;Failed&lt;/span&gt;&lt;/td&gt;</pre>
+        </div>
+      </section>
+
+      <!-- Section: Multi-line content -->
+      <section class="ds-section" id="multi-line">
+        <h2 class="ds-section__title">Multi-Line Content</h2>
+        <p class="ds-section__description">When cells contain multi-line content such as bullet lists or paragraphs, add <code>.table--top-align</code> to align all cells to the top. The default <code>vertical-align: middle</code> works well for single-line rows but looks unbalanced when content varies in height.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="padding: var(--space-24);">
+            <div class="table-wrapper">
+              <table class="table table--top-align">
+                <thead>
+                  <tr>
+                    <th style="width:35%;">Reason Provided</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Not encased in cardboard</td>
+                    <td>
+                      <ul style="margin:0;padding-left:var(--space-20);display:flex;flex-direction:column;gap:var(--space-4);">
+                        <li>Parcel is packaged in metal or wood (rather than the advised cardboard) OR;</li>
+                        <li>Any cylindrical item not packaged in a cardboard box (a tyre or a barrel, for example)</li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Length</td>
+                    <td>
+                      <ul style="margin:0;padding-left:var(--space-20);">
+                        <li>Any parcel with the longest side exceeding 100 cm</li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Second side</td>
+                    <td>
+                      <ul style="margin:0;padding-left:var(--space-20);">
+                        <li>Any parcel with the second-longest side exceeding 76 cm</li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Weight</td>
+                    <td>
+                      <ul style="margin:0;padding-left:var(--space-20);">
+                        <li>Any parcel exceeding 32 kg in weight</li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ds-demo__label">Table with .table--top-align — cells with multi-line bullet content</div>
+        </div>
+
+        <div class="ds-card" style="margin-top:var(--space-16);">
+          <div class="ds-code-block">
+            <div class="ds-code-block__header">
+              <span>HTML</span>
+              <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><code>&lt;table class="table table--top-align"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Reason provided&lt;/th&gt;
+      &lt;th&gt;Description&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Not encased in cardboard&lt;/td&gt;
+      &lt;td&gt;
+        &lt;ul&gt;
+          &lt;li&gt;Parcel is packaged in metal or wood OR;&lt;/li&gt;
+          &lt;li&gt;Any cylindrical item not packaged in a cardboard box&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Guidance -->
+      <section class="ds-section" id="guidance">
+        <h2 class="ds-section__title">Guidelines</h2>
+        <p class="ds-section__description">Keep tables simple and focused. If users can't understand the data at a glance, remove a column or split into two views.</p>
+
+        <div class="ds-do-dont">
+          <div class="ds-do-dont__col ds-do-dont__col--do">
+            <div class="ds-do-dont__label">Do</div>
+            <ul class="ds-do-dont__list">
+              <li>Right-align numbers so decimal points line up</li>
+              <li>Left-align all text columns</li>
+              <li>Show units in the column header, not in each cell (e.g. Price (exc VAT))</li>
+              <li>Keep columns to the minimum needed for the decision</li>
+              <li>Use a sticky header when tables scroll vertically</li>
+              <li>Pair empty states with a clear recovery action</li>
+            </ul>
+          </div>
+          <div class="ds-do-dont__col ds-do-dont__col--dont">
+            <div class="ds-do-dont__label">Don't</div>
+            <ul class="ds-do-dont__list">
+              <li>Truncate important data - resize columns instead</li>
+              <li>Use more than 7 columns on desktop</li>
+              <li>Use tables for page layout - they are for data only</li>
+              <li>Mix alignment within the same column</li>
+              <li>Use badges for every value - reserve them for genuine status</li>
+              <li>Show an empty table body with no explanation</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#default" class="ds-on-page-nav__link">Default</a>
+          <a href="#elevated" class="ds-on-page-nav__link">Elevated</a>
+          <a href="#striped" class="ds-on-page-nav__link">Striped</a>
+          <a href="#subheader" class="ds-on-page-nav__link">Subheader Rows</a>
+          <a href="#collapsible-rows" class="ds-on-page-nav__link">Collapsible Rows</a>
+          <a href="#sortable" class="ds-on-page-nav__link">Sortable</a>
+          <a href="#empty" class="ds-on-page-nav__link">Empty State</a>
+          <a href="#with-badges" class="ds-on-page-nav__link">With Status Badges</a>
+          <a href="#multi-line" class="ds-on-page-nav__link">Multi-Line Content</a>
+          <a href="#guidance" class="ds-on-page-nav__link">Guidelines</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </main>
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  function copyCode(btn) {
+    const pre = btn.closest('.ds-code-block').querySelector('pre');
+    navigator.clipboard.writeText(pre.textContent.trim()).then(() => {
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    });
+  }
+
+  document.querySelectorAll('.table__row-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      btn.setAttribute('aria-label', expanded ? 'Show order details' : 'Hide order details');
+      var row = document.getElementById(btn.getAttribute('aria-controls'));
+      if (row) row.classList.toggle('is-open', !expanded);
+    });
+  });
+</script>
+  <script>
+    (function () {
+      const secs = document.querySelectorAll('section[id], .ds-section[id]');
+      const links = document.querySelectorAll('.ds-on-page-nav__link');
+      function onScroll() {
+        let cur = '';
+        secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+        links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

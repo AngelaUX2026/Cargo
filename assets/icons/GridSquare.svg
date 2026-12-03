@@ -1,0 +1,20 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="GridSquare" clip-path="url(#clip0_4_368)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M30 28C28.8954 28 28 28.8954 28 30V38C28 39.1046 28.8954 40 30 40H38C39.1046 40 40 39.1046 40 38V30C40 28.8954 39.1046 28 38 28H30Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16 28C14.8954 28 14 28.8954 14 30V38C14 39.1046 14.8954 40 16 40H24C25.1046 40 26 39.1046 26 38V30C26 28.8954 25.1046 28 24 28H16Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2 28C0.895431 28 0 28.8954 0 30V38C0 39.1046 0.895431 40 2 40H10C11.1046 40 12 39.1046 12 38V30C12 28.8954 11.1046 28 10 28H2Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M30 14C28.8954 14 28 14.8954 28 16V24C28 25.1046 28.8954 26 30 26H38C39.1046 26 40 25.1046 40 24V16C40 14.8954 39.1046 14 38 14H30Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16 14C14.8954 14 14 14.8954 14 16V24C14 25.1046 14.8954 26 16 26H24C25.1046 26 26 25.1046 26 24V16C26 14.8954 25.1046 14 24 14H16Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2 14C0.895431 14 0 14.8954 0 16V24C0 25.1046 0.895431 26 2 26H10C11.1046 26 12 25.1046 12 24V16C12 14.8954 11.1046 14 10 14H2Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M30 0C28.8954 0 28 0.895431 28 2V10C28 11.1046 28.8954 12 30 12H38C39.1046 12 40 11.1046 40 10V2C40 0.895431 39.1046 0 38 0H30Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16 0C14.8954 0 14 0.895431 14 2V10C14 11.1046 14.8954 12 16 12H24C25.1046 12 26 11.1046 26 10V2C26 0.895431 25.1046 0 24 0H16Z" fill="#002060"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2 0C0.895431 0 0 0.895431 0 2V10C0 11.1046 0.895431 12 2 12H10C11.1046 12 12 11.1046 12 10V2C12 0.895431 11.1046 0 10 0H2Z" fill="#002060"/>
+</g>
+
+
+<defs>
+<clipPath id="clip0_4_368">
+<rect width="40" height="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>

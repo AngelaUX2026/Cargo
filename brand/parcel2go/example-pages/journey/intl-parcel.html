@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parcel2Go - Parcel details, international (Journey refresh)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+<style>
+.unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--secondary)}
+.pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:var(--secondary)}
+.field.plain.unit-r input{padding-right:42px}
+.field.plain.pre-l input{padding-left:28px}
+.protect{border:1px solid var(--border-grey);border-left:4px solid var(--secondary);border-radius:var(--radius-lg);padding:22px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--border-grey);border-radius:var(--radius);padding:14px 16px;cursor:pointer}
+.prow.sel{border-color:var(--secondary);background:var(--surface-light)}
+.banner{display:flex;gap:14px;border:1.5px solid var(--secondary);background:var(--surface-light);border-radius:var(--radius);padding:14px 16px}
+.coderow{display:flex;align-items:center;gap:12px;border:1px solid var(--border-grey);border-radius:var(--radius);padding:10px 12px;cursor:pointer}
+.coderow.sel{border-color:var(--secondary);background:var(--surface-light)}
+.seg{display:inline-flex;gap:4px}
+.seg span{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;background:var(--surface-light);border:1px solid #cfe1fb;border-radius:4px;font-weight:700;font-size:12px;color:var(--secondary)}
+.dutybox{border:1.5px solid var(--secondary);border-radius:var(--radius);background:var(--surface-light);padding:16px;display:flex;gap:16px;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<div id="header"></div>
+
+<main><div class="page"><div class="container">
+  <div id="stepper"></div>
+
+  <div class="two-col">
+    <div class="stack" style="gap:18px">
+
+      <!-- WHAT'S IN THE PARCEL -->
+      <div class="banner">
+        <span id="cam" style="color:var(--secondary)"></span>
+        <div><div class="strong small" style="color:var(--heading)">What's in the parcel?</div><div class="small" style="margin:4px 0 4px">Commodity codes (also known as HS or tariff codes) are required for customs to process international deliveries. All items in your parcel need to be listed separately.</div><a class="small strong">What are Commodity Codes?</a></div>
+      </div>
+
+      <!-- REASON FOR SENDING -->
+      <section class="card">
+        <h3>Reason for Sending?</h3>
+        <p class="small muted" style="margin:6px 0 14px">As your parcel is being delivered to <span class="strong">Germany</span>, we need to generate additional documents. Providing accurate details on this page will help minimise delays and charges, ensuring smooth processing.</p>
+        <div class="field"><label>Export Reason *</label><select><option></option><option>Sale of goods</option><option>Gift</option><option>Sample</option><option>Return</option><option>Personal use</option></select></div>
+      </section>
+
+      <!-- PARCEL DETAILS -->
+      <section class="card">
+        <div class="spread" style="margin-bottom:14px"><h3>Parcel details</h3></div>
+        <div class="row small muted" style="gap:8px;margin-bottom:14px"><span class="strong" style="color:var(--body)">1 kg</span><span>|</span><span>34 × 20 × 10 cm</span><a class="strong" style="margin-left:6px">Edit details</a></div>
+        <div class="grid2">
+          <div class="field plain unit-r"><span class="unit">kg</span><input placeholder="Weight *"></div>
+          <div class="field plain unit-r"><span class="unit">cm</span><input placeholder="Length *"></div>
+        </div>
+        <div class="grid2">
+          <div class="field plain unit-r"><span class="unit">cm</span><input placeholder="Width *"></div>
+          <div class="field plain unit-r"><span class="unit">cm</span><input placeholder="Height *"></div>
+        </div>
+
+        <div class="banner" style="margin:6px 0 16px">
+          <span id="info1" style="color:var(--secondary)"></span>
+          <div class="small"><span class="strong" style="color:var(--heading)">Describe your item in detail.</span> Example: instead of saying "Clothes", say "Blue cotton t-shirt". Including extra detail like size, colour and material will prevent your items from being held at customs or returned to your address.</div>
+        </div>
+
+        <div class="field"><label>Country of Manufacture *</label><select><option></option><option>United Kingdom</option><option>China</option><option>Germany</option><option>United States</option><option>Other</option></select></div>
+        <div class="field plain"><input placeholder="Parcel Contents *"></div>
+
+        <div class="strong small" style="color:var(--heading);margin:6px 0 8px">Recommended Codes:</div>
+        <div class="stack" style="gap:8px" id="codes"></div>
+        <div class="row small" style="gap:14px;margin:10px 0 14px"><a class="strong">Enter manually</a><span class="muted">|</span><a class="strong">View common codes</a></div>
+
+        <div class="grid2">
+          <div class="field"><label>Quantity *</label><select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          <div class="field pre-l" style="position:relative"><label>Total Value *</label><span class="pre" style="top:60%">£</span><input style="padding-left:24px"></div>
+        </div>
+        <a class="small strong">Add more contents</a>
+
+        <div class="hr"></div>
+        <div class="row" style="gap:12px">
+          <button class="btn btn-outline">Duplicate parcel</button>
+          <button class="btn btn-outline row" style="gap:8px" id="addparcel"></button>
+        </div>
+        <div class="callout callout-warn" id="valnote" style="margin-top:16px"></div>
+      </section>
+
+      <!-- FULLY PROTECT -->
+      <section class="protect">
+        <div class="row" style="gap:12px;margin-bottom:14px">
+          <span id="shield"></span>
+          <div><h3>Fully protect your parcel</h3><p class="small muted" style="margin:4px 0 0">Get peace of mind by protecting your £10.00 parcel.</p></div>
+        </div>
+        <span class="tag" style="background:var(--orange);margin-bottom:10px">Recommended</span>
+        <div class="stack" style="gap:10px;margin-top:6px">
+          <label class="prow sel"><span class="row" style="gap:12px"><input type="radio" name="protect" checked><span class="small strong">Yes, fully protect my parcel</span></span><span class="strong" style="color:var(--heading);white-space:nowrap">+ £2.49 *</span></label>
+          <label class="prow"><span class="row" style="gap:12px"><input type="radio" name="protect"><span class="small strong">Protect my parcel up to the value of £20.00</span></span><span class="strong" style="color:var(--heading);white-space:nowrap">+ £0.99 *</span></label>
+          <label class="prow"><span class="row" style="gap:12px"><input type="radio" name="protect"><span class="small strong">No, I don't need to protect my parcel</span></span></label>
+        </div>
+        <p class="small" style="margin:14px 0 0"><a class="strong">Click here</a> to find out more about fully protecting your parcel.</p>
+        <p class="tiny" style="color:var(--secondary);margin:10px 0 0">* Prices exclude VAT</p>
+      </section>
+
+      <!-- IMPORT TAX & DUTIES -->
+      <section class="card">
+        <h3>Import Tax &amp; Duties *</h3>
+        <p class="small muted" style="margin:6px 0 14px">Would you like to pay the taxes and import duties to ensure faster processing and no charges for the recipient?</p>
+        <label class="row" style="gap:10px;align-items:flex-start;margin-bottom:6px;cursor:pointer"><input type="radio" name="duty" checked style="margin-top:2px"><span class="small strong">Yes, I'll pay for any taxes and duties. (DDP)</span></label>
+        <p class="small muted" style="margin:0 0 14px 26px">The following charge of <span class="strong" style="color:var(--body)">£12.40</span> has been applied to your order. This amount is based on the contents, commodity code and declared value. Any misdeclaration may result in additional customs charges. An admin fee of £4.50 is included and the total charges are less than what your recipient would pay.</p>
+        <label class="row" style="gap:10px;align-items:flex-start;margin-bottom:16px;cursor:pointer"><input type="radio" name="duty" style="margin-top:2px"><span class="small strong">No, the recipient will pay for any taxes and duties. (DDU)</span></label>
+        <div class="dutybox">
+          <div>
+            <div class="strong" style="color:var(--heading);margin-bottom:10px">Why choose to pay taxes and duties before you send?</div>
+            <div class="stack" style="gap:8px">
+              <div class="row small" style="gap:8px" id="d1"></div>
+              <div class="row small" style="gap:8px" id="d2"></div>
+              <div class="row small" style="gap:8px" id="d3"></div>
+            </div>
+          </div>
+          <span id="dutyill" style="color:var(--secondary)"></span>
+        </div>
+      </section>
+
+      <!-- CONFIRM -->
+      <section class="card">
+        <label class="row" style="gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" checked style="margin-top:2px"><span class="small">I confirm that the information provided, including commodity code(s), is accurate to the best of my knowledge, and I have listed different items separately. This parcel also complies with the <a class="strong">prohibited &amp; restricted items list</a>.</span></label>
+      </section>
+
+      <div class="spread">
+        <button class="btn btn-outline btn-lg" onclick="location.href='intl-address.html'">Go back</button>
+        <button class="btn btn-cta btn-lg" onclick="location.href='intl-summary.html'">Next step</button>
+      </div>
+    </div>
+
+    <div id="rail"></div>
+  </div>
+</div></div></main>
+
+<div id="footer"></div>
+<script src="app.js"></script>
+<script>
+mountChrome(1);
+const svg=(p,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+document.getElementById('cam').innerHTML=svg('<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',26);
+document.getElementById('info1').innerHTML=ICON.info(18);
+document.getElementById('addparcel').innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg> Add Another Parcel';
+document.getElementById('valnote').innerHTML=ICON.warn(16)+'<span><span class="strong">Your total value for 1 item(s) in this parcel is £10.00.</span></span>';
+document.getElementById('shield').innerHTML='<svg width="34" height="34" viewBox="0 0 24 24" fill="var(--secondary)"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5z"/><path d="M10.2 12.3l-1.7-1.7-1.2 1.2 2.9 2.9 5-5-1.2-1.2z" fill="#fff"/></svg>';
+
+const codes=[['49','01','99','Pens & Pencils'],['96','08','10','Pens & Writing Instruments'],['96','08','08','Pencil leads, black or coloured']];
+document.getElementById('codes').innerHTML=codes.map((c,i)=>`<label class="coderow${i===0?' sel':''}"><input type="radio" name="code"${i===0?' checked':''}><span class="seg"><span>${c[0]}</span><span>${c[1]}</span><span>${c[2]}</span></span><span class="small strong">${c[3]}</span></label>`).join('');
+
+const check=svg('<polyline points="20 6 9 17 4 12"/>',16).replace('stroke="currentColor"','stroke="var(--secondary)"');
+document.getElementById('d1').innerHTML=`${check}<span><span class="strong">Faster</span> – quicker processing at customs.</span>`;
+document.getElementById('d2').innerHTML=`${check}<span><span class="strong">Cheaper</span> – charges are less than what the recipient would pay.</span>`;
+document.getElementById('d3').innerHTML=`${check}<span><span class="strong">Better experience</span> – no charges for the recipient.</span>`;
+document.getElementById('dutyill').innerHTML=svg('<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',56);
+document.getElementById('rail').innerHTML=renderRail();
+</script>
+</body>
+</html>

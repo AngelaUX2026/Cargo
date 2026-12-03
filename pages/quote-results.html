@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Results - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+  <div class="ds-layout">
+
+    <nav class="ds-sidebar" id="sidebar"></nav>
+    <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="ds-main">
+      <div class="ds-topbar">
+        <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+        <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+          <a href="../design-system/index.html">Home</a>
+          <span class="sep">/</span>
+          <span class="current">Quote Results</span>
+        </nav>
+        <span class="ds-topbar__version">v1.0.0</span>
+      </div>
+
+      <main class="ds-content">
+        <div class="ds-page-header">
+          <h1>Quote Results</h1>
+          <p class="ds-page-intro">The first step of the purchase journey. Customers compare courier services for their parcel, narrow the list with filters and choose the service to book.</p>
+          <a href="example-pages/purchase-journey-quote-results.html" target="_blank" class="btn btn--primary btn--lg" style="margin-top:var(--space-16);align-self:flex-start;">View Live Page</a>
+        </div>
+
+        <div class="ds-quick-links">
+
+          <a href="quote-result-card.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">📦</span>
+            <span class="ds-quick-link__title">Quote Result Card</span>
+            <span class="ds-quick-link__desc">One courier service and its price. Adapts to its container: Default, Compact and Stacked layouts.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="quote-filter.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">⚙️</span>
+            <span class="ds-quick-link__title">Filter</span>
+            <span class="ds-quick-link__desc">Confirms the quote, lets the customer edit it, and narrows results by service, speed, rating, labels and extras.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="promo-panel.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">⭐</span>
+            <span class="ds-quick-link__title">Promo Panel</span>
+            <span class="ds-quick-link__desc">Courier-branded panels: a recommended service, a Services From group and a slim banner.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+        </div>
+
+      <div id="ds-page-nav-auto"></div>
+      </main>
+    </div>
+
+  </div>
+  <script src="../js/nav.js"></script>
+  <script src="../js/site-header.js"></script>
+  <script src="../js/docs.js"></script>
+</body>
+</html>

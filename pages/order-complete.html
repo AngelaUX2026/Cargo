@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Complete - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="purchase-journey.html">Purchase Journey</a>
+        <span class="sep">/</span>
+        <span class="current">Order Complete</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Order Complete</h1>
+            <p class="ds-page-intro">The final step of the purchase journey. Confirms the booking, gives the customer their labels, shows a read-only recap of what they ordered, and tells them what to do next. Single-column layout — no sidebar.</p>
+            <a href="example-pages/purchase-journey-order-complete.html" target="_blank" class="btn btn--primary btn--lg" style="margin-top:var(--space-16);align-self:flex-start;">View Live Page</a>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use">
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>An order has been successfully booked and paid for</li>
+                  <li>The customer needs their labels, a recap of what they booked, and clear next steps</li>
+                  <li>A label or payment state needs following up - preparing, delayed, underpaid, PrePay top-up</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The order has not yet been paid for - use Payment Options instead</li>
+                  <li>The customer still needs to make changes to the order - it is read-only from this point</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Page structure -->
+          <section class="ds-section" id="structure">
+            <h2 class="ds-section__title">Page Structure</h2>
+            <p class="ds-section__description">Unlike Address Details, Parcel Details and Payment Options, Order Complete is a single full-width column - there is no <code>journey-sidebar</code>. The page stacks four blocks in order: Label Status, Order Summary, What Next, and Parcel Support.</p>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>&lt;div class="journey-layout"&gt;
+  &lt;div class="journey-shell" style="grid-template-columns:1fr;max-width:var(--layout-max-width);"&gt;
+    &lt;main class="journey-main"&gt;
+      &lt;h1&gt;Your order has been booked!&lt;/h1&gt;
+      &lt;div class="journey-panel label-status"&gt;...&lt;/div&gt;
+
+      &lt;h2&gt;Order Summary&lt;/h2&gt;
+      &lt;div class="summary-card"&gt;...&lt;/div&gt;
+      &lt;div class="pricing-breakdown"&gt;...&lt;/div&gt;
+
+      &lt;div class="journey-panel what-next"&gt;...&lt;/div&gt;
+
+      &lt;div class="parcel-support"&gt;...&lt;/div&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Label Status -->
+          <section class="ds-section" id="label-status">
+            <h2 class="ds-section__title">Label Status</h2>
+            <p class="ds-section__description">Sits at the top of the page. Tells the customer exactly what to do with their labels right now, with a status icon, a message, and the relevant call to action. 13 named states across 4 groups, covering label readiness and PrePay/underpayment follow-up.</p>
+
+            <div class="ds-section__subtitle">Labels Ready</div>
+            <p class="ds-section__description">The customer's label(s) can be downloaded now. Six variants cover the domestic default, printing in shop, courier-provided labels, and the three international customs arrangements.</p>
+            <div class="tag-row" style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-16);">
+              <button class="tag tag--active" data-ls-group="ready" data-ls-variant="default-view">Default View</button>
+              <button class="tag" data-ls-group="ready" data-ls-variant="print-at-shop">Print at Shop Option</button>
+              <button class="tag" data-ls-group="ready" data-ls-variant="courier-provided">Provided by the Courier</button>
+              <button class="tag" data-ls-group="ready" data-ls-variant="intl-ddp">Intl - DDP, DDP + IOSS</button>
+              <button class="tag" data-ls-group="ready" data-ls-variant="intl-ioss">Intl - IOSS</button>
+              <button class="tag" data-ls-group="ready" data-ls-variant="intl-ddu">Intl - DDU / DDU+IOSS / DDU+DDP / DDU+DDP+IOSS</button>
+            </div>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-32);">
+                <div style="width:100%;max-width:1000px;" data-ls-canvas="ready"></div>
+              </div>
+              <div class="ds-demo__label" data-ls-label="ready">Default View</div>
+            </div>
+
+            <div class="ds-section__subtitle" style="margin-top:var(--space-32);">Labels Not Ready</div>
+            <p class="ds-section__description">Something is holding the label(s) back from download. The CTA is disabled while the customer waits, except where the label has already been resolved by email.</p>
+            <div class="tag-row" style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-16);">
+              <button class="tag tag--active" data-ls-group="not-ready" data-ls-variant="preparing">Preparing Labels</button>
+              <button class="tag" data-ls-group="not-ready" data-ls-variant="delayed">Delayed Labels</button>
+              <button class="tag" data-ls-group="not-ready" data-ls-variant="emailed">Labels Emailed</button>
+              <button class="tag" data-ls-group="not-ready" data-ls-variant="problem">Labels Problem</button>
+            </div>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-32);">
+                <div style="width:100%;max-width:1000px;" data-ls-canvas="not-ready"></div>
+              </div>
+              <div class="ds-demo__label" data-ls-label="not-ready">Preparing Labels</div>
+            </div>
+
+            <div class="ds-section__subtitle" style="margin-top:var(--space-32);">Underpayments</div>
+            <p class="ds-section__description">The parcel weighed or measured more than declared, so an additional charge is owed. Labels stay withheld until the balance is settled, then confirmed once payment is taken.</p>
+            <div class="tag-row" style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-16);">
+              <button class="tag tag--active" data-ls-group="underpayments" data-ls-variant="outstanding">Outstanding Payment</button>
+              <button class="tag" data-ls-group="underpayments" data-ls-variant="confirm-payment">Confirm Payment</button>
+            </div>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-32);">
+                <div style="width:100%;max-width:1000px;" data-ls-canvas="underpayments"></div>
+              </div>
+              <div class="ds-demo__label" data-ls-label="underpayments">Outstanding Payment</div>
+            </div>
+
+            <div class="ds-section__subtitle" style="margin-top:var(--space-32);">PrePay</div>
+            <p class="ds-section__description">The order was paid for from a PrePay account balance rather than at checkout. Confirms the amount deposited and offers a top-up incentive.</p>
+            <div class="tag-row" style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-16);">
+              <button class="tag tag--active" data-ls-group="prepay" data-ls-variant="complete">PrePay</button>
+            </div>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-32);">
+                <div style="width:100%;max-width:1000px;" data-ls-canvas="prepay"></div>
+              </div>
+              <div class="ds-demo__label" data-ls-label="prepay">PrePay</div>
+            </div>
+
+            <p class="ds-section__description" style="margin-top:var(--space-24);">All 13 named variants:</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Section</th><th>Variant</th><th>Icon</th><th>CTA</th></tr></thead>
+                <tbody>
+                  <tr><td>Labels Ready</td><td>Default View</td><td>Confirm Circle</td><td>Download All Labels</td></tr>
+                  <tr><td>Labels Ready</td><td>Print at Shop Option</td><td>Confirm Circle</td><td>Download All Labels</td></tr>
+                  <tr><td>Labels Ready</td><td>Provided by the Courier</td><td>Confirm Circle</td><td>None - courier prints at collection</td></tr>
+                  <tr><td>Labels Ready</td><td>Intl - DDP, DDP + IOSS</td><td>Confirm Circle</td><td>Download All Labels (customs already paid)</td></tr>
+                  <tr><td>Labels Ready</td><td>Intl - IOSS</td><td>Confirm Circle</td><td>Download All Labels</td></tr>
+                  <tr><td>Labels Ready</td><td>Intl - DDU / DDU+IOSS / DDU+DDP / DDU+DDP+IOSS</td><td>Confirm Circle</td><td>Download All Labels</td></tr>
+                  <tr><td>Labels Not Ready</td><td>Preparing Labels</td><td>Spinner</td><td>Disabled - Download All Labels</td></tr>
+                  <tr><td>Labels Not Ready</td><td>Delayed Labels</td><td>Warning Circle</td><td>Disabled - Download All Labels</td></tr>
+                  <tr><td>Labels Not Ready</td><td>Labels Emailed</td><td>Confirm Circle</td><td>Download All Labels</td></tr>
+                  <tr><td>Labels Not Ready</td><td>Labels Problem</td><td>Warning Circle</td><td>Disabled - Download All Labels</td></tr>
+                  <tr><td>Underpayments</td><td>Outstanding Payment</td><td>Warning Circle</td><td>Download All Labels, Download Invoice, Send Another Parcel</td></tr>
+                  <tr><td>Underpayments</td><td>Confirm Payment</td><td>Confirm Circle</td><td>Download All Labels</td></tr>
+                  <tr><td>PrePay</td><td>PrePay &amp; Auto PrePay</td><td>Confirm Circle</td><td>Download All Labels, View Basket</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Reviews -->
+          <section class="ds-section" id="reviews">
+            <h2 class="ds-section__title">Reviews</h2>
+            <p class="ds-section__description">Two optional social-proof prompts shown inside Label Status. <strong>Trustpilot</strong> summarises the company's public rating and links out to leave a review. <strong>NPS Rating</strong> asks the customer to rate their own booking experience in-app. Hide either on states where a follow-up action matters more (Preparing, Delayed, Underpayments Outstanding).</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-32);">
+                <div style="width:100%;max-width:700px;">
+                  <div class="label-status__review">
+                    <div class="label-status__trustpilot">
+                      <div class="label-status__stars">
+                        <span class="label-status__stars-value">Great</span>
+                        <img src="../assets/partners/social/Trust-Pilot-Stars.svg" alt="4 out of 5 stars" style="height:20px;width:auto;">
+                      </div>
+                      <span>4 out of 5 based on <strong>112,008</strong> reviews</span>
+                    </div>
+                    <a href="#" class="ds-link ds-link--body-2">Leave a Review</a>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Trustpilot</div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>&lt;div class="label-status__review"&gt;
+  &lt;div class="label-status__trustpilot"&gt;
+    &lt;div class="label-status__stars"&gt;
+      &lt;span class="label-status__stars-value"&gt;Great&lt;/span&gt;
+      &lt;img src="../assets/partners/social/Trust-Pilot-Stars.svg" alt="4 out of 5 stars"&gt;
+    &lt;/div&gt;
+    &lt;span&gt;4 out of 5 based on &lt;strong&gt;112,008&lt;/strong&gt; reviews&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;a href="#" class="ds-link ds-link--body-2"&gt;Leave a Review&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="ds-demo" style="margin-top:var(--space-24);">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-32);">
+                <div style="width:100%;max-width:700px;">
+                  <div class="nps-banner">
+                    <img src="../assets/partners/social/NPS-Rating.png" alt="" style="width:var(--space-64);height:auto;flex-shrink:0;" aria-hidden="true">
+                    <p class="nps-banner__text"><strong>Rate your experience.</strong> It takes less than 30 seconds. <a href="#">Leave feedback</a></p>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">NPS Rating</div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>&lt;div class="nps-banner"&gt;
+  &lt;img src="../assets/partners/social/NPS-Rating.png" alt=""&gt;
+  &lt;p class="nps-banner__text"&gt;&lt;strong&gt;Rate your experience.&lt;/strong&gt; It takes less than 30 seconds. &lt;a href="#"&gt;Leave feedback&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Order Summary differences -->
+          <section class="ds-section" id="order-summary">
+            <h2 class="ds-section__title">Order Summary</h2>
+            <p class="ds-section__description">Reuses the <a href="summary-accordion.html" class="ds-link ds-link--body-2">Summary Accordion</a> component in its existing Order Complete configuration - documented there as the read-only variant. Three differences from the default Summary Accordion apply here:</p>
+            <ul class="ds-best-practices" style="margin-bottom:var(--space-24);">
+              <li>No Edit Parcel CTA in the header - pass <code>actions: false</code> when rendering the header, exactly as documented on the Summary Accordion page</li>
+              <li>No clickable links in Delivery Overview or Listed Items - both already render as plain text by default, so no change is needed</li>
+              <li>Inclusions &amp; Extras always shows the green Confirm Circle icon, even for items that were "available to add" pre-purchase - there is nothing left to upsell once the order is placed</li>
+            </ul>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-32);">
+                <div style="width:100%;">
+                  <div class="summary-card">
+                    <div class="summary-card__header">
+                      <img src="../assets/partners/couriers/Evri.svg" alt="Evri" class="summary-card__logo">
+                      <span class="summary-card__summary" id="oc-summary-header">1 item(s) sent with <span class="summary-card__service">Evri Postable Next Day</span></span>
+                      <span class="summary-card__price">&pound;31.41 inc VAT</span>
+                      <button class="summary-card__toggle" aria-expanded="true" aria-controls="oc-summary-body" aria-label="Show order details">
+                        <span class="summary-card__chevron icon icon--chevron-lg-down" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                    <div class="summary-card__body summary-card__body--split is-open" id="oc-summary-body" role="region" aria-labelledby="oc-summary-header">
+                      <div class="summary-card__col">
+                        <div class="delivery-overview">
+                          <div class="delivery-overview__row">
+                            <span class="delivery-overview__icon delivery-overview__icon--send icon icon--arrow-right" aria-hidden="true"></span>
+                            <div class="delivery-overview__content">
+                              <span class="delivery-overview__label">Delivery Details:</span>
+                              <span class="delivery-overview__value">Amy White, 414 Sheffield Street, Sheffield, S1 1DA</span>
+                            </div>
+                          </div>
+                          <div class="delivery-overview__row">
+                            <span class="delivery-overview__icon delivery-overview__icon--success icon icon--confirm-circle" aria-hidden="true"></span>
+                            <div class="delivery-overview__content">
+                              <span class="delivery-overview__label">Estimated Delivery:</span>
+                              <span class="delivery-overview__value">Mon, 27th - Wed, 29th June</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="listed-items">
+                          <h4 class="listed-items__title">Parcels</h4>
+                          <div class="listed-items__box">
+                            <div class="listed-items__row">
+                              <span class="listed-items__icon icon icon--clipboard" aria-hidden="true"></span>
+                              <span class="listed-items__name">Apple 2022 10.9-inch iPad (Wi-Fi, 64GB)</span>
+                            </div>
+                            <div class="listed-items__row listed-items__spec">
+                              <span class="listed-items__icon icon icon--parcel" aria-hidden="true"></span>
+                              <span>32 x 21 x 10 cm | 2.4 kg</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="summary-card__col">
+                        <div class="inclusions">
+                          <div class="inclusions__row">
+                            <span class="inclusions__icon icon icon--parcel" aria-hidden="true"></span>
+                            <span class="inclusions__label">Full Parcel Protection</span>
+                            <span class="inclusions__status inclusions__status--included icon icon--confirm-circle-fill" role="img" aria-label="Included"></span>
+                          </div>
+                          <div class="inclusions__row">
+                            <span class="inclusions__icon icon icon--confirm-circle" aria-hidden="true"></span>
+                            <span class="inclusions__label">Delivery Guarantee</span>
+                            <span class="inclusions__status inclusions__status--included icon icon--confirm-circle-fill" role="img" aria-label="Included"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Summary Accordion - Order Complete configuration</div>
+            </div>
+          </section>
+
+          <!-- Pricing Breakdown -->
+          <section class="ds-section" id="pricing-breakdown">
+            <h2 class="ds-section__title">Pricing Breakdown</h2>
+            <p class="ds-section__description">Reuses the <a href="pricing-breakdown.html" class="ds-link ds-link--body-2">Pricing Breakdown</a> component unchanged, showing the final paid total beneath the Order Summary.</p>
+          </section>
+
+          <!-- What Next -->
+          <section class="ds-section" id="what-next">
+            <h2 class="ds-section__title">What Next</h2>
+            <p class="ds-section__description">Tells the customer the concrete steps to take after booking. 11 named variants across 3 groups, covering fulfilment method, delayed labels, and PrePay follow-up.</p>
+
+            <div class="ds-section__subtitle">Labels Ready</div>
+            <p class="ds-section__description">The label is ready, so the panel walks the customer through printing, packing, and getting the parcel on its way. Six variants cover Drop Off, Collection, and QR Code fulfilment - each with a "Multiple Locations" or combined variant for orders with more than one parcel.</p>
+            <div class="tag-row" style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-16);">
+              <button class="tag tag--active" data-wn-group="ready" data-wn-variant="dropoff-default">Drop Off Default</button>
+              <button class="tag" data-wn-group="ready" data-wn-variant="dropoff-multi">Drop Off Multiple Locations</button>
+              <button class="tag" data-wn-group="ready" data-wn-variant="collection-default">Collection Default</button>
+              <button class="tag" data-wn-group="ready" data-wn-variant="collection-multi">Collection Multiple Locations</button>
+              <button class="tag" data-wn-group="ready" data-wn-variant="qr-default">QR Code Default</button>
+              <button class="tag" data-wn-group="ready" data-wn-variant="qr-combo">QR Code, Collection &amp; Drop</button>
+            </div>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-32);">
+                <div style="width:100%;" data-wn-canvas="ready"></div>
+              </div>
+              <div class="ds-demo__label" data-wn-label="ready">Drop Off Default</div>
+            </div>
+
+            <div class="ds-section__subtitle" style="margin-top:var(--space-32);">Labels Not Ready</div>
+            <p class="ds-section__description">The label can't be actioned yet, so the panel explains why and what the customer can do in the meantime. Left-aligned reason cards replace the centred numbered steps.</p>
+            <div class="tag-row" style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-16);">
+              <button class="tag tag--active" data-wn-group="not-ready" data-wn-variant="single-delayed">Single Label Delayed</button>
+              <button class="tag" data-wn-group="not-ready" data-wn-variant="multi-delayed">Multiple Labels Delayed</button>
+              <button class="tag" data-wn-group="not-ready" data-wn-variant="preparing">Preparing</button>
+              <button class="tag" data-wn-group="not-ready" data-wn-variant="issue">Issue - Contact Us</button>
+            </div>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-32);">
+                <div style="width:100%;" data-wn-canvas="not-ready"></div>
+              </div>
+              <div class="ds-demo__label" data-wn-label="not-ready">Single Label Delayed</div>
+            </div>
+
+            <div class="ds-section__subtitle" style="margin-top:var(--space-32);">PrePay</div>
+            <p class="ds-section__description">The order was paid for from a PrePay balance. Promotes Auto PrePay instead of showing fulfilment steps.</p>
+            <div class="tag-row" style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-16);">
+              <button class="tag tag--active" data-wn-group="prepay" data-wn-variant="auto-prepay">PrePay &amp; Auto PrePay</button>
+            </div>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-32);">
+                <div style="width:100%;" data-wn-canvas="prepay"></div>
+              </div>
+              <div class="ds-demo__label" data-wn-label="prepay">PrePay &amp; Auto PrePay</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>&lt;!-- Labels Ready - numbered, centred steps --&gt;
+&lt;div class="journey-panel what-next"&gt;
+  &lt;h3 class="journey-panel__heading"&gt;What To Do Next&lt;/h3&gt;
+  &lt;p&gt;If you’re ready to send your item, follow these simple instructions:&lt;/p&gt;
+  &lt;div class="what-next__steps"&gt;
+    &lt;div class="what-next__step"&gt;
+      &lt;span class="what-next__step-icon icon icon--printer" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;div class="what-next__step-title"&gt;1. Print your label&lt;/div&gt;
+      &lt;div class="what-next__step-body"&gt;Print off your shipping label and attach to your parcel. Make sure the address is visible.&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- repeat per step --&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-links what-next__links"&gt;
+    &lt;a href="#" class="ds-link ds-link--body-2"&gt;Download Invoice&lt;/a&gt;
+    &lt;span class="ds-links__sep ds-link--body-2"&gt;|&lt;/span&gt;
+    &lt;a href="#" class="ds-link ds-link--body-2"&gt;Manage Orders&lt;/a&gt;
+    &lt;span class="ds-links__sep ds-link--body-2"&gt;|&lt;/span&gt;
+    &lt;a href="#" class="ds-link ds-link--body-2"&gt;Send Another Parcel&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Labels Not Ready - left-aligned reason card(s), 1 or 2 up --&gt;
+&lt;div class="journey-panel what-next"&gt;
+  &lt;h3 class="journey-panel__heading"&gt;What To Do Next&lt;/h3&gt;
+  &lt;p&gt;Your labels are taking longer than usual to generate this could be due to one of the following reasons:&lt;/p&gt;
+  &lt;div class="what-next__steps what-next__steps--cols-2"&gt;
+    &lt;div class="what-next__step what-next__step--reason"&gt;
+      &lt;span class="what-next__step-icon icon icon--warning-circle" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;div class="what-next__step-content"&gt;
+        &lt;div class="what-next__step-title"&gt;System issue&lt;/div&gt;
+        &lt;div class="what-next__step-body"&gt;...&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- repeat per reason --&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-links what-next__links"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- PrePay - reuses .card.card--content.card--image-right from Cards --&gt;
+&lt;div class="journey-panel what-next"&gt;
+  &lt;div class="card card--content card--image-right" style="box-shadow:none;background:none;flex-wrap:wrap;"&gt;
+    &lt;div class="card__image" style="flex:0 0 140px;"&gt;&lt;img src="../assets/images/Auto-PrePay.png" alt=""&gt;&lt;/div&gt;
+    &lt;div class="card__content" style="flex:1 1 260px;"&gt;
+      &lt;p class="card__heading" style="font-size:var(--font-size-subtitle-2);"&gt;Auto PrePay&lt;/p&gt;
+      &lt;p class="card__text"&gt;Auto PrePay will automatically top up your account whenever you're running low on funds.&lt;/p&gt;
+      &lt;div class="card__cta" style="display:flex;flex-wrap:wrap;gap:var(--space-12);margin-top:0;"&gt;
+        &lt;button class="btn btn--secondary btn--sm"&gt;Set Up Auto PrePay&lt;/button&gt;
+        &lt;button class="btn btn--secondary btn--sm"&gt;Manage Auto PrePay&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-links what-next__links"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <p class="ds-section__description" style="margin-top:var(--space-24);">All 11 named variants:</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Section</th><th>Variant</th><th>Steps / Content</th></tr></thead>
+                <tbody>
+                  <tr><td>Labels Ready</td><td>Drop Off Default</td><td>Print label, Pack parcel, Drop off at chosen shop</td></tr>
+                  <tr><td>Labels Ready</td><td>Drop Off Multiple Locations</td><td>Print label, Pack parcel, Drop off - links to Order Summary for each order's shop</td></tr>
+                  <tr><td>Labels Ready</td><td>Collection Default</td><td>Print label, Pack parcel, Wait for collection - shows the estimated day and time</td></tr>
+                  <tr><td>Labels Ready</td><td>Collection Multiple Locations</td><td>Print label, Pack parcel, Wait for collection - links to Order Summary for each order</td></tr>
+                  <tr><td>Labels Ready</td><td>QR Code Default</td><td>Pack parcel, Drop off at chosen shop, Print label via QR code in-shop</td></tr>
+                  <tr><td>Labels Ready</td><td>QR Code, Collection &amp; Drop</td><td>Pack parcel, Drop off, Wait for collection or drop off - combines QR and multi-order guidance</td></tr>
+                  <tr><td>Labels Not Ready</td><td>Single Label Delayed</td><td>One reason card - Prepare your parcel while you wait</td></tr>
+                  <tr><td>Labels Not Ready</td><td>Multiple Labels Delayed</td><td>One reason card - Waiting for the courier to confirm</td></tr>
+                  <tr><td>Labels Not Ready</td><td>Preparing</td><td>Two reason cards - System issue, Order error</td></tr>
+                  <tr><td>Labels Not Ready</td><td>Issue - Contact Us</td><td>Two reason cards - System issue, Order error</td></tr>
+                  <tr><td>PrePay</td><td>PrePay &amp; Auto PrePay</td><td>Illustrated card promoting Auto PrePay, with Set Up and Manage actions</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Parcel Support -->
+          <section class="ds-section" id="parcel-support">
+            <h2 class="ds-section__title">Parcel Support</h2>
+            <p class="ds-section__description">Two illustrated help cards at the bottom of the page, reassuring the customer and linking to further guidance. One-off for Order Complete - the illustrations and copy are not reused elsewhere.</p>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-32);">
+                <div class="card-grid card-grid--2 parcel-support" style="width:100%;">
+                  <div class="card card--content card--image-right parcel-support__card">
+                    <div class="card__image">
+                      <img src="../assets/images/Parcel-Package.png" alt="">
+                    </div>
+                    <div class="card__content">
+                      <p class="card__heading" style="font-size:var(--font-size-subtitle-2);line-height:var(--line-height-subtitle-2);">How to Package Your Parcel</p>
+                      <p class="card__text">Packaging your parcel may sound simple but here is our complete guide to how to you should pack your parcel.</p>
+                      <div class="card__cta parcel-support__cta">
+                        <button class="parcel-support__play" aria-label="Play video">
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        <span class="parcel-support__watch-time">2 min watch</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card card--content card--image-right parcel-support__card">
+                    <div class="card__image">
+                      <img src="../assets/images/Delivered-When.png" alt="">
+                    </div>
+                    <div class="card__content">
+                      <p class="card__heading" style="font-size:var(--font-size-subtitle-2);line-height:var(--line-height-subtitle-2);">When Will My Parcel Be Delivered</p>
+                      <p class="card__text">With <span data-theme-name>Parcel2Go</span> there are many ways for you to find out when your parcel will be delivered. To find out more watch this video guide.</p>
+                      <div class="card__cta parcel-support__cta">
+                        <button class="parcel-support__play" aria-label="Play video">
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        <span class="parcel-support__watch-time">2 min watch</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Parcel Support cards - reuses .card-grid and .card.card--content.card--image-right from Cards</div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>&lt;div class="card-grid card-grid--2 parcel-support"&gt;
+  &lt;div class="card card--content card--image-right parcel-support__card"&gt;
+    &lt;div class="card__image"&gt;
+      &lt;img src="../assets/images/Parcel-Package.png" alt=""&gt;
+    &lt;/div&gt;
+    &lt;div class="card__content"&gt;
+      &lt;p class="card__heading"&gt;How to Package Your Parcel&lt;/p&gt;
+      &lt;p class="card__text"&gt;Packaging your parcel may sound simple but here is our complete guide to how to you should pack your parcel.&lt;/p&gt;
+      &lt;div class="card__cta parcel-support__cta"&gt;
+        &lt;button class="parcel-support__play" aria-label="Play video"&gt;...&lt;/button&gt;
+        &lt;span class="parcel-support__watch-time"&gt;2 min watch&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- repeat --&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens">
+            <h2 class="ds-section__title">CSS Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Card backgrounds</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-04</code></td><td class="ds-token-value">#C5DFEF</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-04);"></span></td><td>NPS banner background</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>journey-panel corners (Label Status, What Next)</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-card</code></td><td class="ds-token-value">0 2px 8px 0 rgba(70, 70, 70, 0.12)</td><td></td><td>Card elevation</td></tr>
+                  <tr><td><code class="ds-token-name">--color-success</code></td><td class="ds-token-value">#197A3A</td><td><span class="ds-token-swatch" style="background:var(--color-success);"></span></td><td>Confirm Circle icon</td></tr>
+                  <tr><td><code class="ds-token-name">--color-warning</code></td><td class="ds-token-value">#FF6F00</td><td><span class="ds-token-swatch" style="background:var(--color-warning);"></span></td><td>Warning Circle icon</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-star</code></td><td class="ds-token-value">#FFC700</td><td><span class="ds-token-swatch" style="background:var(--icon-star);"></span></td><td>Trustpilot and NPS stars</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-h3</code></td><td class="ds-token-value">28px</td><td></td><td>Label Status heading, journey-panel__heading (What Next)</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-2</code></td><td class="ds-token-value">18px</td><td></td><td>Message titles</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Step titles (What Next)</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Message body, NPS text, step body</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#structure" class="ds-on-page-nav__link">Page Structure</a>
+          <a href="#label-status" class="ds-on-page-nav__link">Label Status</a>
+          <a href="#reviews" class="ds-on-page-nav__link">Reviews</a>
+          <a href="#order-summary" class="ds-on-page-nav__link">Order Summary</a>
+          <a href="#pricing-breakdown" class="ds-on-page-nav__link">Pricing Breakdown</a>
+          <a href="#what-next" class="ds-on-page-nav__link">What Next</a>
+          <a href="#parcel-support" class="ds-on-page-nav__link">Parcel Support</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Every variant follows the same anatomy: journey-panel > label-status__status
+  // (intro + CTA), optional alert, optional Trustpilot row, optional NPS banner.
+  // Buttons use .btn--lg (40px) - the same CTA size used everywhere else the
+  // component sits outside a .journey-cta row.
+  function panel(inner) { return '<div class="journey-panel label-status">' + inner + '</div>'; }
+  // buttonsHtml holds only <button> elements - they sit in a max-content
+  // grid column so a single button hugs its own content, and multiple
+  // stacked buttons all match the width of the widest one. extraHtml
+  // (e.g. the printer-format line) is plain text, so it never affects
+  // that width.
+  function statusRow(iconClass, heading, messageTitle, messageBody, buttonsHtml, extraHtml) {
+    return '<div class="label-status__status">' +
+      '<div class="label-status__intro">' +
+        '<div class="label-status__heading-row">' +
+          '<span class="label-status__icon icon ' + iconClass + '" aria-hidden="true"></span>' +
+          '<h3 class="label-status__heading">' + heading + '</h3>' +
+        '</div>' +
+        '<div class="label-status__message">' +
+          '<p class="label-status__message-title">' + messageTitle + '</p>' +
+          (messageBody ? '<p class="label-status__message-body">' + messageBody + '</p>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="label-status__cta">' +
+        (buttonsHtml ? '<div class="label-status__buttons">' + buttonsHtml + '</div>' : '') +
+        (extraHtml || '') +
+      '</div>' +
+    '</div>';
+  }
+  function infoAlert(title, body) {
+    return '<div class="alert alert--info" role="alert" style="margin-top:var(--space-24);">' +
+      '<svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>' +
+      '<div class="alert__content"><div class="alert__title">' + title + '</div><div class="alert__body">' + body + '</div></div>' +
+    '</div>';
+  }
+  var PRINTER_FORMAT = '<div class="label-status__printer-format">Format: A4 Standard Printer <a href="#" class="ds-link ds-link--body-2">Change</a></div>';
+  var DOWNLOAD_BTN = '<button class="btn btn--primary btn--lg">Download All Labels</button>';
+  var DOWNLOAD_BTN_DISABLED = '<button class="btn btn--primary btn--lg" disabled>Download All Labels</button>';
+
+  var TWO_BTN_UNDERPAYMENT = '<button class="btn btn--secondary btn--lg">Download All Labels</button>' +
+    '<button class="btn btn--secondary btn--lg">Download Invoice</button>' +
+    '<button class="btn btn--primary btn--lg">Send Another Parcel</button>';
+  var TWO_BTN_PREPAY = '<button class="btn btn--secondary btn--lg">Download All Labels</button>' +
+    '<button class="btn btn--primary btn--lg">View Basket</button>';
+
+  var VARIANTS = {
+    'default-view': {
+      section: 'Labels Ready', label: 'Default View',
+      html: panel(statusRow('icon--confirm-circle', 'Your Label(s) are Ready',
+        'Print and attach labels to your parcels.',
+        'We’ve also sent you a copy of these to your provided email.',
+        DOWNLOAD_BTN, PRINTER_FORMAT))
+    },
+    'print-at-shop': {
+      section: 'Labels Ready', label: 'Print at Shop Option',
+      html: panel(statusRow('icon--confirm-circle', 'Your Label(s) are Ready',
+        'Download and scan the QR code at your chosen drop off location. Attach the labels to your parcels.',
+        'We’ve also sent you a copy of these to your provided email.',
+        DOWNLOAD_BTN))
+    },
+    'courier-provided': {
+      section: 'Labels Ready', label: 'Provided by the Courier',
+      html: panel(statusRow('icon--confirm-circle', 'Your Label(s) are Ready',
+        'Your labels are now ready for the courier to print and provide at the time of collection.',
+        'We’ve also sent you a copy of these to your provided email.',
+        ''))
+    },
+    'intl-ddp': {
+      section: 'Labels Ready', label: 'Intl - DDP, DDP + IOSS',
+      html: panel(statusRow('icon--confirm-circle', 'Your Label(s) are Ready',
+        'Print and attach labels to your parcels.',
+        'We’ve also sent you a copy of these to your provided email.',
+        DOWNLOAD_BTN, PRINTER_FORMAT) +
+        infoAlert('You’ve Already Paid for All Customs, Duties and Fees', 'As long as you’ve declared your parcel’s value accurately, you don’t need to do anything further and we will update you if anything changes.'))
+    },
+    'intl-ioss': {
+      section: 'Labels Ready', label: 'Intl - IOSS',
+      html: panel(statusRow('icon--confirm-circle', 'Your Label(s) are Ready',
+        'Print and attach labels to your parcels.',
+        'We’ve also sent you a copy of these to your provided email.',
+        DOWNLOAD_BTN, PRINTER_FORMAT) +
+        infoAlert('You’ve Already Paid Import VAT at Checkout', 'Your IOSS number has been applied to your customs documents, so the recipient will not be charged import VAT on delivery.'))
+    },
+    'intl-ddu': {
+      section: 'Labels Ready', label: 'Intl - DDU / DDU+IOSS / DDU+DDP / DDU+DDP+IOSS',
+      html: panel(statusRow('icon--confirm-circle', 'Your Label(s) are Ready',
+        'Print and attach labels to your parcels.',
+        'We’ve also sent you a copy of these to your provided email.',
+        DOWNLOAD_BTN, PRINTER_FORMAT) +
+        infoAlert('Duties and Taxes May Be Charged on Delivery', 'This service does not include duty and tax prepayment - the courier may contact the recipient for payment before your parcel is delivered.'))
+    },
+    preparing: {
+      section: 'Labels Not Ready', label: 'Preparing Labels',
+      html: panel(statusRow('label-status__icon--spinner icon--warning-circle', 'Preparing Your Label(s)',
+        'We’re just getting your label(s) ready. They will be ready to download shortly.', '',
+        DOWNLOAD_BTN_DISABLED))
+    },
+    delayed: {
+      section: 'Labels Not Ready', label: 'Delayed Labels',
+      html: panel(statusRow('label-status__icon--warning icon--warning-circle', 'Your Label(s) Are Delayed',
+        'We’re experiencing a short delay preparing your label(s).',
+        'We’ll email you as soon as they’re ready to download.',
+        DOWNLOAD_BTN_DISABLED))
+    },
+    emailed: {
+      section: 'Labels Not Ready', label: 'Labels Emailed',
+      html: panel(statusRow('icon--confirm-circle', 'Your Label(s) Have Been Emailed',
+        'We’ve sent your label(s) directly to your provided email address.', '',
+        DOWNLOAD_BTN, PRINTER_FORMAT))
+    },
+    problem: {
+      section: 'Labels Not Ready', label: 'Labels Problem',
+      html: panel(statusRow('label-status__icon--warning icon--warning-circle', 'There’s a Problem With Your Label(s)',
+        'We couldn’t generate your label(s).',
+        'Contact our support team for help resolving this.',
+        DOWNLOAD_BTN_DISABLED))
+    },
+    outstanding: {
+      section: 'Underpayments', label: 'Outstanding Payment',
+      html: panel(statusRow('label-status__icon--warning icon--warning-circle', 'You Now Have &pound;4.20 Still Outstanding',
+        'What would you like to do next?', '',
+        TWO_BTN_UNDERPAYMENT) +
+        infoAlert('How Can I Prevent Surcharges in the Future?', 'Before sending, make sure the parcel’s weight and dimensions are accurate. On some services you may need to include the volumetric weight.'))
+    },
+    'confirm-payment': {
+      section: 'Underpayments', label: 'Confirm Payment',
+      html: panel(statusRow('icon--confirm-circle', 'Your Additional Payment Has Been Confirmed',
+        'Thanks for confirming your outstanding balance. Your label(s) are now ready.', '',
+        DOWNLOAD_BTN, PRINTER_FORMAT))
+    },
+    complete: {
+      section: 'PrePay', label: 'PrePay',
+      html: panel(statusRow('icon--confirm-circle', '&pound;20.00 Has Been Deposited Into Your PrePay Account',
+        'Your balance is now &pound;20.00', '',
+        TWO_BTN_PREPAY) +
+        infoAlert('Remember!', 'If you top up by &pound;100 or more, we will add an additional 5% for free!'))
+    }
+  };
+
+  // Each subsection (Labels Ready / Labels Not Ready / Underpayments / PrePay)
+  // has its own tag row and its own demo canvas - clicking a tag swaps that
+  // section's demo only, independent of the other three sections.
+  document.querySelectorAll('[data-ls-group]').forEach(function (tag) {
+    tag.addEventListener('click', function () {
+      var group = tag.getAttribute('data-ls-group');
+      var key = tag.getAttribute('data-ls-variant');
+      var v = VARIANTS[key];
+
+      document.querySelector('[data-ls-canvas="' + group + '"]').innerHTML = v.html;
+      document.querySelector('[data-ls-label="' + group + '"]').textContent = v.label;
+
+      document.querySelectorAll('[data-ls-group="' + group + '"]').forEach(function (t) {
+        t.classList.toggle('tag--active', t === tag);
+      });
+    });
+  });
+
+  // Render each section's default (first) variant on load
+  ['ready', 'not-ready', 'underpayments', 'prepay'].forEach(function (group) {
+    var firstTag = document.querySelector('[data-ls-group="' + group + '"]');
+    document.querySelector('[data-ls-canvas="' + group + '"]').innerHTML = VARIANTS[firstTag.getAttribute('data-ls-variant')].html;
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var WN_LINKS = '<a href="#" class="ds-link ds-link--body-2">Download Invoice</a>' +
+    '<span class="ds-links__sep ds-link--body-2">|</span>' +
+    '<a href="#" class="ds-link ds-link--body-2">Manage Orders</a>' +
+    '<span class="ds-links__sep ds-link--body-2">|</span>' +
+    '<a href="#" class="ds-link ds-link--body-2">Send Another Parcel</a>';
+
+  function wnPanel(intro, stepsHtml, colsClass) {
+    return '<div class="journey-panel what-next">' +
+      '<h3 class="journey-panel__heading">What To Do Next</h3>' +
+      (intro ? '<p>' + intro + '</p>' : '') +
+      '<div class="what-next__steps' + (colsClass ? ' ' + colsClass : '') + '">' + stepsHtml + '</div>' +
+      '<div class="ds-links what-next__links">' + WN_LINKS + '</div>' +
+    '</div>';
+  }
+
+  function wnStep(iconClass, title, body) {
+    return '<div class="what-next__step">' +
+      '<span class="what-next__step-icon icon ' + iconClass + '" aria-hidden="true"></span>' +
+      '<div class="what-next__step-title">' + title + '</div>' +
+      '<div class="what-next__step-body">' + body + '</div>' +
+    '</div>';
+  }
+
+  function wnReason(iconClass, title, body) {
+    return '<div class="what-next__step what-next__step--reason">' +
+      '<span class="what-next__step-icon icon ' + iconClass + '" aria-hidden="true"></span>' +
+      '<div class="what-next__step-content">' +
+        '<div class="what-next__step-title">' + title + '</div>' +
+        '<div class="what-next__step-body">' + body + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  var WN_INTRO_READY = 'If you’re ready to send your item, follow these simple instructions:';
+  var WN_WATCH_VIDEO = 'watch this <a href="#" class="ds-link ds-link--body-2">short video</a>.';
+  var WN_PRINT_LABEL = wnStep('icon--printer', '1. Print your label', 'Print off your shipping label and attach to your parcel. Make sure the address is visible.');
+  var WN_PACK_PARCEL = wnStep('icon--parcel', '2. Pack your parcel', 'Package your parcel correctly. If you’re unsure about packaging, ' + WN_WATCH_VIDEO);
+  var WN_PACK_PARCEL_1 = wnStep('icon--parcel', '1. Pack your parcel', 'Package your parcel correctly. If you’re unsure about packaging, ' + WN_WATCH_VIDEO);
+  var WN_DROPOFF_ADDRESS = '<strong>Londis, 71 Settle Street, BL3 3DJ. Open from 06:00 - 22:00 today. Distance 0.71 miles.</strong> <a href="#" class="ds-link ds-link--body-2">Find another location</a>';
+
+  var WN_VARIANTS = {
+    'dropoff-default': {
+      section: 'ready', label: 'Drop Off Default',
+      html: wnPanel(WN_INTRO_READY,
+        WN_PRINT_LABEL + WN_PACK_PARCEL +
+        wnStep('icon--shop', '3. Drop off your parcel', 'Take your parcel to your chosen drop shop: ' + WN_DROPOFF_ADDRESS))
+    },
+    'dropoff-multi': {
+      section: 'ready', label: 'Drop Off Multiple Locations',
+      html: wnPanel(WN_INTRO_READY,
+        WN_PRINT_LABEL + WN_PACK_PARCEL +
+        wnStep('icon--shop', '3. Drop off your parcel', '<a href="#" class="ds-link ds-link--body-2">View order summary</a> for more details of each order.'))
+    },
+    'collection-default': {
+      section: 'ready', label: 'Collection Default',
+      html: wnPanel(WN_INTRO_READY,
+        WN_PRINT_LABEL + WN_PACK_PARCEL +
+        wnStep('icon--van', '3. Wait for collection', 'Your estimated collection day and time is: <strong>{DATE} between (TIME)</strong>'))
+    },
+    'collection-multi': {
+      section: 'ready', label: 'Collection Multiple Locations',
+      html: wnPanel(WN_INTRO_READY,
+        WN_PRINT_LABEL + WN_PACK_PARCEL +
+        wnStep('icon--van', '3. Wait for collection', '<a href="#" class="ds-link ds-link--body-2">View order summary</a> for more details of each order.'))
+    },
+    'qr-default': {
+      section: 'ready', label: 'QR Code Default',
+      html: wnPanel(WN_INTRO_READY,
+        WN_PACK_PARCEL_1 +
+        wnStep('icon--shop', '2. Drop off your parcel', 'Take your parcel to your chosen drop shop: ' + WN_DROPOFF_ADDRESS) +
+        wnStep('icon--printer', '3. Print your label', 'Provide your QR code to either the shop assistant or use the dedicated in-shop printer to obtain your shipping label. Attach this to your parcel. Make sure the address is visible.'))
+    },
+    'qr-combo': {
+      section: 'ready', label: 'QR Code, Collection & Drop',
+      html: wnPanel(WN_INTRO_READY,
+        WN_PACK_PARCEL_1 +
+        wnStep('icon--shop', '2. Drop off your parcel', 'Take your parcel to your chosen drop shop: ' + WN_DROPOFF_ADDRESS) +
+        wnStep('icon--van', '3. Wait for collection or drop off your parcels',
+          '<a href="#" class="ds-link ds-link--body-2">View order summary</a> for more details of each order.' +
+          '<br><br>If you have a QR code present it to either the shop assistant or use the dedicated in-shop printer to obtain your label(s).' +
+          '<br><br>Attach to your parcels with the address visible.'))
+    },
+    'single-delayed': {
+      section: 'not-ready', label: 'Single Label Delayed',
+      html: wnPanel('In the meantime here is what you can do:',
+        wnReason('icon--parcel', '1. Prepare your parcel', 'Make sure you are aware of how to package your parcel correctly. If you’re unsure about packaging, ' + WN_WATCH_VIDEO),
+        'what-next__steps--cols-1')
+    },
+    'multi-delayed': {
+      section: 'not-ready', label: 'Multiple Labels Delayed',
+      html: wnPanel('',
+        wnReason('icon--warning-circle', 'Waiting for', 'Sometimes our system may not be able to communicate with the courier right a way. Rest assured this will amend itself. If this happens, please allow up to {TIME/DAY/???} before contacting us.'),
+        'what-next__steps--cols-1')
+    },
+    preparing: {
+      section: 'not-ready', label: 'Preparing',
+      html: wnPanel('Your labels are taking longer than usual to generate this could be due to one of the following reasons:',
+        wnReason('icon--warning-circle', 'System issue', 'Sometimes our system may not be able to communicate with the courier right a way. Rest assured this will amend itself. If this happens, please allow up to {TIME/DAY/???} before contacting us.') +
+        wnReason('icon--warning-triangle', 'Order error', 'Although it’s rare, there may occasionally be an error with an order. This will automatically be picked up by our specialised team who aim to fix any errors as quickly as possible. To find out more about label errors <a href="#" class="ds-link ds-link--body-2">click here</a>.'),
+        'what-next__steps--cols-2')
+    },
+    issue: {
+      section: 'not-ready', label: 'Issue - Contact Us',
+      html: wnPanel('Your labels are taking longer than usual to generate this could be due to one of the following reasons:',
+        wnReason('icon--warning-circle', 'System issue', 'Sometimes our system may not be able to communicate with the courier right a way. Rest assured this will amend itself. If this happens, please allow up to {TIME/DAY/???} before contacting us.') +
+        wnReason('icon--warning-triangle', 'Order error', 'Although it’s rare, there may occasionally be an error with an order. This will automatically be picked up by our specialised team who aim to fix any errors as quickly as possible. To find out more about label errors <a href="#" class="ds-link ds-link--body-2">click here</a>.'),
+        'what-next__steps--cols-2')
+    },
+    'auto-prepay': {
+      section: 'prepay', label: 'PrePay & Auto PrePay',
+      html: '<div class="journey-panel what-next">' +
+        '<div class="card card--content card--image-right" style="box-shadow:none;background:none;flex-wrap:wrap;">' +
+          '<div class="card__image" style="flex:0 0 140px;"><img src="../assets/images/Auto-PrePay.png" alt=""></div>' +
+          '<div class="card__content" style="flex:1 1 260px;">' +
+            '<p class="card__heading" style="font-size:var(--font-size-subtitle-2);line-height:var(--line-height-subtitle-2);">Auto PrePay</p>' +
+            '<p class="card__text">Auto PrePay will automatically top up your account whenever you’re running low on funds.</p>' +
+            '<div class="card__cta" style="display:flex;flex-wrap:wrap;gap:var(--space-12);margin-top:0;">' +
+              '<button class="btn btn--secondary btn--sm">Set Up Auto PrePay</button>' +
+              '<button class="btn btn--secondary btn--sm">Manage Auto PrePay</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ds-links what-next__links">' + WN_LINKS + '</div>' +
+      '</div>'
+    }
+  };
+
+  document.querySelectorAll('[data-wn-group]').forEach(function (tag) {
+    tag.addEventListener('click', function () {
+      var group = tag.getAttribute('data-wn-group');
+      var v = WN_VARIANTS[tag.getAttribute('data-wn-variant')];
+
+      document.querySelector('[data-wn-canvas="' + group + '"]').innerHTML = v.html;
+      document.querySelector('[data-wn-label="' + group + '"]').textContent = v.label;
+
+      document.querySelectorAll('[data-wn-group="' + group + '"]').forEach(function (t) {
+        t.classList.toggle('tag--active', t === tag);
+      });
+    });
+  });
+
+  ['ready', 'not-ready', 'prepay'].forEach(function (group) {
+    var firstTag = document.querySelector('[data-wn-group="' + group + '"]');
+    document.querySelector('[data-wn-canvas="' + group + '"]').innerHTML = WN_VARIANTS[firstTag.getAttribute('data-wn-variant')].html;
+  });
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

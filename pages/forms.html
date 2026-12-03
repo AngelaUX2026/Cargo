@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forms - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- Main content -->
+  <main class="ds-main">
+
+    <!-- Topbar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Forms</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+      <!-- Page header -->
+      <div class="ds-page-header">
+        <div style="display:flex;align-items:center;gap:var(--space-12);margin-bottom:var(--space-12);">
+          <h1 style="margin:0;">Forms</h1>
+        </div>
+        <p class="ds-page-intro">Form components collect user input. Labels are always visible. Errors are specific and helpful - never scolding.</p>
+      </div>
+
+      <!-- ─── Demo ─── -->
+      <section class="ds-section" id="layout">
+        <h2 class="ds-section__title">Demo</h2>
+        <p class="ds-section__description">A realistic form showing how components fit together. Group related fields, use consistent spacing, and put the primary action at the bottom.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <form style="max-width:480px;" onsubmit="return false;">
+              <h3 style="font-size:var(--font-size-subtitle-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-24);">Parcel Details</h3>
+
+              <div class="form-stack" style="margin-bottom:var(--space-16);">
+                <div class="form-group">
+                  <label class="form-label" for="from-postcode">From postcode</label>
+                  <input class="form-input" type="text" id="from-postcode" placeholder="e.g. BL1 4AB" autocomplete="postal-code">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="to-postcode">To postcode</label>
+                  <input class="form-input" type="text" id="to-postcode" placeholder="e.g. SW1A 1AA" autocomplete="postal-code">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="parcel-weight">Weight</label>
+                  <select class="form-input form-select" id="parcel-weight">
+                    <option value="">Choose a weight band</option>
+                    <option>Up to 1kg</option>
+                    <option>1kg - 2kg</option>
+                    <option>2kg - 5kg</option>
+                    <option>5kg - 10kg</option>
+                    <option>Over 10kg</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="parcel-desc">Description <span style="font-weight:var(--font-weight-regular);color:var(--text-body-secondary)">(optional)</span></label>
+                  <input class="form-input" type="text" id="parcel-desc" placeholder="e.g. clothing, electronics">
+                </div>
+
+                <div>
+                  <label class="form-check">
+                    <input type="checkbox" class="form-check-input" checked>
+                    <span class="form-check-label">Add parcel protection</span>
+                  </label>
+                </div>
+              </div>
+
+              <button class="btn btn--primary btn--lg btn--full" type="submit">Get a Quote</button>
+            </form>
+          </div>
+          <div class="ds-demo__label">Complete form - parcel quote</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre><code>&lt;form style="max-width:480px;display:flex;flex-direction:column;"&gt;
+  &lt;h3&gt;Parcel details&lt;/h3&gt;
+
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="from-postcode"&gt;From postcode&lt;/label&gt;
+    &lt;input class="form-input" type="text" id="from-postcode" placeholder="e.g. BL1 4AB"&gt;
+  &lt;/div&gt;
+
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="to-postcode"&gt;To postcode&lt;/label&gt;
+    &lt;input class="form-input" type="text" id="to-postcode" placeholder="e.g. SW1A 1AA"&gt;
+  &lt;/div&gt;
+
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="parcel-weight"&gt;Weight&lt;/label&gt;
+    &lt;select class="form-input form-select" id="parcel-weight"&gt;
+      &lt;option value=""&gt;Choose a weight band&lt;/option&gt;
+      &lt;option&gt;Up to 1kg&lt;/option&gt;
+      &lt;option&gt;1kg - 2kg&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="parcel-desc"&gt;
+      Description &lt;span style="font-weight:400"&gt;(optional)&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;input class="form-input" type="text" id="parcel-desc" placeholder="e.g. clothing, electronics"&gt;
+  &lt;/div&gt;
+
+  &lt;label class="form-check"&gt;
+    &lt;input type="checkbox" class="form-check-input" checked&gt;
+    &lt;span class="form-check-label"&gt;Add parcel protection&lt;/span&gt;
+  &lt;/label&gt;
+
+  &lt;button class="btn btn--primary btn--lg btn--full" type="submit"&gt;Get a quote&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── Anatomy ─── -->
+      <section class="ds-section" id="anatomy">
+        <h2 class="ds-section__title">Anatomy</h2>
+        <p class="ds-section__description">Token values that make up form input, label, hint, and error components.</p>
+        <div class="table-wrapper">
+          <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Input font size</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-sm</code></td><td class="ds-token-value">4px</td><td></td><td>Input border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Input border colour</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code></td><td class="ds-token-value">1px</td><td></td><td>Input border width</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code> <code class="ds-token-name">--space-16</code></td><td class="ds-token-value">8px 16px</td><td></td><td>Input padding</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Input background</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Hover background</td></tr>
+                  <tr><td><code class="ds-token-name">--form-border-active</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--form-border-active);"></span></td><td>Focus border colour</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-caption</code></td><td class="ds-token-value">12px</td><td></td><td>Label font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-semibold</code></td><td class="ds-token-value">600</td><td></td><td>Label font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-caption</code></td><td class="ds-token-value">12px</td><td></td><td>Hint font size</td></tr>
+                  <tr><td><code class="ds-token-name">--color-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--color-error);"></span></td><td>Error colour</td></tr>
+                  <tr><td><code class="ds-token-name">--space-20</code></td><td class="ds-token-value">20px</td><td></td><td>Group margin-bottom</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring colour</td></tr>
+                </tbody>
+              </table>
+        </div>
+      </section>
+
+      <!-- ─── Hint ─── -->
+      <section class="ds-section" id="hint">
+        <h2 class="ds-section__title">Hint</h2>
+        <p class="ds-section__description">Use a hint to give the user extra context that helps them complete a field correctly. Place it between the label and the input.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="hint-example">Email address</label>
+              <input class="form-input" type="email" id="hint-example" placeholder="e.g. name@example.com" autocomplete="email">
+              <span class="form-hint">We'll send your order confirmation here.</span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Default</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre><code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label" for="email"&gt;Email address&lt;/label&gt;
+  &lt;input class="form-input" type="email" id="email"&gt;
+  &lt;span class="form-hint"&gt;We'll send your order confirmation here.&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── States ─── -->
+      <section class="ds-section" id="states">
+        <h2 class="ds-section__title">States</h2>
+        <p class="ds-section__description">The text input has eight states. States apply to the entire field including label, input, and helper text.</p>
+        <div class="table-wrapper">
+          <table class="table table--top-align">
+            <thead>
+              <tr>
+                <th style="width:140px;">State</th>
+                <th>Preview</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <!-- Default -->
+              <tr>
+                <td>Default</td>
+                <td style="padding:var(--space-16);">
+                  <div style="max-width:var(--content-width-form);">
+                    <div class="form-group">
+                      <label class="form-label" for="ff-default">Parcel contents</label>
+                      <div class="form-field">
+                        <input class="form-input--bare" id="ff-default" type="text" placeholder="Placeholder text">
+                      </div>
+                      <span class="form-hint">Support text</span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Active / Focus -->
+              <tr>
+                <td>Active / Focus</td>
+                <td style="padding:var(--space-16);">
+                  <div style="max-width:var(--content-width-form);">
+                    <div class="form-group">
+                      <label class="form-label" for="ff-active">Parcel contents</label>
+                      <div class="form-field" style="border-color:var(--form-border-active);pointer-events:none;">
+                        <input class="form-input--bare" id="ff-active" type="text" value="Typing..." style="pointer-events:none;">
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Hover -->
+              <tr>
+                <td>Hover</td>
+                <td style="padding:var(--space-16);">
+                  <div style="max-width:var(--content-width-form);">
+                    <div class="form-group">
+                      <label class="form-label" for="ff-hover">Parcel contents</label>
+                      <div class="form-field" style="border-color:var(--form-border-active);background:var(--surface-brand-01);pointer-events:none;">
+                        <input class="form-input--bare" id="ff-hover" type="text" placeholder="Placeholder text" style="background:transparent;pointer-events:none;">
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Error -->
+              <tr>
+                <td>Error</td>
+                <td style="padding:var(--space-16);">
+                  <div style="max-width:var(--content-width-form);">
+                    <div class="form-group">
+                      <label class="form-label" for="ff-error">Parcel contents</label>
+                      <div class="form-field form-field--error" style="pointer-events:none;">
+                        <input class="form-input--bare" id="ff-error" type="text" value="Error" aria-invalid="true" style="pointer-events:none;">
+                      </div>
+                      <span class="form-error"><span class="icon icon--warning-triangle-fill" aria-hidden="true"></span> Error text</span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Success -->
+              <tr>
+                <td>Success</td>
+                <td style="padding:var(--space-16);">
+                  <div style="max-width:var(--content-width-form);">
+                    <div class="form-group">
+                      <label class="form-label" for="ff-success">Parcel contents</label>
+                      <div class="form-field" style="border-color:var(--color-primary);pointer-events:none;">
+                        <input class="form-input--bare" id="ff-success" type="text" value="Success" style="pointer-events:none;">
+                        <span class="icon icon--confirm-circle" aria-hidden="true" style="width:var(--space-18);height:var(--space-18);flex-shrink:0;color:var(--color-success);"></span>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Disabled -->
+              <tr>
+                <td>Disabled</td>
+                <td style="padding:var(--space-16);">
+                  <div style="max-width:var(--content-width-form);">
+                    <div class="form-group">
+                      <label class="form-label" for="ff-disabled" style="color:var(--text-body-disabled);">Parcel contents</label>
+                      <div class="form-field form-field--disabled">
+                        <input class="form-input--bare" id="ff-disabled" type="text" value="Disabled" disabled>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Loading -->
+              <tr>
+                <td>Loading</td>
+                <td style="padding:var(--space-16);">
+                  <div style="max-width:var(--content-width-form);">
+                    <div class="form-group">
+                      <label class="form-label" for="ff-loading">Parcel contents</label>
+                      <div class="form-field" style="pointer-events:none;">
+                        <input class="form-input--bare" id="ff-loading" type="text" value="Loading" style="pointer-events:none;">
+                        <div class="spinner" style="flex-shrink:0;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Accessibility -->
+              <tr>
+                <td>Accessibility</td>
+                <td style="padding:var(--space-16);">
+                  <div style="max-width:var(--content-width-form);">
+                    <div class="form-group">
+                      <label class="form-label" for="ff-a11y">Parcel contents</label>
+                      <div class="form-field form-field--focus" style="pointer-events:none;">
+                        <input class="form-input--bare" id="ff-a11y" type="text" value="Accessibility" style="pointer-events:none;">
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── 1. Text input ─── -->
+      <section class="ds-section" id="text-input">
+        <h2 class="ds-section__title">Text Input</h2>
+        <p class="ds-section__description">The standard text input for single-line data entry.</p>
+
+        <!-- Default -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="postcode-default">Sender postcode</label>
+              <input class="form-input" id="postcode-default" type="text" placeholder="e.g. BL1 4AB">
+              <span class="form-hint">We use this to calculate your nearest drop-off point.
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Default</div>
+        </div>
+
+        <!-- Error state -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="postcode-error">Sender postcode</label>
+              <input class="form-input form-input--error" id="postcode-error" type="text" value="not a postcode" aria-describedby="postcode-err" aria-invalid="true">
+              <span class="form-error" id="postcode-err">
+                <span class="icon icon--warning-triangle-fill" aria-hidden="true"></span>
+                Please enter a valid UK postcode.
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Error state</div>
+        </div>
+
+        <!-- Disabled -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="postcode-disabled" style="color:var(--text-body-disabled);">Sender postcode</label>
+              <input class="form-input" id="postcode-disabled" type="text" placeholder="e.g. BL1 4AB" disabled>
+              <span class="form-hint" style="color:var(--text-body-disabled);">Support text
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Disabled</div>
+        </div>
+
+        <!-- Keyboard focus (accessibility) -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="postcode-focus">Sender postcode</label>
+              <input class="form-input form-input--focus" id="postcode-focus" type="text" value="BL1 4AB">
+              <span class="form-hint">Tab to this field to trigger the keyboard focus state.
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Keyboard focus (accessibility)</div>
+        </div>
+
+        <!-- Code block -->
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre><code>&lt;!-- Default --&gt;
+&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Sender postcode&lt;/label&gt;
+  &lt;input class="form-input" type="text" placeholder="e.g. BL1 4AB"&gt;
+  &lt;span class="form-hint"&gt;
+    &lt;!-- question circle icon --&gt;
+    Support text
+  &lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Error state --&gt;
+&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Sender postcode&lt;/label&gt;
+  &lt;input class="form-input form-input--error" type="text"
+         aria-invalid="true" aria-describedby="postcode-err"&gt;
+  &lt;span class="form-error" id="postcode-err"&gt;
+    &lt;!-- warning triangle icon --&gt;
+    Please enter a valid UK postcode.
+  &lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Disabled --&gt;
+&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Sender postcode&lt;/label&gt;
+  &lt;input class="form-input" type="text" disabled&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── 2. Select / Dropdown ─── -->
+      <section class="ds-section" id="select">
+        <h2 class="ds-section__title">Select / Dropdown</h2>
+        <p class="ds-section__description">Use selects when there are 5 or more predefined options. For fewer options, consider radio buttons so all choices are visible at once.</p>
+
+        <!-- Default -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="weight-select-default">Parcel weight</label>
+              <select class="form-input form-select" id="weight-select-default">
+                <option value="">Choose a weight band</option>
+                <option>Up to 1kg</option>
+                <option>1kg - 2kg</option>
+                <option>2kg - 5kg</option>
+                <option>5kg - 10kg</option>
+              </select>
+              <span class="form-hint">Support text
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Default</div>
+        </div>
+
+        <!-- Error -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="weight-select-error">Parcel weight</label>
+              <select class="form-input form-select form-input--error" id="weight-select-error" aria-invalid="true" aria-describedby="select-err">
+                <option value="">Choose a weight band</option>
+                <option>Up to 1kg</option>
+                <option>1kg - 2kg</option>
+              </select>
+              <span class="form-error" id="select-err">
+                <span class="icon icon--warning-triangle-fill" aria-hidden="true"></span>
+                Please select a weight band.
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Error state</div>
+        </div>
+
+        <!-- Disabled -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="weight-select-disabled" style="color:var(--text-body-disabled);">Parcel weight</label>
+              <select class="form-input form-select" id="weight-select-disabled" disabled>
+                <option value="">Choose a weight band</option>
+              </select>
+            </div>
+          </div>
+          <div class="ds-demo__label">Disabled</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre><code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Parcel weight&lt;/label&gt;
+  &lt;select class="form-input form-select"&gt;
+    &lt;option value=""&gt;Choose a weight band&lt;/option&gt;
+    &lt;option&gt;Up to 1kg&lt;/option&gt;
+    &lt;option&gt;1kg - 2kg&lt;/option&gt;
+    &lt;option&gt;2kg - 5kg&lt;/option&gt;
+    &lt;option&gt;5kg - 10kg&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;span class="form-hint"&gt;
+    &lt;!-- question circle icon --&gt;
+    Support text
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── 3. Textarea ─── -->
+      <section class="ds-section" id="textarea">
+        <h2 class="ds-section__title">Textarea</h2>
+        <p class="ds-section__description">Use a textarea for multi-line text entry. It uses the same <code>.form-input</code> class as text inputs - no extra class needed.</p>
+
+        <!-- Default -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label">Special instructions</label>
+              <textarea class="form-input" rows="4" placeholder="Optional"></textarea>
+              <span class="form-hint">Support text
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Default</div>
+        </div>
+
+        <!-- Error -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="textarea-error">Special instructions</label>
+              <textarea class="form-input form-input--error" id="textarea-error" rows="4" aria-invalid="true" aria-describedby="textarea-err">Too many characters entered here that exceed the limit set for this field</textarea>
+              <span class="form-error" id="textarea-err">
+                <span class="icon icon--warning-triangle-fill" aria-hidden="true"></span>
+                Keep your instructions under 200 characters.
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Error state</div>
+        </div>
+
+        <!-- Disabled -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" style="color:var(--text-body-disabled);">Special instructions</label>
+              <textarea class="form-input" rows="4" placeholder="Optional" disabled></textarea>
+            </div>
+          </div>
+          <div class="ds-demo__label">Disabled</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre><code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Special instructions&lt;/label&gt;
+  &lt;textarea class="form-input" rows="4" placeholder="Optional"&gt;&lt;/textarea&gt;
+  &lt;span class="form-hint"&gt;
+    &lt;!-- question circle icon --&gt;
+    Support text
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── 4. Price input ─── -->
+      <section class="ds-section" id="price-input">
+        <h2 class="ds-section__title">Price Input</h2>
+        <p class="ds-section__description">Use the price input when the value represents a currency amount. The £ prefix is fixed inside the field so users know the unit before typing.</p>
+
+        <!-- Default -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="price-default">Parcel value</label>
+              <div class="form-field">
+                <span class="form-field-prefix" aria-hidden="true">£</span>
+                <input class="form-input--bare" id="price-default" type="number" placeholder="0.00" min="0" step="0.01">
+              </div>
+              <span class="form-hint">Declare the value to calculate insurance options.
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Default</div>
+        </div>
+
+        <!-- Error -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="price-error">Parcel value</label>
+              <div class="form-field form-field--error">
+                <span class="form-field-prefix" aria-hidden="true">£</span>
+                <input class="form-input--bare" id="price-error" type="number" value="-5" aria-invalid="true" aria-describedby="price-err">
+              </div>
+              <span class="form-error" id="price-err">
+                <span class="icon icon--warning-triangle-fill" aria-hidden="true"></span>
+                Enter a value greater than £0.
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Error state</div>
+        </div>
+
+        <!-- Disabled -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="price-disabled" style="color:var(--text-body-disabled);">Parcel value</label>
+              <div class="form-field form-field--disabled">
+                <span class="form-field-prefix" aria-hidden="true">£</span>
+                <input class="form-input--bare" id="price-disabled" type="number" value="0.00" disabled>
+              </div>
+            </div>
+          </div>
+          <div class="ds-demo__label">Disabled</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre><code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Parcel value&lt;/label&gt;
+  &lt;div class="form-field"&gt;
+    &lt;span class="form-field-prefix" aria-hidden="true"&gt;£&lt;/span&gt;
+    &lt;input class="form-input--bare" type="number" placeholder="0.00" min="0" step="0.01"&gt;
+  &lt;/div&gt;
+  &lt;span class="form-hint"&gt;
+    &lt;!-- question circle icon --&gt;
+    Support text
+  &lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Error state --&gt;
+&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Parcel value&lt;/label&gt;
+  &lt;div class="form-field form-field--error"&gt;
+    &lt;span class="form-field-prefix" aria-hidden="true"&gt;£&lt;/span&gt;
+    &lt;input class="form-input--bare" type="number" aria-invalid="true" aria-describedby="price-err"&gt;
+  &lt;/div&gt;
+  &lt;span class="form-error" id="price-err"&gt;
+    &lt;!-- warning triangle icon --&gt;
+    Enter a value greater than £0.
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── 5. Unit input ─── -->
+      <section class="ds-section" id="unit-input">
+        <h2 class="ds-section__title">Unit Input</h2>
+        <p class="ds-section__description">Use the unit input when the value requires a fixed measurement suffix - for example kg, cm, or m. The unit label is pinned to the right of the field.</p>
+
+        <!-- Default -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="unit-default">Parcel weight</label>
+              <div class="form-field">
+                <input class="form-input--bare" id="unit-default" type="number" placeholder="Enter weight" min="0" step="0.1">
+                <span class="form-field-suffix" aria-hidden="true">kg</span>
+              </div>
+              <span class="form-hint">Max weight for this service is 30kg.
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Default</div>
+        </div>
+
+        <!-- Error -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="unit-error">Parcel weight</label>
+              <div class="form-field form-field--error">
+                <input class="form-input--bare" id="unit-error" type="number" value="35" aria-invalid="true" aria-describedby="weight-err">
+                <span class="form-field-suffix" aria-hidden="true">kg</span>
+              </div>
+              <span class="form-error" id="weight-err">
+                <span class="icon icon--warning-triangle-fill" aria-hidden="true"></span>
+                This service only accepts parcels up to 30kg.
+              </span>
+            </div>
+          </div>
+          <div class="ds-demo__label">Error state</div>
+        </div>
+
+        <!-- Disabled -->
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div class="form-group" style="max-width:var(--content-width-form);">
+              <label class="form-label" for="unit-disabled" style="color:var(--text-body-disabled);">Parcel weight</label>
+              <div class="form-field form-field--disabled">
+                <input class="form-input--bare" id="unit-disabled" type="number" value="5.0" disabled>
+                <span class="form-field-suffix" aria-hidden="true">kg</span>
+              </div>
+            </div>
+          </div>
+          <div class="ds-demo__label">Disabled</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre><code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Parcel weight&lt;/label&gt;
+  &lt;div class="form-field"&gt;
+    &lt;input class="form-input--bare" type="number" placeholder="Enter weight" min="0" step="0.1"&gt;
+    &lt;span class="form-field-suffix" aria-hidden="true"&gt;kg&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;span class="form-hint"&gt;
+    &lt;!-- question circle icon --&gt;
+    Support text
+  &lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Error state --&gt;
+&lt;div class="form-group"&gt;
+  &lt;label class="form-label"&gt;Parcel weight&lt;/label&gt;
+  &lt;div class="form-field form-field--error"&gt;
+    &lt;input class="form-input--bare" type="number" aria-invalid="true" aria-describedby="weight-err"&gt;
+    &lt;span class="form-field-suffix" aria-hidden="true"&gt;kg&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;span class="form-error" id="weight-err"&gt;
+    &lt;!-- warning triangle icon --&gt;
+    This service only accepts parcels up to 30kg.
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── 9. Search box ─── -->
+      <section class="ds-section" id="search-box">
+        <h2 class="ds-section__title">Search Box</h2>
+        <p class="ds-section__description">Use a search box when the user needs to find something within a list, page, or system. The search icon communicates intent at a glance — no label required.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div style="max-width:var(--content-width-form);width:100%">
+              <div style="position:relative;display:flex;align-items:center;">
+                <svg style="position:absolute;left:var(--space-12);width:16px;height:16px;color:var(--text-body-disabled);pointer-events:none;flex-shrink:0;" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <input type="search" class="form-input" placeholder="Search components..." style="padding-left:36px;" autocomplete="off" aria-label="Search">
+              </div>
+            </div>
+          </div>
+          <div class="ds-demo__label">Search box — default state</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre><code>&lt;div style="position:relative;display:flex;align-items:center;"&gt;
+  &lt;svg style="position:absolute;left:var(--space-12);width:16px;height:16px;color:var(--text-body-disabled);pointer-events:none;" viewBox="0 0 20 20" fill="none" aria-hidden="true"&gt;
+    &lt;circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/&gt;
+    &lt;path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/&gt;
+  &lt;/svg&gt;
+  &lt;input type="search" class="form-input" placeholder="Search..." style="padding-left:36px;" aria-label="Search"&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="alert alert--info" role="alert">
+          <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+          <div class="alert__content">
+            <p class="alert__body"><strong>Search vs text input</strong> - Use <code>type="search"</code> to get the browser's native clear button on supported platforms. Use <code>type="text"</code> if you need full control over clearing behaviour.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── 6. Inline alerts ─── -->
+      <section class="ds-section" id="inline-alerts">
+        <h2 class="ds-section__title">Inline Alerts</h2>
+        <p class="ds-section__description">Use inline alerts directly below form fields to communicate field-level validation errors.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="flex-direction:column;">
+            <div style="max-width:var(--content-width-form);width:100%;">
+              <div class="form-group">
+                <label class="form-label form-label--required" for="postcodeInput">Postcode</label>
+                <input
+                  class="form-input form-input--error"
+                  type="text"
+                  id="postcodeInput"
+                  value="XYZ 999"
+                  aria-describedby="postcodeError"
+                  aria-invalid="true"
+                >
+                <span class="form-error" id="postcodeError">
+                  <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><line x1="7" y1="7" x2="13" y2="13" stroke="currentColor" stroke-width="2"/><line x1="13" y1="7" x2="7" y2="13" stroke="currentColor" stroke-width="2"/></svg>
+                  Enter a valid UK postcode, for example SW1A 2AA.
+                </span>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="weightInput">Parcel weight (kg)</label>
+                <input
+                  class="form-input form-input--error"
+                  type="text"
+                  id="weightInput"
+                  value="0"
+                  aria-describedby="weightError"
+                  aria-invalid="true"
+                >
+                <span class="form-error" id="weightError">
+                  <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><line x1="7" y1="7" x2="13" y2="13" stroke="currentColor" stroke-width="2"/><line x1="13" y1="7" x2="7" y2="13" stroke="currentColor" stroke-width="2"/></svg>
+                  Weight must be greater than 0.
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="ds-demo__label">Inline field error - .form-error below .form-input--error</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre><code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label form-label--required" for="postcodeInput"&gt;Postcode&lt;/label&gt;
+  &lt;input
+    class="form-input form-input--error"
+    type="text"
+    id="postcodeInput"
+    value="XYZ 999"
+    aria-describedby="postcodeError"
+    aria-invalid="true"
+  &gt;
+  &lt;span class="form-error" id="postcodeError"&gt;
+    &lt;!-- optional icon --&gt;
+    Enter a valid UK postcode, for example SW1A 2AA.
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="alert alert--info" role="alert">
+          <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+          <div class="alert__content">
+            <p class="alert__body">Use <code>.form-error</code> beneath a specific input for field-level validation errors. Use the full <code>.alert</code> component at the top of a form or page for broader feedback such as "Your session expired - please log in again".</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── 6. Toggle ─── -->
+      <section class="ds-section" id="toggle">
+        <h2 class="ds-section__title">Toggle</h2>
+        <p class="ds-section__description">Toggles immediately apply a setting. No submit needed. Use them for on/off preferences, not for form submissions.</p>
+
+        <div class="ds-demo">
+          <div class="ds-demo__canvas">
+            <div style="display:flex;flex-direction:column;gap:var(--space-16)">
+              <label class="toggle">
+                <input type="checkbox" checked>
+                <div class="toggle__track"><div class="toggle__thumb"></div></div>
+                <span style="font-size:var(--font-size-body-1);color:var(--text-body-primary)">Email notifications</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox">
+                <div class="toggle__track"><div class="toggle__thumb"></div></div>
+                <span style="font-size:var(--font-size-body-1);color:var(--text-body-primary)">SMS notifications</span>
+              </label>
+            </div>
+          </div>
+          <div class="ds-demo__label">Toggles - on and off states</div>
+        </div>
+
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span>HTML</span>
+            <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+          </div>
+<pre><code>&lt;label class="toggle"&gt;
+  &lt;input type="checkbox" checked&gt;
+  &lt;div class="toggle__track"&gt;&lt;div class="toggle__thumb"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;span&gt;Email notifications&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;label class="toggle"&gt;
+  &lt;input type="checkbox"&gt;
+  &lt;div class="toggle__track"&gt;&lt;div class="toggle__thumb"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;span&gt;SMS notifications&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+        </div>
+
+        <div class="alert alert--info" role="alert">
+          <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+          <div class="alert__content">
+            <p class="alert__body"><strong>When to use a toggle vs a checkbox</strong> - Use a toggle when the change takes effect immediately (like a notification preference). Use a checkbox when the choice is part of a form that needs submitting (like agreeing to terms).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Row layout ─── -->
+      <section class="ds-section" id="row-layout">
+        <h2 class="ds-section__title">Row Layout</h2>
+        <p class="ds-section__description">Put related fields side by side with <code>form-stack form-stack--row</code>. Each field shares the width equally, and none gets narrower than <code class="ds-token-name">--form-field-min-width</code> (100px). When a row runs out of room, fields wrap onto the next line instead of squashing. At 480px and below, the row stacks into one column. The Quote Box uses the same rule.</p>
+        <div class="ds-demo">
+          <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch;">
+            <div class="form-stack form-stack--row">
+                <div class="form-group">
+                  <label class="form-label" for="row-0">Length*</label>
+                  <div class="form-field"><input class="form-input--bare" type="number" id="row-0" min="0"><span class="form-field-suffix">cm</span></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="row-1">Width*</label>
+                  <div class="form-field"><input class="form-input--bare" type="number" id="row-1" min="0"><span class="form-field-suffix">cm</span></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="row-2">Height*</label>
+                  <div class="form-field"><input class="form-input--bare" type="number" id="row-2" min="0"><span class="form-field-suffix">cm</span></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="row-3">Weight*</label>
+                  <div class="form-field"><input class="form-input--bare" type="number" id="row-3" min="0"><span class="form-field-suffix">kg</span></div>
+                </div>
+            </div>
+          </div>
+          <div class="ds-demo__label">Four unit inputs in a row. Narrow the window to see them wrap, then stack</div>
+        </div>
+        <div class="ds-code-block">
+          <div class="ds-code-block__header">
+            <span class="ds-code-block__lang">HTML</span>
+            <button class="ds-code-block__copy">Copy</button>
+          </div>
+          <pre><code>&lt;div class="form-stack form-stack--row"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label class="form-label" for="length"&gt;Length*&lt;/label&gt;
+    &lt;div class="form-field"&gt;
+      &lt;input class="form-input--bare" type="number" id="length" min="0"&gt;
+      &lt;span class="form-field-suffix"&gt;cm&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- Width, Height, Weight: same pattern --&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <div class="ds-do-dont">
+          <div class="ds-do-dont__col ds-do-dont__col--do">
+            <div class="ds-do-dont__label">Do</div>
+            <ul class="ds-do-dont__list">
+              <li>Use the <code>form-stack--row</code> class for side-by-side fields, so the minimum width and the 480px stack apply automatically</li>
+              <li>Let fields share the width equally (<code>flex: 1</code>)</li>
+            </ul>
+          </div>
+          <div class="ds-do-dont__col ds-do-dont__col--dont">
+            <div class="ds-do-dont__label">Don't</div>
+            <ul class="ds-do-dont__list">
+              <li>Set fixed pixel widths on fields in a row</li>
+              <li>Override the minimum width to fit more fields on one line - let them wrap</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── 8. Label and error guidelines ─── -->
+      <section class="ds-section" id="guidelines">
+        <h2 class="ds-section__title">Guidelines</h2>
+        <p class="ds-section__description">Good form writing reduces mistakes and frustration. These rules keep our forms consistent and respectful of the user's time.</p>
+
+        <div class="ds-do-dont">
+          <div class="ds-do-dont__col ds-do-dont__col--do">
+            <div class="ds-do-dont__label">Do</div>
+            <ul class="ds-do-dont__list">
+              <li>Write specific errors: <em>"Enter a valid UK postcode"</em> not <em>"Invalid input"</em></li>
+              <li>Always show labels - never rely on placeholder text alone</li>
+              <li>Describe the expected format in hint text: <em>"e.g. BL1 4AB"</em></li>
+              <li>Use <code>aria-invalid="true"</code> and <code>aria-describedby</code> on error fields</li>
+              <li>Mark optional fields with "(optional)" - not required fields with an asterisk</li>
+              <li>Group related fields together under a clear heading</li>
+            </ul>
+          </div>
+          <div class="ds-do-dont__col ds-do-dont__col--dont">
+            <div class="ds-do-dont__label">Don't</div>
+            <ul class="ds-do-dont__list">
+              <li>Write vague errors like <em>"Invalid input"</em> or <em>"Error"</em></li>
+              <li>Hide labels and use only placeholder text - it disappears when typing starts</li>
+              <li>Rely on red colour alone to indicate an error - always add an error message</li>
+              <li>Use placeholder text as a substitute for a label</li>
+              <li>Write errors that blame the user: <em>"You entered the wrong postcode"</em></li>
+              <li>Put the submit button far away from the last field</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="alert alert--info" role="alert" style="margin-top:var(--space-24);">
+          <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+          <div class="alert__content">
+            <p class="alert__body"><strong>Accessibility note</strong> - Error messages must be linked to their input using <code>aria-describedby</code> and the input must have <code>aria-invalid="true"</code>. Red colour alone fails WCAG 1.4.1 (use of colour).</p>
+          </div>
+        </div>
+
+        <!-- Token reference table -->
+        <h3 class="ds-section__title" style="margin-top:var(--space-40);font-size:var(--font-size-subtitle-1);">Form Tokens</h3>
+        <div class="table-wrapper">
+        <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Label colour, input focus border</td></tr>
+                  <tr><td><code class="ds-token-name">--border-default</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-default);"></span></td><td>Input default border</td></tr>
+                  <tr><td><code class="ds-token-name">--border-active</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--border-active);"></span></td><td>Input focus/active border</td></tr>
+                  <tr><td><code class="ds-token-name">--border-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--border-error);"></span></td><td>Input error border</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Keyboard focus ring</td></tr>
+                  <tr><td><code class="ds-token-name">--color-primary</code></td><td class="ds-token-value">#038800</td><td><span class="ds-token-swatch" style="background:var(--color-primary);"></span></td><td>Toggle on state, checkbox checked</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-disabled</code></td><td class="ds-token-value">#595959</td><td><span class="ds-token-swatch" style="background:var(--text-body-disabled);"></span></td><td>Disabled input text and label</td></tr>
+                  <tr><td><code class="ds-token-name">--form-field-min-width</code></td><td class="ds-token-value">100px</td><td></td><td>Narrowest a field may get in a row layout before it wraps</td></tr>
+                </tbody>
+              </table>
+        </div>
+      </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#layout" class="ds-on-page-nav__link">Demo</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#hint" class="ds-on-page-nav__link">Hint</a>
+          <a href="#states" class="ds-on-page-nav__link">States</a>
+          <a href="#text-input" class="ds-on-page-nav__link">Text Input</a>
+          <a href="#select" class="ds-on-page-nav__link">Select</a>
+          <a href="#textarea" class="ds-on-page-nav__link">Textarea</a>
+          <a href="#price-input" class="ds-on-page-nav__link">Price Input</a>
+          <a href="#unit-input" class="ds-on-page-nav__link">Unit Input</a>
+          <a href="#search-box" class="ds-on-page-nav__link">Search Box</a>
+          <a href="#inline-alerts" class="ds-on-page-nav__link">Inline Alerts</a>
+          <a href="#toggle" class="ds-on-page-nav__link">Toggle</a>
+          <a href="#row-layout" class="ds-on-page-nav__link">Row Layout</a>
+          <a href="#guidelines" class="ds-on-page-nav__link">Guidelines</a>
+        </nav>
+
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </main>
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  function copyCode(btn) {
+    const pre = btn.closest('.ds-code-block').querySelector('pre');
+    if (!pre) return;
+    navigator.clipboard.writeText(pre.innerText).then(function() {
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(function() { btn.textContent = original; }, 1800);
+    });
+  }
+</script>
+
+  <script>
+    (function () {
+      const secs = document.querySelectorAll('section[id]');
+      const links = document.querySelectorAll('.ds-on-page-nav__link');
+      function onScroll() {
+        let cur = '';
+        secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+        links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

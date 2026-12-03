@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- The Theme Builder is unlisted: reached only by its direct address or the + Add Theme option -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Theme Builder - Cargo Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body class="ds-fc-page">
+<main class="ds-fc ds-tb">
+  <header class="ds-fc__intro">
+    <h1 class="ds-fc__title">Theme Builder</h1>
+    <p class="ds-fc__lede">Fill in the form to create a new brand theme. The preview updates as you type, and the checks flag anything that won't work. When it's ready, create the theme and hand the files to Claude to add it to the design system.</p>
+  </header>
+
+  <div class="ds-tb__layout">
+    <div class="ds-tb__controls">
+      <h2 class="ds-tb__side-title">Controls</h2>
+    <form class="ds-tb__form" id="tb-form" onsubmit="return false;" novalidate>
+
+      <fieldset class="ds-tb__group">
+        <legend class="ds-tb__legend">Brand</legend>
+        <div class="form-stack">
+          <div class="form-group">
+            <label class="form-label" for="tb-name">Theme Name*</label>
+            <input class="form-input" type="text" id="tb-name" value="" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tb-id">Theme Code</label>
+            <input class="form-input" type="text" id="tb-id" value="" autocomplete="off">
+            <span class="form-hint">Used in the code and the logo file names. Lowercase letters and numbers only.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="ds-tb__group">
+        <legend class="ds-tb__legend">Brand Colours</legend>
+        <div class="form-stack">
+          <div class="form-group">
+            <label class="form-label" for="tb-base">Main Brand Colour*</label>
+            <div class="ds-tb__colour"><input type="color" id="tb-base-picker" value="#0054a9" aria-label="Pick the main brand colour"><input class="form-input" type="text" id="tb-base" value="#0054a9" maxlength="7"></div>
+            <span class="form-hint">This becomes step 600 of the brand scale. The other steps are generated from it - adjust any of them below.</span>
+          </div>
+          <div class="ds-tb__scale" id="tb-scale" aria-label="Brand scale, light to dark"></div>
+          <div class="form-group">
+            <label class="form-label" for="tb-secondary">Secondary Colour</label>
+            <div class="ds-tb__colour"><span class="ds-tb__swatch" id="tb-secondary-swatch" aria-hidden="true"></span><select class="form-input form-select" id="tb-secondary">
+              <option value="600">Step 600 - the main brand colour</option>
+              <option value="700">Step 700 - darker</option>
+              <option value="800">Step 800 - darkest</option>
+            </select></div>
+            <span class="form-hint">Used for links, quote box tabs and selected states, and the starting point for the Secondary and Tertiary CTAs.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tb-logo-colour">Logo Accent Colour</label>
+            <div class="ds-tb__colour"><input type="color" id="tb-logo-colour-picker" value="#27ce5a" aria-label="Pick the logo accent colour"><input class="form-input" type="text" id="tb-logo-colour" value="#27ce5a" maxlength="7"></div>
+            <span class="form-hint">Small brand accents on dark backgrounds: hero eyebrow labels, rating stars and the Copied confirmation. It doesn't change any buttons.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="ds-tb__group">
+        <legend class="ds-tb__legend">Primary CTA</legend>
+        <div class="form-stack">
+          <div class="form-group">
+            <label class="form-label" for="tb-cta">Button Colour*</label>
+            <div class="ds-tb__colour"><input type="color" id="tb-cta-picker" value="#038800" aria-label="Pick the Primary CTA colour"><input class="form-input" type="text" id="tb-cta" value="#038800" maxlength="7"></div>
+            <span class="form-hint">Hover and pressed shades are worked out for you.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tb-cta-text">Font Colour</label>
+            <div class="ds-tb__colour"><span class="ds-tb__swatch" id="tb-cta-text-swatch" aria-hidden="true"></span><select class="form-input form-select" id="tb-cta-text">
+              <option value="">Automatic - best contrast (default)</option>
+              <option value="neutral-100">White</option>
+              <option value="brand-800">Brand 800</option>
+              <option value="neutral-800">Neutral 800</option>
+            </select></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="ds-tb__group">
+        <legend class="ds-tb__legend">Secondary CTA</legend>
+        <div class="form-stack">
+        <div class="form-group">
+          <label class="form-label" for="tb-sec-cta">Button Colour</label>
+          <div class="ds-tb__colour"><span class="ds-tb__swatch" id="tb-sec-cta-swatch" aria-hidden="true"></span><select class="form-input form-select" id="tb-sec-cta">
+            <option value="">Same as the Secondary Colour (default)</option>
+            <option value="600">Brand 600</option>
+            <option value="700">Brand 700</option>
+            <option value="800">Brand 800</option>
+          </select></div>
+          <span class="form-hint">The outline button's border. Hover and pressed shades are the next steps darker.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tb-sec-text">Font Colour</label>
+          <div class="ds-tb__colour"><span class="ds-tb__swatch" id="tb-sec-text-swatch" aria-hidden="true"></span><select class="form-input form-select" id="tb-sec-text">
+            <option value="">Same as the button colour (default)</option>
+            <option value="brand-600">Brand 600</option>
+            <option value="brand-700">Brand 700</option>
+            <option value="brand-800">Brand 800</option>
+            <option value="neutral-800">Neutral 800</option>
+          </select></div>
+        </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="ds-tb__group">
+        <legend class="ds-tb__legend">Tertiary CTA</legend>
+        <div class="form-group">
+          <label class="form-label" for="tb-ter-cta">Button Colour</label>
+          <div class="ds-tb__colour"><span class="ds-tb__swatch" id="tb-ter-cta-swatch" aria-hidden="true"></span><select class="form-input form-select" id="tb-ter-cta">
+            <option value="">Same as the Secondary Colour (default)</option>
+            <option value="600">Brand 600</option>
+            <option value="700">Brand 700</option>
+            <option value="800">Brand 800</option>
+          </select></div>
+          <span class="form-hint">The link-style button's text, e.g. Back.</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="ds-tb__group">
+        <legend class="ds-tb__legend">Typeface</legend>
+        <div class="form-stack">
+          <label class="ds-form-check"><input class="form-check-input" type="checkbox" id="tb-font-default" checked><span class="ds-form-check__body"><span class="ds-form-check__label">Use the Parcel2Go typeface (Plus Jakarta Sans)</span></span></label>
+          <div class="form-group" id="tb-font-field">
+            <label class="form-label" for="tb-font">Google Font Name</label>
+            <input class="form-input" type="text" id="tb-font" value="" autocomplete="off">
+            <span class="form-hint">Exactly as it appears on fonts.google.com. If the brand's own typeface isn't there, pick the closest free match until a licensed web font is supplied.</span>
+          </div>
+          <div class="form-stack form-stack--row">
+            <div class="form-group" style="flex:1;">
+              <label class="form-label" for="tb-heading">Heading Colour</label>
+              <select class="form-input form-select" id="tb-heading">
+                <option value="">Brand 800 (default)</option>
+                <option value="brand-600">Brand 600</option>
+                <option value="brand-700">Brand 700</option>
+                <option value="neutral-700">Neutral 700</option>
+                <option value="neutral-800">Neutral 800</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex:1;">
+              <label class="form-label" for="tb-body">Body Colour</label>
+              <select class="form-input form-select" id="tb-body">
+                <option value="">Neutral 800 (default)</option>
+                <option value="neutral-500">Neutral 500</option>
+                <option value="neutral-700">Neutral 700</option>
+                <option value="brand-700">Brand 700</option>
+                <option value="brand-800">Brand 800</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="ds-tb__group">
+        <legend class="ds-tb__legend">Form Fields</legend>
+        <div class="form-stack">
+          <div class="form-group">
+            <label class="form-label" for="tb-form-border">Border Colour</label>
+            <div class="ds-tb__colour"><span class="ds-tb__swatch" id="tb-form-border-swatch" aria-hidden="true"></span><select class="form-input form-select" id="tb-form-border">
+              <option value="neutral-400">Neutral 400 (default)</option>
+              <option value="neutral-300">Neutral 300</option>
+              <option value="neutral-500">Neutral 500</option>
+              <option value="brand-400">Brand 400</option>
+              <option value="brand-500">Brand 500</option>
+            </select></div>
+            <span class="form-hint">The resting border of text fields, selects, checkboxes, radios and select boxes. Defaults to the neutral greyscale.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tb-form-hover">Hover Border Colour</label>
+            <div class="ds-tb__colour"><span class="ds-tb__swatch" id="tb-form-hover-swatch" aria-hidden="true"></span><select class="form-input form-select" id="tb-form-hover">
+              <option value="neutral-500">Neutral 500 (default)</option>
+              <option value="neutral-700">Neutral 700</option>
+              <option value="brand-600">Brand 600</option>
+              <option value="brand-700">Brand 700</option>
+            </select></div>
+            <span class="form-hint">The border when a field is hovered or clicked into. Keyboard focus keeps the yellow ring.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="ds-tb__group">
+        <legend class="ds-tb__legend">Logos</legend>
+        <p class="ds-tb__note">SVG files. They're renamed to the logo naming convention for you.</p>
+        <div class="form-stack" id="tb-logos"></div>
+      </fieldset>
+    </form>
+    </div>
+
+    <aside class="ds-tb__side">
+      <div class="ds-tb__sticky">
+        <h2 class="ds-tb__side-title">Preview</h2>
+        <div class="ds-tb__preview" id="tb-preview" data-brand="theme-builder-preview">
+          <div class="ds-tb__p-header"><img id="tb-p-logo" alt="" hidden><span id="tb-p-name" class="ds-tb__p-name">Parcel Monkey</span></div>
+          <div class="ds-tb__p-hero">
+            <p class="ds-tb__p-eyebrow">The UK's Trusted Shipping Platform</p>
+            <p class="ds-tb__p-hero-title">Send Smarter. Save More.</p>
+            <div class="qb" data-qb-tabs>
+              <div class="quote-tabs" role="tablist" aria-label="Preview delivery type">
+                <button type="button" class="quote-tabs__tab" role="tab" aria-selected="true">Send UK to UK</button>
+                <button type="button" class="quote-tabs__tab" role="tab" aria-selected="false">Send Internationally</button>
+                <button type="button" class="quote-tabs__tab" role="tab" aria-selected="false">Multiple Parcels</button>
+              </div>
+              <div class="qb__tab-select-wrap">
+                <select class="qb__tab-select" aria-label="Preview delivery type">
+                  <option value="0">Send UK to UK</option>
+                  <option value="1">Send Internationally</option>
+                  <option value="2">Multiple Parcels</option>
+                </select>
+              </div>
+              <div class="qb__body">
+                <div class="qb__panel qb__panel--active" role="tabpanel">
+                  <div class="qb__row">
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-to">Send To*</label>
+                      <select class="form-input form-select" id="tb-p-to">
+                        <option>UK - Mainland</option>
+                        <option>Scottish Highlands and Islands</option>
+                        <option>Northern Ireland</option>
+                        <option>Channel Islands</option>
+                        <option>Guernsey</option>
+                        <option>Isle of Man</option>
+                        <option>Jersey</option>
+                      </select>
+                    </div>
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-length">Length*</label>
+                      <button type="button" class="form-field qb__trigger" id="tb-p-length" data-qb-open="qb-drawer-length" aria-haspopup="dialog">
+                        <span class="qb__trigger-value">Less Than 1 Metre</span>
+                      </button>
+                    </div>
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-weight">Weight*</label>
+                      <button type="button" class="form-field qb__trigger" id="tb-p-weight" data-qb-open="qb-drawer-weight" aria-haspopup="dialog">
+                        <span class="qb__trigger-value">1</span>
+                        <span class="form-field-suffix">kg</span>
+                      </button>
+                    </div>
+                    <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+                  </div>
+                </div>
+                <div class="qb__panel" role="tabpanel">
+                  <div class="qb__row">
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-intl-from">Send From*</label>
+                      <select class="form-input form-select" id="tb-p-intl-from">
+                        <option>UK - Mainland</option>
+                        <option>Northern Ireland</option>
+                      </select>
+                    </div>
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-intl-to">Send To*</label>
+                      <select class="form-input form-select" id="tb-p-intl-to">
+                        <option>France</option>
+                        <option>Germany</option>
+                        <option>Spain</option>
+                        <option selected>United States</option>
+                      </select>
+                    </div>
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-intl-length">Length*</label>
+                      <div class="form-field">
+                        <input class="form-input--bare" type="number" id="tb-p-intl-length" min="0">
+                        <span class="form-field-suffix">cm</span>
+                      </div>
+                    </div>
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-intl-width">Width*</label>
+                      <div class="form-field">
+                        <input class="form-input--bare" type="number" id="tb-p-intl-width" min="0">
+                        <span class="form-field-suffix">cm</span>
+                      </div>
+                    </div>
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-intl-height">Height*</label>
+                      <div class="form-field">
+                        <input class="form-input--bare" type="number" id="tb-p-intl-height" min="0">
+                        <span class="form-field-suffix">cm</span>
+                      </div>
+                    </div>
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-intl-weight">Weight*</label>
+                      <div class="form-field">
+                        <input class="form-input--bare" type="number" id="tb-p-intl-weight" min="0" value="1">
+                        <span class="form-field-suffix">kg</span>
+                      </div>
+                    </div>
+                    <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+                  </div>
+                </div>
+                <div class="qb__panel" id="tb-p-multi" role="tabpanel" data-qb-multi>
+                  <div class="qb__row">
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-multi-from">Send From*</label>
+                      <select class="form-input form-select" id="tb-p-multi-from">
+                        <option>UK - Mainland</option>
+                        <option>Northern Ireland</option>
+                      </select>
+                    </div>
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-multi-to">Send To*</label>
+                      <select class="form-input form-select" id="tb-p-multi-to">
+                        <option>UK - Mainland</option>
+                        <option>France</option>
+                        <option>Germany</option>
+                      </select>
+                    </div>
+                    <div class="qb__field">
+                      <label class="form-label" for="tb-p-multi-qty">Quantity*</label>
+                      <select class="form-input form-select" id="tb-p-multi-qty" data-qb-qty>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                        <option>6</option>
+                        <option>7</option>
+                        <option>8</option>
+                        <option>9</option>
+                        <option>10</option>
+                        <option>11</option>
+                        <option>12</option>
+                        <option>13</option>
+                        <option>14</option>
+                        <option>15</option>
+                        <option>16</option>
+                        <option>17</option>
+                        <option>18</option>
+                        <option>19</option>
+                        <option>20</option>
+                        <option>21</option>
+                        <option>22</option>
+                        <option>23</option>
+                        <option>24</option>
+                        <option>25</option>
+                        <option>26</option>
+                        <option>27</option>
+                        <option>28</option>
+                        <option>29</option>
+                        <option>30</option>
+                        <option>31</option>
+                        <option>32</option>
+                        <option>33</option>
+                        <option>34</option>
+                        <option>35</option>
+                        <option>36</option>
+                        <option>37</option>
+                        <option>38</option>
+                        <option>39</option>
+                        <option>40</option>
+                        <option>41</option>
+                        <option>42</option>
+                        <option>43</option>
+                        <option>44</option>
+                        <option>45</option>
+                        <option>46</option>
+                        <option>47</option>
+                        <option>48</option>
+                        <option>49</option>
+                        <option>50</option>
+                      </select>
+                    </div>
+                    <div class="qb__check">
+                      <label class="ds-form-check">
+                        <input class="form-check-input" type="checkbox" id="tb-p-multi-same" data-qb-same>
+                        <span class="ds-form-check__body"><span class="ds-form-check__label">Parcels Are the Same Size and Weight</span></span>
+                      </label>
+                    </div>
+                  </div>
+                  <!-- One row per parcel (Length, Width, Height, Weight), drawn from the Quantity -->
+                  <div class="qb__parcel-rows"></div>
+                  <div class="qb__actions">
+                    <button class="btn btn--primary btn--lg">Get a Quote</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ds-tb__p-body">
+            <h3 class="ds-tb__p-h">Everything You Need to Send</h3>
+            <p class="ds-tb__p-text">Compare prices from trusted couriers. <a href="#" class="ds-link ds-link--body-2">See how it works</a></p>
+            <div class="ds-tb__p-row"><button type="button" class="btn btn--primary btn--sm">Continue</button><button type="button" class="btn btn--secondary btn--sm">Compare</button><button type="button" class="btn btn--tertiary btn--sm">Back</button></div>
+            <div class="form-group"><label class="form-label" for="tb-p-input">Postcode</label><input class="form-input" id="tb-p-input" type="text" value="BL6 4SD"></div>
+            <div class="ds-tb__p-alerts">
+              <div class="alert alert--info">
+                <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+                <div class="alert__content">
+                  <p class="alert__title">Collection Available</p>
+                  <p class="alert__body">We can collect from your door tomorrow, between 9am and 5pm.</p>
+                  <div class="alert__actions"><button type="button" class="btn btn--primary btn--sm">Book Collection</button><button type="button" class="btn btn--tertiary btn--sm">Not Now</button></div>
+                </div>
+              </div>
+              <div class="alert alert--success">
+                <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.85786 5.85786C9.60859 2.10714 14.6957 0 20 0C25.3043 0 30.3914 2.10714 34.1421 5.85786C37.8929 9.60859 40 14.6957 40 20C40 25.3043 37.8929 30.3914 34.1421 34.1421C30.3914 37.8929 25.3043 40 20 40C14.6957 40 9.60859 37.8929 5.85786 34.1421C2.10714 30.3914 0 25.3043 0 20C0 14.6957 2.10714 9.60859 5.85786 5.85786ZM29.4159 16.4161C29.6019 16.2301 29.7494 16.0094 29.85 15.7664C29.9507 15.5234 30.0025 15.263 30.0025 15.0001C30.0025 14.7371 29.9507 14.4767 29.85 14.2337C29.7494 13.9908 29.6019 13.77 29.4159 13.5841C29.23 13.3981 29.0092 13.2506 28.7663 13.15C28.5233 13.0493 28.2629 12.9975 27.9999 12.9975C27.737 12.9975 27.4766 13.0493 27.2336 13.15C26.9906 13.2506 26.7699 13.3981 26.5839 13.5841L17.9999 22.1721L13.4159 17.5841C13.23 17.3981 13.0092 17.2506 12.7663 17.15C12.5233 17.0493 12.2629 16.9975 11.9999 16.9975C11.737 16.9975 11.4766 17.0493 11.2336 17.15C10.9906 17.2506 10.7699 17.3981 10.5839 17.5841C10.398 17.77 10.2505 17.9908 10.1498 18.2337C10.0492 18.4767 9.99741 18.7371 9.99741 19.0001C9.99741 19.263 10.0492 19.5234 10.1498 19.7664C10.2505 20.0094 10.398 20.2301 10.5839 20.4161L16.5839 26.4161C16.7697 26.6023 16.9904 26.7501 17.2334 26.8509C17.4764 26.9517 17.7369 27.0036 17.9999 27.0036C18.263 27.0036 18.5235 26.9517 18.7665 26.8509C19.0094 26.7501 19.2301 26.6023 19.4159 26.4161L29.4159 16.4161Z" fill="currentColor"/></svg>
+                <div class="alert__content">
+                  <p class="alert__title">Your Parcel's Booked</p>
+                  <p class="alert__body">We've emailed your label. Print it, stick it on and you're good to go.</p>
+                  <div class="alert__actions"><button type="button" class="btn btn--secondary btn--sm">Edit Booking</button><a href="#" class="ds-link ds-link--body-2">Download Label</a></div>
+                </div>
+              </div>
+              <div class="alert alert--warning">
+                <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM17.0196 11.1919C16.9093 10.5703 17.3874 9.99998 18.0187 9.99998H21.9816C22.6129 9.99998 23.0909 10.5703 22.9807 11.1919L21.2126 21.1624C21.1267 21.6469 20.7056 22 20.2135 22H19.7868C19.2947 22 18.8736 21.6469 18.7876 21.1624L17.0196 11.1919ZM19.9361 30C18.2618 30 17 28.5355 17 27.0438C17 25.6083 18.0816 24 19.9361 24C21.764 24 23 25.407 23 27.0438C23 28.6504 21.8151 30 19.9361 30Z" fill="currentColor"/></svg>
+                <div class="alert__content">
+                  <p class="alert__title">Check Your Parcel Weight</p>
+                  <p class="alert__body">Your parcel is close to the 30kg limit. Weigh it again to avoid extra charges.</p>
+                  <div class="alert__actions"><button type="button" class="btn btn--primary btn--sm">Weigh Again</button><button type="button" class="btn btn--secondary btn--sm">Edit Parcel</button></div>
+                </div>
+              </div>
+              <div class="alert alert--error">
+                <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.8204 2.08505C18.8148 1.53426 19.9809 1.38065 21.084 1.65511C22.187 1.92957 23.1453 2.61174 23.7658 3.56436L23.9317 3.84023L39.4379 31.8452C39.804 32.507 39.9973 33.2505 40 34.0069C40.0027 34.7633 39.8146 35.5081 39.4532 36.1725C39.0918 36.8369 38.5688 37.3994 37.9324 37.808C37.2961 38.2166 36.567 38.4581 35.8126 38.5101L35.5049 38.5221H4.49656C3.74122 38.5221 2.99805 38.3318 2.33565 37.9687C1.67324 37.6056 1.11296 37.0814 0.706506 36.4445C0.300054 35.8077 0.0605334 35.0787 0.0100537 34.3248C-0.040426 33.5709 0.0997615 32.8165 0.417677 32.1311L0.561567 31.8452L16.0637 3.84023C16.4725 3.10212 17.0825 2.4939 17.8204 2.08505ZM17.5193 15.6365C17.426 15.1178 17.8246 14.6411 18.3516 14.6411H21.6487C22.1756 14.6411 22.5743 15.1178 22.4809 15.6365L21.012 23.7984C20.9395 24.2012 20.589 24.4942 20.1798 24.4942H19.8205C19.4112 24.4942 19.0607 24.2012 18.9882 23.7984L17.5193 15.6365ZM17.5 28.8004C17.5 30.0255 18.5515 31.2282 19.9468 31.2282C21.5126 31.2282 22.5001 30.1199 22.5001 28.8004C22.5001 27.4562 21.47 26.3007 19.9468 26.3007C18.4014 26.3007 17.5 27.6215 17.5 28.8004Z" fill="currentColor"/></svg>
+                <div class="alert__content">
+                  <p class="alert__title">Payment Didn't Go Through</p>
+                  <p class="alert__body">Your card was declined. Check your details or try another card.</p>
+                  <div class="alert__actions"><button type="button" class="btn btn--primary btn--sm">Try Again</button></div>
+                </div>
+              </div>
+            </div>
+            <div class="stepper" role="list" aria-label="Preview progress">
+              <div class="stepper__step stepper__step--complete" role="listitem"><span class="stepper__label">Address</span><div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div></div>
+              <div class="stepper__step stepper__step--active" role="listitem"><span class="stepper__label">Parcel</span><div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div></div>
+              <div class="stepper__step" role="listitem"><span class="stepper__label">Pay</span><div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div></div>
+            </div>
+            <div class="ds-tb__p-row"><span class="tag tag--active">Next Day</span><span class="tag">Standard</span><span class="badge badge--success">Delivered</span></div>
+          </div>
+        </div>
+
+        <h2 class="ds-tb__side-title">Checks</h2>
+        <ul class="ds-tb__checks" id="tb-checks" aria-live="polite"></ul>
+
+        <button type="button" class="btn btn--primary btn--lg btn--full" id="tb-create">Create Theme</button>
+      </div>
+    </aside>
+  </div>
+
+  <section class="ds-tb__output" id="tb-output" hidden>
+    <h2 class="ds-fc__how-title">Your Theme Is Ready</h2>
+    <ol class="ds-tb__steps">
+      <li>Download the theme file and the logos below.</li>
+      <li>Give them to Claude with this message: <em>"Add this theme to the design system."</em> Claude adds it on a branch and opens a pull request.</li>
+      <li>Check the pull request's preview in the new theme, then merge it to put it live.</li>
+    </ol>
+    <div class="ds-tb__downloads" id="tb-downloads"></div>
+    <div class="ds-code-block">
+      <div class="ds-code-block__header">
+        <span class="ds-code-block__lang">CSS - goes in css/tokens.css</span>
+        <button class="ds-code-block__copy">Copy</button>
+      </div>
+      <pre><code id="tb-css"></code></pre>
+    </div>
+  </section>
+</main>
+
+<!-- Quote drawers: outside the preview (which clips), themed with the same draft values -->
+<div id="tb-drawers" data-brand="theme-builder-preview">
+  <div class="drawer-backdrop" id="qb-drawer-length" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-length-title" data-qb-drawer>
+    <div class="drawer" role="document">
+      <div class="drawer__header">
+        <div class="drawer__header-row">
+          <span aria-hidden="true"></span>
+          <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+        </div>
+        <h2 class="drawer__title" id="qb-drawer-length-title">Is Your Parcel Longer Than 1 Metre?</h2>
+      </div>
+      <div class="drawer__body">
+        <div class="quote-drawer">
+          <div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-drawer-length-title">
+            <label class="select-box">
+              <input type="radio" class="ds-radio" name="qb-length" value="under" checked>
+              <span class="select-box__label">Less Than 1 Metre</span>
+            </label>
+            <label class="select-box">
+              <input type="radio" class="ds-radio" name="qb-length" value="over">
+              <span class="select-box__label">More Than 1 Metre</span>
+            </label>
+          </div>
+          <button type="button" class="btn btn--primary btn--lg btn--full" data-qb-confirm="length">Confirm Length</button>
+          <h3 class="quote-drawer__subtitle">I Don't Have a Tape Measure</h3>
+          <div class="quote-drawer__help">
+            <div class="quote-drawer__help-text">
+              <p class="quote-drawer__text">A kitchen countertop is roughly 1 metre high from the floor.</p>
+              <p class="quote-drawer__text">Is your parcel's longest side taller than that?</p>
+            </div>
+            <div class="quote-drawer__illustration"><img src="../assets/images/counter_top.png" alt="" width="142" height="146"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="qb-drawer-weight" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-weight-title" data-qb-drawer>
+    <div class="drawer" role="document">
+      <div class="drawer__header">
+        <div class="drawer__header-row">
+          <span aria-hidden="true"></span>
+          <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+        </div>
+        <h2 class="drawer__title" id="qb-drawer-weight-title">Enter Your Parcel Weight</h2>
+      </div>
+      <div class="drawer__body">
+        <div class="quote-drawer">
+          <div class="quote-drawer__weight">
+            <div class="form-group">
+              <label class="form-label" for="qb-drawer-weight-input">Weight*</label>
+              <div class="form-field">
+                <input class="form-input--bare" type="number" id="qb-drawer-weight-input" min="0" value="1" data-qb-weight>
+                <span class="form-field-suffix">kg</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn--secondary btn--lg" data-qb-confirm="weight">Confirm Weight</button>
+          </div>
+          <h3 class="quote-drawer__subtitle" id="qb-weight-cats">Or Choose a Weight Category</h3>
+          <div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-weight-cats">
+            <label class="select-box">
+              <input type="radio" class="ds-radio" name="qb-weight-cat" value="0.75" data-qb-weight-pick>
+              <span class="select-box__content">
+                <span class="select-box__heading">Up to 750g</span>
+                <span class="select-box__support">e.g. Letters and small books</span>
+              </span>
+            </label>
+            <label class="select-box">
+              <input type="radio" class="ds-radio" name="qb-weight-cat" value="1" data-qb-weight-pick>
+              <span class="select-box__content">
+                <span class="select-box__heading">Up to 1kg</span>
+                <span class="select-box__support">e.g. Video games, books, t-shirts or hoodies</span>
+              </span>
+            </label>
+            <label class="select-box">
+              <input type="radio" class="ds-radio" name="qb-weight-cat" value="2" data-qb-weight-pick>
+              <span class="select-box__content">
+                <span class="select-box__heading">1-2kg</span>
+                <span class="select-box__support">e.g. Shoes, boots, children's toys or a steam iron</span>
+              </span>
+            </label>
+            <label class="select-box">
+              <input type="radio" class="ds-radio" name="qb-weight-cat" value="5" data-qb-weight-pick>
+              <span class="select-box__content">
+                <span class="select-box__heading">2-5kg</span>
+                <span class="select-box__support">e.g. Laptops, games consoles or small power tools</span>
+              </span>
+            </label>
+          </div>
+          <h3 class="quote-drawer__subtitle">More Than 5kg?</h3>
+          <p class="quote-drawer__text">Enter the exact weight above. If you're unsure, try using bathroom scales to weigh your parcel.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var STEPS = [100, 200, 300, 400, 500, 600, 700, 800];
+  var LOGOS = [
+    { key: 'logo-on-light', label: 'Main Logo - Light Backgrounds*', required: true },
+    { key: 'logo-on-dark', label: 'Main Logo - Dark Backgrounds*', required: true },
+    { key: 'logo-mono', label: 'Main Logo - One Colour*', required: true },
+    { key: 'app-on-light', label: 'App Icon - Light Backgrounds', required: false },
+    { key: 'app-on-dark', label: 'App Icon - Dark Backgrounds', required: false },
+    { key: 'app-mono', label: 'App Icon - One Colour', required: false }
+  ];
+  var files = {};
+  var scale = {};
+  var edited = {};
+
+  /* ── Colour maths ── */
+  function hexToRgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function rgbToHex(r) { return '#' + r.map(function (v) { return Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0'); }).join(''); }
+  function rgbToHsl(r) {
+    var R = r[0] / 255, G = r[1] / 255, B = r[2] / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), h = 0, s = 0, l = (mx + mn) / 2;
+    if (mx !== mn) { var d = mx - mn; s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = mx === R ? (G - B) / d + (G < B ? 6 : 0) : mx === G ? (B - R) / d + 2 : (R - G) / d + 4; h /= 6; }
+    return [h, s, l];
+  }
+  function hslToHex(h, s, l) {
+    function f(n) { var k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }
+    return rgbToHex([f(0) * 255, f(8) * 255, f(4) * 255]);
+  }
+  // Hover is one brand step darker; 800 has nowhere darker to go, so it lightens to 700
+  function darker(step) { return step === '800' ? '700' : String(Number(step) + 100); }
+  // A scale step as hex: brand steps come from the form, neutral steps from the live tokens
+  function stepHex(t, ref) {
+    var parts = ref.split('-');
+    if (parts[0] === 'brand') return t.scale[parts[1]];
+    return getComputedStyle(document.documentElement).getPropertyValue('--tint-' + ref).trim();
+  }
+  function existingTheme(id) {
+    var found = id === 'parcel2go';
+    Array.prototype.forEach.call(document.styleSheets, function (sheet) {
+      var rules; try { rules = sheet.cssRules; } catch (e) { return; }
+      Array.prototype.forEach.call(rules || [], function (r) { if (r.selectorText === '[data-brand="' + id + '"]') found = true; });
+    });
+    return found;
+  }
+  function valid(hex) { return /^#[0-9a-f]{6}$/i.test(hex); }
+  function shade(hex, amount) { var hsl = rgbToHsl(hexToRgb(hex)); return hslToHex(hsl[0], hsl[1], Math.max(0, hsl[2] * (1 - amount))); }
+  function lum(hex) { var c = hexToRgb(hex).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+
+  // Light steps keep the hue with soft saturation; 600 is the brand colour; 700-800 darken it
+  function generateScale(base) {
+    var hsl = rgbToHsl(hexToRgb(base)), h = hsl[0], s = hsl[1], l = hsl[2];
+    var light = [[0.97, 0.6], [0.94, 0.5], [0.9, 0.55], [0.83, 0.5], [0.72, 0.4]];
+    var out = {};
+    light.forEach(function (p, i) { out[STEPS[i]] = hslToHex(h, Math.min(s, 1) * p[1] + 0.05, p[0]); });
+    out[600] = base.toLowerCase();
+    out[700] = hslToHex(h, s, l * 0.68);
+    out[800] = hslToHex(h, s, l * 0.45);
+    return out;
+  }
+
+  /* ── Form building ── */
+  function buildScale() {
+    var gen = generateScale($('tb-base').value);
+    STEPS.forEach(function (st) { if (!edited[st]) scale[st] = gen[st]; });
+    $('tb-scale').innerHTML = STEPS.map(function (st) {
+      return '<div class="ds-tb__step"><span class="ds-tb__step-label">' + st + '</span>' +
+        '<input type="color" value="' + scale[st] + '" data-step="' + st + '" aria-label="Pick Brand ' + st + '">' +
+        '<input class="form-input" type="text" value="' + scale[st].toUpperCase() + '" data-step-hex="' + st + '" maxlength="7" aria-label="Brand ' + st + ' hex code"></div>';
+    }).join('') + '<button type="button" class="btn btn--tertiary btn--sm ds-tb__reset" id="tb-regen">Regenerate</button>';
+    // Each step can be set with the picker or by typing a hex code; the two stay in step
+    function setStep(st, hex) {
+      scale[st] = hex.toLowerCase(); edited[st] = true;
+      $('tb-scale').querySelector('[data-step="' + st + '"]').value = scale[st];
+      update();
+    }
+    $('tb-scale').querySelectorAll('[data-step]').forEach(function (inp) {
+      inp.addEventListener('input', function () { $('tb-scale').querySelector('[data-step-hex="' + inp.getAttribute('data-step') + '"]').value = inp.value.toUpperCase(); setStep(inp.getAttribute('data-step'), inp.value); });
+    });
+    $('tb-scale').querySelectorAll('[data-step-hex]').forEach(function (inp) {
+      inp.addEventListener('input', function () { var v = inp.value.trim(); if (v.charAt(0) !== '#') v = '#' + v; if (valid(v)) setStep(inp.getAttribute('data-step-hex'), v); });
+    });
+    $('tb-regen').addEventListener('click', function () { edited = {}; buildScale(); update(); });
+  }
+  function buildLogos() {
+    $('tb-logos').innerHTML = LOGOS.map(function (l) {
+      return '<div class="form-group"><label class="form-label" for="tb-logo-' + l.key + '">' + l.label + '</label><input class="form-input ds-tb__file" type="file" accept=".svg,image/svg+xml" id="tb-logo-' + l.key + '" data-logo="' + l.key + '"></div>';
+    }).join('');
+    $('tb-logos').querySelectorAll('[data-logo]').forEach(function (inp) {
+      inp.addEventListener('change', function () { var f = inp.files[0]; if (f) files[inp.getAttribute('data-logo')] = f; else delete files[inp.getAttribute('data-logo')]; update(); });
+    });
+  }
+  function pair(text, picker) {
+    $(picker).addEventListener('input', function () { $(text).value = $(picker).value; if (text === 'tb-base') { edited = {}; buildScale(); } update(); });
+    $(text).addEventListener('input', function () { if (valid($(text).value)) { $(picker).value = $(text).value; if (text === 'tb-base') { edited = {}; buildScale(); } } update(); });
+  }
+
+  /* ── Theme values ── */
+  function theme() {
+    var cta = $('tb-cta').value, sec = $('tb-secondary').value;
+    var onCta = contrast(cta, '#ffffff') >= 4.5 ? 'white' : 'dark';
+    var ctaTextRef = $('tb-cta-text').value || (onCta === 'white' ? 'neutral-100' : 'brand-800');
+    var font = $('tb-font-default').checked ? '' : $('tb-font').value.trim();
+    var secCta = $('tb-sec-cta').value, terCta = $('tb-ter-cta').value, ctaText = $('tb-cta-text').value, secText = $('tb-sec-text').value;
+    return {
+      name: $('tb-name').value.trim(), id: $('tb-id').value.trim(),
+      scale: scale, cta: cta, ctaHover: shade(cta, 0.12), ctaPress: shade(cta, 0.24),
+      logoColour: $('tb-logo-colour').value, secondary: sec, onCta: onCta, font: font,
+      secCta: secCta, terCta: terCta, ctaText: ctaText, ctaTextRef: ctaTextRef, secText: secText, heading: $('tb-heading').value, body: $('tb-body').value,
+      formBorder: $('tb-form-border').value, formHover: $('tb-form-hover').value
+    };
+  }
+  function css(t) {
+    var lines = ['/* ---------------------------------------------------------------',
+      '   3. Theme overrides - ' + t.name + ' (made with the Theme Builder)',
+      '   --------------------------------------------------------------- */',
+      '[data-brand="' + t.id + '"] {', '',
+      '  /* Brand - CTA and logo */',
+      '  --color-brand-logo: ' + t.logoColour.toLowerCase() + ';',
+      '  --color-primary: ' + t.cta.toLowerCase() + ';',
+      '  --color-primary-hover: ' + t.ctaHover + ';',
+      '  --color-primary-press: ' + t.ctaPress + ';', '',
+      '  /* Tint - Neutral: shares the Parcel2Go greyscale (no overrides) */', '',
+      '  /* Tint - Brand: generated from ' + t.scale[600].toUpperCase() + ', light to dark */'];
+    STEPS.forEach(function (st) { lines.push('  --tint-brand-' + st + ': ' + t.scale[st].toLowerCase() + ';'); });
+    lines.push('');
+    if (t.secondary !== '600') {
+      lines.push('  /* Role re-points - secondary actions, links and headings use step ' + t.secondary + ' */');
+      lines.push('  --color-secondary: var(--tint-brand-' + t.secondary + ');');
+      lines.push('  --color-secondary-hover: var(--tint-brand-' + (t.secondary === '800' ? '700' : '800') + ');');
+      lines.push('  --color-secondary-strong: var(--tint-brand-800);', '');
+    }
+    if (t.secCta) {
+      lines.push('  /* Secondary CTA - Brand ' + t.secCta + ' */');
+      lines.push('  --button-secondary: var(--tint-brand-' + t.secCta + ');');
+      lines.push('  --button-secondary-hover: var(--tint-brand-' + darker(t.secCta) + ');');
+      lines.push('  --button-secondary-press: var(--tint-brand-800);', '');
+    }
+    if (t.secText) lines.push('  /* Secondary CTA font colour */', '  --button-secondary-text: var(--tint-' + t.secText + ');', '  --button-secondary-text-hover: var(--tint-' + t.secText + ');', '');
+    if (t.terCta) {
+      lines.push('  /* Tertiary CTA - Brand ' + t.terCta + ' */');
+      lines.push('  --button-tertiary: var(--tint-brand-' + t.terCta + ');');
+      lines.push('  --button-tertiary-hover: var(--tint-brand-' + darker(t.terCta) + ');', '');
+    }
+    lines.push('  /* Form control borders - neutral unless the brand says otherwise */');
+    lines.push('  --form-border: var(--tint-' + t.formBorder + ');');
+    lines.push('  --form-border-hover: var(--tint-' + t.formHover + ');', '');
+    if (t.heading || t.body) {
+      lines.push('  /* Text colours */');
+      if (t.heading) lines.push('  --text-heading-primary: var(--tint-' + t.heading + ');');
+      if (t.body) lines.push('  --text-body-primary: var(--tint-' + t.body + ');');
+      lines.push('');
+    }
+    if (t.ctaText) lines.push('  /* Primary CTA font colour */', '  --text-on-primary: var(--tint-' + t.ctaText + ');', '');
+    else if (t.onCta === 'dark') lines.push('  /* Text on the CTA is dark - white fails contrast on this button colour */', '  --text-on-primary: var(--tint-brand-800);', '');
+    if (t.font) lines.push('  /* Typeface - also add it to the Google Fonts @import at the top of this file */', "  --font-family: '" + t.font + "', sans-serif;", '');
+    lines.push('  /* Brand name and logo files (assets/logos/' + t.id + '-logo-on-light.svg etc.) */');
+    lines.push('  --brand-name: "' + t.name + '";', '  --brand-logo: "' + t.id + '";', '');
+    lines.push('  /* One-off background gradient */');
+    lines.push('  --surface-gradient: linear-gradient(171.76deg, ' + t.scale[600] + ' 0%, ' + t.scale[800] + ' 99.32%);', '', '}');
+    return lines.join('\n');
+  }
+
+  /* ── Preview and checks ── */
+  var fontLink = null;
+  function update() {
+    // The draft theme is applied to the preview and to the quote drawers, which sit outside it
+    var t = theme(), targets = [$('tb-preview').style, $('tb-drawers').style];
+    var p = {
+      setProperty: function (k, v) { targets.forEach(function (st) { st.setProperty(k, v); }); },
+      removeProperty: function (k) { targets.forEach(function (st) { st.removeProperty(k); }); }
+    };
+    STEPS.forEach(function (st) { p.setProperty('--tint-brand-' + st, t.scale[st]); });
+    p.setProperty('--color-primary', t.cta); p.setProperty('--color-primary-hover', t.ctaHover); p.setProperty('--color-primary-press', t.ctaPress);
+    p.setProperty('--color-brand-logo', t.logoColour);
+    p.setProperty('--surface-gradient', 'linear-gradient(171.76deg, ' + t.scale[600] + ' 0%, ' + t.scale[800] + ' 99.32%)');
+    if (t.secondary !== '600') {
+      p.setProperty('--color-secondary', 'var(--tint-brand-' + t.secondary + ')');
+      p.setProperty('--color-secondary-hover', 'var(--tint-brand-' + (t.secondary === '800' ? '700' : '800') + ')');
+      p.setProperty('--color-secondary-strong', 'var(--tint-brand-800)');
+    } else { ['--color-secondary', '--color-secondary-hover', '--color-secondary-strong'].forEach(function (v) { p.removeProperty(v); }); }
+    if (t.ctaText) p.setProperty('--text-on-primary', 'var(--tint-' + t.ctaText + ')'); else if (t.onCta === 'dark') p.setProperty('--text-on-primary', 'var(--tint-brand-800)'); else p.removeProperty('--text-on-primary');
+    function setOrClear(prop, val) { if (val) p.setProperty(prop, val); else p.removeProperty(prop); }
+    setOrClear('--button-secondary', t.secCta && 'var(--tint-brand-' + t.secCta + ')');
+    setOrClear('--button-secondary-hover', t.secCta && 'var(--tint-brand-' + darker(t.secCta) + ')');
+    setOrClear('--button-secondary-press', t.secCta && 'var(--tint-brand-800)');
+    setOrClear('--button-tertiary', t.terCta && 'var(--tint-brand-' + t.terCta + ')');
+    setOrClear('--button-tertiary-hover', t.terCta && 'var(--tint-brand-' + darker(t.terCta) + ')');
+    setOrClear('--button-secondary-text', t.secText && 'var(--tint-' + t.secText + ')');
+    setOrClear('--button-secondary-text-hover', t.secText && 'var(--tint-' + t.secText + ')');
+    p.setProperty('--form-border', 'var(--tint-' + t.formBorder + ')');
+    p.setProperty('--form-border-hover', 'var(--tint-' + t.formHover + ')');
+    setOrClear('--text-heading-primary', t.heading && 'var(--tint-' + t.heading + ')');
+    setOrClear('--text-body-primary', t.body && 'var(--tint-' + t.body + ')');
+    // Swatches beside the selects show the colour each one resolves to
+    var secRef = t.secCta ? 'brand-' + t.secCta : 'brand-' + t.secondary;
+    var swatches = { 'tb-form-border': t.formBorder, 'tb-form-hover': t.formHover, 'tb-secondary': 'brand-' + t.secondary, 'tb-cta-text': t.ctaTextRef, 'tb-sec-cta': secRef, 'tb-sec-text': t.secText || secRef, 'tb-ter-cta': t.terCta ? 'brand-' + t.terCta : 'brand-' + t.secondary };
+    Object.keys(swatches).forEach(function (id) { $(id + '-swatch').style.background = stepHex(t, swatches[id]); });
+    if (t.font) {
+      p.setProperty('--font-family', "'" + t.font + "', sans-serif");
+      var href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(t.font).replace(/%20/g, '+') + ':wght@400;700&display=swap';
+      if (!fontLink) { fontLink = document.createElement('link'); fontLink.rel = 'stylesheet'; document.head.appendChild(fontLink); }
+      if (fontLink.href !== href) fontLink.href = href;
+    } else p.removeProperty('--font-family');
+    $('tb-font-field').hidden = $('tb-font-default').checked;
+    $('tb-p-name').textContent = t.name || 'Brand';
+    var logo = files['logo-on-dark'];
+    if (logo) { $('tb-p-logo').src = URL.createObjectURL(logo); $('tb-p-logo').alt = t.name; $('tb-p-logo').hidden = false; $('tb-p-name').hidden = true; }
+    else { $('tb-p-logo').hidden = true; $('tb-p-name').hidden = false; }
+
+    var checks = [];
+    function add(ok, text, warn) { checks.push({ ok: ok, warn: warn, text: text }); }
+    add(!!t.name, t.name ? 'Theme name: ' + t.name : 'Add a theme name');
+    var idOk = /^[a-z][a-z0-9]*$/.test(t.id) && t.id !== 'p2g' && !existingTheme(t.id);
+    add(idOk, idOk ? 'Theme code: ' + t.id : t.id && existingTheme(t.id) ? 'Theme code ' + t.id + ' is already a theme - choose another' : 'Theme code must be lowercase letters and numbers');
+    var ordered = STEPS.every(function (st, i) { return i === 0 || lum(t.scale[STEPS[i - 1]]) > lum(t.scale[st]); });
+    add(ordered, ordered ? 'Brand scale gets darker at every step' : 'Each brand step must be darker than the one before');
+    var ctaRatio = contrast(t.cta, stepHex(t, t.ctaTextRef));
+    add(ctaRatio >= 4.5, 'Primary CTA font on the button: ' + ctaRatio.toFixed(2) + ':1' + (ctaRatio >= 4.5 ? '' : ' - change the font or button colour'));
+    var secHex = t.scale[t.secondary], secRatio = contrast(secHex, '#ffffff');
+    add(secRatio >= 4.5, 'Links on white: ' + secRatio.toFixed(2) + ':1' + (secRatio >= 4.5 ? '' : ' - choose a darker secondary step'));
+    [['Secondary CTA font', t.secText ? stepHex(t, t.secText) : (t.secCta ? t.scale[t.secCta] : secHex)], ['Tertiary CTA', t.terCta ? t.scale[t.terCta] : secHex]].forEach(function (b) {
+      var r = contrast(b[1], '#ffffff');
+      add(r >= 4.5, b[0] + ' on white: ' + r.toFixed(2) + ':1' + (r >= 4.5 ? '' : ' - choose a darker step'));
+    });
+    var headRatio = contrast(stepHex(t, t.heading || 'brand-800'), '#ffffff');
+    add(headRatio >= 4.5, 'Headings on white: ' + headRatio.toFixed(2) + ':1' + (headRatio >= 4.5 ? '' : ' - choose a darker heading colour'));
+    var bodyRatio = contrast(stepHex(t, t.body || 'neutral-800'), '#ffffff');
+    add(bodyRatio >= 4.5, 'Body text on white: ' + bodyRatio.toFixed(2) + ':1' + (bodyRatio >= 4.5 ? '' : ' - choose a darker body colour'));
+    add(true, 'Alerts use the Parcel2Go colours in every theme (locked)');
+    var missing = LOGOS.filter(function (l) { return l.required && !files[l.key]; });
+    add(!missing.length, missing.length ? missing.length + ' required logo file' + (missing.length > 1 ? 's' : '') + ' still to add' : 'All required logos added', !!missing.length);
+    $('tb-checks').innerHTML = checks.map(function (c) {
+      var badge = c.ok ? '<span class="badge badge--success">Pass</span>' : c.warn ? '<span class="badge badge--neutral">To Do</span>' : '<span class="badge badge--error">Fix</span>';
+      return '<li>' + badge + '<span>' + c.text + '</span></li>';
+    }).join('');
+    var blocking = checks.some(function (c) { return !c.ok && !c.warn; });
+    $('tb-create').disabled = blocking;
+    return t;
+  }
+
+  /* ── Output ── */
+  function download(name, blob) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.className = 'btn btn--secondary btn--sm';
+    a.textContent = 'Download ' + name; return a;
+  }
+  $('tb-create').addEventListener('click', function () {
+    var t = update(), text = css(t), box = $('tb-downloads');
+    $('tb-css').textContent = text;
+    box.innerHTML = '';
+    box.appendChild(download('theme-' + t.id + '.css', new Blob([text + '\n'], { type: 'text/css' })));
+    LOGOS.forEach(function (l) { if (files[l.key]) box.appendChild(download(t.id + '-' + l.key + '.svg', files[l.key])); });
+    $('tb-output').hidden = false;
+    $('tb-output').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ── Start ── */
+  $('tb-name').addEventListener('input', function () {
+    if (!$('tb-id').dataset.touched) $('tb-id').value = $('tb-name').value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    update();
+  });
+  $('tb-id').addEventListener('input', function () { $('tb-id').dataset.touched = '1'; update(); });
+  ['tb-secondary', 'tb-font-default', 'tb-sec-cta', 'tb-ter-cta', 'tb-heading', 'tb-body', 'tb-cta-text', 'tb-sec-text', 'tb-form-border', 'tb-form-hover'].forEach(function (id) { $(id).addEventListener('change', update); });
+  $('tb-font').addEventListener('input', update);
+  pair('tb-base', 'tb-base-picker'); pair('tb-cta', 'tb-cta-picker'); pair('tb-logo-colour', 'tb-logo-colour-picker');
+  buildScale(); buildLogos(); update();
+})();
+</script>
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

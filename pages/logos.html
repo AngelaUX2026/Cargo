@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    /* ─── Logo grid ─── */
+    .ds-logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-24);
+      margin-bottom: var(--space-24);
+    }
+
+    .ds-logo-card {
+      border: var(--border-width-sm) solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ds-logo-card__preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-48) var(--space-32);
+      min-height: 160px;
+    }
+
+    .ds-logo-card__preview img {
+      max-width: 200px;
+      max-height: 80px;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .ds-logo-card__info {
+      padding: var(--space-16) var(--space-20);
+      background: var(--surface-base);
+      border-top: var(--border-width-sm) solid var(--border-subtle);
+    }
+
+    .ds-logo-card__name {
+      font-size: var(--font-size-body-2);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-heading-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .ds-logo-card__usage {
+      font-size: var(--font-size-body-2);
+      color: var(--text-body-disabled);
+      line-height: 1.5;
+    }
+
+    .ds-logo-card__download {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-6);
+      margin-top: var(--space-12);
+      font-size: var(--font-size-body-2);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-secondary);
+      text-decoration: none;
+      border-top: var(--border-width-sm) solid var(--border-subtle);
+      padding-top: var(--space-12);
+      width: 100%;
+    }
+
+    .ds-logo-card__download:hover {
+      color: var(--text-heading-primary);
+    }
+
+    /* ─── Downloads grid ─── */
+    .ds-download-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-12);
+      margin-bottom: var(--space-24);
+    }
+
+    .ds-download-grid .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-8);
+    }
+
+    .ds-download-icon {
+      width: var(--space-14);
+      height: var(--space-14);
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    /* ─── Do/Don't list styles ─── */
+    .ds-do__body ul,
+    .ds-dont__body ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ds-do__body li,
+    .ds-dont__body li {
+      font-size: var(--font-size-body-2);
+      color: var(--text-body-primary);
+      line-height: 1.5;
+      padding: var(--space-8) 0;
+      border-bottom: var(--border-width-sm) solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-10);
+    }
+
+    .ds-do__body li:last-child,
+    .ds-dont__body li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ds-do__body li::before {
+      content: '✓';
+      color: var(--color-success);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ds-dont__body li::before {
+      content: '✕';
+      color: var(--color-error);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  </style>
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Topbar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="foundations.html">Foundations</a>
+        <span class="sep">/</span>
+        <span class="current">Logo</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+      <!-- Page header -->
+      <div class="ds-page-header">
+        <h1>Logo</h1>
+        <p class="ds-page-intro">The logo is our most recognisable asset. Use it consistently and never alter its proportions, colours, or composition.</p>
+      </div>
+
+      <!-- Section: Default logo -->
+      <section class="ds-section" id="variants">
+        <h2 class="ds-section__title">Default</h2>
+        <p class="ds-section__description">Three approved versions of the logo. Always use the original SVG files - do not recreate or modify them.</p>
+
+        <div class="ds-logo-grid">
+
+          <div class="ds-logo-card">
+            <div class="ds-logo-card__preview" style="background:var(--surface-base); border-bottom: var(--border-width-sm) solid var(--border-subtle);">
+              <img src="../assets/logos/p2g-logo-on-light.svg" alt="Parcel2Go logo for light backgrounds" data-theme-logo="logo-on-light" data-theme-alt="{brand} logo for light backgrounds">
+            </div>
+            <div class="ds-logo-card__info">
+              <div class="ds-logo-card__name">White background</div>
+              <div class="ds-logo-card__usage">Default logo. Use on white or very light surfaces.</div>
+              <a href="../assets/logos/p2g-logo-on-light.svg" download="p2g-logo-on-light.svg" data-theme-logo-link="logo-on-light" class="ds-logo-card__download">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12l-4-4h2.5V4h3v4H12L8 12z"/><rect x="3" y="13" width="10" height="1.5" rx="0.75"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+
+          <div class="ds-logo-card">
+            <div class="ds-logo-card__preview" style="background:var(--color-secondary-strong);">
+              <img src="../assets/logos/p2g-logo-on-dark.svg" alt="Parcel2Go logo for dark backgrounds" data-theme-logo="logo-on-dark" data-theme-alt="{brand} logo for dark backgrounds">
+            </div>
+            <div class="ds-logo-card__info">
+              <div class="ds-logo-card__name">Dark background</div>
+              <div class="ds-logo-card__usage">Use on dark surfaces.</div>
+              <a href="../assets/logos/p2g-logo-on-dark.svg" download="p2g-logo-on-dark.svg" data-theme-logo-link="logo-on-dark" class="ds-logo-card__download">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12l-4-4h2.5V4h3v4H12L8 12z"/><rect x="3" y="13" width="10" height="1.5" rx="0.75"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+
+          <div class="ds-logo-card">
+            <div class="ds-logo-card__preview" style="background: repeating-conic-gradient(#e0e0e0 0% 25%, #f5f5f5 0% 50%) 0 0 / 20px 20px;">
+              <img src="../assets/logos/p2g-logo-mono.svg" alt="Parcel2Go logo, one colour on transparent" data-theme-logo="logo-mono" data-theme-alt="{brand} logo, one colour on transparent">
+            </div>
+            <div class="ds-logo-card__info">
+              <div class="ds-logo-card__name">Transparent</div>
+              <div class="ds-logo-card__usage">Use when placing over photographic or coloured backgrounds.</div>
+              <a href="../assets/logos/p2g-logo-mono.svg" download="p2g-logo-mono.svg" data-theme-logo-link="logo-mono" class="ds-logo-card__download">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12l-4-4h2.5V4h3v4H12L8 12z"/><rect x="3" y="13" width="10" height="1.5" rx="0.75"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section: App logo -->
+      <section class="ds-section" id="app">
+        <h2 class="ds-section__title">App</h2>
+        <p class="ds-section__description">Three approved versions of the logo. Always use the original SVG files - do not recreate or modify them.</p>
+
+        <div class="ds-logo-grid">
+
+          <div class="ds-logo-card">
+            <div class="ds-logo-card__preview" style="background:var(--surface-base); border-bottom: var(--border-width-sm) solid var(--border-subtle);">
+              <img src="../assets/logos/p2g-app-on-light.svg" alt="Parcel2Go app logo for light backgrounds" data-theme-logo="app-on-light" data-theme-alt="{brand} app logo for light backgrounds">
+            </div>
+            <div class="ds-logo-card__info">
+              <div class="ds-logo-card__name">White background</div>
+              <div class="ds-logo-card__usage">Default logo. Use on white or very light surfaces.</div>
+              <a href="../assets/logos/p2g-app-on-light.svg" download="p2g-app-on-light.svg" data-theme-logo-link="app-on-light" class="ds-logo-card__download">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12l-4-4h2.5V4h3v4H12L8 12z"/><rect x="3" y="13" width="10" height="1.5" rx="0.75"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+
+          <div class="ds-logo-card">
+            <div class="ds-logo-card__preview" style="background:var(--color-secondary-strong);">
+              <img src="../assets/logos/p2g-app-on-dark.svg" alt="Parcel2Go app logo for dark backgrounds" data-theme-logo="app-on-dark" data-theme-alt="{brand} app logo for dark backgrounds">
+            </div>
+            <div class="ds-logo-card__info">
+              <div class="ds-logo-card__name">Dark background</div>
+              <div class="ds-logo-card__usage">Use on dark surfaces.</div>
+              <a href="../assets/logos/p2g-app-on-dark.svg" download="p2g-app-on-dark.svg" data-theme-logo-link="app-on-dark" class="ds-logo-card__download">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12l-4-4h2.5V4h3v4H12L8 12z"/><rect x="3" y="13" width="10" height="1.5" rx="0.75"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+
+          <div class="ds-logo-card">
+            <div class="ds-logo-card__preview" style="background: repeating-conic-gradient(#e0e0e0 0% 25%, #f5f5f5 0% 50%) 0 0 / 20px 20px;">
+              <img src="../assets/logos/p2g-app-mono.svg" alt="Parcel2Go app logo, one colour on transparent" data-theme-logo="app-mono" data-theme-alt="{brand} app logo, one colour on transparent">
+            </div>
+            <div class="ds-logo-card__info">
+              <div class="ds-logo-card__name">Transparent</div>
+              <div class="ds-logo-card__usage">Use when placing over photographic or coloured backgrounds.</div>
+              <a href="../assets/logos/p2g-app-mono.svg" download="p2g-app-mono.svg" data-theme-logo-link="app-mono" class="ds-logo-card__download">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12l-4-4h2.5V4h3v4H12L8 12z"/><rect x="3" y="13" width="10" height="1.5" rx="0.75"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section: VIP logo -->
+      <section class="ds-section" id="vip" data-theme-only="parcel2go">
+        <h2 class="ds-section__title">VIP</h2>
+        <p class="ds-section__description">Three approved versions of the logo. Always use the original SVG files - do not recreate or modify them.</p>
+
+        <div class="ds-logo-grid">
+
+          <div class="ds-logo-card">
+            <div class="ds-logo-card__preview" style="background:var(--surface-base); border-bottom: var(--border-width-sm) solid var(--border-subtle);">
+              <img src="../assets/logos/p2g-vip-on-light.svg" alt="VIP logo for light backgrounds">
+            </div>
+            <div class="ds-logo-card__info">
+              <div class="ds-logo-card__name">White background</div>
+              <div class="ds-logo-card__usage">Default logo. Use on white or very light surfaces.</div>
+              <a href="../assets/logos/p2g-vip-on-light.svg" download="p2g-vip-on-light.svg" class="ds-logo-card__download">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12l-4-4h2.5V4h3v4H12L8 12z"/><rect x="3" y="13" width="10" height="1.5" rx="0.75"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+
+          <div class="ds-logo-card">
+            <div class="ds-logo-card__preview" style="background:var(--color-secondary-strong);">
+              <img src="../assets/logos/p2g-vip-on-dark.svg" alt="VIP logo for dark backgrounds">
+            </div>
+            <div class="ds-logo-card__info">
+              <div class="ds-logo-card__name">Dark background</div>
+              <div class="ds-logo-card__usage">Use on dark surfaces.</div>
+              <a href="../assets/logos/p2g-vip-on-dark.svg" download="p2g-vip-on-dark.svg" class="ds-logo-card__download">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12l-4-4h2.5V4h3v4H12L8 12z"/><rect x="3" y="13" width="10" height="1.5" rx="0.75"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+
+          <div class="ds-logo-card">
+            <div class="ds-logo-card__preview" style="background: repeating-conic-gradient(#e0e0e0 0% 25%, #f5f5f5 0% 50%) 0 0 / 20px 20px;">
+              <img src="../assets/logos/p2g-vip-mono.svg" alt="VIP logo, one colour on transparent">
+            </div>
+            <div class="ds-logo-card__info">
+              <div class="ds-logo-card__name">Transparent</div>
+              <div class="ds-logo-card__usage">Use when placing over photographic or coloured backgrounds.</div>
+              <a href="../assets/logos/p2g-vip-mono.svg" download="p2g-vip-mono.svg" class="ds-logo-card__download">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 12l-4-4h2.5V4h3v4H12L8 12z"/><rect x="3" y="13" width="10" height="1.5" rx="0.75"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section: Smart Send logo -->
+
+      <!-- Section: Minimum size -->
+      <section class="ds-section" id="minsize">
+        <h2 class="ds-section__title">Minimum Size</h2>
+        <p class="ds-section__description">Below these sizes the logo loses legibility. When space is very tight, use the icon mark only.</p>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Context</th>
+              <th>Minimum Width</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Digital</td>
+              <td><code>100px</code></td>
+              <td>Any smaller and detail is lost</td>
+            </tr>
+            <tr>
+              <td>Email signature</td>
+              <td><code>120px</code></td>
+              <td>PNG export recommended</td>
+            </tr>
+            <tr>
+              <td>Favicon</td>
+              <td><code>32 x 32px</code></td>
+              <td>Use icon mark only</td>
+            </tr>
+            <tr>
+              <td>Print</td>
+              <td><code>25mm</code></td>
+              <td>Use vector SVG/EPS</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section: Usage rules -->
+      <section class="ds-section" id="rules">
+        <h2 class="ds-section__title">Usage Rules</h2>
+        <p class="ds-section__description">Follow these rules every time you use the logo, in any context.</p>
+
+        <div class="ds-do-dont">
+
+          <div class="ds-do-dont__col ds-do-dont__col--do">
+            <div class="ds-do-dont__label"><span>Do</span></div>
+            <ul class="ds-do-dont__list">
+                <li>Use the approved logo files provided</li>
+                <li>Maintain the aspect ratio at all times</li>
+                <li>Use the white version on dark backgrounds</li>
+                <li>Ensure sufficient contrast against the background</li>
+              </ul>
+          </div>
+
+          <div class="ds-do-dont__col ds-do-dont__col--dont">
+            <div class="ds-do-dont__label"><span>Don't</span></div>
+            <ul class="ds-do-dont__list">
+                <li>Stretch, squash, or rotate the logo</li>
+                <li>Change the logo colours</li>
+                <li>Add effects (shadows, gradients, outlines)</li>
+                <li>Place the logo on busy, clashing backgrounds</li>
+                <li>Recreate the logo in another typeface</li>
+              </ul>
+          </div>
+
+        </div>
+      </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#variants" class="ds-on-page-nav__link">Default</a>
+          <a href="#app" class="ds-on-page-nav__link">App</a>
+          <a href="#vip" class="ds-on-page-nav__link" data-theme-only="parcel2go">VIP</a>
+          <a href="#minsize" class="ds-on-page-nav__link">Minimum Size</a>
+          <a href="#rules" class="ds-on-page-nav__link">Usage Rules</a>
+        </nav>
+
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </main>
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+  <script>
+    (function () {
+      const secs = document.querySelectorAll('section[id], .ds-section[id]');
+      const links = document.querySelectorAll('.ds-on-page-nav__link');
+      function onScroll() {
+        let cur = '';
+        secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+        links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parcel2Go - Address details (Journey refresh)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="header"></div>
+
+<main><div class="page"><div class="container">
+  <div id="stepper"></div>
+
+  <div class="two-col">
+    <div class="stack" style="gap:18px">
+
+      <!-- YOUR DETAILS -->
+      <section class="card">
+        <h3 style="margin-bottom:16px">Your details</h3>
+        <div class="grid2">
+          <div class="field"><label>First Name *</label><input value="Alex"></div>
+          <div class="field"><label>Last Name *</label><input value="Sender"></div>
+        </div>
+        <div class="field"><label>Email Address *</label><input value="alex@example.com"></div>
+        <div class="infonote" id="note-conf"></div>
+        <p class="tiny muted" style="margin:12px 0 0">As part of our service to you we will only contact you regarding your orders or any services you may have used. Please note that when we say "We", we are referring to Parcel2Go.com, and rest assured, we will never trade or disclose your information to any third party. For additional details, please refer to our <a class="strong">Privacy policy</a>.</p>
+      </section>
+
+      <!-- RETURN DETAILS -->
+      <section class="card">
+        <h3>Return details</h3>
+        <p class="small muted" style="margin:6px 0 14px">In the unlikely event of an issue with your delivery, we may need to contact you.</p>
+        <label class="row" style="gap:10px;margin-bottom:16px;cursor:pointer"><input type="checkbox" checked><span class="strong small">Use the same details as above</span></label>
+        <div class="field"><label>Contact Name *</label><input value="Alex Sender"></div>
+        <div class="field plain"><input placeholder="Address Search *"></div>
+        <div class="row small" style="gap:14px;margin:-4px 0 14px"><a class="strong">Manual entry</a><span class="muted">|</span><a class="strong">Use saved address</a></div>
+        <div class="field"><label>Contact Email *</label><input value="alex@example.com"></div>
+        <div class="field plain"><input placeholder="Contact Number *"></div>
+        <div class="infonote" id="note-mobile" style="margin-bottom:16px"></div>
+        <label class="row" style="gap:10px;align-items:flex-start;margin-bottom:12px;cursor:pointer"><input type="checkbox" style="margin-top:2px"><span><span class="strong small">Check this box if you are sending for business purposes</span><br><span class="tiny muted">This helps us determine what customs information is required.</span></span></label>
+        <div class="callout callout-warn" id="warn-vat" style="margin-bottom:16px"></div>
+        <div class="optbox spread">
+          <label class="row" style="gap:12px;cursor:pointer"><input type="checkbox"><span><span class="strong small">Add a Delivery Confirmation Text</span><br><span class="tiny muted">Get a confirmation text message and instantly know when your parcel is delivered.</span></span></label>
+          <span class="strong" style="color:var(--heading);white-space:nowrap">+ £0.30*</span>
+        </div>
+        <p class="tiny muted" style="margin:8px 0 0">* Prices exclude VAT</p>
+      </section>
+
+      <!-- LABEL OPTIONS -->
+      <section class="card">
+        <h3>Label options</h3>
+        <p class="small muted" style="margin:6px 0 14px">How will you be printing your labels?</p>
+        <div class="row" style="gap:12px;align-items:stretch">
+          <label class="tile sel"><input type="radio" name="label" checked><span class="strong small">Print at Shop (+ £0.30)</span></label>
+          <label class="tile"><input type="radio" name="label"><span class="strong small">Print at Home</span></label>
+        </div>
+      </section>
+
+      <!-- DROP SHOP -->
+      <section class="card">
+        <h3>Choose your drop shop</h3>
+        <p class="small muted" style="margin:6px 0 4px">Drop your parcel off at any one of these locations.</p>
+        <p class="small" style="margin:0 0 14px">Your nearest location is <span class="strong">BL3 6BU</span>. &nbsp;<a class="strong">Change location</a></p>
+        <label class="optbox" style="display:block;border-left-width:4px;cursor:pointer">
+          <div class="spread wrap" style="gap:16px">
+            <div class="row" style="gap:12px;align-items:flex-start"><input type="radio" name="shop" checked style="margin-top:3px">
+              <div><div class="strong small" style="color:var(--heading)">Londis</div><div class="tiny muted">71 Settle Street, Bolton BL3 3DI</div><div class="tiny" style="color:var(--secondary);font-weight:700;margin-top:2px">Print in shop: Available</div></div></div>
+            <div class="tiny muted">0.6 miles</div>
+            <div class="tiny muted">Mon–Sun: 05:30 – 23:30</div>
+            <a class="small strong">Show map</a>
+          </div>
+        </label>
+        <a class="small strong" style="display:inline-block;margin-top:12px">Show more drop shops</a>
+      </section>
+
+      <!-- DELIVERY DETAILS -->
+      <section class="card">
+        <div class="spread" style="margin-bottom:12px"><h3>Delivery details</h3><a class="small strong row" style="gap:6px" id="multi"></a></div>
+        <div class="field plain"><input placeholder="Contact Name *"></div>
+        <div class="field plain"><input placeholder="Address Search *"></div>
+        <div class="infonote" id="note-addr" style="margin:-4px 0 12px"></div>
+        <div class="field plain"><input placeholder="Email Address *"></div>
+        <div class="field plain"><input placeholder="Phone Number *"></div>
+        <div class="infonote" id="note-phone" style="margin-bottom:12px"></div>
+        <div class="row small" style="gap:14px;margin-bottom:16px"><a class="strong">Manual entry</a><span class="muted">|</span><a class="strong">Use saved address</a></div>
+        <label class="row" style="gap:10px;align-items:flex-start;margin-bottom:12px;cursor:pointer"><input type="checkbox" style="margin-top:2px"><span><span class="strong small">Check this box if the recipient is receiving this for business purposes</span><br><span class="tiny muted">This helps us determine what customs information is required.</span></span></label>
+        <div class="callout callout-warn" id="warn-vat2" style="margin-bottom:16px"></div>
+        <div class="optbox spread" style="margin-bottom:12px">
+          <label class="row" style="gap:12px;cursor:pointer"><input type="checkbox"><span><span class="strong small">Include Proof of Delivery</span><br><span class="tiny muted">This option requires proof of delivery, like a signature or photo, before your parcel is released.</span></span></label>
+          <span class="strong" style="color:var(--heading);white-space:nowrap">+ £0.30*</span>
+        </div>
+        <div class="optbox">
+          <div class="spread"><label class="row" style="gap:12px;cursor:pointer"><input type="checkbox"><span class="strong small">Add Delivery Guarantee</span></label><span class="strong" style="color:var(--heading);white-space:nowrap">+ £0.30*</span></div>
+          <p class="tiny muted" style="margin:8px 0 0 28px">You'll be entitled to a full refund of your carriage if your parcel is not delivered by the estimated date. An additional day is added for drop-offs after 12pm. The guarantee is not valid if the collection or delivery was attempted or impaired.</p>
+        </div>
+        <p class="tiny muted" style="margin:10px 0 0">* Prices exclude VAT</p>
+      </section>
+
+      <div class="row" style="justify-content:flex-end"><button class="btn btn-cta btn-lg" onclick="location.href='parcel.html'">Next step</button></div>
+    </div>
+
+    <!-- RAIL -->
+    <div id="rail"></div>
+  </div>
+</div></div></main>
+
+<div id="footer"></div>
+<script src="app.js"></script>
+<script>
+mountChrome(0);
+document.getElementById('note-conf').innerHTML=ICON.info(14)+"<span>We'll send you a confirmation email of your order.</span>";
+document.getElementById('note-mobile').innerHTML=ICON.info(14)+"<span>This service offers an option to receive a text message on delivery, so you'll need to enter a mobile number.</span>";
+document.getElementById('note-addr').innerHTML=ICON.info(14)+"<span>Start typing the street, town and/or postcode.</span>";
+document.getElementById('note-phone').innerHTML=ICON.info(14)+"<span>We use the recipient's phone number to let them know their parcel is on its way.</span>";
+document.getElementById('warn-vat').innerHTML=ICON.warn(16)+"<span>If you're a business, check the box above to enter any VAT and EORI numbers.</span>";
+document.getElementById('warn-vat2').innerHTML=ICON.warn(16)+"<span>If the recipient is a business, check the box above to enter any VAT and EORI numbers.</span>";
+document.getElementById('multi').innerHTML=ICON.users(15)+"Send to Multiple Addresses";
+document.getElementById('rail').innerHTML=renderRail();
+</script>
+</body>
+</html>

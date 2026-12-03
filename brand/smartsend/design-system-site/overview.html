@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-brand="smartsend">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design system - Smart Send brand guide 2026</title>
+<meta name="description" content="The Smart Send component library: tokens, spacing, buttons, inputs, badges, cards, alerts and navigation, on light and on the navy grid.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../css/tokens.css">
+  <link rel="stylesheet" href="css/ds.css">
+<link rel="stylesheet" href="../charts.css">
+</head>
+<body>
+
+<!-- Icon sprite: stroke icons, 24px grid, 1.75 stroke. Navy on light, white on navy, never green. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-orders" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-rates" viewBox="0 0 24 24"><path d="M20 12 12 20l-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-rule" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="16" cy="7" r="1.5"/><circle cx="8" cy="17" r="1.5"/></symbol>
+    <symbol id="i-support" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+    <symbol id="i-rewards" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4a2 2 0 0 0 0 4M12 8s1.5-4 4-4a2 2 0 0 1 0 4"/></symbol>
+    <symbol id="i-account" viewBox="0 0 24 24"><path d="M4 10 5.5 4h13L20 10M4 10v10h16V10M4 10h16M9 20v-5h6v5"/></symbol>
+    <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 11v6M12 7.5v.01"/></symbol>
+    <symbol id="i-bang" viewBox="0 0 24 24"><path d="M12 6.5v7M12 17.5v.01"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 4.5 5-4.5M5 20h14"/></symbol>
+    <symbol id="i-labels" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="15" rx="1.5"/><path d="M4 7v12.5A1.5 1.5 0 0 0 5.5 21H16M9 7h6M9 10.5h6M9 14h3"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M7 14h10v6H7z"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10 5.5 4h13L20 10M4 10v10h16V10M4 10h16"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  </defs>
+</svg>
+
+<nav id="top-nav" aria-label="Brand guide">
+  <div class="top-nav-inner">
+    <a class="nav-logo" href="../index.html" aria-label="Smart Send brand guide home">
+      <img src="../logo-white.svg" alt="Smart Send by Parcel2Go">
+      <span class="nav-tag">Brand guide</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="../index.html">Brand identity</a>
+      <a class="nav-link" href="../story.html">Our story</a>
+      <a class="nav-link" href="../brand-guide.html">Brand guide</a>
+      <a class="nav-link active" href="overview.html">Design system</a>
+      <a class="nav-link" href="../examples.html">Example pages</a>
+      <a class="nav-link" href="../ad-examples.html">Ad examples</a>
+    </div>
+  </div>
+</nav>
+
+<div id="ds-layout">
+
+  <aside id="ds-sidebar" aria-label="Design system sections">
+    <div class="ds-side-head">
+      <div class="t">Smart Send design system</div>
+      <div class="v">2026.1 · tokens from smartsend-core-ui</div>
+    </div>
+    <div class="ds-nav-group">
+      <span class="ds-nav-group-label">Getting started</span>
+      <a class="ds-nav-link active" href="#ds-overview">Overview</a>
+    </div>
+    <div class="ds-nav-group">
+      <span class="ds-nav-group-label">Foundations</span>
+      <a class="ds-nav-link" href="#ds-colour">Colour</a>
+      <a class="ds-nav-link" href="#ds-type">Typography</a>
+      <a class="ds-nav-link" href="#ds-highlight">Highlight box</a>
+      <a class="ds-nav-link" href="#ds-spacing">Spacing and grid</a>
+      <a class="ds-nav-link" href="#ds-tokens">Tokens</a>
+    </div>
+    <div class="ds-nav-group">
+      <span class="ds-nav-group-label">Components</span>
+      <a class="ds-nav-link" href="#ds-buttons">Buttons</a>
+      <a class="ds-nav-link" href="#ds-inputs">Form inputs</a>
+      <a class="ds-nav-link" href="#ds-badges">Badges and tags</a>
+      <a class="ds-nav-link" href="#ds-cards">Cards</a>
+      <a class="ds-nav-link" href="#ds-floating">Floating UI card</a>
+      <a class="ds-nav-link" href="#ds-charts">Charts</a>
+      <a class="ds-nav-link" href="#ds-alerts">Alert banners</a>
+      <a class="ds-nav-link" href="#ds-navigation">Navigation</a>
+    </div>
+    <div class="ds-nav-group">
+      <span class="ds-nav-group-label">Guidelines</span>
+      <a class="ds-nav-link" href="#ds-dosdonts">Do's and don'ts</a>
+    </div>
+  </aside>
+
+  <main id="ds-main">
+
+    <!-- ================= Overview ================= -->
+    <div class="ds-panel" id="ds-overview" style="border-bottom:0;padding-bottom:0;margin-bottom:0">
+      <div class="ds-hero on-grid">
+        <div class="eyebrow">Smart Send design system <span class="ver">2026.1</span></div>
+        <h1>The parts behind every Smart Send <span class="hl-box">screen</span>.</h1>
+        <p>The components already in the product - orders, rates, Rule Manager, analytics, integrations - restyled on the smartsend-core-ui tokens. Under the Parcel2Go header, a white work area, one green action per section. Inter only. 8px base grid, 8px radius on components, 4px on tags and badges.</p>
+        <div class="stats">
+          <div><b>15.3:1</b><span>White on navy</span></div>
+          <div><b>7.3:1</b><span>Navy on green (the CTA)</span></div>
+          <div><b>8px</b><span>Base grid and radius</span></div>
+          <div><b>40px</b><span>Grid ground module (5 x 8px)</span></div>
+        </div>
+      </div>
+      <p class="ds-panel-intro" style="margin-bottom:56px">Every component is shown on the light work area and on the navy grid, because Smart Send lives on both: the product is white, under the Parcel2Go header, the marketing leads on navy with the grid behind it. On the grid, product components always sit inside a framed window; on imagery, a slice of a screen floats as a card. Figures in the examples are demo data.</p>
+    </div><!-- /ds-overview -->
+
+    <!-- ================= Colour ================= -->
+    <div class="ds-panel" id="ds-colour">
+      <span class="ds-panel-label">Foundations</span>
+      <h2 class="ds-panel-title">Colour</h2>
+      <p class="ds-panel-intro">Navy is structure. White is the work area. Green is one accent per section - the CTA, the highlight box or one highlighted word - with navy text on it. Status colours carry meaning and nothing else. There are no other interface colours; charts get their own data palette (see Charts). The one gradient is in the ground: navy that darkens towards the base, with the grid constant on top - the grid keeps it technical, the darkening adds depth. Click a swatch to copy its value.</p>
+
+      <h3 class="ds-sub">The ground</h3>
+      <p>Navy <code class="tok">#002060</code> that darkens towards the base (a navy shade to 55%), a soft navy-2 <code class="tok">#16325C</code> lift at the top, and the grid on top, unchanged from top to bottom. Navy only, never green, no colour glow.</p>
+      <div class="ds-split">
+        <div class="grid-demo on-grid" style="height:180px"><div class="lab">--grid-ground</div></div>
+        <div class="ds-surface-light white" style="padding:20px 22px;display:block">
+          <p style="margin:0"><b style="color:var(--navy)">Layers, top to bottom</b></p>
+          <p style="margin-top:6px">1. 40px grid lines, white 5.5%<br>2. 160px major lines, white 5%<br>3. Navy-2 radial lift at the top, 85%, fading by 65%<br>4. A navy shade that darkens to the base, 0% to 55%<br>5. Navy #002060</p>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">The grid on white</h3>
+      <p>The same 40px / 160px grid in faint navy lines on light grey, running the full width of one section, edge to edge - for the one section on a page that needs setting apart. Content sits straight on it or on white cards. One per page; never a boxed panel with more boxes on top, never on navy.</p>
+      <div class="ds-split">
+        <div class="grid-demo" style="height:180px;background:var(--grid-light);box-shadow:inset 0 0 0 1px var(--grey-200)"><div class="lab" style="color:var(--navy);background:#fff;box-shadow:inset 0 0 0 1px var(--grey-200);border-radius:var(--r-sm)">White card</div></div>
+        <div class="ds-code" style="margin-top:0" open>
+          <pre>.section.on-gridlight {   /* full width, edge to edge */
+  background: var(--grid-light);
+  background-position: var(--grid-pos);
+  border-top: 1px solid var(--grey-200);
+  border-bottom: 1px solid var(--grey-200);
+}
+--grid-light:
+  /* 4 grid layers: navy 7% every 40px, 6% every 160px */
+  #F7F7F7;</pre>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Core and neutrals</h3>
+      <div class="sw-grid">
+        <button class="sw" data-hex="#002060"><div class="chip" style="background:#002060"></div><div class="meta"><div class="nm">Navy</div><div class="hx">#002060 · --navy</div><div class="hint">Click to copy</div></div></button>
+        <button class="sw" data-hex="#16325C"><div class="chip" style="background:#16325C"></div><div class="meta"><div class="nm">Navy 2</div><div class="hx">#16325C · --navy-2</div><div class="hint">Click to copy</div></div></button>
+        <button class="sw" data-hex="#27CE5A"><div class="chip" style="background:#27CE5A"></div><div class="meta"><div class="nm">Green</div><div class="hx">#27CE5A · --green</div><div class="hint">Click to copy</div></div></button>
+        <button class="sw" data-hex="#FFFFFF"><div class="chip" style="background:#FFFFFF;border-bottom:1px solid #E0E0E0"></div><div class="meta"><div class="nm">White</div><div class="hx">#FFFFFF · --white</div><div class="hint">Click to copy</div></div></button>
+        <button class="sw" data-hex="#444444"><div class="chip" style="background:#444444"></div><div class="meta"><div class="nm">Grey 700 - body</div><div class="hx">#444444 · --grey-700</div><div class="hint">Click to copy</div></div></button>
+        <button class="sw" data-hex="#666666"><div class="chip" style="background:#666666"></div><div class="meta"><div class="nm">Grey 600</div><div class="hx">#666666 · --grey-600</div><div class="hint">Click to copy</div></div></button>
+        <button class="sw" data-hex="#9E9E9E"><div class="chip" style="background:#9E9E9E"></div><div class="meta"><div class="nm">Grey 400</div><div class="hx">#9E9E9E · --grey-400</div><div class="hint">Click to copy</div></div></button>
+        <button class="sw" data-hex="#C8C8C8"><div class="chip" style="background:#C8C8C8"></div><div class="meta"><div class="nm">Grey 300</div><div class="hx">#C8C8C8 · --grey-300</div><div class="hint">Click to copy</div></div></button>
+        <button class="sw" data-hex="#E0E0E0"><div class="chip" style="background:#E0E0E0"></div><div class="meta"><div class="nm">Grey 200</div><div class="hx">#E0E0E0 · --grey-200</div><div class="hint">Click to copy</div></div></button>
+        <button class="sw" data-hex="#EFEFEF"><div class="chip" style="background:#EFEFEF"></div><div class="meta"><div class="nm">Grey 100</div><div class="hx">#EFEFEF · --grey-100</div><div class="hint">Click to copy</div></div></button>
+        <button class="sw" data-hex="#F7F7F7"><div class="chip" style="background:#F7F7F7;border-bottom:1px solid #E0E0E0"></div><div class="meta"><div class="nm">Grey 50</div><div class="hx">#F7F7F7 · --grey-50</div><div class="hint">Click to copy</div></div></button>
+      </div>
+
+      <h3 class="ds-sub">Status</h3>
+      <p>Fixed mapping, the same on every screen. Status colours are used as a dot, a left border or a 10-14% tint. Label text on a status tint stays navy.</p>
+      <div class="sw-grid">
+        <button class="sw" data-hex="#27CE5A"><div class="chip" style="background:#27CE5A"></div><div class="meta"><div class="nm">Success</div><div class="hx">#27CE5A · --success</div><div class="hint">Booked, delivered, connected</div></div></button>
+        <button class="sw" data-hex="#0072CE"><div class="chip" style="background:#0072CE"></div><div class="meta"><div class="nm">Info</div><div class="hx">#0072CE · --info</div><div class="hint">In transit, notices</div></div></button>
+        <button class="sw" data-hex="#F5A623"><div class="chip" style="background:#F5A623"></div><div class="meta"><div class="nm">Warning</div><div class="hx">#F5A623 · --warning</div><div class="hint">Waiting on you</div></div></button>
+        <button class="sw" data-hex="#E53935"><div class="chip" style="background:#E53935"></div><div class="meta"><div class="nm">Error</div><div class="hx">#E53935 · --error</div><div class="hint">Blocked, failed, destructive</div></div></button>
+      </div>
+
+      <h3 class="ds-sub">Contrast, computed</h3>
+      <p>WCAG 2.2 relative luminance, computed from the hex values. Three values in smartsend-core-ui are understated and are corrected here.</p>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Pair</th><th>Sample</th><th>Ratio</th><th>AA body text</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>White on navy</td><td><span style="background:#002060;color:#fff;padding:3px 10px;border-radius:4px;font-weight:600">Aa</span></td><td class="tnum">15.3:1</td><td class="pass">Pass</td><td>Skill says 14.3:1</td></tr>
+            <tr><td>Navy on green (CTA)</td><td><span style="background:#27CE5A;color:#002060;padding:3px 10px;border-radius:4px;font-weight:600">Aa</span></td><td class="tnum">7.3:1</td><td class="pass">Pass</td><td>Skill says 4.8:1</td></tr>
+            <tr><td>White on navy 2</td><td><span style="background:#16325C;color:#fff;padding:3px 10px;border-radius:4px;font-weight:600">Aa</span></td><td class="tnum">12.8:1</td><td class="pass">Pass</td><td>Skill says 9.1:1</td></tr>
+            <tr><td>Grey 700 on white</td><td><span style="background:#fff;color:#444;padding:3px 10px;border-radius:4px;font-weight:600;box-shadow:inset 0 0 0 1px #E0E0E0">Aa</span></td><td class="tnum">9.7:1</td><td class="pass">Pass</td><td>Body copy</td></tr>
+            <tr><td>Grey 600 on white</td><td><span style="background:#fff;color:#666;padding:3px 10px;border-radius:4px;font-weight:600;box-shadow:inset 0 0 0 1px #E0E0E0">Aa</span></td><td class="tnum">5.7:1</td><td class="pass">Pass</td><td>Helper text, table headers, metadata</td></tr>
+            <tr><td>Grey 400 on white</td><td><span style="background:#fff;color:#9E9E9E;padding:3px 10px;border-radius:4px;font-weight:600;box-shadow:inset 0 0 0 1px #E0E0E0">Aa</span></td><td class="tnum">2.7:1</td><td class="fail">Fail</td><td>Never for text. Dots and disabled borders only</td></tr>
+            <tr><td>White 72% on navy</td><td><span style="background:#002060;color:rgba(255,255,255,0.72);padding:3px 10px;border-radius:4px;font-weight:600">Aa</span></td><td class="tnum">8.4:1</td><td class="pass">Pass</td><td>Muted copy on navy</td></tr>
+            <tr><td>White 60% on navy</td><td><span style="background:#002060;color:rgba(255,255,255,0.6);padding:3px 10px;border-radius:4px;font-weight:600">Aa</span></td><td class="tnum">6.2:1</td><td class="pass">Pass</td><td>The faintest text allowed on navy</td></tr>
+            <tr><td>White on green</td><td><span style="background:#27CE5A;color:#fff;padding:3px 10px;border-radius:4px;font-weight:600">Aa</span></td><td class="tnum">2.1:1</td><td class="fail">Fail</td><td>Never. Green always takes navy text</td></tr>
+            <tr><td>White on error</td><td><span style="background:#E53935;color:#fff;padding:3px 10px;border-radius:4px;font-weight:600">Aa</span></td><td class="tnum">4.2:1</td><td class="fail">Fail</td><td>Large text only (18.66px bold). See danger button</td></tr>
+            <tr><td>White on info</td><td><span style="background:#0072CE;color:#fff;padding:3px 10px;border-radius:4px;font-weight:600">Aa</span></td><td class="tnum">4.9:1</td><td class="pass">Pass</td><td>Icon glyphs in info alerts</td></tr>
+            <tr><td>Navy on a 12% status tint</td><td><span style="background:#e5f9eb;color:#002060;padding:3px 10px;border-radius:4px;font-weight:600">Aa</span></td><td class="tnum">12.9-14.0:1</td><td class="pass">Pass</td><td>Why badge labels stay navy</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div><!-- /ds-colour -->
+
+    <!-- ================= Typography ================= -->
+    <div class="ds-panel" id="ds-type">
+      <span class="ds-panel-label">Foundations</span>
+      <h2 class="ds-panel-title">Typography</h2>
+      <p class="ds-panel-intro">Inter, at four weights: 400, 500, 600 and 700. Weight builds the hierarchy, not colour. Word and PowerPoint use Segoe UI, then Arial - never embed Inter in Office files.</p>
+      <div class="mt-16" style="border:1px solid var(--grey-200);border-radius:var(--r);padding:8px 24px">
+        <div class="spec"><div class="k"><b>Display</b>56 / 700 / 1.1</div><div class="s" style="font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1.1;letter-spacing:-0.02em">Ship like it's your business.</div></div>
+        <div class="spec"><div class="k"><b>H1</b>40 / 700 / 1.15</div><div class="s" style="font-size:clamp(30px,4vw,40px);font-weight:700;line-height:1.15;letter-spacing:-0.015em">Orders</div></div>
+        <div class="spec"><div class="k"><b>H2</b>28 / 700 / 1.2</div><div class="s" style="font-size:28px;font-weight:700;line-height:1.2">New Smart Send orders</div></div>
+        <div class="spec"><div class="k"><b>H3</b>20 / 600 / 1.3</div><div class="s" style="font-size:20px;font-weight:600;line-height:1.3">Rule Manager</div></div>
+        <div class="spec"><div class="k"><b>H4</b>16 / 600 / 1.4</div><div class="s" style="font-size:16px;font-weight:600;line-height:1.4">Get labels for orders that are ready to send</div></div>
+        <div class="spec"><div class="k"><b>Body L</b>16 / 400 / 1.6</div><div class="s" style="font-size:16px;line-height:1.6;color:var(--grey-700)">Connect your eBay store. We'll import your orders and send the tracking number straight back to eBay.</div></div>
+        <div class="spec"><div class="k"><b>Body</b>14 / 400 / 1.6</div><div class="s" style="font-size:14px;line-height:1.6;color:var(--grey-700)">Tell Rule Manager which service, which weight and which extras. It runs on every matching order.</div></div>
+        <div class="spec"><div class="k"><b>Small</b>12 / 400 / 1.5</div><div class="s tnum" style="font-size:12px;line-height:1.5;color:var(--grey-600)">Imported 30 Sep, 09:14 · 1.2kg · 35 x 23 x 3cm</div></div>
+        <div class="spec"><div class="k"><b>Label</b>11 / 500 / +0.5px</div><div class="s" style="font-size:11px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--grey-600)">PrePay balance</div></div>
+      </div>
+
+      <h3 class="ds-sub">Tabular numerals on every changing figure</h3>
+      <p>Counts, prices, weights and KPIs use <code class="tok">font-variant-numeric: tabular-nums</code> so columns line up and figures don't jitter when they update.</p>
+      <div class="ds-split">
+        <div class="ds-surface-light white ds-col">
+          <div class="ds-surface-tag light">Proportional - don't</div>
+          <div style="font-size:20px;font-weight:600;color:var(--navy);line-height:1.5;text-align:right;font-variant-numeric:proportional-nums">£1,111.18<br>£908.40<br>£47.00</div>
+        </div>
+        <div class="ds-surface-light white ds-col">
+          <div class="ds-surface-tag light">Tabular - do</div>
+          <div class="tnum" style="font-size:20px;font-weight:600;color:var(--navy);line-height:1.5;text-align:right">£1,111.18<br>£908.40<br>£47.00</div>
+        </div>
+      </div>
+      <div class="ds-rules">
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>Use at least two weights on a screen. Contrast in weight creates the hierarchy.</span></div>
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>Keep body text at 14px minimum on screen and 11pt in print.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span>Set body copy in bold. Bold is for headings, figures and CTAs.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span>Use Title Case or ALL CAPS for emphasis. Labels are the only uppercase tier.</span></div>
+      </div>
+    </div><!-- /ds-type -->
+
+    <!-- ================= Highlight box ================= -->
+    <div class="ds-panel" id="ds-highlight">
+      <span class="ds-panel-label">Foundations</span>
+      <h2 class="ds-panel-title">Highlight box</h2>
+      <p class="ds-panel-intro">A solid green box behind the words with navy text - 7.3:1. Two forms: one key word in a headline, or a short whole line (five words at most) on ads and covers. One per view.</p>
+      <div class="ds-split">
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">One key word - on the grid</div><p class="hlb" style="font-size:36px">Four <span class="hl-box">chapters</span>. One brand.</p></div>
+        <div class="ds-surface-light white"><div class="ds-surface-tag light">A short line - on white</div><p class="hlb" style="font-size:36px">Select all.<br><span class="hl-box">Print once.</span></p></div>
+      </div>
+      <details class="ds-code" open>
+        <summary>CSS</summary>
+        <pre>.hl-box {
+  background: var(--green);        /* #27CE5A */
+  color: var(--navy);              /* #002060, 7.3:1 */
+  padding: 0.04em 0.14em;
+  border-radius: 4px;
+  box-decoration-break: clone;     /* a wrapped line keeps its box ends */
+}
+&lt;h1&gt;Ship like it's your &lt;span class="hl-box"&gt;business.&lt;/span&gt;&lt;/h1&gt;</pre>
+      </details>
+      <div class="ds-rules">
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>One per view, in a headline, on navy, the grid or white.</span></div>
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>Box the word that carries the promise, or a short line of five words at most.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span>Put it over a photo, on body copy, labels, buttons or figures.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span>Pair it with green text in the same heading, or use two in one view.</span></div>
+      </div>
+    </div><!-- /ds-highlight -->
+
+
+    <!-- ================= Spacing and grid ================= -->
+    <div class="ds-panel" id="ds-spacing">
+      <span class="ds-panel-label">Foundations</span>
+      <h2 class="ds-panel-title">Spacing and grid</h2>
+      <p class="ds-panel-intro">An 8px base grid with a 4px half-step for tight internal padding. The same 8px unit sets the grid ground: 40px squares, five steps of 8.</p>
+
+      <h3 class="ds-sub">Spacing scale</h3>
+      <div style="border:1px solid var(--grey-200);border-radius:var(--r);overflow:hidden;margin-top:12px">
+        <div class="sp-row"><code class="tok">--space-xs</code><b class="tnum" style="color:var(--navy)">4px</b><div><div class="sp-bar" style="width:4px"></div></div><span class="u muted">Tight internal padding, icon gaps</span></div>
+        <div class="sp-row"><code class="tok">--space-sm</code><b class="tnum" style="color:var(--navy)">8px</b><div><div class="sp-bar" style="width:8px"></div></div><span class="u muted">Component padding</span></div>
+        <div class="sp-row"><code class="tok">--space-md</code><b class="tnum" style="color:var(--navy)">16px</b><div><div class="sp-bar" style="width:16px"></div></div><span class="u muted">Section gaps, card padding</span></div>
+        <div class="sp-row"><code class="tok">--space-lg</code><b class="tnum" style="color:var(--navy)">24px</b><div><div class="sp-bar" style="width:24px"></div></div><span class="u muted">Between components</span></div>
+        <div class="sp-row"><code class="tok">--space-xl</code><b class="tnum" style="color:var(--navy)">40px</b><div><div class="sp-bar" style="width:40px"></div></div><span class="u muted">Section padding</span></div>
+        <div class="sp-row"><code class="tok">--space-2xl</code><b class="tnum" style="color:var(--navy)">64px</b><div><div class="sp-bar" style="width:64px"></div></div><span class="u muted">Page-level spacing</span></div>
+      </div>
+
+      <h3 class="ds-sub">12-column layout grid</h3>
+      <div style="border:1px solid var(--grey-200);border-radius:var(--r);padding:24px;margin-top:12px">
+        <div class="cols12"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div></div>
+        <div class="cols12 mt-8"><div class="s4">4 col</div><div class="s4">4 col</div><div class="s4">4 col</div></div>
+        <div class="cols12 mt-8"><div class="s8">8 col</div><div class="s4">4 col</div></div>
+        <div class="row mt-24" style="gap:32px">
+          <div><div style="font-size:11px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--grey-600)">Columns</div><div class="tnum" style="font-weight:600;color:var(--navy)">12</div></div>
+          <div><div style="font-size:11px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--grey-600)">Gutter</div><div class="tnum" style="font-weight:600;color:var(--navy)">24px</div></div>
+          <div><div style="font-size:11px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--grey-600)">Margin</div><div class="tnum" style="font-weight:600;color:var(--navy)">48px (desktop)</div></div>
+          <div><div style="font-size:11px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--grey-600)">Max width</div><div class="tnum" style="font-weight:600;color:var(--navy)">1280px (product)</div></div>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Breakpoints</h3>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Name</th><th>Width</th><th>Columns</th><th>Margin</th><th>Gutter</th></tr></thead>
+          <tbody class="tnum">
+            <tr><td><b>Mobile</b></td><td><code class="tok">&lt; 480px</code></td><td>4</td><td>16px</td><td>16px</td></tr>
+            <tr><td><b>Tablet</b></td><td><code class="tok">480-768px</code></td><td>8</td><td>24px</td><td>20px</td></tr>
+            <tr><td><b>Desktop</b></td><td><code class="tok">768-1280px</code></td><td>12</td><td>48px</td><td>24px</td></tr>
+            <tr><td><b>Wide</b></td><td><code class="tok">&gt; 1280px</code></td><td>12</td><td>auto (max 1280px)</td><td>24px</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ds-sub">The grid ground</h3>
+      <p>Navy that darkens, with the grid constant on top: 1px lines every 40px and a major line every 160px, unchanged top to bottom, over a soft navy-2 lift at the top and a navy shade that darkens towards the base. No colour glow. Content snaps to the 40px lines. Heroes, covers, display ads and at most one feature panel per page. Never an app background.</p>
+      <div class="ds-split">
+        <div class="grid-demo on-grid"><div class="lab">Panel on 4 x 2 modules</div></div>
+        <div class="ds-code" style="margin-top:0" open>
+          <pre>.on-grid {
+  background: var(--grid-ground);   /* sizes live in the shorthand */
+}
+--grid-ground:
+  linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
+  linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
+  linear-gradient(var(--grid-major) 1px, transparent 1px) 0 0 / 160px 160px,
+  linear-gradient(90deg, var(--grid-major) 1px, transparent 1px) 0 0 / 160px 160px,
+  radial-gradient(90% 70% at 70% 0%, rgba(22,50,92,.85), rgba(22,50,92,0) 65%),  /* soft lift */
+  linear-gradient(180deg, rgba(0,8,30,0), rgba(0,8,30,.55)),                      /* darkens */
+  #002060;
+/* --grid-line: rgba(255,255,255,0.055)  --grid-major: rgba(255,255,255,0.05) */</pre>
+        </div>
+      </div>
+    </div><!-- /ds-spacing -->
+
+    <!-- ================= Tokens ================= -->
+    <div class="ds-panel" id="ds-tokens">
+      <span class="ds-panel-label">Foundations</span>
+      <h2 class="ds-panel-title">Tokens</h2>
+      <p class="ds-panel-intro">Every visual value is a token. Reference the token, never the raw value. Colour, type, spacing and radius come from smartsend-core-ui; shadows and the grid ground are guide-level.</p>
+      <details class="ds-code" open>
+        <summary>CSS custom properties</summary>
+        <pre>/* Smart Send design tokens */
+
+/* Colour - core */
+--navy:          #002060;  /* structure, headings, the grid ground */
+--navy-2:        #16325C;  /* dark panels (skill name: --navy-mid) */
+--green:         #27CE5A;  /* one CTA or highlight per section, navy text on it */
+--white:         #FFFFFF;  /* the work area */
+
+/* Neutrals */
+--grey-50:  #F7F7F7;  --grey-100: #EFEFEF;  --grey-200: #E0E0E0;
+--grey-300: #C8C8C8;  --grey-400: #9E9E9E;  --grey-600: #666666;
+--grey-700: #444444;  /* body text */
+--green-light: rgba(39, 206, 90, 0.12);
+
+/* Status */
+--success: #27CE5A;  --info: #0072CE;  --warning: #F5A623;  --error: #E53935;
+
+/* Grid ground - navy that darkens, the grid constant on top */
+--grid-line:  rgba(255, 255, 255, 0.055);  /* 40px module */
+--grid-major: rgba(255, 255, 255, 0.05);   /* 160px major line */
+--grid-size:  40px;
+--grid-ground: /* 4 grid layers (unchanged, on top) + navy-2 lift + navy shade to the base + #002060 */
+--grid-light:  /* the same 4 grid layers in navy 7% / 6% on #F7F7F7 - one full-width section band on white */
+
+/* Data palette - charts only (charts.css), fixed order: light / on navy */
+--ssc-1: #27CE5A / #05B047;  /* you */      --ssc-2: #2B4FCC / #6A86FF;  /* eBay */
+--ssc-3: #018D82 / #00A8A2;  /* Etsy */     --ssc-4: #864FD8 / #A36FFA;  /* Shopify */
+--ssc-5: #D13D91 / #E652A3;  /* Amazon */   --ssc-6: #0398CD / #049FD6;  /* TikTok Shop */
+
+/* Type */
+--font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+/* Display 56 · H1 40 · H2 28 · H3 20 · H4 16 · Body L 16 · Body 14 · Small 12 · Label 11 */
+
+/* Spacing - 8px base */
+--space-xs: 4px;  --space-sm: 8px;  --space-md: 16px;
+--space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+
+/* Radius */
+--radius-sm: 4px;   /* tags, badges */
+--radius:    8px;   /* cards, buttons, inputs, panels, windows */
+
+/* Shadow */
+--shadow-sm: 0 1px 4px rgba(0,32,96,0.08);
+--shadow:    0 1px 4px rgba(0,32,96,0.08), 0 4px 16px rgba(0,32,96,0.06);
+--shadow-lg: 0 8px 32px rgba(0,32,96,0.12);</pre>
+      </details>
+
+      <h3 class="ds-sub">Radius</h3>
+      <p>Sharper than Parcel2Go on purpose. Two values and no pills, apart from status dots and toggles.</p>
+      <div class="demo-row">
+        <div><div class="box" style="background:var(--navy);border-radius:4px"></div><div class="cap"><b>--radius-sm</b>4px · tags, badges</div></div>
+        <div><div class="box" style="background:var(--navy);border-radius:8px"></div><div class="cap"><b>--radius</b>8px · cards, buttons, inputs</div></div>
+      </div>
+
+      <h3 class="ds-sub">Elevation</h3>
+      <div class="demo-row" style="background:var(--grey-50);padding:24px;border-radius:var(--r)">
+        <div><div class="box" style="box-shadow:var(--shadow-sm)"></div><div class="cap"><b>--shadow-sm</b>Tiles, rows</div></div>
+        <div><div class="box" style="box-shadow:var(--shadow)"></div><div class="cap"><b>--shadow</b>Cards, menus</div></div>
+        <div><div class="box" style="box-shadow:var(--shadow-lg)"></div><div class="cap"><b>--shadow-lg</b>Slide-ins, modals</div></div>
+      </div>
+    </div><!-- /ds-tokens -->
+
+    <!-- ================= Buttons ================= -->
+    <div class="ds-panel" id="ds-buttons">
+      <span class="ds-panel-label">Components</span>
+      <h2 class="ds-panel-title">Buttons</h2>
+      <p class="ds-panel-intro">Buttons trigger actions. The green CTA is the single most important action in a section - Book, Connect your first shop. Navy primary carries the main action everywhere else. Labels are sentence case and say what happens.</p>
+
+      <h3 class="ds-sub">Variants</h3>
+      <div class="ds-split">
+        <div class="ds-surface-light white">
+          <div class="ds-surface-tag light">Light</div>
+          <button class="btn btn-cta">Book</button>
+          <button class="btn btn-primary">Choose service</button>
+          <button class="btn btn-secondary">Change</button>
+          <button class="btn btn-ghost">Cancel</button>
+          <button class="btn btn-danger">Delete</button>
+          <button class="btn btn-link">Why?</button>
+        </div>
+        <div class="ds-surface-dark on-grid">
+          <div class="ds-surface-tag dark">On navy + grid</div>
+          <button class="btn btn-cta">Connect your first shop</button>
+          <button class="btn btn-ghost">See how it works</button>
+          <button class="btn btn-link">View all 25 channels</button>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Sizes and states</h3>
+      <div class="ds-split">
+        <div class="ds-surface-light white">
+          <div class="ds-surface-tag light">Sizes</div>
+          <button class="btn btn-primary btn-sm">Small</button>
+          <button class="btn btn-primary">Medium</button>
+          <button class="btn btn-primary btn-lg">Large</button>
+        </div>
+        <div class="ds-surface-light white">
+          <div class="ds-surface-tag light">States</div>
+          <button class="btn btn-cta">Book</button>
+          <button class="btn btn-cta" disabled>Book</button>
+          <button class="btn btn-primary">Enabled</button>
+          <button class="btn btn-primary" disabled>Disabled</button>
+        </div>
+      </div>
+      <details class="ds-code">
+        <summary>HTML and CSS</summary>
+        <pre>&lt;button class="btn btn-cta"&gt;Book&lt;/button&gt;              &lt;!-- green, navy text, 7.3:1 --&gt;
+&lt;button class="btn btn-primary"&gt;Choose service&lt;/button&gt;  &lt;!-- navy, white text --&gt;
+&lt;button class="btn btn-secondary"&gt;Change&lt;/button&gt;
+&lt;button class="btn btn-ghost"&gt;Cancel&lt;/button&gt;
+
+.btn        { font-weight: 600; border-radius: 8px; padding: 12px 22px; font-size: 14px; }
+.btn-sm     { font-size: 12px; padding: 8px 16px; }
+.btn-lg     { font-size: 16px; padding: 15px 28px; }
+.btn-cta    { background: #27CE5A; color: #002060; }  /* never white text on green */
+.btn[disabled] { opacity: .5; cursor: not-allowed; }</pre>
+      </details>
+
+      <h3 class="ds-sub">When to use each</h3>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Variant</th><th>Use when</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><code class="tok">cta</code></td><td>The highest-priority action: Book, Connect your first shop, Top up</td><td class="muted">One per section. Navy text</td></tr>
+            <tr><td><code class="tok">primary</code></td><td>The main action on a page or form</td><td class="muted">One per section</td></tr>
+            <tr><td><code class="tok">secondary</code></td><td>An alternative beside a primary or CTA: Change, Duplicate</td><td class="muted">Pairs with primary</td></tr>
+            <tr><td><code class="tok">ghost</code></td><td>Low-emphasis actions: Cancel, Skip</td><td class="muted">Never the only action</td></tr>
+            <tr><td><code class="tok">danger</code></td><td>Irreversible actions only: Delete, Disconnect</td><td class="muted">Always behind a confirmation step. White on error is 4.2:1 - flagged for review</td></tr>
+            <tr><td><code class="tok">link</code></td><td>Navigation inside copy and help: Why?, View details</td><td class="muted">Not for primary actions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div><!-- /ds-buttons -->
+
+    <!-- ================= Form inputs ================= -->
+    <div class="ds-panel" id="ds-inputs">
+      <span class="ds-panel-label">Components</span>
+      <h2 class="ds-panel-title">Form inputs</h2>
+      <p class="ds-panel-intro">Inputs collect what an order needs: a weight, a postcode, a service. Keep labels short, show validation next to the field, and never leave an error without a next step.</p>
+
+      <h3 class="ds-sub">States</h3>
+      <div class="ds-split">
+        <div class="ds-surface-light">
+          <div class="ds-surface-tag light">Light</div>
+          <div class="field"><label for="f1">Find by order details</label><input id="f1" class="input" placeholder="Order number, item or SKU"></div>
+          <div class="field"><label for="f2">Parcel weight (kg)</label><input id="f2" class="input focus tnum" value="1.2"></div>
+          <div class="field error"><label for="f3">Parcel weight (kg)</label><input id="f3" class="input error"><span class="helper">Add a weight so we can quote this order.</span></div>
+          <div class="field"><label for="f4">Delivery postcode</label><input id="f4" class="input" style="border-color:var(--success)" value="LS1"><span class="helper"><svg width="14" height="14" fill="none" stroke="#002060" stroke-width="2.4"><use href="#i-tick"/></svg>Postcode found</span></div>
+          <div class="field"><label for="f5">Marketplace</label><input id="f5" class="input" value="eBay" disabled><span class="helper">Set when the account was linked.</span></div>
+          <div class="field"><label for="f6">Default service</label><select id="f6" class="select"><option>Evri Standard</option><option>Royal Mail Tracked 48</option><option>DPD Next Day</option></select></div>
+        </div>
+        <div class="ds-surface-dark on-grid ds-col">
+          <div class="ds-surface-tag dark">On navy + grid</div>
+          <p style="font-size:13px;color:var(--on-navy-muted)">On the grid, product inputs sit inside a framed window. Toggles and checkboxes can sit straight on navy.</p>
+          <div class="frame">
+            <div class="frame-bar"><img src="../p2g-logo.svg" alt="Parcel2Go"><span class="fb-nav"><span>Smart Send</span><span>Get a quote</span><span>Services</span><span>Track a parcel</span></span><span class="demo-tag">Demo account</span></div>
+            <div class="frame-body">
+              <div class="field" style="width:100%"><label for="f7">Parcel weight</label>
+                <div class="chips"><button class="qchip">750g</button><button class="qchip on">1kg</button><button class="qchip">2kg</button><button class="qchip">5kg</button><button class="qchip">10kg</button><button class="qchip">15kg</button><button class="qchip">20kg</button></div>
+              </div>
+            </div>
+          </div>
+          <label class="check" style="color:#fff"><button class="toggle on" aria-label="Automatically notify eCommerce channels"></button>Automatically notify eCommerce channels</label>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Choice controls</h3>
+      <div class="ds-split">
+        <div class="ds-surface-light white">
+          <div class="ds-surface-tag light">Light</div>
+          <label class="check"><input type="checkbox" class="cb" checked>Select all ready orders</label>
+          <label class="check"><input type="checkbox" class="cb">Send as multiple shipments</label>
+          <label class="check"><button class="toggle on" aria-label="On"></button>I want this rule to be active straight away</label>
+          <label class="check"><button class="toggle" aria-label="Off"></button>Incl VAT</label>
+        </div>
+        <div class="ds-surface-light white ds-col">
+          <div class="ds-surface-tag light">Quick-pick chips</div>
+          <div class="chips"><button class="qchip">750g</button><button class="qchip">1kg</button><button class="qchip on">2kg</button><button class="qchip">5kg</button><button class="qchip">10kg</button></div>
+          <p class="helper">The weight shortcuts from the Edit order panel. Navy fill for the selected value, never green.</p>
+        </div>
+      </div>
+      <details class="ds-code">
+        <summary>HTML and CSS</summary>
+        <pre>&lt;div class="field error"&gt;
+  &lt;label for="w"&gt;Parcel weight (kg)&lt;/label&gt;
+  &lt;input id="w" class="input error"&gt;
+  &lt;span class="helper"&gt;Add a weight so we can quote this order.&lt;/span&gt;
+&lt;/div&gt;
+
+.input        { padding: 11px 14px; border: 1px solid #C8C8C8; border-radius: 8px; font-size: 14px; }
+.input.focus  { border: 2px solid #002060; }
+.input.error  { border-color: #E53935; }       /* border and label colour only, no red fill */
+.helper       { font-size: 12px; color: #666666; } /* grey 600, not grey 400 (2.7:1 fails) */</pre>
+      </details>
+
+      <div class="ds-rules">
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>Label every input. Never rely on placeholder text alone.</span></div>
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>Show validation inline, next to the field, not in a toast or at the top.</span></div>
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>Use helper text to explain a constraint before it becomes an error.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span>Fill an error input red. A border and label colour change is enough.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span>Disable the submit button to prevent errors. Show the message instead.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span>Clear a field on error. Keep what the seller typed so they can fix it.</span></div>
+      </div>
+    </div><!-- /ds-inputs -->
+
+    <!-- ================= Badges and tags ================= -->
+    <div class="ds-panel" id="ds-badges">
+      <span class="ds-panel-label">Components</span>
+      <h2 class="ds-panel-title">Badges and tags</h2>
+      <p class="ds-panel-intro">Badges show an order's state at a glance. Tags sort orders without implying a state. Tier badges appear only where a seller is choosing a plan. The colour mapping is fixed - never invent a status colour.</p>
+
+      <h3 class="ds-sub">Order status</h3>
+      <div class="ds-split">
+        <div class="ds-surface-light white">
+          <div class="ds-surface-tag light">Light</div>
+          <span class="badge pending">Ready</span>
+          <span class="badge failed">Not ready</span>
+          <span class="badge muted">Saved for later</span>
+          <span class="badge ok">Booked</span>
+          <span class="badge transit">In transit</span>
+          <span class="badge ok">Delivered</span>
+          <span class="badge muted">Cancelled</span>
+          <span class="badge new">Groupable</span>
+        </div>
+        <div class="ds-surface-dark on-grid">
+          <div class="ds-surface-tag dark">On navy + grid</div>
+          <span class="badge pending">Ready</span>
+          <span class="badge failed">Not ready</span>
+          <span class="badge ok">Booked</span>
+          <span class="badge transit">In transit</span>
+          <span class="badge new">Groupable</span>
+          <p style="font-size:12px;color:var(--on-navy-muted);width:100%">On navy the dot carries the status and the label goes white.</p>
+        </div>
+      </div>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Status</th><th>Badge</th><th>Dot</th><th>Tint</th><th>Label</th><th>Means</th></tr></thead>
+          <tbody>
+            <tr><td>Ready</td><td><span class="badge pending sm">Ready</span></td><td><code class="tok">--warning</code></td><td class="tnum">14%</td><td>Navy</td><td class="muted">Quotable and waiting for you to book</td></tr>
+            <tr><td>Not ready</td><td><span class="badge failed sm">Not ready</span></td><td><code class="tok">--error</code></td><td class="tnum">10%</td><td>Navy</td><td class="muted">Blocked: missing weight, email or service</td></tr>
+            <tr><td>Booked, Delivered</td><td><span class="badge ok sm">Booked</span></td><td><code class="tok">--success</code></td><td class="tnum">12%</td><td>Navy</td><td class="muted">Done: label bought, parcel delivered</td></tr>
+            <tr><td>In transit</td><td><span class="badge transit sm">In transit</span></td><td><code class="tok">--info</code></td><td class="tnum">10%</td><td>Navy</td><td class="muted">With the courier</td></tr>
+            <tr><td>Saved for later, Cancelled</td><td><span class="badge muted sm">Saved for later</span></td><td><code class="tok">--grey-400</code></td><td class="tnum">14%</td><td>Grey 700</td><td class="muted">Parked or no longer relevant</td></tr>
+            <tr><td>Groupable</td><td><span class="badge new sm">Groupable</span></td><td><code class="tok">--navy</code></td><td class="tnum">8%</td><td>Navy</td><td class="muted">Same recipient, can ship as one parcel</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ds-sub">Tags, channels and offers</h3>
+      <div class="ds-split">
+        <div class="ds-surface-light white">
+          <div class="ds-surface-tag light">Light</div>
+          <span class="tag">Important</span>
+          <span class="tag">New</span>
+          <span class="tag">Out of stock</span>
+          <span class="tag">Ready <span class="x"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg></span></span>
+          <span class="lg w"><img src="../partner-logos/ebay.svg" alt="eBay"></span><span class="lg"><img src="../partner-logos/amazon.svg" alt="Amazon"></span><span class="lg"><img src="../partner-logos/shopify.svg" alt="Shopify"></span><span class="lg"><img src="../partner-logos/etsy.svg" alt="Etsy"></span><span class="lg"><img src="../partner-logos/tiktok.svg" alt="TikTok Shop"></span><span class="lg w"><img src="../partner-logos/woocommerce.svg" alt="WooCommerce"></span><span class="lg lg-txt">CSV</span>
+          <span class="offer">Exclusive Smart Send offer</span>
+          <span class="tag">Beta</span>
+          <span class="demo-tag">Demo data</span>
+        </div>
+        <div class="ds-surface-dark on-grid">
+          <div class="ds-surface-tag dark">On navy + grid</div>
+          <span class="lg w"><img src="../partner-logos/ebay.svg" alt="eBay"></span><span class="lg"><img src="../partner-logos/amazon.svg" alt="Amazon"></span><span class="lg"><img src="../partner-logos/shopify.svg" alt="Shopify"></span><span class="lg"><img src="../partner-logos/etsy.svg" alt="Etsy"></span><span class="lg"><img src="../partner-logos/tiktok.svg" alt="TikTok Shop"></span>
+          <span class="demo-tag">Demo account</span>
+        </div>
+      </div>
+      <p class="helper mt-8">Tag presets (Important, New, Out of stock, Ready) are the product's own. Channels show their real logo on a white tile - 20px in rows, 24px in cards - in their own colours, with the name as alt text; couriers use their supplied logo tile with the service beside it. Never a text pill. A source with no usable mark (CSV) keeps a text chip.</p>
+
+      <h3 class="ds-sub">Plan tiers - launching autumn 2026</h3>
+      <p>The tier is shown by form: one, two or three marks, all in navy, each step a little bolder. Pro adds the green accent mark. Same container, same weight for all three - Free is never the grey option. Show tier badges at decision points only: pricing, plan comparison, upgrade prompts.</p>
+      <div class="ds-split">
+        <div class="ds-surface-light white">
+          <div class="ds-surface-tag light">Light</div>
+          <span class="tier-badge lg"><span class="marks"><i></i></span>Free</span>
+          <span class="tier-badge lg"><span class="marks"><i></i><i></i></span>Essential</span>
+          <span class="tier-badge lg"><span class="marks"><i></i><i></i><i class="accent"></i></span>Pro</span>
+          <span class="tier-badge"><span class="marks"><i></i></span>Free</span>
+          <span class="tier-badge"><span class="marks"><i></i><i></i></span>Essential</span>
+          <span class="tier-badge"><span class="marks"><i></i><i></i><i class="accent"></i></span>Pro</span>
+        </div>
+        <div class="ds-surface-dark on-grid">
+          <div class="ds-surface-tag dark">On navy + grid</div>
+          <span class="tier-badge lg"><span class="marks"><i></i></span>Free</span>
+          <span class="tier-badge lg"><span class="marks"><i></i><i></i></span>Essential</span>
+          <span class="tier-badge lg"><span class="marks"><i></i><i></i><i class="accent"></i></span>Pro</span>
+        </div>
+      </div>
+      <details class="ds-code">
+        <summary>HTML and CSS</summary>
+        <pre>&lt;span class="badge pending"&gt;Ready&lt;/span&gt;
+&lt;span class="tier-badge"&gt;&lt;span class="marks"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i class="accent"&gt;&lt;/i&gt;&lt;/span&gt;Pro&lt;/span&gt;
+
+.badge          { border-radius: 4px; padding: 5px 12px; font-size: 12px; font-weight: 600; color: #002060; }
+.badge::before  { content: ""; width: 6px; height: 6px; border-radius: 50%; }   /* status dot */
+.badge.pending  { background: rgba(245,166,35,0.14); } .badge.pending::before { background: #F5A623; }
+.marks i        { width: 4px; border-radius: 1px; background: #002060; }      /* 8, 12, 16px tall */
+.marks i.accent { background: #27CE5A; }                                      /* Pro only */</pre>
+      </details>
+    </div><!-- /ds-badges -->
+
+    <!-- ================= Cards ================= -->
+    <div class="ds-panel" id="ds-cards">
+      <span class="ds-panel-label">Components</span>
+      <h2 class="ds-panel-title">Cards</h2>
+      <p class="ds-panel-intro">Cards group one job: a figure, a service to choose, a feature to explain. Every card takes the seller somewhere. Keep the hierarchy flat - never a card inside a card.</p>
+
+      <h3 class="ds-sub">KPI tile</h3>
+      <p>The Analytics summary tiles. Label on top, one figure in tabular numerals, the period, and a link through.</p>
+      <div class="ds-split">
+        <div class="ds-surface-light">
+          <div class="ds-surface-tag light">Light</div>
+          <div class="kpi"><div class="l">New orders</div><div class="v">312</div><div class="d">Last 14 days</div><a href="#ds-cards">View new orders</a></div>
+          <div class="kpi"><div class="l">PrePay balance</div><div class="v">£148.20</div><div class="d">Updated 09:14</div><a href="#ds-cards">Top up</a></div>
+        </div>
+        <div class="ds-surface-dark on-grid">
+          <div class="ds-surface-tag dark">On navy + grid</div>
+          <div class="kpi-dark"><div class="l">Marketplaces and shop platforms</div><div class="v">25</div><div class="d">Connected from inside Smart Send</div></div>
+          <div class="kpi-dark"><div class="l">Couriers</div><div class="v">18</div><div class="d">At Parcel2Go's rates</div></div>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Rate card</h3>
+      <p>The service card from Change service. Courier logo, service, speed, price exc and inc VAT, and the two protection options. Only one card in a list is highlighted.</p>
+      <div class="ds-split stacked">
+        <div class="ds-surface-light">
+          <div class="ds-surface-tag light">Light</div>
+          <div class="rate rec">
+            <div class="rate-strip"></div>
+            <div class="rate-body">
+              <div class="rate-top"><img src="../courier-logos/evri.webp" alt="Evri"><span class="offer">Exclusive Smart Send offer</span></div>
+              <div><div class="svc">Evri Standard</div><div class="meta">2 Day+ · Collection &gt; Door</div></div>
+              <div class="price">£2.05<small>exc VAT · £2.46 inc</small></div>
+              <div class="opts">
+                <label><input type="radio" class="radio" name="p1" checked>Fully protect my item</label>
+                <label><input type="radio" class="radio" name="p1">No additional protection</label>
+              </div>
+              <div class="rate-foot"><span class="demo-tag">Demo price</span><button class="btn btn-cta btn-sm">Select</button></div>
+            </div>
+          </div>
+          <div class="rate">
+            <div class="rate-strip"></div>
+            <div class="rate-body">
+              <div class="rate-top"><img src="../courier-logos/royal-mail.webp" alt="Royal Mail"></div>
+              <div><div class="svc">Royal Mail Tracked 48</div><div class="meta">2 Day+ · Shop &gt; Door</div></div>
+              <div class="price">£2.89<small>exc VAT · £3.47 inc</small></div>
+              <div class="opts">
+                <label><input type="radio" class="radio" name="p2">Fully protect my item</label>
+                <label><input type="radio" class="radio" name="p2" checked>No additional protection</label>
+              </div>
+              <div class="rate-foot"><span class="demo-tag">Demo price</span><button class="btn btn-secondary btn-sm">Select</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="ds-surface-dark on-grid ds-col">
+          <div class="ds-surface-tag dark">On navy + grid</div>
+          <div class="frame">
+            <div class="frame-bar"><img src="../p2g-logo.svg" alt="Parcel2Go"><span class="fb-nav"><span>Smart Send</span><span>Get a quote</span><span>Services</span><span>Track a parcel</span></span><span class="demo-tag">Demo account</span></div>
+            <div class="frame-body" style="background:var(--grey-50)">
+              <div class="rate rec" style="width:100%">
+                <div class="rate-strip"></div>
+                <div class="rate-body">
+                  <div class="rate-top"><img src="../courier-logos/dpd.webp" alt="DPD"></div>
+                  <div><div class="svc">DPD Next Day</div><div class="meta">Next Day+ · Collection &gt; Door</div></div>
+                  <div class="price">£5.10<small>exc VAT · £6.12 inc</small></div>
+                  <div class="rate-foot"><span class="demo-tag">Demo price</span><button class="btn btn-cta btn-sm">Select</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Info and feature card</h3>
+      <div class="ds-split">
+        <div class="ds-surface-light">
+          <div class="ds-surface-tag light">Light</div>
+          <div class="info-card"><span class="ic"><svg width="20" height="20" fill="none" stroke="#002060" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-store"/></svg></span><h4>Orders import automatically</h4><p>Link your eBay account. New orders land in one list as they come in.</p></div>
+          <div class="info-card"><span class="ic"><svg width="20" height="20" fill="none" stroke="#002060" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-labels"/></svg></span><h4>Tracking goes back to the channel</h4><p>Book the batch and we send each tracking number back to the marketplace.</p></div>
+        </div>
+        <div class="ds-surface-dark on-grid">
+          <div class="ds-surface-tag dark">On navy + grid</div>
+          <div class="info-card-dark"><span class="ic"><svg width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-rule"/></svg></span><h4>Rules do the deciding</h4><p>Set the service, weight and extras once. Rule Manager runs them on every matching order.</p></div>
+          <div class="info-card-dark"><span class="ic"><svg width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-printer"/></svg></span><h4>Book the batch</h4><p>Select the ready orders, book once, print every label.</p></div>
+        </div>
+      </div>
+      <div class="ds-rules">
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>Use a 3px top strip or 4px left border to mark a card's type or priority.</span></div>
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>Give every card an action or a link. Cards take the seller somewhere.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span>Highlight more than one card in a list.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span>Nest cards inside cards. Keep the hierarchy flat.</span></div>
+      </div>
+    </div><!-- /ds-cards -->
+
+    <!-- ================= Floating UI card ================= -->
+    <div class="ds-panel" id="ds-floating">
+      <span class="ds-panel-label">Components</span>
+      <h2 class="ds-panel-title">Floating UI card</h2>
+      <p class="ds-panel-intro">A slice of a real screen, coded in HTML and floated over imagery - a sending-space photo, a kit still life or a cutout on the grid ground. One or two per image, in the clear third, never over a face. Never baked into the picture. Demo data labelled.</p>
+
+      <h3 class="ds-sub">Two variants</h3>
+      <p>Dark glass on dark areas of the image. White for one-line facts. Green appears only on Book, the success tick and the current bar of a mini chart. Marketplaces and couriers appear as their real logos.</p>
+      <div class="ds-split">
+        <div class="ds-surface-dark on-grid fui-surface">
+          <div class="ds-surface-tag dark">Dark glass</div>
+          <div class="fui dark" style="width:300px;animation:none"><div class="k">Orders</div><div class="row" style="margin-top:0.5em"><span>Get labels for orders that are ready to send</span></div><div class="row"><span class="big">38 <small>ready</small></span><span class="book">Book</span></div></div>
+          <div class="fui dark" style="width:300px;animation:none"><div class="k">Rule Manager - active</div><div class="rl" style="margin-top:0.7em">Look for when <span class="t">Marketplace</span> <span class="t">Is</span> <span class="lg w"><img src="../partner-logos/ebay.svg" alt="eBay"></span></div><div class="rl">Change <span class="t">Service</span> to <span class="t svc-l"><img class="clg" src="../courier-logos/evri.svg" alt="Evri" width="54" height="18">48</span></div></div>
+        </div>
+        <div class="ds-surface-dark fui-photo fui-surface">
+          <div class="ds-surface-tag dark">White</div>
+          <div class="fui light" style="animation:none"><span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#002060" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9"/></svg></span>Tracking sent to eBay</span></div>
+          <div class="fui light" style="animation:none"><span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#002060" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9"/></svg></span>Label printed - <img class="clg" src="../courier-logos/royal-mail.svg" alt="Royal Mail" width="54" height="18">Tracked 48</span></div>
+          <div class="fui light" style="width:290px;animation:none"><div class="row"><span style="font-weight:700">Ceramic mug, sage</span><span class="lg"><img src="../partner-logos/etsy.svg" alt="Etsy"></span></div><div class="row sub" style="margin-top:0.3em"><span>750g - 20 x 15 x 12cm</span><span>&pound;24.00</span></div><div class="row sep"><span><b class="svc-l"><img class="clg" src="../courier-logos/evri.svg" alt="Evri" width="54" height="18">48</b> - &pound;2.89</span><span><span class="lnk">Change</span> &nbsp;<span class="book">Book</span></span></div></div>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">On an image</h3>
+      <p>In the clear third. The image lands first, then its cards, 160ms apart; they drift 6px over 6s. Static for reduced motion. On a phone, one card.</p>
+      <div class="fui-stage">
+        <img src="../imagery/space-warehouse.jpg" width="1800" height="1195" alt="A seller in her warehouse unit packing an order, with two floating cards from the real product">
+        <div class="fui dark" style="left:4%;bottom:9%;width:300px"><div class="k">Orders</div><div class="row" style="margin-top:0.5em"><span>Get labels for orders that are ready to send</span></div><div class="row"><span class="big">38 <small>ready</small></span><span class="book">Book</span></div></div>
+        <div class="fui light f2" style="right:5%;top:8%"><span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#002060" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9"/></svg></span>Tracking sent to eBay</span></div>
+        <span class="demo">Demo data</span>
+      </div>
+
+      <h3 class="ds-sub">Spec</h3>
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>Property</th><th>Dark glass</th><th>White</th></tr></thead>
+          <tbody>
+            <tr><td>Fill</td><td>rgba(22,50,92,0.74) - navy-2 at 74%, 14px backdrop blur</td><td>rgba(255,255,255,0.95)</td></tr>
+            <tr><td>Border</td><td>1px rgba(255,255,255,0.14)</td><td>1px rgba(0,32,96,0.08)</td></tr>
+            <tr><td>Text</td><td>White; labels 11px uppercase at 72%</td><td>Navy; meta in grey 600</td></tr>
+            <tr><td>Radius and shadow</td><td colspan="2">8px card, 4px Book and chips. 0 18px 40px rgba(0,10,40,0.38)</td></tr>
+            <tr><td>Type</td><td colspan="2">Inter, 13px on desktop, never below 10px. Tabular numerals</td></tr>
+            <tr><td>Content</td><td colspan="2">Real screens only: Orders bar, an order row, a Rule Manager rule, channel notified, label printed, Analytics tiles, 12-month volume, Rates rows</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div><!-- /ds-floating -->
+
+    <!-- ================= Charts ================= -->
+    <div class="ds-panel" id="ds-charts">
+      <span class="ds-panel-label">Components</span>
+      <h2 class="ds-panel-title">Charts</h2>
+      <p class="ds-panel-intro">One reusable pack for every figure, graph and chart: <code class="tok">charts.css</code> and <code class="tok">charts.js</code>, vanilla and file-safe. White charts on navy, green for the seller, and a data palette with more colour so other stores and couriers can be told apart. Every chart animates once in view, answers hover and keyboard, and carries a Table toggle. Demo data throughout.</p>
+
+      <h3 class="ds-sub">The data palette</h3>
+      <p>Charts only. Fixed order, never cycled - the key picks the colour, so eBay is blue on every chart whatever its rank. Light steps for a white card, dark steps for navy. Status blue, amber and red are never a series - eBay's blue leans indigo so it never matches the in-transit badge.</p>
+      <div class="ds-table-wrap"><table class="dp"><thead><tr><th>Slot</th><th>Entity</th><th>Hue</th><th>White card</th><th>On navy</th><th>Token</th></tr></thead><tbody><tr><td class="tnum">1</td><td><span class="e">You - your total</span></td><td>green</td><td><span class="s" style="background:#27CE5A"></span><code>#27CE5A</code></td><td><span class="s d" style="background:#05B047"></span><code>#05B047</code></td><td><code>--ssc-1</code></td></tr><tr><td class="tnum">2</td><td><span class="e"><span class="lg w"><img src="../partner-logos/ebay.svg" alt=""></span>eBay</span></td><td>blue</td><td><span class="s" style="background:#2B4FCC"></span><code>#2B4FCC</code></td><td><span class="s d" style="background:#6A86FF"></span><code>#6A86FF</code></td><td><code>--ssc-2</code></td></tr><tr><td class="tnum">3</td><td><span class="e"><span class="lg"><img src="../partner-logos/etsy.svg" alt=""></span>Etsy</span></td><td>teal</td><td><span class="s" style="background:#018D82"></span><code>#018D82</code></td><td><span class="s d" style="background:#00A8A2"></span><code>#00A8A2</code></td><td><code>--ssc-3</code></td></tr><tr><td class="tnum">4</td><td><span class="e"><span class="lg"><img src="../partner-logos/shopify.svg" alt=""></span>Shopify</span></td><td>violet</td><td><span class="s" style="background:#864FD8"></span><code>#864FD8</code></td><td><span class="s d" style="background:#A36FFA"></span><code>#A36FFA</code></td><td><code>--ssc-4</code></td></tr><tr><td class="tnum">5</td><td><span class="e"><span class="lg"><img src="../partner-logos/amazon.svg" alt=""></span>Amazon</span></td><td>pink</td><td><span class="s" style="background:#D13D91"></span><code>#D13D91</code></td><td><span class="s d" style="background:#E652A3"></span><code>#E652A3</code></td><td><code>--ssc-5</code></td></tr><tr><td class="tnum">6</td><td><span class="e"><span class="lg"><img src="../partner-logos/tiktok.svg" alt=""></span>TikTok Shop</span></td><td>sky</td><td><span class="s" style="background:#0398CD"></span><code>#0398CD</code></td><td><span class="s d" style="background:#049FD6"></span><code>#049FD6</code></td><td><code>--ssc-6</code></td></tr><tr><td class="tnum">-</td><td><span class="e">Other</span></td><td>grey</td><td><span class="s" style="background:#9E9E9E"></span><code>#9E9E9E</code></td><td><span class="s d" style="background:rgba(255,255,255,0.42)"></span><code>white 42%</code></td><td><code>--ssc-other</code></td></tr></tbody></table></div>
+      <details class="ds-code" open>
+        <summary>Validator result - dataviz six checks, both surfaces</summary>
+        <pre>Palette (light, surface #FFFFFF, categorical): 6 slots
+  [PASS] Lightness band         all 6 inside L 0.43-0.77
+  [PASS] Chroma floor           all 6 &gt;= 0.1
+  [PASS] CVD separation         worst adjacent #0398CD↔#D13D91 ΔE 9.6 (deutan) · tritan 10.2
+  [PASS] Normal-vision floor    worst adjacent #D13D91↔#864FD8 ΔE 18.0 (normal)
+  [WARN] Contrast vs surface    below 3:1 - relief: labels + table [[&quot;#27CE5A&quot;,2.09]]
+Palette (dark, surface #16325C, categorical): 6 slots
+  [PASS] Lightness band         all 6 inside L 0.48-0.67
+  [PASS] Chroma floor           all 6 &gt;= 0.1
+  [PASS] CVD separation         worst adjacent #049FD6↔#E652A3 ΔE 10.0 (deutan) · tritan 4.8
+  [PASS] Normal-vision floor    worst adjacent #E652A3↔#A36FFA ΔE 17.5 (normal)
+  [PASS] Contrast vs surface    all 6 &gt;= 3:1
+Palette (dark, surface #002060, categorical): 6 slots
+  [PASS] Lightness band         all 6 inside L 0.48-0.67
+  [PASS] Chroma floor           all 6 &gt;= 0.1
+  [PASS] CVD separation         worst adjacent #049FD6↔#E652A3 ΔE 10.0 (deutan) · tritan 4.8
+  [PASS] Normal-vision floor    worst adjacent #E652A3↔#A36FFA ΔE 17.5 (normal)
+  [PASS] Contrast vs surface    all 6 &gt;= 3:1
+</pre>
+      </details>
+      <p class="helper mt-8">The one warning is brand green on white (2.1:1): every white-card chart direct-labels the current value and has a table view. On navy, green steps to #05B047 to sit inside the dark lightness band.</p>
+
+      <h3 class="ds-sub">Multi-series line</h3>
+      <p>Stores over time. A legend with the real logos is always there; five lines at most, then fold the rest into Other. Hover, or tab in and use the arrow keys: the crosshair snaps to the month and one tooltip lists every store.</p>
+      <div class="ds-split">
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">On navy</div><figure class="ssc ssc-dark" data-ssc="line"><figcaption class="ssc-head"><div><p class="ssc-title">Parcels per month by store</p><p class="ssc-sub">Apr to Sep 2026 - demo data</p></div></figcaption><script type="application/json">{"label":"Parcels per month by store, April to September 2026, demo data","unit":"parcels","x":["Apr","May","Jun","Jul","Aug","Sep"],"series":[{"key":"you","values":[510,549,608,649,704,771]},{"key":"ebay","values":[212,228,240,236,258,274]},{"key":"etsy","values":[96,104,118,126,131,142]},{"key":"shopify","values":[64,70,82,95,108,121]},{"key":"amazon","values":[120,116,124,130,128,137]},{"key":"tiktok","values":[18,31,44,62,79,97]}]}</script></figure></div>
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">White card on navy</div><figure class="ssc" data-ssc="line"><figcaption class="ssc-head"><div><p class="ssc-title">Parcels per month by store</p><p class="ssc-sub">Apr to Sep 2026 - demo data</p></div></figcaption><script type="application/json">{"label":"Parcels per month by store, April to September 2026, demo data","unit":"parcels","x":["Apr","May","Jun","Jul","Aug","Sep"],"series":[{"key":"you","values":[510,549,608,649,704,771]},{"key":"ebay","values":[212,228,240,236,258,274]},{"key":"etsy","values":[96,104,118,126,131,142]},{"key":"shopify","values":[64,70,82,95,108,121]},{"key":"amazon","values":[120,116,124,130,128,137]},{"key":"tiktok","values":[18,31,44,62,79,97]}]}</script></figure></div>
+      </div>
+
+      <h3 class="ds-sub">Area</h3>
+      <p>One series over time - the seller&#39;s own total, in green, with a soft wash and the endpoint labelled.</p>
+      <div class="ds-split">
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">On navy</div><figure class="ssc ssc-dark ssc-bare" data-ssc="area"><figcaption class="ssc-head"><div><p class="ssc-title">Parcel volume</p><p class="ssc-sub">Last 12 months - demo data</p></div></figcaption><script type="application/json">{"label":"Parcel volume, October 2025 to September 2026, demo data","unit":"parcels","x":["Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"],"series":[{"key":"total","values":[182,395,520,240,210,232,265,290,305,322,340,356]}]}</script></figure></div>
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">White card on navy</div><figure class="ssc" data-ssc="area"><figcaption class="ssc-head"><div><p class="ssc-title">Parcel volume</p><p class="ssc-sub">Last 12 months - demo data</p></div></figcaption><script type="application/json">{"label":"Parcel volume, October 2025 to September 2026, demo data","unit":"parcels","x":["Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"],"series":[{"key":"total","values":[182,395,520,240,210,232,265,290,305,322,340,356]}]}</script></figure></div>
+      </div>
+
+      <h3 class="ds-sub">Columns</h3>
+      <p>One series by month. Columns 24px at most, rounded at the data end, square at the baseline. The current month carries the label.</p>
+      <div class="ds-split">
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">On navy</div><figure class="ssc ssc-dark" data-ssc="column"><figcaption class="ssc-head"><div><p class="ssc-title">Parcel volume</p><p class="ssc-sub">Last 12 months - demo data</p></div></figcaption><script type="application/json">{"label":"Parcel volume, last 12 months, demo data","unit":"parcels","x":["Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"],"series":[{"key":"total","values":[182,395,520,240,210,232,265,290,305,322,340,356]}]}</script></figure></div>
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">White card on navy</div><figure class="ssc" data-ssc="column"><figcaption class="ssc-head"><div><p class="ssc-title">Parcel volume</p><p class="ssc-sub">Last 12 months - demo data</p></div></figcaption><script type="application/json">{"label":"Parcel volume, last 12 months, demo data","unit":"parcels","x":["Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"],"series":[{"key":"total","values":[182,395,520,240,210,232,265,290,305,322,340,356]}]}</script></figure></div>
+      </div>
+
+      <h3 class="ds-sub">Bars with courier logos</h3>
+      <p>Categories. The courier logo is the axis label; the value sits at the bar tip. Each courier has its own colour - the five data hues in a fixed order (Evri, Royal Mail, InPost, DPD, Yodel), drawn in that order - and anything else folds into Other couriers, in grey.</p>
+      <div class="ds-split">
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">On navy</div><figure class="ssc ssc-dark" data-ssc="hbar"><figcaption class="ssc-head"><div><p class="ssc-title">Orders by courier</p><p class="ssc-sub">This week - demo data</p></div></figcaption><script type="application/json">{"label":"Orders by courier this week, demo data","unit":"orders","valueLabel":"Orders","byEntity":true,"bars":[{"key":"evri","value":142},{"key":"royal-mail","value":118},{"key":"inpost","value":64},{"key":"dpd","value":41},{"key":"yodel","value":27},{"key":"other","name":"Other couriers","value":12}]}</script></figure></div>
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">White card on navy</div><figure class="ssc" data-ssc="hbar"><figcaption class="ssc-head"><div><p class="ssc-title">Orders by courier</p><p class="ssc-sub">This week - demo data</p></div></figcaption><script type="application/json">{"label":"Orders by courier this week, demo data","unit":"orders","valueLabel":"Orders","byEntity":true,"bars":[{"key":"evri","value":142},{"key":"royal-mail","value":118},{"key":"inpost","value":64},{"key":"dpd","value":41},{"key":"yodel","value":27},{"key":"other","name":"Other couriers","value":12}]}</script></figure></div>
+      </div>
+
+      <h3 class="ds-sub">100% stacked bar</h3>
+      <p>Part-to-whole. A 2px surface gap between segments; a label only where it fits, the rest in the tooltip and the table.</p>
+      <div class="ds-split">
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">On navy</div><figure class="ssc ssc-dark" data-ssc="stack"><figcaption class="ssc-head"><div><p class="ssc-title">Share of orders by marketplace</p><p class="ssc-sub">By month - demo data</p></div></figcaption><script type="application/json">{"label":"Share of orders by marketplace, demo data","rowLabel":"Month","keys":["ebay","etsy","shopify","amazon","tiktok"],"rows":[{"label":"September","values":{"ebay":36,"etsy":19,"shopify":16,"amazon":18,"tiktok":11}},{"label":"August","values":{"ebay":40,"etsy":19,"shopify":14,"amazon":18,"tiktok":9}},{"label":"June","values":{"ebay":45,"etsy":18,"shopify":12,"amazon":19,"tiktok":6}}]}</script></figure></div>
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">White card on navy</div><figure class="ssc" data-ssc="stack"><figcaption class="ssc-head"><div><p class="ssc-title">Share of orders by marketplace</p><p class="ssc-sub">By month - demo data</p></div></figcaption><script type="application/json">{"label":"Share of orders by marketplace, demo data","rowLabel":"Month","keys":["ebay","etsy","shopify","amazon","tiktok"],"rows":[{"label":"September","values":{"ebay":36,"etsy":19,"shopify":16,"amazon":18,"tiktok":11}},{"label":"August","values":{"ebay":40,"etsy":19,"shopify":14,"amazon":18,"tiktok":9}},{"label":"June","values":{"ebay":45,"etsy":18,"shopify":12,"amazon":19,"tiktok":6}}]}</script></figure></div>
+      </div>
+
+      <h3 class="ds-sub">Stat tiles and meters</h3>
+      <p>One number is a stat tile, not a chart: the value counts up, the delta names its period, the sparkline is the seller's line. One ratio against a limit is a meter.</p>
+      <div class="ds-split">
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">On navy</div><figure class="ssc ssc-dark" data-ssc="kpi"><script type="application/json">{"label":"Parcels sent","value":1284,"delta":12.4,"period":"vs August","spark":[180,200,190,230,240,236,258,262,270,290,300,320]}</script></figure><figure class="ssc ssc-dark" data-ssc="meter"><script type="application/json">{"label":"Labels printed","value":24,"max":38,"unit":"labels"}</script></figure></div>
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">White card on navy</div><figure class="ssc" data-ssc="kpi"><script type="application/json">{"label":"Average label cost","value":3.12,"prefix":"£","dec":2,"delta":-3.1,"good":"down","period":"vs August","spark":[3.4,3.38,3.35,3.3,3.32,3.28,3.25,3.22,3.2,3.18,3.15,3.12]}</script></figure><figure class="ssc" data-ssc="meter"><script type="application/json">{"label":"Labels printed","value":24,"max":38,"unit":"labels"}</script></figure></div>
+      </div>
+      <h3 class="ds-sub">Mini columns in floating cards</h3>
+      <p>Inside a floating card or an ad, the pack draws mini columns: white at 32%, the current period in green. Decorative, so the card's own text carries the figure.</p>
+      <div class="ds-split">
+        <div class="ds-surface-dark on-grid"><div class="ds-surface-tag dark">Dark glass</div><div class="fui dark ds-mini-card" style="animation:none"><div class="k">Orders in transit</div><div class="big">214</div><div class="ssc-mini" data-values="30,42,38,55,61,58,72,80,100" aria-hidden="true"></div></div></div>
+        <div class="ds-surface-light white"><div class="ds-surface-tag light">Light</div><div style="width:17em"><div style="font-size:11px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:var(--grey-600)">Parcel volume - 12 months</div><div class="ssc-mini on-light" data-values="182,395,520,240,210,232,265,290,305,322,340,356" aria-hidden="true"></div></div></div>
+      </div>
+
+      <h3 class="ds-sub">Usage</h3>
+      <details class="ds-code" open>
+        <summary>Markup - one figure per chart, the data inline</summary>
+        <pre>&lt;link rel=&quot;stylesheet&quot; href=&quot;charts.css&quot;&gt;
+
+&lt;figure class=&quot;ssc ssc-dark&quot; data-ssc=&quot;line&quot;&gt;       &lt;!-- ssc = white card; + ssc-dark = navy-2; + ssc-bare = on the ground --&gt;
+  &lt;figcaption class=&quot;ssc-head&quot;&gt;&lt;div&gt;
+    &lt;p class=&quot;ssc-title&quot;&gt;Parcels per month by store&lt;/p&gt;
+    &lt;p class=&quot;ssc-sub&quot;&gt;Apr to Sep 2026 - demo data&lt;/p&gt;
+  &lt;/div&gt;&lt;/figcaption&gt;
+  &lt;script type=&quot;application/json&quot;&gt;
+    { &quot;label&quot;: &quot;Parcels per month by store&quot;, &quot;unit&quot;: &quot;parcels&quot;,
+      &quot;x&quot;: [&quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;, &quot;Jul&quot;, &quot;Aug&quot;, &quot;Sep&quot;],
+      &quot;series&quot;: [ { &quot;key&quot;: &quot;ebay&quot;, &quot;values&quot;: [212, 228, 240, 236, 258, 274] },
+                  { &quot;key&quot;: &quot;etsy&quot;, &quot;values&quot;: [96, 104, 118, 126, 131, 142] } ] }
+  &lt;/script&gt;
+&lt;/figure&gt;
+
+&lt;!-- other forms --&gt;
+data-ssc=&quot;area&quot;    {&quot;x&quot;:[...], &quot;series&quot;:[{&quot;key&quot;:&quot;total&quot;,&quot;values&quot;:[...]}]}
+data-ssc=&quot;column&quot;  same data; &quot;emphasis&quot;:&quot;last&quot; greys all but the current bar
+data-ssc=&quot;hbar&quot;    {&quot;bars&quot;:[{&quot;key&quot;:&quot;evri&quot;,&quot;value&quot;:142}, {&quot;key&quot;:&quot;royal-mail&quot;,&quot;value&quot;:118}]}
+data-ssc=&quot;stack&quot;   {&quot;keys&quot;:[&quot;ebay&quot;,&quot;etsy&quot;], &quot;rows&quot;:[{&quot;label&quot;:&quot;September&quot;,&quot;values&quot;:{&quot;ebay&quot;:36,&quot;etsy&quot;:19}}]}
+data-ssc=&quot;kpi&quot;     {&quot;label&quot;:&quot;Parcels sent&quot;,&quot;value&quot;:1284,&quot;delta&quot;:12.4,&quot;period&quot;:&quot;vs August&quot;,&quot;spark&quot;:[...]}
+data-ssc=&quot;meter&quot;   {&quot;label&quot;:&quot;Labels printed&quot;,&quot;value&quot;:24,&quot;max&quot;:38,&quot;unit&quot;:&quot;labels&quot;}
+&lt;div class=&quot;ssc-mini&quot; data-values=&quot;30,42,38,55,100&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;   &lt;!-- inside a floating card --&gt;
+
+&lt;script src=&quot;charts.js&quot;&gt;&lt;/script&gt;   &lt;!-- vanilla, no libraries, works on file:// --&gt;</pre>
+      </details>
+      <div class="ds-table-wrap mt-16">
+        <table class="ds-table">
+          <thead><tr><th>Part</th><th>Spec</th></tr></thead>
+          <tbody>
+            <tr><td>Keys</td><td><code class="tok">you</code> <code class="tok">total</code> <code class="tok">ebay</code> <code class="tok">etsy</code> <code class="tok">shopify</code> <code class="tok">amazon</code> <code class="tok">tiktok</code> <code class="tok">other</code>; couriers <code class="tok">evri</code> <code class="tok">royal-mail</code> <code class="tok">dpd</code> <code class="tok">inpost</code> <code class="tok">yodel</code> <code class="tok">parcelforce</code> <code class="tok">dhl</code> <code class="tok">ups</code> <code class="tok">fedex</code></td></tr>
+            <tr><td>Options</td><td><code class="tok">unit</code> <code class="tok">prefix</code> <code class="tok">dec</code> <code class="tok">max</code> <code class="tok">ticks</code> <code class="tok">height</code> <code class="tok">emphasis</code> <code class="tok">labels</code> <code class="tok">note</code></td></tr>
+            <tr><td>Marks</td><td>Lines 2px, round joins; end dot 8px with a 2px surface ring. Bars 24px max, 4px round data end, square baseline, 2px gap. Area wash 12% light, 16% dark</td></tr>
+            <tr><td>Chrome</td><td>Hairline solid gridlines; axis text 11px, tabular numerals, muted; text never wears a series colour</td></tr>
+            <tr><td>Motion</td><td>Once, on first view: lines draw 900ms, bars grow 720ms 45-60ms apart, numbers count 800ms. <code class="tok">prefers-reduced-motion</code> renders the final state</td></tr>
+            <tr><td>Access</td><td>Crosshair and one tooltip on hover and focus, arrow keys step through points, every bar and segment focusable, a Table toggle on every chart</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div><!-- /ds-charts -->
+
+
+    <!-- ================= Alerts ================= -->
+    <div class="ds-panel" id="ds-alerts">
+      <span class="ds-panel-label">Components</span>
+      <h2 class="ds-panel-title">Alert banners</h2>
+      <p class="ds-panel-intro">Alerts carry what the seller needs to know now. Say what happened, then what to do next. Never blame the seller.</p>
+      <div class="ds-split">
+        <div class="ds-surface-light white ds-col">
+          <div class="ds-surface-tag light">Light</div>
+          <div class="alert ok"><span class="ico"><svg width="14" height="14" fill="none" stroke="#002060" stroke-width="2.6" stroke-linecap="round"><use href="#i-tick"/></svg></span><div><div class="t">Connected</div><div class="b">Your eBay orders will start importing shortly.</div></div></div>
+          <div class="alert"><span class="ico"><svg width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><use href="#i-info"/></svg></span><div><div class="t">Courier notice</div><div class="b">DPD collections are running later than usual in some areas today.</div></div></div>
+          <div class="alert warn"><span class="ico"><svg width="14" height="14" fill="none" stroke="#002060" stroke-width="2.6" stroke-linecap="round"><use href="#i-bang"/></svg></span><div><div class="t">3 orders need a weight</div><div class="b">Add one and we'll quote them. <a href="#ds-alerts">Add missing dimensions</a></div></div></div>
+          <div class="alert err"><span class="ico"><svg width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><use href="#i-bang"/></svg></span><div><div class="t">Relink your eBay account</div><div class="b">New orders stop importing until you sign in to eBay again. <a href="#ds-alerts">Relink account</a></div></div></div>
+        </div>
+        <div class="ds-surface-dark on-grid ds-col">
+          <div class="ds-surface-tag dark">On navy + grid</div>
+          <p style="font-size:13px;color:var(--on-navy-muted)">Alerts belong to the work area. On the grid they only appear inside a framed product window.</p>
+          <div class="frame">
+            <div class="frame-bar"><img src="../p2g-logo.svg" alt="Parcel2Go"><span class="fb-nav"><span>Smart Send</span><span>Get a quote</span><span>Services</span><span>Track a parcel</span></span><span class="demo-tag">Demo account</span></div>
+            <div class="frame-body">
+              <div class="alert ok"><span class="ico"><svg width="14" height="14" fill="none" stroke="#002060" stroke-width="2.6" stroke-linecap="round"><use href="#i-tick"/></svg></span><div><div class="b">You're all set. Orders importing now.</div></div></div>
+              <div class="alert warn"><span class="ico"><svg width="14" height="14" fill="none" stroke="#002060" stroke-width="2.6" stroke-linecap="round"><use href="#i-bang"/></svg></span><div><div class="b">Your recipient's email is missing. <a href="#ds-alerts">Add recipient details</a></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Dismissible and untitled</h3>
+      <div class="ds-surface-light white ds-col" style="margin-top:12px">
+        <div class="ds-surface-tag light">Light</div>
+        <div class="alert"><span class="ico"><svg width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><use href="#i-info"/></svg></span><div><div class="t">Picking lists are in Tools</div><div class="b">See each day's booked orders, then pick from your phone.</div></div><button class="x" aria-label="Dismiss"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-cross"/></svg></button></div>
+        <div class="alert warn"><span class="ico"><svg width="14" height="14" fill="none" stroke="#002060" stroke-width="2.6" stroke-linecap="round"><use href="#i-bang"/></svg></span><div><div class="b">We can't quote this shipment yet. <a href="#ds-alerts">Change service</a> or <a href="#ds-alerts">change parcel dimensions</a>.</div></div></div>
+      </div>
+      <details class="ds-code">
+        <summary>HTML</summary>
+        <pre>&lt;div class="alert err"&gt;
+  &lt;span class="ico"&gt;&lt;svg&gt;...&lt;/svg&gt;&lt;/span&gt;
+  &lt;div&gt;
+    &lt;div class="t"&gt;Relink your eBay account&lt;/div&gt;
+    &lt;div class="b"&gt;New orders stop importing until you sign in to eBay again. &lt;a&gt;Relink account&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+/* 4px left border in the status colour + a 7-10% tint. Glyph is navy on green and amber, white on blue and red. */</pre>
+      </details>
+
+      <h3 class="ds-sub">Writing alerts</h3>
+      <div class="ds-rules">
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span><b>Be specific.</b> "That didn't connect - check your eBay sign-in and try again", not "An error occurred".</span></div>
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span><b>Lead with the outcome.</b> "Connected. Your eBay orders will start importing shortly."</span></div>
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span><b>Use success sparingly.</b> After a meaningful action only. Brief, not celebratory.</span></div>
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span><b>Every error has a way out.</b> Name the next step as a link. Never dead-end.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span><b>Never blame the seller.</b> "Something went wrong", not "You entered invalid credentials".</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span><b>Don't stack alerts.</b> One banner per blocker. Group the rest into one line with a count.</span></div>
+      </div>
+    </div><!-- /ds-alerts -->
+
+    <!-- ================= Navigation ================= -->
+    <div class="ds-panel" id="ds-navigation">
+      <span class="ds-panel-label">Components</span>
+      <h2 class="ds-panel-title">Navigation</h2>
+      <p class="ds-panel-intro">Smart Send lives inside parcel2go.com, so the product sits under Parcel2Go's own header and has no header of its own - it works headless. Its structure: the utility strip, the left sidebar with the eight sections, and tabs and filter chips inside each section. Consistent placement and a clear active state mean less hunting.</p>
+
+      <h3 class="ds-sub">The host header and the utility strip</h3>
+      <p>On top: the real Parcel2Go header - white, the P2G logo, P2G's typeface and nav - mirrored, never restyled in Smart Send tokens. Under it, the Smart Send utility strip: the utility links on the right, Import issues with its live count. No Smart Send app bar.</p>
+      <div class="stack mt-16">
+        <div class="hosthdr" aria-label="Parcel2Go header (host)">
+          <img src="../p2g-logo.svg" alt="Parcel2Go">
+          <nav aria-label="Parcel2Go"><span>Smart Send</span><span>Get a quote</span><span>Services</span><span>Track a parcel</span><span>Seller hub</span><span>Help</span></nav>
+          <span class="end"><span>My account</span><span>Sign out</span></span>
+        </div>
+        <div class="appbar light">
+          <div class="util">
+            <a href="#ds-navigation">Import issues <span class="pill">2</span></a>
+            <a href="#ds-navigation">Downloads</a>
+            <a href="#ds-navigation">PrePay</a>
+            <a href="#ds-navigation">Tariff codes</a>
+            <a href="#ds-navigation"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-search"/></svg>Order search</a>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Sidebar</h3>
+      <p>The eight sections, in this order, with the Smart Send logo at the top (about 103px wide; 96px is the minimum). Active state: a navy pill with white text - the one place navy shows in the product chrome.</p>
+      <div class="ds-split">
+        <div class="ds-surface-light">
+          <div class="ds-surface-tag light">Light</div>
+          <nav class="side" aria-label="Example sidebar">
+            <img class="side-lock" src="../logo-dark.svg" alt="Smart Send by Parcel2Go">
+            <a class="active" href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-orders"/></svg>Orders</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-rates"/></svg>Rates</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-rule"/></svg>Rule Manager</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-support"/></svg>Support</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-rewards"/></svg>Rewards</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-account"/></svg>Account</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-analytics"/></svg>Analytics</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tools"/></svg>Tools</a>
+          </nav>
+        </div>
+        <div class="ds-surface-dark on-grid">
+          <div class="ds-surface-tag dark">On navy</div>
+          <nav class="side-dark" aria-label="Example sidebar on navy">
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-orders"/></svg>Orders</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-rates"/></svg>Rates</a>
+            <a class="active" href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-rule"/></svg>Rule Manager</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-support"/></svg>Support</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-rewards"/></svg>Rewards</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-account"/></svg>Account</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-analytics"/></svg>Analytics</a>
+            <a href="#ds-navigation"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tools"/></svg>Tools</a>
+          </nav>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Tabs and status chips</h3>
+      <p>Tabs switch views inside one section. Status chips filter the list and always show a live count.</p>
+      <div class="ds-split">
+        <div class="ds-surface-light white ds-col">
+          <div class="ds-surface-tag light">Light</div>
+          <div class="tabs"><a class="active" href="#ds-navigation">New Smart Send orders <span class="count">42</span></a><a href="#ds-navigation">Orders in transit <span class="count">46</span></a><a href="#ds-navigation">Order history</a></div>
+          <div class="fchips"><button class="fchip on">All <span class="n">42</span></button><button class="fchip">Ready <span class="n">38</span></button><button class="fchip">Not ready <span class="n">3</span></button><button class="fchip">Saved for later <span class="n">1</span></button><button class="fchip">Groupable <span class="n">2</span></button></div>
+        </div>
+        <div class="ds-surface-dark on-grid ds-col">
+          <div class="ds-surface-tag dark">On navy + grid</div>
+          <div class="tabs"><a class="active" href="#ds-navigation">Active rules <span class="count">4</span></a><a href="#ds-navigation">Paused rules <span class="count">1</span></a></div>
+          <div class="crumb" style="color:var(--on-navy-muted)">Account <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chev"/></svg> Integrations <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chev"/></svg> <b style="color:#fff">eBay</b></div>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Breadcrumb</h3>
+      <div class="ds-surface-light white ds-col" style="margin-top:12px;min-height:0">
+        <div class="ds-surface-tag light">Light</div>
+        <div class="crumb">Account <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chev"/></svg> Integrations <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chev"/></svg> <b>eBay</b></div>
+        <div class="crumb">Tools <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chev"/></svg> <b>CSV mapping</b></div>
+      </div>
+
+      <div class="ds-rules">
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>Always show the active state: a green underline on tabs, a navy pill in the sidebar.</span></div>
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>The one CTA in a bar, such as Book, sits rightmost and uses the green CTA.</span></div>
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>The Parcel2Go header on every product screen - Smart Send has no app bar of its own, on marketing pages either.</span></div>
+        <div class="ds-rule do"><svg width="18" height="18" fill="none" stroke="#002060" stroke-width="2"><use href="#i-tick"/></svg><span>Show breadcrumbs only two or more levels deep, never on a top-level section.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span>Rename or reorder the sidebar sections in marketing screenshots. Show the product as it is.</span></div>
+        <div class="ds-rule dont"><svg width="18" height="18" fill="none" stroke="#E53935" stroke-width="2"><use href="#i-cross"/></svg><span>Use tabs for page-level navigation. Tabs switch views within one section.</span></div>
+      </div>
+    </div><!-- /ds-navigation -->
+
+    <!-- ================= Do's and don'ts ================= -->
+    <div class="ds-panel" id="ds-dosdonts">
+      <span class="ds-panel-label">Guidelines</span>
+      <h2 class="ds-panel-title">Do's and don'ts</h2>
+      <p class="ds-panel-intro">The rules that matter most, in one place, for designers, developers and writers.</p>
+
+      <h3 class="ds-sub">Keeping Smart Send its own brand</h3>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Write "Smart Send by Parcel2Go" at first mention in formal contexts, then "Smart Send".</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Present Smart Send as a Parcel2Go feature, tab or loyalty scheme. Or write "SmartSend".</div></div>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Borrow Parcel2Go proof only where it helps a seller decide: 4.4/5 on Trustpilot from 200,000+ reviews, 18 couriers at Parcel2Go's rates.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Use Parcel2Go's white hero with its soft blue-grey gradient, its custom parcels, golden-hour photography or consumer copy.</div></div>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Write for the growing UK marketplace seller: Emerging, Scaling and Established.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Write for occasional senders, social-commerce lifestyle sellers or enterprise API shippers.</div></div>
+
+      <h3 class="ds-sub">Colour and the grid</h3>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Use navy as the structural colour for headings, chrome and the grid ground.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Use green as a large background. It is always an accent.</div></div>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Use green for one CTA or one highlight per section, with navy text on it.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Put the logo on green, or set white text on green (2.1:1).</div></div>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Lead heroes, covers and ads with navy that darkens and the 40px grid on top - or a sending space with one floating card.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Put green or a visible colour shift in the ground, add blobs or noise - or use the grid as an app background.</div></div>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Alternate #F7F7F7 and #FFFFFF for table rows and section backgrounds.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Introduce any colour outside the palette - no orange, purple or teal, no derived shades.</div></div>
+
+      <h3 class="ds-sub">Typography</h3>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Use Inter on screen and Segoe UI in Word and PowerPoint.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Embed Inter in Office files, or use any other typeface.</div></div>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Keep body text at 14px minimum and use tabular numerals on figures.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Set body copy in bold, or body line height below 1.4.</div></div>
+
+      <h3 class="ds-sub">Logo</h3>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Use the dark logo on white or grey 50, the white logo on navy or navy 2.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Rotate, stretch, recolour, set in type or add effects to the logo.</div></div>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Keep clear space equal to the cap height of the "S" on all four sides.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Remove the "by Parcel2Go" line, or use the logo below 96px wide.</div></div>
+
+      <h3 class="ds-sub">Writing</h3>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Lead with the outcome, then how. "Select all, book once."</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Use jargon or SaaS filler: leverage, utilise, seamless, powerful, robust, solution.</div></div>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Be specific. "Takes 4 minutes" beats "quick and easy".</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Imply Free is incomplete. No "unlock", no "you're missing out".</div></div>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Give every error a clear next step, without blaming the seller.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Write "An error occurred", use ALL CAPS for emphasis, em dashes or emoji.</div></div>
+
+      <h3 class="ds-sub">Components</h3>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Keep the button hierarchy: primary for the main action, CTA for the single highest-priority action.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Put more than one CTA or primary button in a section.</div></div>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Map order status to the fixed status colours, as a dot and a tint with a navy label.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Set status labels in the status colour. Green and amber text fail contrast.</div></div>
+      <div class="dd-pair"><div class="do"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-tick"/></svg>Do</div>Use 8px radius on cards, buttons and inputs, 4px on tags and badges.</div><div class="dont"><div class="h"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-cross"/></svg>Don't</div>Add shadows beyond the three elevation tokens, or round anything into a pill.</div></div>
+    </div><!-- /ds-dosdonts -->
+
+  </main>
+</div>
+
+<script src="../charts.js"></script>
+<script>
+  // Click-to-copy swatches
+  document.querySelectorAll('.sw').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var hint = el.querySelector('.hint'), prev = hint.textContent;
+      var done = function () { hint.textContent = 'Copied ' + el.dataset.hex; setTimeout(function () { hint.textContent = prev; }, 1500); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(el.dataset.hex).then(done, done); } else { done(); }
+    });
+  });
+
+  // Scroll-spy: measure panels relative to #ds-main (not offsetTop)
+  (function () {
+    var main = document.getElementById('ds-main');
+    var links = Array.prototype.slice.call(document.querySelectorAll('.ds-nav-link'));
+    var panels = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    function spy() {
+      var mobile = window.innerWidth <= 900;
+      var top = mobile ? 120 : main.getBoundingClientRect().top + 24;
+      var current = 0;
+      panels.forEach(function (p, i) { if (p && p.getBoundingClientRect().top - top <= 8) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+    }
+    main.addEventListener('scroll', spy, { passive: true });
+    window.addEventListener('scroll', spy, { passive: true });
+    window.addEventListener('resize', spy);
+    spy();
+  })();
+
+  // Toggles are illustrative: flip on click
+  document.querySelectorAll('.toggle').forEach(function (t) { t.addEventListener('click', function (e) { e.preventDefault(); t.classList.toggle('on'); }); });
+  document.querySelectorAll('.qchip, .fchip').forEach(function (c) { c.addEventListener('click', function () { var g = c.parentElement.children; for (var i = 0; i < g.length; i++) g[i].classList.remove('on'); c.classList.add('on'); }); });
+</script>
+</body>
+</html>

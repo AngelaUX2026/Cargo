@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Topbar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Links</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Links</h1>
+            <p class="ds-page-intro">Links allow users to navigate or trigger actions. They come in three variants — Single, Grouped, and Mixed — and scale across four text sizes.</p>
+          </div>
+
+          <!-- Section: Anatomy -->
+          <section class="ds-section" id="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">Token values that define link text, colour, and icon sizing across all variants.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr class="table__subheader"><td colspan="4">COLOUR</td></tr>
+                  <tr><td><code class="ds-token-name">--text-hyperlink-primary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--text-hyperlink-primary);"></span></td><td>Link colour (default)</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary-hover</code></td><td class="ds-token-value">#00366C</td><td><span class="ds-token-swatch" style="background:var(--color-secondary-hover);"></span></td><td>Link colour (hover)</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Body/divider colour</td></tr>
+                  <tr class="table__subheader"><td colspan="4">TYPOGRAPHY</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-2</code></td><td class="ds-token-value">18px</td><td></td><td>Subtitle size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Body 1 size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Body 2 size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-caption</code></td><td class="ds-token-value">12px</td><td></td><td>Caption size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Link font weight</td></tr>
+                  <tr class="table__subheader"><td colspan="4">SPACING</td></tr>
+                  <tr><td><code class="ds-token-name">--space-4</code></td><td class="ds-token-value">4px</td><td></td><td>Gap between icon and text</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Gap between grouped items</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Variants -->
+          <section class="ds-section" id="variants">
+            <h2 class="ds-section__title">Variants</h2>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;align-items:stretch;gap:0;">
+
+                <div style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-4);" role="toolbar" aria-label="Links variants">
+                  <button class="tag tag--active" data-variant="single">Single</button>
+                  <button class="tag" data-variant="grouped">Grouped</button>
+                  <button class="tag" data-variant="mixed">Mixed</button>
+                </div>
+
+                <p id="lk-variant-description" style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin-top:var(--space-16);margin-bottom:var(--space-20);"></p>
+
+                <div id="lk-demo-canvas"></div>
+
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="lk-demo-code"></code></pre>
+            </div>
+
+            <script>
+            (function () {
+              var chevRight = '<span class="icon icon--chevron-sm-right" aria-hidden="true"></span>';
+              var chevLeft  = '<span class="icon icon--chevron-sm-left" aria-hidden="true"></span>';
+
+              var VARIANTS = {
+                single: {
+                  description: 'A single hyperlink with optional leading or trailing chevron. Set isLink: false to render a non-interactive label — useful for the current item in a breadcrumb-style row.',
+                  html: [
+                    '<div style="display:flex;flex-direction:column;gap:var(--space-16);align-items:flex-start;">',
+                    '  <a href="#" class="ds-link ds-link--body-2">View details</a>',
+                    '  <a href="#" class="ds-link ds-link--body-2">Continue ' + chevRight + '</a>',
+                    '  <a href="#" class="ds-link ds-link--body-2">' + chevLeft + ' Back</a>',
+                    '  <span class="ds-link ds-link--label ds-link--body-2">Current page (isLink: false)</span>',
+                    '</div>'
+                  ].join(''),
+                  code: '<!-- No icon -->\n<a href="#" class="ds-link ds-link--body-2">View details</a>\n\n<!-- Trailing chevron -->\n<a href="#" class="ds-link ds-link--body-2">\n  Continue\n  <span class="icon icon--chevron-sm-right" aria-hidden="true"></span>\n</a>\n\n<!-- Leading chevron -->\n<a href="#" class="ds-link ds-link--body-2">\n  <span class="icon icon--chevron-sm-left" aria-hidden="true"></span>\n  Back\n</a>\n\n<!-- Label state (isLink: false) -->\n<span class="ds-link ds-link--label ds-link--body-2">Current page</span>'
+                },
+                grouped: {
+                  description: 'Two to five links in a row, each with an optional leading icon, separated by "|" dividers. Switch to the stacked layout when horizontal space is limited.',
+                  html: [
+                    '<div style="display:flex;flex-direction:column;gap:var(--space-24);align-items:flex-start;">',
+                    '  <div>',
+                    '    <p style="font-size:var(--font-size-caption);color:var(--text-body-primary);margin:0 0 var(--space-8);">Horizontal (default)</p>',
+                    '    <div class="ds-links">',
+                    '      <a href="#" class="ds-link ds-link--body-2">Manual entry</a>',
+                    '      <span class="ds-links__sep ds-link--body-2">|</span>',
+                    '      <a href="#" class="ds-link ds-link--body-2">Use saved address</a>',
+                    '      <span class="ds-links__sep ds-link--body-2">|</span>',
+                    '      <a href="#" class="ds-link ds-link--body-2">Search postcode</a>',
+                    '    </div>',
+                    '  </div>',
+                    '  <div>',
+                    '    <p style="font-size:var(--font-size-caption);color:var(--text-body-primary);margin:0 0 var(--space-8);">Stacked</p>',
+                    '    <div class="ds-links ds-links--stacked">',
+                    '      <a href="#" class="ds-link ds-link--body-2">' + chevRight + ' Manual entry</a>',
+                    '      <a href="#" class="ds-link ds-link--body-2">' + chevRight + ' Use saved address</a>',
+                    '      <a href="#" class="ds-link ds-link--body-2">' + chevRight + ' Search postcode</a>',
+                    '    </div>',
+                    '  </div>',
+                    '</div>'
+                  ].join(''),
+                  code: '<!-- Grouped — horizontal with dividers -->\n<div class="ds-links">\n  <a href="#" class="ds-link ds-link--body-2">Manual entry</a>\n  <span class="ds-links__sep ds-link--body-2">|</span>\n  <a href="#" class="ds-link ds-link--body-2">Use saved address</a>\n  <span class="ds-links__sep ds-link--body-2">|</span>\n  <a href="#" class="ds-link ds-link--body-2">Search postcode</a>\n</div>\n\n<!-- Grouped — stacked with leading icon -->\n<div class="ds-links ds-links--stacked">\n  <a href="#" class="ds-link ds-link--body-2">\n    <span class="icon icon--chevron-sm-right" aria-hidden="true"></span>\n    Manual entry\n  </a>\n  <a href="#" class="ds-link ds-link--body-2">...</a>\n</div>'
+                },
+                mixed: {
+                  description: 'Combines plain body text segments with one bold, underlined link — all separated by "|" dividers. Useful for summary rows where only one value is actionable.',
+                  html: [
+                    '<div style="display:flex;flex-direction:column;gap:var(--space-16);align-items:flex-start;">',
+                    '  <div class="ds-links">',
+                    '    <span class="ds-link-plain ds-link--body-2">32 x 21 x 10 cm</span>',
+                    '    <span class="ds-links__sep ds-link--body-2">|</span>',
+                    '    <span class="ds-link-plain ds-link--body-2">2 kg</span>',
+                    '    <span class="ds-links__sep ds-link--body-2">|</span>',
+                    '    <a href="#" class="ds-link ds-link--body-2">Delete parcel</a>',
+                    '  </div>',
+                    '  <div class="ds-links">',
+                    '    <span class="ds-link-plain ds-link--body-2">Evri — Standard</span>',
+                    '    <span class="ds-links__sep ds-link--body-2">|</span>',
+                    '    <span class="ds-link-plain ds-link--body-2">3–5 days</span>',
+                    '    <span class="ds-links__sep ds-link--body-2">|</span>',
+                    '    <a href="#" class="ds-link ds-link--body-2">Change</a>',
+                    '  </div>',
+                    '</div>'
+                  ].join(''),
+                  code: '<!-- Mixed — plain text + link -->\n<div class="ds-links">\n  <span class="ds-link-plain ds-link--body-2">32 x 21 x 10 cm</span>\n  <span class="ds-links__sep ds-link--body-2">|</span>\n  <span class="ds-link-plain ds-link--body-2">2 kg</span>\n  <span class="ds-links__sep ds-link--body-2">|</span>\n  <a href="#" class="ds-link ds-link--body-2">Delete parcel</a>\n</div>'
+                }
+              };
+
+              function render(key) {
+                var v = VARIANTS[key];
+                document.getElementById('lk-variant-description').textContent = v.description;
+                document.getElementById('lk-demo-canvas').innerHTML = v.html;
+                document.getElementById('lk-demo-code').textContent = v.code;
+                document.querySelectorAll('[data-variant]').forEach(function (btn) {
+                  btn.classList.toggle('tag--active', btn.dataset.variant === key);
+                });
+              }
+
+              document.querySelectorAll('[data-variant]').forEach(function (btn) {
+                btn.addEventListener('click', function () { render(btn.dataset.variant); });
+              });
+
+              render('single');
+            })();
+            </script>
+          </section>
+
+          <!-- Section: Sizes -->
+          <section class="ds-section" id="sizes">
+            <h2 class="ds-section__title">Sizes</h2>
+            <p class="ds-section__description">Four text sizes are available. Subtitle is for standalone bold links only — it does not support Grouped or Mixed variants.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="display:flex;flex-direction:column;gap:var(--space-24);align-items:flex-start;">
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-8);align-items:flex-start;">
+                  <span style="font-size:var(--font-size-caption);color:var(--text-body-primary);">Subtitle — 18px bold (Single only)</span>
+                  <a href="#" class="ds-link ds-link--subtitle">View all carriers</a>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-8);align-items:flex-start;">
+                  <span style="font-size:var(--font-size-caption);color:var(--text-body-primary);">Body 1 — 16px bold</span>
+                  <div class="ds-links">
+                    <a href="#" class="ds-link ds-link--body-1">Manual entry</a>
+                    <span class="ds-links__sep ds-link--body-1">|</span>
+                    <a href="#" class="ds-link ds-link--body-1">Use saved address</a>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-8);align-items:flex-start;">
+                  <span style="font-size:var(--font-size-caption);color:var(--text-body-primary);">Body 2 — 14px bold</span>
+                  <div class="ds-links">
+                    <a href="#" class="ds-link ds-link--body-2">Manual entry</a>
+                    <span class="ds-links__sep ds-link--body-2">|</span>
+                    <a href="#" class="ds-link ds-link--body-2">Use saved address</a>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-8);align-items:flex-start;">
+                  <span style="font-size:var(--font-size-caption);color:var(--text-body-primary);">Caption — 12px bold</span>
+                  <div class="ds-links">
+                    <a href="#" class="ds-link ds-link--caption">Manual entry</a>
+                    <span class="ds-links__sep ds-link--caption">|</span>
+                    <a href="#" class="ds-link ds-link--caption">Use saved address</a>
+                  </div>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Size scale — Subtitle, Body 1, Body 2, Caption</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>&lt;!-- Size modifiers --&gt;
+&lt;a href="#" class="ds-link ds-link--subtitle"&gt;Subtitle&lt;/a&gt;
+&lt;a href="#" class="ds-link ds-link--body-1"&gt;Body 1&lt;/a&gt;
+&lt;a href="#" class="ds-link ds-link--body-2"&gt;Body 2&lt;/a&gt;
+&lt;a href="#" class="ds-link ds-link--caption"&gt;Caption&lt;/a&gt;
+
+&lt;!-- Apply size modifier to plain text and dividers in the same row --&gt;
+&lt;span class="ds-link-plain ds-link--body-2"&gt;Plain text&lt;/span&gt;
+&lt;span class="ds-links__sep ds-link--body-2"&gt;|&lt;/span&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Section: States -->
+          <section class="ds-section" id="states">
+            <h2 class="ds-section__title">States</h2>
+            <p class="ds-section__description">Links have three interactive states. Hover darkens the link colour. Focus shows a yellow ring matching the global focus token.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr><th>State</th><th>Colour</th><th>Additional Treatment</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Default</td>
+                    <td><span style="display:inline-flex;align-items:center;gap:var(--space-8);"><span style="width:12px;height:12px;border-radius:50%;background:var(--color-secondary);display:inline-block;"></span> <code class="ds-token-name">--color-secondary</code></span></td>
+                    <td>Underline</td>
+                  </tr>
+                  <tr>
+                    <td>Hover</td>
+                    <td><span style="display:inline-flex;align-items:center;gap:var(--space-8);"><span style="width:12px;height:12px;border-radius:50%;background:var(--color-secondary-hover);display:inline-block;"></span> <code class="ds-token-name">--color-secondary-hover</code></span></td>
+                    <td>Underline, darker shade</td>
+                  </tr>
+                  <tr>
+                    <td>Focus</td>
+                    <td><span style="display:inline-flex;align-items:center;gap:var(--space-8);"><span style="width:12px;height:12px;border-radius:50%;background:var(--color-secondary);display:inline-block;"></span> <code class="ds-token-name">--color-secondary</code></span></td>
+                    <td>3px solid <code class="ds-token-name">--color-focus-ring</code> outline, 2px offset</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Layout -->
+          <section class="ds-section" id="layout">
+            <h2 class="ds-section__title">Layout</h2>
+            <p class="ds-section__description">The <code>.ds-links</code> container is horizontal by default — items wrap with a gap. Add <code>.ds-links--stacked</code> for a vertical column layout.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="display:flex;flex-direction:column;gap:var(--space-32);align-items:flex-start;">
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-8);align-items:flex-start;">
+                  <p style="font-size:var(--font-size-caption);font-weight:var(--font-weight-bold);color:var(--text-body-primary);margin:0;">Horizontal (default)</p>
+                  <div class="ds-links">
+                    <a href="#" class="ds-link ds-link--body-2">Manual entry</a>
+                    <span class="ds-links__sep ds-link--body-2">|</span>
+                    <a href="#" class="ds-link ds-link--body-2">Use saved address</a>
+                    <span class="ds-links__sep ds-link--body-2">|</span>
+                    <a href="#" class="ds-link ds-link--body-2">Search postcode</a>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:var(--space-8);align-items:flex-start;">
+                  <p style="font-size:var(--font-size-caption);font-weight:var(--font-weight-bold);color:var(--text-body-primary);margin:0;">Stacked</p>
+                  <div class="ds-links ds-links--stacked">
+                    <a href="#" class="ds-link ds-link--body-2">Manual entry</a>
+                    <a href="#" class="ds-link ds-link--body-2">Use saved address</a>
+                    <a href="#" class="ds-link ds-link--body-2">Search postcode</a>
+                  </div>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Horizontal and stacked layout options</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>&lt;!-- Horizontal (default) --&gt;
+&lt;div class="ds-links"&gt;
+  &lt;a href="#" class="ds-link ds-link--body-2"&gt;Manual entry&lt;/a&gt;
+  &lt;span class="ds-links__sep ds-link--body-2"&gt;|&lt;/span&gt;
+  &lt;a href="#" class="ds-link ds-link--body-2"&gt;Use saved address&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;!-- Stacked --&gt;
+&lt;div class="ds-links ds-links--stacked"&gt;
+  &lt;a href="#" class="ds-link ds-link--body-2"&gt;Manual entry&lt;/a&gt;
+  &lt;a href="#" class="ds-link ds-link--body-2"&gt;Use saved address&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Section: Guidelines -->
+          <section class="ds-section" id="guidance">
+            <h2 class="ds-section__title">Guidelines</h2>
+            <p class="ds-section__description">Use links for navigation and secondary in-context actions. Buttons are for primary, form-submit, or destructive actions.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Navigating to another page or view.</li>
+                  <li>Offering 2–5 secondary in-context actions (e.g. Manual entry | Use saved address).</li>
+                  <li>Showing a summary row with one editable value (Mixed variant).</li>
+                  <li>Space is tight and a full button would be too heavy.</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The action is the primary CTA on the page — use a button instead.</li>
+                  <li>The action is destructive without confirmation — use a modal or alert.</li>
+                  <li>There are more than 5 items — consider a list or menu.</li>
+                  <li>Using the Subtitle size in Grouped or Mixed — use Body 1 as the minimum for those variants.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#sizes" class="ds-on-page-nav__link">Sizes</a>
+          <a href="#states" class="ds-on-page-nav__link">States</a>
+          <a href="#layout" class="ds-on-page-nav__link">Layout</a>
+          <a href="#guidance" class="ds-on-page-nav__link">Guidelines</a>
+        </nav>
+
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </main>
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

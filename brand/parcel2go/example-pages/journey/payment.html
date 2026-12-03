@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parcel2Go - Payment options (Journey refresh)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+<style>
+.acc{border:1px solid var(--border-grey);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+.acc.open{border:2px solid var(--secondary)}
+.acc .head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;background:#fff}
+.acc .body{padding:0 16px 16px}
+.brandmark{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 7px;border:1px solid var(--border-grey);border-radius:4px;font-weight:700;font-size:12px}
+.field.card label{position:static;display:block;margin-bottom:5px;font-size:11px}
+.field.card input{padding:11px}
+.field.card.focus input{border-color:var(--focus-ring);box-shadow:0 0 0 3px rgba(255,216,1,.4)}
+</style>
+</head>
+<body>
+<div id="header"></div>
+
+<main><div class="page"><div class="container">
+  <div id="stepper"></div>
+
+  <div class="two-col">
+    <div>
+      <!-- PREPAY -->
+      <h3 style="margin-bottom:14px">PrePay account</h3>
+      <div class="acc"><div class="head"><span class="row" style="gap:12px"><span style="width:26px;height:26px;border-radius:6px;background:var(--surface-light);color:var(--secondary);display:inline-flex;align-items:center;justify-content:center;font-weight:700">P</span><span class="strong small">Speed up payments with PrePay</span></span><span class="chev muted"></span></div></div>
+
+      <!-- CARD -->
+      <h3 style="margin:24px 0 14px">Card payments</h3>
+      <div class="acc open">
+        <div class="head"><span class="row" style="gap:12px"><span id="cardico" style="color:var(--secondary)"></span><span class="strong small">Add a credit or debit card</span></span><span class="chevup muted"></span></div>
+        <div class="body">
+          <div class="row" style="gap:8px;margin-bottom:16px">
+            <span class="brandmark" style="color:#1a1f71">VISA</span>
+            <span class="brandmark" style="color:#1a1f71">VISA <span style="font-weight:600;font-size:9px">Debit</span></span>
+            <span class="brandmark" style="gap:0;padding:0 6px"><span style="width:14px;height:14px;border-radius:50%;background:#eb001b;display:inline-block"></span><span style="width:14px;height:14px;border-radius:50%;background:#f79e1b;display:inline-block;margin-left:-6px"></span></span>
+            <span class="brandmark" style="gap:0;padding:0 6px"><span style="width:14px;height:14px;border-radius:50%;background:#0099df;display:inline-block"></span><span style="width:14px;height:14px;border-radius:50%;background:#ed0006;display:inline-block;margin-left:-6px"></span></span>
+          </div>
+          <div class="field card"><label>Card Number *</label><input value="1234 1234 1234 1234"></div>
+          <div class="grid2">
+            <div class="field card focus"><label>Expiry Date *</label><input value="01"></div>
+            <div class="field card"><label>CVV Number *</label><input value="999"></div>
+          </div>
+          <div class="spread" style="margin:-2px 0 14px">
+            <span class="infonote" id="n-mm"></span>
+            <span class="infonote" id="n-cvv"></span>
+          </div>
+          <label class="row" style="gap:10px;margin-bottom:14px;cursor:pointer"><input type="checkbox"><span class="small">Save my card for a faster checkout next time</span></label>
+          <button class="btn btn-cta" onclick="location.href='confirmation.html'">Pay with card</button>
+        </div>
+      </div>
+
+      <!-- WALLETS -->
+      <div class="acc"><div class="head"><span class="row" style="gap:12px"><span id="g-google"></span><span class="strong small">Pay with Google</span></span><span class="chev muted"></span></div></div>
+      <div class="acc"><div class="head"><span class="row" style="gap:12px"><span id="g-apple"></span><span class="strong small">Pay with Apple</span></span><span class="chev muted"></span></div></div>
+      <div class="acc"><div class="head"><span class="row" style="gap:12px"><span id="g-paypal"></span><span class="strong small">Pay with PayPal</span></span><span class="chev muted"></span></div></div>
+    </div>
+
+    <!-- PAYMENT DUE RAIL -->
+    <aside class="rail">
+      <div class="card">
+        <h3 style="margin-bottom:14px">Payment Due:</h3>
+        <div class="hr" style="margin-top:0"></div>
+        <div class="strong" style="color:var(--heading);margin-bottom:12px">Order Breakdown</div>
+        <div class="breakdown">
+          <div><span class="muted">Base Price</span><span>£31.18</span></div>
+          <div><span class="muted">Full Parcel Protection</span><span>£0.00</span></div>
+          <div><span class="muted">Delivery Guarantee</span><span>£0.00</span></div>
+          <div><span class="muted">SMS</span><span>£0.50</span></div>
+          <div><span class="muted">VAT</span><span>£1.08</span></div>
+        </div>
+        <div class="hr"></div>
+        <div class="spread"><span class="strong" style="color:var(--heading)">Total:</span><span class="strong" style="color:var(--heading);font-size:20px">£36.76 <span class="tiny muted">inc VAT</span></span></div>
+      </div>
+    </aside>
+  </div>
+</div></div></main>
+
+<div id="footer"></div>
+<script src="app.js"></script>
+<script>
+mountChrome(3);
+document.getElementById('cardico').innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>';
+document.querySelectorAll('.chev').forEach(e=>e.innerHTML=ICON.chevron(18).replace('9 18 15 12 9 6','6 9 12 15 18 9'));
+document.querySelector('.chevup').innerHTML=ICON.chevron(18).replace('9 18 15 12 9 6','18 15 12 9 6 15').replace('18 15 12 9 6 15','6 15 12 9 18 15');
+document.getElementById('n-mm').innerHTML=ICON.info(14)+'<span>Format MM/YYYY</span>';
+document.getElementById('n-cvv').innerHTML=ICON.info(14)+'<span><a class="strong">What is this?</a></span>';
+document.getElementById('g-google').innerHTML='<span style="font-weight:700;font-size:16px;color:#4285F4">G</span>';
+document.getElementById('g-apple').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1c-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4.7-.8 1.1-1.9 1-3zM18.5 12.5c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.3 2.8 2.3 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.8-1.2 1.2-2.4 1.2-2.5-.1 0-2.3-.9-2.3-3.6z"/></svg>';
+document.getElementById('g-paypal').innerHTML='<svg width="16" height="18" viewBox="0 0 24 24" fill="#003087"><path d="M7 21l1.2-7h3.5c3.3 0 5.6-1.7 6.1-4.9.5-3.3-1.4-5.1-4.9-5.1H6.5L3.5 21H7z"/><path d="M9.5 19l1.2-7h2.6c2.8 0 4.7-1.4 5.1-4.1.1-.5.1-1 0-1.4C20.6 7.8 21 9.3 20.7 11c-.5 3.2-2.8 4.9-6.1 4.9h-3.5L9.9 19H9.5z" fill="#009cde"/></svg>';
+</script>
+</body>
+</html>

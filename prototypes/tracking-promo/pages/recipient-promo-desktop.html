@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tracking - Recipient / Promo (Desktop)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../../css/tokens.css">
+  <link rel="stylesheet" href="../../../css/components.css">
+  <link rel="stylesheet" href="../css/prototype.css?v=6">
+  <link rel="stylesheet" href="../css/demo-switcher.css?v=6">
+</head>
+<body>
+  <div class="page-shell">
+  
+  <div class="demo-switcher-bar" data-demo-bar data-current-audience="recipient" data-current-variant="promo" data-current-device="desktop">
+    <span class="demo-switcher-bar__label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/></svg> Demo</span>
+    <span class="demo-switcher-bar__divider"></span>
+    <div class="demo-switcher-bar__devices" data-demo-devices>
+      <button type="button" class="demo-switcher-bar__device" data-device="desktop">Desktop</button>
+      <button type="button" class="demo-switcher-bar__device" data-device="mobile">Mobile</button>
+    </div>
+    <span class="demo-switcher-bar__divider"></span>
+    <div class="demo-switcher-bar__devices" data-demo-audiences>
+      <button type="button" class="demo-switcher-bar__device" data-audience="recipient">Recipient</button>
+      <button type="button" class="demo-switcher-bar__device" data-audience="sender">Sender</button>
+    </div>
+    <span class="demo-switcher-bar__divider"></span>
+    <div class="demo-switcher-bar__types" data-demo-variants>
+      <a class="demo-switcher-bar__link" data-variant="in-transit" href="#">In-Transit</a>
+      <a class="demo-switcher-bar__link" data-variant="delivered" href="#">Delivered</a>
+      <a class="demo-switcher-bar__link" data-variant="promo" href="#">Promo</a>
+    </div>
+    <button class="demo-switcher-bar__close" type="button" data-demo-close aria-label="Hide demo bar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9aa3ad" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <script>
+  (function () {
+    var bar = document.querySelector('[data-demo-bar]');
+    if (!bar) return;
+    var closeBtn = bar.querySelector('[data-demo-close]');
+    var deviceBtns = Array.prototype.slice.call(bar.querySelectorAll('[data-device]'));
+    var audienceBtns = Array.prototype.slice.call(bar.querySelectorAll('[data-audience]'));
+    var variantLinks = Array.prototype.slice.call(bar.querySelectorAll('[data-variant]'));
+    var currentAudience = bar.getAttribute('data-current-audience');
+    var currentVariant = bar.getAttribute('data-current-variant');
+    var currentDevice = bar.getAttribute('data-current-device') || 'desktop';
+
+    function goTo(audience, variant, device) {
+      if (!audience || !variant) return;
+      window.location.href = audience + '-' + variant + '-' + device + '.html';
+    }
+
+    deviceBtns.forEach(function (btn) {
+      var device = btn.getAttribute('data-device');
+      btn.classList.toggle('demo-switcher-bar__device--active', device === currentDevice);
+      btn.addEventListener('click', function () {
+        if (device === currentDevice) return;
+        goTo(currentAudience, currentVariant, device);
+      });
+    });
+
+    audienceBtns.forEach(function (btn) {
+      var audience = btn.getAttribute('data-audience');
+      btn.classList.toggle('demo-switcher-bar__device--active', audience === currentAudience);
+      btn.addEventListener('click', function () {
+        if (audience === currentAudience) return;
+        goTo(audience, currentVariant, currentDevice);
+      });
+    });
+
+    variantLinks.forEach(function (a) {
+      var variant = a.getAttribute('data-variant');
+      a.setAttribute('href', currentAudience + '-' + variant + '-' + currentDevice + '.html');
+      a.classList.toggle('demo-switcher-bar__link--current', variant === currentVariant);
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', function () { bar.setAttribute('hidden', ''); });
+  })();
+  </script>
+
+  <header class="site-header">
+    <a href="#" class="site-header__logo" aria-label="Parcel2Go home"><img src="../../../assets/logos/p2g-logo-on-light.svg" alt="Parcel2Go" style="height:40px;"></a>
+    <nav class="site-header__nav" aria-label="Main navigation">
+        <a href="#" class="site-header__nav-link">Smart Send</a>
+        <a href="#" class="site-header__nav-link">Get a Quote</a>
+        <a href="#" class="site-header__nav-link">Services</a>
+        <a href="#" class="site-header__nav-link site-header__nav-link--active">Track a Parcel</a>
+        <a href="#" class="site-header__nav-link">Seller Hub</a>
+        <a href="#" class="site-header__nav-link">Help</a>
+        <a href="#" class="site-header__nav-link">My Account</a>
+      </nav>
+    <div class="site-header__actions">
+      <a href="#" class="site-header__basket" aria-label="Basket"><img src="../../../assets/icons/Basket.svg" width="24" height="24" alt="" style="display:block;"></a>
+      <a href="#" class="btn btn--primary btn--lg">Sign In</a>
+      
+    </div>
+  </header>
+    <main class="page-container page-container--desktop">
+
+    <section class="tracking-card">
+      <div class="tracking-card__refs">
+        <div class="tracking-card__courier">
+          <img class="tracking-card__courier-logo" src="../../../assets/partners/couriers/Royal%20Mail.svg" alt="Royal Mail">
+          <div>
+            <div class="tracking-card__ref-label">Courier</div>
+            <div class="tracking-card__ref-value">Royal Mail Tracked 24</div>
+          </div>
+        </div>
+        <div class="tracking-card__refs-secondary">
+          <div>
+            <div class="tracking-card__ref-label">Order</div>
+            <div class="tracking-card__ref-value">P2G147611741</div>
+          </div>
+          <div>
+            <div class="tracking-card__ref-label">Courier Tracking</div>
+            <div class="tracking-card__ref-value tracking-card__ref-value--copy">
+              <span>MZ549537487GB</span>
+              <img src="../../../assets/icons/Duplicate.svg" width="16" height="16" alt="" style="display:block;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tracking-card__divider"></div>
+
+      <div class="tracking-card__status">
+        <div class="tracking-card__status-icon"><img src="../../../assets/icons/ParcelTruck.svg" width="28" height="28" alt="" style="display:block;"></div>
+        <div class="tracking-card__status-body">
+          <h1 class="tracking-card__headline">Out For Delivery</h1>
+          <p class="tracking-card__description">Your parcel is with the driver and on its way. It should arrive today between 9am – 6pm.</p>
+        </div>
+        <div class="tracking-card__eta-box tracking-card__eta-box--info">
+          <div class="tracking-card__ref-label">Estimated Delivery</div>
+          <div class="tracking-card__eta-date">Tomorrow, 15 Sept</div>
+          <div class="tracking-card__eta-time">By 6:00pm</div>
+        </div>
+      </div>
+
+      <div class="tracking-card__divider"></div>
+
+      <div>
+        <div class="tracking-card__actions">
+          <button class="btn btn--secondary btn--sm">Share Tracking</button>
+          <button class="btn btn--secondary btn--sm" data-more-details-toggle>More Details</button>
+        </div>
+      </div>
+
+      
+        <div class="tracking-card__postcode" data-more-details-panel hidden>
+          <p class="subtitle-2 tracking-card__postcode-heading">Enter the delivery postcode to unlock the full tracking history, from collection right up to today.</p>
+          <div class="tracking-card__postcode-form">
+            <input class="form-input" type="text" placeholder="Delivery postcode">
+            <button class="btn btn--secondary btn--lg" data-show-history-trigger>Show History</button>
+          </div>
+        </div>
+    </section>
+  <script>
+  (function () {
+    var btn = document.querySelector('[data-more-details-toggle]');
+    var panel = document.querySelector('[data-more-details-panel]');
+    if (!btn || !panel) return;
+    btn.addEventListener('click', function () {
+      var wasHidden = panel.hidden;
+      panel.hidden = !wasHidden;
+      btn.textContent = wasHidden ? 'Hide Details' : 'More Details';
+    });
+  })();
+  </script>
+
+    <section class="tracking-history" data-tracking-history hidden>
+      <h2 class="h3">Tracking History</h2>
+      <p class="tracking-history__intro">With this order you have 1 parcel(s).</p>
+      <div class="tracking-history__ref">
+        <span>MZ549537487GB</span>
+        <img src="../../../assets/icons/Duplicate.svg" width="16" height="16" alt="" style="display:block;">
+      </div>
+
+      <ol class="tracking-history__timeline">
+        
+        <li class="tracking-history__event tracking-history__event--active">
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">The Receiver Was Not Available For Delivery. We'll Make A Second Attempt The Next Business Day.</p>
+            <p class="tracking-history__event-meta">14 Sept, 10:15 &middot; London E1</p>
+          </div>
+          <span class="badge badge--error">Attempted Delivery</span>
+        </li>
+        
+        <li class="tracking-history__event">
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Out For Delivery Today</p>
+            <p class="tracking-history__event-meta">14 Sept, 07:45 &middot; London E1 Delivery Office</p>
+          </div>
+          <span class="badge badge--info">Delivery Scheduled</span>
+        </li>
+        
+        <li class="tracking-history__event">
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Arrived At Local Delivery Office</p>
+            <p class="tracking-history__event-meta">14 Sept, 06:30 &middot; London E1 Mail Centre</p>
+          </div>
+          <span class="badge badge--info">In Transit</span>
+        </li>
+        
+        <li class="tracking-history__event">
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Processed At Royal Mail Distribution Centre</p>
+            <p class="tracking-history__event-meta">13 Sept, 22:10 &middot; Northampton Mail Centre</p>
+          </div>
+          <span class="badge badge--info">In Transit</span>
+        </li>
+        
+        <li class="tracking-history__event">
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Accepted At Post Office</p>
+            <p class="tracking-history__event-meta">13 Sept, 14:05 &middot; Manchester Post Office</p>
+          </div>
+          <span class="badge badge--info">In Transit</span>
+        </li>
+        
+        <li class="tracking-history__event" data-history-more-item hidden>
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Parcel Collected</p>
+            <p class="tracking-history__event-meta">12 Sept, 09:00 &middot; Manchester</p>
+          </div>
+          <span class="badge badge--info">In Transit</span>
+        </li>
+        
+        <li class="tracking-history__event" data-history-more-item hidden>
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Booking Confirmed</p>
+            <p class="tracking-history__event-meta">12 Sept, 08:15 &middot; Online</p>
+          </div>
+          <span class="badge badge--neutral">Pending</span>
+        </li>
+      </ol>
+
+      <button class="ds-link ds-link--body-2 tracking-history__more" type="button" data-history-more-toggle>Show More</button>
+
+      <div class="tracking-history__footer">
+        <button class="btn btn--secondary btn--lg">View Local Tracking *</button>
+        <p class="tracking-history__disclaimer">* To view local tracking you will be taken to a third party website which has no association with Parcel2Go</p>
+      </div>
+    </section>
+    <script>
+    (function () {
+      var btn = document.querySelector('[data-history-more-toggle]');
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-history-more-item]'));
+      if (!btn || !items.length) return;
+      btn.addEventListener('click', function () {
+        var willShow = items[0].hidden;
+        items.forEach(function (li) { li.hidden = !willShow; });
+        btn.textContent = willShow ? 'Show Less' : 'Show More';
+      });
+    })();
+    </script>
+    <script>
+    (function () {
+      var trigger = document.querySelector('[data-show-history-trigger]');
+      var section = document.querySelector('[data-tracking-history]');
+      if (!trigger || !section) return;
+      trigger.addEventListener('click', function () { section.hidden = false; });
+    })();
+    </script>
+
+    <section class="promo-zone">
+      <div class="caption eyebrow">More For You</div>
+      <div class="promo-stack">
+        
+        <div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/DeliveryGuarantee.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Backed By Our Delivery Guarantee</div>
+            <div class="promo-card__text">If anything goes wrong, our UK-based support team is on hand every day to help put things right.</div>
+          </div>
+          <a href="#" class="ds-link ds-link--body-2 promo-card__cta">Learn More &rarr;</a>
+        </div>
+      </div>
+    </section>
+    </main>
+
+  <footer class="proto-footer">
+    <div class="proto-footer__inner proto-footer__inner--desktop">
+      <div class="proto-footer__logo">Parcel2go</div>
+      <div class="proto-footer__note">Existing footer content continues, unchanged</div>
+    </div>
+  </footer>
+  </div>
+</body>
+</html>

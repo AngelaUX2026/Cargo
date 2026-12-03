@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parcel2Go - Ship like it matters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+<style>
+/* ---- hero: white + soft gradient (2026-09-30 hero rule; same values as --hero-gradient in brand.css) ---- */
+body{background:#fff}
+.hero{color:var(--body);position:relative;overflow:hidden} /* ground + inset panel: .hero-inset in styles.css */
+.hero .container{padding-top:56px;padding-bottom:40px;position:relative;z-index:1}
+.hero h1{color:var(--heading);font-size:52px;line-height:1.05;letter-spacing:-2px;max-width:720px}
+.hero .sub{color:var(--body);font-size:19px;max-width:620px;margin:16px 0 8px}
+.hero-panel{position:absolute;top:0;right:0;width:42%;height:100%;display:flex;justify-content:flex-end;align-items:flex-start;padding:32px max(24px,calc((100vw - 1280px)/2 + 24px)) 0 0;pointer-events:none}
+.hero-panel img{width:clamp(200px,21vw,320px);height:auto;aspect-ratio:1/1;filter:drop-shadow(0 18px 24px rgba(0,32,96,.08))}
+/* ---- quick quote (Storybook organism) ---- */
+.qq{max-width:940px;margin:28px 0 8px}
+.qq-tabs{display:flex;gap:6px}
+.qq-tab{border:0;color:#fff;font-weight:700;font-size:15px;padding:14px 22px;border-radius:12px 12px 0 0;background:#16325c;cursor:pointer}
+.qq-tab.active{background:#2f6ab5}
+.qq-body{background:#fff;border-radius:0 12px 12px 12px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.qq-fields{display:grid;grid-template-columns:1.1fr 1.1fr .8fr auto;gap:12px;align-items:stretch}
+.qq-field{position:relative;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;justify-content:center;min-height:60px}
+.qq-field label{font-size:11px;font-weight:700;color:var(--secondary);margin-bottom:2px}
+.qq-field .val{font-size:16px;color:var(--body)}
+.qq-field .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--heading)}
+.qq-field input{border:0;outline:0;font-family:var(--font);font-size:16px;color:var(--body);width:100%;padding:0}
+.qq-field .kg{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--secondary)}
+.qq-go{background:var(--cta);color:#fff;border:0;border-radius:8px;font-weight:700;font-size:17px;padding:0 30px;cursor:pointer;min-height:60px}
+.qq-go:hover{background:var(--cta-hover)}
+.qq-postcodes{display:inline-flex;align-items:center;gap:6px;color:var(--secondary);font-weight:700;font-size:14px;margin-top:12px}
+/* ---- trust strip ---- */
+.tstrip{display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin-top:22px;color:var(--body)}
+.tstrip .stat b{color:var(--heading);font-size:22px;font-weight:700;display:block;line-height:1}
+.tstrip .stat span{font-size:12.5px}
+/* ---- section ---- */
+.section{padding:52px 0}
+.eyebrow{color:var(--secondary);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.rtb{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rtb .card{padding:22px}
+.rtb .ic{width:44px;height:44px;border-radius:10px;background:var(--surface-light);color:var(--secondary);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+/* carriers */
+.carriers{display:flex;gap:12px;flex-wrap:wrap}
+.carrier{height:52px;min-width:104px;padding:0 18px;border-radius:10px;background:#fff;box-shadow:var(--elev-1);overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--heading)}
+/* moments (photography) */
+.moments{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.moment{border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--elev-1);transition:box-shadow .26s cubic-bezier(0,0,.5,1),transform .26s cubic-bezier(0,0,.5,1)}
+.moment.breathe-target:hover{box-shadow:var(--elev-2);transform:translateY(-2px)}
+.moment .ph{height:170px;width:100%;object-fit:cover;display:block}
+@media(prefers-reduced-motion:reduce){.moment,.moment.breathe-target:hover{transition:none;transform:none}}
+.moment .cap{padding:12px 14px}
+/* price band */
+.priceband{background:var(--navy2-gradient);color:#fff;border-radius:16px;padding:30px 32px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pbadge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px}
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tpsq{background:#00b67a;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;border-radius:3px}
+/* final cta */
+.ctaband{background:var(--navy-gradient);color:#fff;text-align:center;padding:56px 0}
+.ctaband h2{color:#fff;font-size:36px;margin-bottom:8px}
+@media(max-width:900px){
+  .hero h1{font-size:34px}.hero-panel{display:none}
+  .qq-fields{grid-template-columns:1fr 1fr}.qq-go{grid-column:1/-1}
+  .rtb,.moments,.reviews{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.rtb,.moments,.reviews,.qq-fields{grid-template-columns:1fr}
+  .hero .container{padding-top:32px;padding-bottom:28px}
+  .hero h1{font-size:30px;letter-spacing:-1px}.hero .sub{font-size:16px}
+  .qq-tabs{gap:4px}.qq-tab{flex:1 1 0;font-size:13px;line-height:1.2;padding:11px 8px;text-align:center}
+  .qq-body{padding:12px}.tstrip{gap:16px 22px}
+  .carriers{gap:8px}.carrier{min-width:0}
+  .ctaband h2{font-size:26px}.section{padding:40px 0}
+  .rtb{gap:12px}.rtb .card{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:16px}.rtb .ic{grid-row:span 2;margin:0}
+  .moments{grid-template-columns:1fr 1fr;gap:12px}.moment .ph{height:118px}.moment .cap{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div id="header"></div>
+
+<!-- HERO -->
+<section class="hero hero-inset">
+  <div class="hero-panel"><img src="../../imagery/parcel-uni-welcome.png" width="1200" height="1200" alt="A uni welcome pack with a You've got this sticker and a Good luck tag"></div>
+  <div class="container">
+    <div class="eyebrow" style="color:var(--secondary)">The UK's most trusted shipping platform</div>
+    <h1>Ship like it matters.</h1>
+    <p class="sub">Compare 20+ trusted carriers, book in two minutes, and if anything goes wrong, we'll sort it. Lowest price guaranteed.</p>
+
+    <!-- QUICK QUOTE (npm-core-ui organism) -->
+    <div class="qq">
+      <div class="qq-tabs">
+        <button class="qq-tab active" onclick="setTab(this)">Send UK to UK</button>
+        <button class="qq-tab" onclick="setTab(this)">Send internationally</button>
+        <button class="qq-tab" onclick="setTab(this)">Multiple parcels</button>
+      </div>
+      <div class="qq-body">
+        <div class="qq-fields">
+          <div class="qq-field"><label>Send to</label><span class="val">UK - Mainland</span><span class="chev" id="c1"></span></div>
+          <div class="qq-field"><label>Length</label><span class="val">Less than 1 metre</span><span class="chev" id="c2"></span></div>
+          <div class="qq-field"><label>Weight</label><input value="1"><span class="kg">kg</span></div>
+          <button class="qq-go" onclick="location.href='quote-results.html'">Get a quote</button>
+        </div>
+        <a class="qq-postcodes" href="#" onclick="return false">Add optional postcodes <span id="c3"></span></a>
+      </div>
+    </div>
+
+    <!-- trust strip -->
+    <div class="tstrip">
+      <div class="row" style="gap:8px"><span class="strong" style="color:var(--heading)">Trustpilot</span><span class="row" style="gap:3px" id="tpstars"></span><span class="small">Excellent · 4.4/5</span></div>
+      <div class="stat"><b>200,000+</b><span>reviews</span></div>
+      <div class="stat"><b>Millions</b><span>of parcels shipped</span></div>
+      <div class="stat"><b>20+</b><span>trusted carriers</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARRIERS: tier-one trust block -->
+<section class="section" style="padding-bottom:0">
+  <div class="container">
+    <div class="center" style="margin-bottom:22px">
+      <div class="eyebrow">Best carrier choice, best prices</div>
+      <h2>Every major UK carrier, compared in one place</h2>
+    </div>
+    <div class="carriers" style="justify-content:center" id="carriers"></div>
+  </div>
+</section>
+
+<!-- REASONS TO BELIEVE -->
+<section class="section">
+  <div class="container">
+    <div class="rtb" id="rtb"></div>
+  </div>
+</section>
+
+<!-- MOMENTS (photography direction) -->
+<section class="section" style="background:var(--surface-light)">
+  <div class="container">
+    <div style="margin-bottom:22px"><div class="eyebrow">Whoever you're sending to</div><h2>Real people, real reasons to send</h2><p class="muted" style="max-width:620px">From a parent posting a care package to a side hustler shipping the week's orders - Parcel2Go is built for every sender.</p></div>
+    <div class="moments" id="moments" data-breathe-group></div>
+  </div>
+</section>
+
+<!-- PRICE LEADERSHIP + CLAIMS -->
+<section class="section">
+  <div class="container">
+    <div class="priceband">
+      <div style="max-width:560px">
+        <div class="eyebrow" style="color:#8fc7ff">Price you can trust</div>
+        <h2 style="color:#fff;margin-bottom:8px">Lowest price, guaranteed</h2>
+        <p style="color:#dbe7f7;margin:0">Find the same service cheaper elsewhere and we'll match it. Smart pricing from a platform that also gets it there - not a race to the bottom.</p>
+      </div>
+      <div class="stack" style="gap:12px">
+        <span class="pbadge" id="pb1"></span>
+        <span class="pbadge" id="pb2"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" style="background:var(--surface-light);border-top:1px solid var(--border-grey)">
+  <div class="container">
+    <div class="center" style="margin-bottom:22px"><div class="eyebrow">Trusted by millions of UK senders</div><h2>Rated Excellent on Trustpilot</h2></div>
+    <div class="reviews" id="reviews"></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="ctaband">
+  <div class="container">
+    <h2>Ready to send? Ship like it matters.</h2>
+    <p style="color:#cfe1fb;margin:0 0 22px">Compare 20+ carriers and book in two minutes.</p>
+    <button class="btn btn-cta btn-lg" onclick="location.href='quote-results.html'">Get a quote</button>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="app.js"></script>
+<script src="../../breathe.js" defer></script>
+<script>
+mountChrome();
+const svg=(p,w=22)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const down=svg('<polyline points="6 9 12 15 18 9"/>',18);
+document.getElementById('c1').innerHTML=down;document.getElementById('c2').innerHTML=down;document.getElementById('c3').innerHTML=down;
+document.getElementById('tpstars').innerHTML=[0,0,0,0,0].map(()=>`<span class="tpsq">${ICON.star('#fff',13)}</span>`).join('');
+function setTab(el){document.querySelectorAll('.qq-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+
+const carriers=[['Royal Mail','royal-mail'],['Evri','evri'],['DPD','dpd'],['DHL','dhl'],['Parcelforce','parcelforce'],['Yodel','yodel'],['UPS','ups']];
+document.getElementById('carriers').innerHTML=carriers.map(([name,file])=>`<div class="carrier" style="padding:0"><img src="../../courier-logos/${file}.webp" alt="${name}" style="height:52px;width:auto;border-radius:9px"></div>`).join('');
+
+const rtb=[
+  ['<path d="M20 6 9 17l-5-5"/>','Best choice, best price','Every major UK carrier compared in one place, with the lowest price guaranteed.'],
+  ['<path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>','We get it there','Reliable delivery, every time - whoever and wherever you\'re sending.'],
+  ['<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>','We sort it if it goes wrong','Claims handling and proactive tracking. If there\'s a problem, we\'re on it.'],
+  ['<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9"/>','Trusted by millions','4.4/5 from over 200,000 reviews. Not a claim - a record.']
+];
+document.getElementById('rtb').innerHTML=rtb.map(([p,h,b])=>`<div class="card"><div class="ic">${svg(p,22)}</div><h4 style="font-size:17px;margin-bottom:6px">${h}</h4><p class="small muted" style="margin:0">${b}</p></div>`).join('');
+
+const moments=[
+  ['Care packages to uni','photo-care-package','','A woman packing a jumper into a care package at the kitchen table'],
+  ['Gifts sent abroad','photo-family-gift','','A family wrapping a gift to send abroad'],
+  ['Side hustles, shipped','photo-side-hustler','','A side hustler boxing this week\'s orders at home'],
+  ['Sending from the office','photo-office-sender','','Someone sending a parcel on behalf of their employer']];
+document.getElementById('moments').innerHTML=moments.map(([cap,img,vid,alt])=>`<div class="moment photo-card">${vid?`<video class="ph breathe" src="../../imagery/${vid}.mp4" poster="../../imagery/${img}.jpg" muted playsinline preload="metadata" aria-label="${alt}"></video>`:`<img class="ph" src="../../imagery/${img}.jpg" alt="${alt}" loading="lazy">`}<div class="cap"><span class="strong small" style="color:var(--heading)">${cap}</span></div></div>`).join('');
+
+document.getElementById('pb1').innerHTML=`${svg('<path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>',18)} Lowest Price Guarantee`;
+document.getElementById('pb2').innerHTML=`${svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',18)} We sort it if it goes wrong`;
+
+const reviews=[
+  ['Sent my daughter\'s care package to uni without a hitch. Tracking kept me updated the whole way.','Priya, Manchester'],
+  ['Great price every time and the label was ready in seconds. Exactly what I need for my eBay orders.','Tom, Leeds'],
+  ['A parcel went missing and they actually sorted the claim quickly. That\'s why I keep coming back.','Grace, Bristol']
+];
+document.getElementById('reviews').innerHTML=reviews.map(([q,n])=>`<div class="card"><div class="row" style="gap:3px;margin-bottom:10px">${[0,0,0,0,0].map(()=>`<span class="tpsq">${ICON.star('#fff',12)}</span>`).join('')}</div><p style="margin:0 0 12px">"${q}"</p><div class="small strong" style="color:var(--heading)">${n}</div></div>`).join('');
+</script>
+</body>
+</html>

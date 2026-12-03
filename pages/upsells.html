@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upsells - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="address-details.html">Address Details</a>
+        <span class="sep">/</span>
+        <span class="current">Upsells</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Upsells</h1>
+            <p class="ds-page-intro">The upsell panel lets customers add optional extras to their booking — such as a delivery confirmation text, proof of delivery, or a delivery guarantee. It appears on the address details step, directly below the Your Details panel.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use">
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>One or more optional add-ons are available for the selected courier service</li>
+                  <li>The add-on has a clear price and benefit the customer can act on</li>
+                  <li>The add-on does not require the customer to navigate away from the current step</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>No add-ons are available — omit the panel entirely rather than showing an empty state</li>
+                  <li>The add-on requires a separate decision or configuration step</li>
+                  <li>More than three upsells are available at once — prioritise the most relevant three</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- One Upsell -->
+          <section class="ds-section" id="one-upsell">
+            <h2 class="ds-section__title">One Upsell</h2>
+            <p class="ds-section__description">When only one add-on is available, show a single item with no divider.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas">
+                <div class="upsell-panel" style="max-width:var(--content-width-xs);">
+                  <div class="upsell-panel__inner">
+                    <div class="upsell-panel__stripe" aria-hidden="true"></div>
+                    <div class="upsell-panel__body">
+                      <div class="upsell-item">
+                        <div class="upsell-item__header">
+                          <div class="upsell-item__checkbox">
+                            <input type="checkbox" class="form-check-input" id="upsell-text-1" aria-describedby="upsell-text-1-desc">
+                          </div>
+                          <label class="upsell-item__label" for="upsell-text-1">
+                            <span class="upsell-item__title">Add a delivery confirmation text</span>
+                            <span class="upsell-item__price">+ £0.30<span class="upsell-item__price-mark">*</span></span>
+                          </label>
+                        </div>
+                        <p class="upsell-item__desc" id="upsell-text-1-desc">Get a confirmation text message and instantly know when your parcel is delivered.</p>
+                      </div>
+                      <p class="upsell-panel__vat">* Prices exclude VAT</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">One Upsell — Text Message</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span>HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+<pre><code>&lt;div class="upsell-panel"&gt;
+  &lt;div class="upsell-panel__inner"&gt;
+    &lt;div class="upsell-panel__stripe" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;div class="upsell-panel__body"&gt;
+
+      &lt;div class="upsell-item"&gt;
+        &lt;div class="upsell-item__header"&gt;
+          &lt;div class="upsell-item__checkbox"&gt;
+            &lt;input type="checkbox" class="form-check-input" id="upsell-text"
+                   aria-describedby="upsell-text-desc"&gt;
+          &lt;/div&gt;
+          &lt;label class="upsell-item__label" for="upsell-text"&gt;
+            &lt;span class="upsell-item__title"&gt;Add a delivery confirmation text&lt;/span&gt;
+            &lt;span class="upsell-item__price"&gt;+ £0.30&lt;span class="upsell-item__price-mark"&gt;*&lt;/span&gt;&lt;/span&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="upsell-item__desc" id="upsell-text-desc"&gt;
+          Get a confirmation text message and instantly know when your parcel is delivered.
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;p class="upsell-panel__vat"&gt;* Prices exclude VAT&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Two Upsells -->
+          <section class="ds-section" id="two-upsells">
+            <h2 class="ds-section__title">Two Upsells</h2>
+            <p class="ds-section__description">A divider separates each item. The divider sits between items — not before the first or after the last.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas">
+                <div class="upsell-panel" style="max-width:var(--content-width-xs);">
+                  <div class="upsell-panel__inner">
+                    <div class="upsell-panel__stripe" aria-hidden="true"></div>
+                    <div class="upsell-panel__body">
+
+                      <div class="upsell-item">
+                        <div class="upsell-item__header">
+                          <div class="upsell-item__checkbox">
+                            <input type="checkbox" class="form-check-input" id="upsell-text-2" aria-describedby="upsell-text-2-desc">
+                          </div>
+                          <label class="upsell-item__label" for="upsell-text-2">
+                            <span class="upsell-item__title">Add a delivery confirmation text</span>
+                            <span class="upsell-item__price">+ £0.30<span class="upsell-item__price-mark">*</span></span>
+                          </label>
+                        </div>
+                        <p class="upsell-item__desc" id="upsell-text-2-desc">Get a confirmation text message and instantly know when your parcel is delivered.</p>
+                      </div>
+
+                      <hr class="hr--sm">
+
+                      <div class="upsell-item">
+                        <div class="upsell-item__header">
+                          <div class="upsell-item__checkbox">
+                            <input type="checkbox" class="form-check-input" id="upsell-pod-2" aria-describedby="upsell-pod-2-desc">
+                          </div>
+                          <label class="upsell-item__label" for="upsell-pod-2">
+                            <span class="upsell-item__title">Include proof of delivery</span>
+                            <span class="upsell-item__price">+ £0.30<span class="upsell-item__price-mark">*</span></span>
+                          </label>
+                        </div>
+                        <p class="upsell-item__desc" id="upsell-pod-2-desc">This option requires proof of delivery, like a signature or photo, before your parcel is released.</p>
+                      </div>
+
+                      <p class="upsell-panel__vat">* Prices exclude VAT</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Two Upsells - text message + proof of delivery</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span>HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+<pre><code>&lt;div class="upsell-panel"&gt;
+  &lt;div class="upsell-panel__inner"&gt;
+    &lt;div class="upsell-panel__stripe" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;div class="upsell-panel__body"&gt;
+
+      &lt;div class="upsell-item"&gt;
+        &lt;div class="upsell-item__header"&gt;
+          &lt;div class="upsell-item__checkbox"&gt;
+            &lt;input type="checkbox" class="form-check-input" id="upsell-text"
+                   aria-describedby="upsell-text-desc"&gt;
+          &lt;/div&gt;
+          &lt;label class="upsell-item__label" for="upsell-text"&gt;
+            &lt;span class="upsell-item__title"&gt;Add a delivery confirmation text&lt;/span&gt;
+            &lt;span class="upsell-item__price"&gt;+ £0.30&lt;span class="upsell-item__price-mark"&gt;*&lt;/span&gt;&lt;/span&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="upsell-item__desc" id="upsell-text-desc"&gt;
+          Get a confirmation text message and instantly know when your parcel is delivered.
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;hr&gt;lt;hr class="hr--sm"&lt;hr&gt;gt;
+
+      &lt;div class="upsell-item"&gt;
+        &lt;div class="upsell-item__header"&gt;
+          &lt;div class="upsell-item__checkbox"&gt;
+            &lt;input type="checkbox" class="form-check-input" id="upsell-pod"
+                   aria-describedby="upsell-pod-desc"&gt;
+          &lt;/div&gt;
+          &lt;label class="upsell-item__label" for="upsell-pod"&gt;
+            &lt;span class="upsell-item__title"&gt;Include proof of delivery&lt;/span&gt;
+            &lt;span class="upsell-item__price"&gt;+ £0.30&lt;span class="upsell-item__price-mark"&gt;*&lt;/span&gt;&lt;/span&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="upsell-item__desc" id="upsell-pod-desc"&gt;
+          This option requires proof of delivery, like a signature or photo, before your parcel is released.
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;p class="upsell-panel__vat"&gt;* Prices exclude VAT&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Three Upsells -->
+          <section class="ds-section" id="three-upsells">
+            <h2 class="ds-section__title">Three Upsells</h2>
+            <p class="ds-section__description">The maximum number of upsells shown at once. The delivery guarantee item includes additional footnote lines explaining the terms.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas">
+                <div class="upsell-panel" style="max-width:var(--content-width-xs);">
+                  <div class="upsell-panel__inner">
+                    <div class="upsell-panel__stripe" aria-hidden="true"></div>
+                    <div class="upsell-panel__body">
+
+                      <div class="upsell-item">
+                        <div class="upsell-item__header">
+                          <div class="upsell-item__checkbox">
+                            <input type="checkbox" class="form-check-input" id="upsell-text-3" aria-describedby="upsell-text-3-desc">
+                          </div>
+                          <label class="upsell-item__label" for="upsell-text-3">
+                            <span class="upsell-item__title">Add a delivery confirmation text</span>
+                            <span class="upsell-item__price">+ £0.30<span class="upsell-item__price-mark">*</span></span>
+                          </label>
+                        </div>
+                        <p class="upsell-item__desc" id="upsell-text-3-desc">Get a confirmation text message and instantly know when your parcel is delivered.</p>
+                      </div>
+
+                      <hr class="hr--sm">
+
+                      <div class="upsell-item">
+                        <div class="upsell-item__header">
+                          <div class="upsell-item__checkbox">
+                            <input type="checkbox" class="form-check-input" id="upsell-pod-3" aria-describedby="upsell-pod-3-desc">
+                          </div>
+                          <label class="upsell-item__label" for="upsell-pod-3">
+                            <span class="upsell-item__title">Include proof of delivery</span>
+                            <span class="upsell-item__price">+ £0.30<span class="upsell-item__price-mark">*</span></span>
+                          </label>
+                        </div>
+                        <p class="upsell-item__desc" id="upsell-pod-3-desc">This option requires proof of delivery, like a signature or photo, before your parcel is released.</p>
+                      </div>
+
+                      <hr class="hr--sm">
+
+                      <div class="upsell-item">
+                        <div class="upsell-item__header">
+                          <div class="upsell-item__checkbox">
+                            <input type="checkbox" class="form-check-input" id="upsell-guarantee" aria-describedby="upsell-guarantee-desc upsell-guarantee-note1 upsell-guarantee-note2">
+                          </div>
+                          <label class="upsell-item__label" for="upsell-guarantee">
+                            <span class="upsell-item__title">Add delivery guarantee</span>
+                            <span class="upsell-item__price">+ £0.30<span class="upsell-item__price-mark">*</span></span>
+                          </label>
+                        </div>
+                        <p class="upsell-item__desc" id="upsell-guarantee-desc">You will be entitled to a full refund of your carriage if your parcel is not delivered by (XX/XX/XXXX)**</p>
+                        <p class="upsell-item__note" id="upsell-guarantee-note1">** An additional day is added for drop-offs after 12pm. The guarantee is not valid if the collection or delivery was attempted or impaired.</p>
+                        <p class="upsell-item__desc" id="upsell-guarantee-note2">Receive a full refund of your carriage if your parcel is not delivered by (XX/XX/XXXX)*</p>
+                        <p class="upsell-item__note">* Not valid if the collection or delivery was attempted or impaired</p>
+                      </div>
+
+                      <p class="upsell-panel__vat">* Prices exclude VAT</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Three Upsells - text message + proof of delivery + delivery guarantee</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span>HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+<pre><code>&lt;div class="upsell-panel"&gt;
+  &lt;div class="upsell-panel__inner"&gt;
+    &lt;div class="upsell-panel__stripe" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;div class="upsell-panel__body"&gt;
+
+      &lt;!-- Text Message --&gt;
+      &lt;div class="upsell-item"&gt;
+        &lt;div class="upsell-item__header"&gt;
+          &lt;div class="upsell-item__checkbox"&gt;
+            &lt;input type="checkbox" class="form-check-input" id="upsell-text"
+                   aria-describedby="upsell-text-desc"&gt;
+          &lt;/div&gt;
+          &lt;label class="upsell-item__label" for="upsell-text"&gt;
+            &lt;span class="upsell-item__title"&gt;Add a delivery confirmation text&lt;/span&gt;
+            &lt;span class="upsell-item__price"&gt;+ £0.30&lt;span class="upsell-item__price-mark"&gt;*&lt;/span&gt;&lt;/span&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="upsell-item__desc" id="upsell-text-desc"&gt;
+          Get a confirmation text message and instantly know when your parcel is delivered.
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;hr&gt;lt;hr class="hr--sm"&lt;hr&gt;gt;
+
+      &lt;!-- Proof of Delivery --&gt;
+      &lt;div class="upsell-item"&gt;
+        &lt;div class="upsell-item__header"&gt;
+          &lt;div class="upsell-item__checkbox"&gt;
+            &lt;input type="checkbox" class="form-check-input" id="upsell-pod"
+                   aria-describedby="upsell-pod-desc"&gt;
+          &lt;/div&gt;
+          &lt;label class="upsell-item__label" for="upsell-pod"&gt;
+            &lt;span class="upsell-item__title"&gt;Include proof of delivery&lt;/span&gt;
+            &lt;span class="upsell-item__price"&gt;+ £0.30&lt;span class="upsell-item__price-mark"&gt;*&lt;/span&gt;&lt;/span&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="upsell-item__desc" id="upsell-pod-desc"&gt;
+          This option requires proof of delivery, like a signature or photo, before your parcel is released.
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;hr&gt;lt;hr class="hr--sm"&lt;hr&gt;gt;
+
+      &lt;!-- Delivery Guarantee --&gt;
+      &lt;div class="upsell-item"&gt;
+        &lt;div class="upsell-item__header"&gt;
+          &lt;div class="upsell-item__checkbox"&gt;
+            &lt;input type="checkbox" class="form-check-input" id="upsell-guarantee"
+                   aria-describedby="upsell-guarantee-desc upsell-guarantee-note"&gt;
+          &lt;/div&gt;
+          &lt;label class="upsell-item__label" for="upsell-guarantee"&gt;
+            &lt;span class="upsell-item__title"&gt;Add delivery guarantee&lt;/span&gt;
+            &lt;span class="upsell-item__price"&gt;+ £0.30&lt;span class="upsell-item__price-mark"&gt;*&lt;/span&gt;&lt;/span&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="upsell-item__desc" id="upsell-guarantee-desc"&gt;
+          You will be entitled to a full refund of your carriage if your parcel is not delivered by (XX/XX/XXXX)**
+        &lt;/p&gt;
+        &lt;p class="upsell-item__note"&gt;
+          ** An additional day is added for drop-offs after 12pm. The guarantee is not valid if the collection or delivery was attempted or impaired.
+        &lt;/p&gt;
+        &lt;p class="upsell-item__desc"&gt;
+          Receive a full refund of your carriage if your parcel is not delivered by (XX/XX/XXXX)*
+        &lt;/p&gt;
+        &lt;p class="upsell-item__note" id="upsell-guarantee-note"&gt;
+          * Not valid if the collection or delivery was attempted or impaired
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;p class="upsell-panel__vat"&gt;* Prices exclude VAT&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">The panel is made up of a coloured stripe, a bordered card body, individual upsell items, dividers between them, and a VAT footnote.</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Element</th><th>Class</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td>Outer wrapper</td><td><code>upsell-panel</code></td><td>Full width, flex column</td></tr>
+                  <tr><td>Inner row</td><td><code>upsell-panel__inner</code></td><td>Flex row — stripe + body side by side</td></tr>
+                  <tr><td>Left stripe</td><td><code>upsell-panel__stripe</code></td><td>8px wide, secondary colour, rounded left corners</td></tr>
+                  <tr><td>Card body</td><td><code>upsell-panel__body</code></td><td>White, 24px padding, 24px gap between items</td></tr>
+                  <tr><td>Upsell item</td><td><code>upsell-item</code></td><td>Flex column, 8px gap between header and description</td></tr>
+                  <tr><td>Item header</td><td><code>upsell-item__header</code></td><td>Flex row — checkbox + label side by side</td></tr>
+                  <tr><td>Checkbox wrapper</td><td><code>upsell-item__checkbox</code></td><td>3px top padding aligns checkbox with the first line of the title</td></tr>
+                  <tr><td>Label row</td><td><code>upsell-item__label</code></td><td>Flex row, wraps on narrow widths — title takes remaining space, price stays together</td></tr>
+                  <tr><td>Title</td><td><code>upsell-item__title</code></td><td>Subtitle 1 bold, heading colour. <code>min-width: 190px</code> forces the price to wrap before the title truncates</td></tr>
+                  <tr><td>Price</td><td><code>upsell-item__price</code></td><td>Subtitle 1 bold, heading colour, no-wrap</td></tr>
+                  <tr><td>Price asterisk</td><td><code>upsell-item__price-mark</code></td><td>Regular weight, secondary colour</td></tr>
+                  <tr><td>Description</td><td><code>upsell-item__desc</code></td><td>Body 2 regular, body primary colour</td></tr>
+                  <tr><td>Footnote</td><td><code>upsell-item__note</code></td><td>Caption, secondary colour. Used for terms on delivery guarantee</td></tr>
+                  <tr><td>Divider</td><td><code>hr.hr--sm</code></td><td>Small-margin horizontal rule (8px top and bottom). Between items only</td></tr>
+                  <tr><td>VAT note</td><td><code>upsell-panel__vat</code></td><td>Caption, secondary colour. Always the last element in the body</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens">
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Left stripe background, price asterisk, footnote, VAT note</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Card body background</td></tr>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Card border, item divider</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code></td><td class="ds-token-value">1px</td><td></td><td>Card border width, divider thickness</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Stripe and card corner radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-4</code></td><td class="ds-token-value">4px</td><td></td><td>Gap between title and price</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Gap between item header and description</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Gap between checkbox and label</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Card padding, gap between items</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-2</code></td><td class="ds-token-value">18px</td><td></td><td>Title and price font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Description font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-caption</code></td><td class="ds-token-value">12px</td><td></td><td>Footnote and VAT note font size</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Title and price colour</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Description colour</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- Right-hand page nav -->
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <p class="ds-on-page-nav__title">On this page</p>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#one-upsell" class="ds-on-page-nav__link">One Upsell</a>
+          <a href="#two-upsells" class="ds-on-page-nav__link">Two Upsells</a>
+          <a href="#three-upsells" class="ds-on-page-nav__link">Three Upsells</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

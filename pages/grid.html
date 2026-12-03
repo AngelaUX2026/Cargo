@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+  <div class="ds-layout">
+
+    <nav class="ds-sidebar" id="sidebar"></nav>
+    <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="ds-main">
+      <div class="ds-topbar">
+        <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+        <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+          <a href="../design-system/index.html">Home</a>
+          <span class="sep">/</span>
+          <a href="foundations.html">Foundations</a>
+          <span class="sep">/</span>
+          <span class="current">Grid</span>
+        </nav>
+        <span class="ds-topbar__version">v1.0.0</span>
+      </div>
+
+      <div class="ds-content">
+        <div class="ds-content-with-nav">
+          <div class="ds-content-body">
+
+            <div class="ds-page-header">
+              <h1>Grid</h1>
+              <p class="ds-page-intro">The structural rules that underpin every page layout. All pages are built on a 12-column grid with defined column gaps, breakpoints, and layout tokens that control max-width and outer spacing.</p>
+            </div>
+
+            <!-- Column Grid -->
+            <section class="ds-section" id="column-grid" data-section>
+              <h2 class="ds-section__title">Column Grid</h2>
+              <p class="ds-section__description">All layouts are built on a 12-column grid with a 24px column gap and a 1200px max-width. Columns combine to form the proportions used across every page template.</p>
+
+              <h3 class="ds-section__subtitle">Full Width</h3>
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="display:flex;gap:var(--space-8);">
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:12;">
+                    <span class="layout-diagram__label">12 columns</span>
+                  </div>
+                </div>
+                <div class="ds-demo__label">12 of 12 columns</div>
+              </div>
+
+              <h3 class="ds-section__subtitle">Two Equal Halves</h3>
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="display:flex;gap:var(--space-8);">
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:6;">
+                    <span class="layout-diagram__label">6 columns</span>
+                  </div>
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:6;">
+                    <span class="layout-diagram__label">6 columns</span>
+                  </div>
+                </div>
+                <div class="ds-demo__label">6 + 6 columns</div>
+              </div>
+
+              <h3 class="ds-section__subtitle">Three Equal Thirds</h3>
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="display:flex;gap:var(--space-8);">
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:4;">
+                    <span class="layout-diagram__label">4 columns</span>
+                  </div>
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:4;">
+                    <span class="layout-diagram__label">4 columns</span>
+                  </div>
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:4;">
+                    <span class="layout-diagram__label">4 columns</span>
+                  </div>
+                </div>
+                <div class="ds-demo__label">4 + 4 + 4 columns</div>
+              </div>
+
+              <h3 class="ds-section__subtitle">Four Equal Quarters</h3>
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="display:flex;gap:var(--space-8);">
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:3;">
+                    <span class="layout-diagram__label">3 columns</span>
+                  </div>
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:3;">
+                    <span class="layout-diagram__label">3 columns</span>
+                  </div>
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:3;">
+                    <span class="layout-diagram__label">3 columns</span>
+                  </div>
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:3;">
+                    <span class="layout-diagram__label">3 columns</span>
+                  </div>
+                </div>
+                <div class="ds-demo__label">3 + 3 + 3 + 3 columns</div>
+              </div>
+
+              <h3 class="ds-section__subtitle">Content + Sidebar</h3>
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="display:flex;gap:var(--space-8);">
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:8;">
+                    <span class="layout-diagram__label">8 columns</span>
+                  </div>
+                  <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:4;">
+                    <span class="layout-diagram__label">4 columns</span>
+                  </div>
+                </div>
+                <div class="ds-demo__label">8 + 4 columns</div>
+              </div>
+
+              <div class="table-wrapper" style="margin-top:var(--space-32);">
+                <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="badge badge--neutral">No Token</span></td><td class="ds-token-value">12</td><td>Total columns</td></tr>
+                  <tr><td><code class="ds-token-name">--grid-column-gap</code></td><td class="ds-token-value">24px</td><td>Column gap</td></tr>
+                  <tr><td><code class="ds-token-name">--layout-max-width</code></td><td class="ds-token-value">1200px</td><td>Max-width</td></tr>
+                  <tr><td><span class="badge badge--neutral">No Token</span></td><td class="ds-token-value">~78px (1200 − 11 × 24) ÷ 12</td><td>Column width (at max)</td></tr>
+                </tbody>
+              </table>
+              </div>
+
+              <div class="ds-code-block" style="margin-top:var(--space-32);">
+                <div class="ds-code-block__header">
+                  <span class="ds-code-block__lang">CSS</span>
+                  <button class="ds-code-block__copy">Copy</button>
+                </div>
+                <pre><code>/* Base grid — apply to any row container */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-column-gap);
+}
+
+/* Full width — 12 of 12 */
+.col-full    { grid-column: span 12; }
+
+/* Two equal halves — 6 + 6 */
+.col-half    { grid-column: span 6; }
+
+/* Three equal thirds — 4 + 4 + 4 */
+.col-third   { grid-column: span 4; }
+
+/* Four equal quarters — 3 + 3 + 3 + 3 */
+.col-quarter { grid-column: span 3; }
+
+/* Content + sidebar — 8 + 4 */
+.col-main    { grid-column: span 8; }
+.col-sidebar { grid-column: span 4; }</code></pre>
+              </div>
+
+            </section>
+
+            <!-- Column Span Reference -->
+            <section class="ds-section" id="column-span" data-section>
+              <h2 class="ds-section__title">Column Span Reference</h2>
+              <p class="ds-section__description">Pixel widths at 1200px max-width. Formula: (cols × 78) + ((cols − 1) × 24).</p>
+              <div class="table-wrapper">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Span *</th>
+                      <th>Width at 1200px</th>
+                      <th>Common Use</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1</td><td>78px</td><td>12 elements/components in the row</td></tr>
+                    <tr><td>2</td><td>180px</td><td>6 elements/components in the row</td></tr>
+                    <tr><td>3</td><td>282px</td><td>4 elements/components in the row</td></tr>
+                    <tr><td>4</td><td>384px</td><td>3 elements/components in the row; sidebar within the Purchase Journey</td></tr>
+                    <tr><td>6</td><td>588px</td><td>2 elements/components in the row</td></tr>
+                    <tr><td>8</td><td>792px</td><td>1 element/component in the row; main content area on the Purchase Journey</td></tr>
+                    <tr><td>9</td><td>894px</td><td>1 element/component in the row</td></tr>
+                    <tr><td>12</td><td>1200px</td><td>1 element/component in the row; full-width sections</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:var(--font-size-caption);color:var(--text-body-disabled);margin:var(--space-8) 0 0;">* The number of columns the element occupies out of 12.</p>
+            </section>
+
+            <!-- Breakpoints -->
+            <section class="ds-section" id="breakpoints" data-section>
+              <h2 class="ds-section__title">Breakpoints</h2>
+              <p class="ds-section__description">The points at which layouts reflow from multi-column to single-column. All breakpoints are defined by max-width media queries.</p>
+
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="flex-direction:column;gap:var(--space-16);align-items:stretch;">
+                  <!-- Desktop -->
+                  <div>
+                    <div class="layout-diagram__label" style="margin-bottom:var(--space-8);text-align:left;">Desktop — ≥ 961px</div>
+                    <div style="display:flex;gap:var(--space-8);">
+                      <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:8;"><span class="layout-diagram__label">Main</span></div>
+                      <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:4;background:var(--surface-brand-03);border-color:var(--color-info);"><span class="layout-diagram__label">Sidebar</span></div>
+                    </div>
+                  </div>
+                  <!-- Mobile -->
+                  <div>
+                    <div class="layout-diagram__label" style="margin-bottom:var(--space-8);text-align:left;">Mobile / Tablet — ≤ 960px</div>
+                    <div style="display:flex;flex-direction:column;gap:var(--space-8);">
+                      <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:none;"><span class="layout-diagram__label">Main</span></div>
+                      <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:none;background:var(--surface-brand-03);border-color:var(--color-info);"><span class="layout-diagram__label">Sidebar (moves below)</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-demo__label">Layout reflow at the 960px breakpoint</div>
+              </div>
+
+              <div class="table-wrapper" style="margin-top:var(--space-24);">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Breakpoint</th>
+                      <th>Columns</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Desktop</td>
+                      <td>≥ 961px</td>
+                      <td>12</td>
+                      <td>Two-column layouts active</td>
+                    </tr>
+                    <tr>
+                      <td>Mobile / Tablet</td>
+                      <td>≤ 960px</td>
+                      <td>Single column</td>
+                      <td>Sidebar moves below main content</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Layout Tokens -->
+            <section class="ds-section" id="layout-tokens" data-section>
+              <h2 class="ds-section__title">Layout Tokens</h2>
+              <p class="ds-section__description">CSS custom properties that control the structural dimensions of every page. Reference these tokens directly - never hardcode pixel values for layout dimensions.</p>
+
+              <div class="table-wrapper" style="margin-top:var(--space-24);">
+                <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--layout-max-width</code></td><td class="ds-token-value">1200px</td><td>Maximum container width across all layouts</td></tr>
+                  <tr><td><code class="ds-token-name">--grid-column-gap</code></td><td class="ds-token-value">24px</td><td>Gap between columns in the grid</td></tr>
+                  <tr><td><code class="ds-token-name">--layout-gutter</code></td><td class="ds-token-value">32px</td><td>Outer page padding on desktop</td></tr>
+                  <tr><td><code class="ds-token-name">--layout-gutter-mobile</code></td><td class="ds-token-value">24px</td><td>Outer page padding on mobile</td></tr>
+                  <tr><td><code class="ds-token-name">--layout-section-gap</code></td><td class="ds-token-value">64px</td><td>Vertical gap between page sections</td></tr>
+                </tbody>
+              </table>
+              </div>
+
+            </section>
+
+            <!-- Gutter vs Gap -->
+            <section class="ds-section" id="gutter-vs-gap" data-section>
+              <h2 class="ds-section__title">Gutter vs Gap</h2>
+              <p class="ds-section__description">These two tokens control different things. <strong style="color:var(--text-body-primary);">Gutter</strong> is the outer padding between the page edge and the content area. <strong style="color:var(--text-body-primary);">Gap</strong> is the space between columns inside the grid.</p>
+
+              <div class="ds-demo" style="width:100%;">
+                <div class="ds-demo__canvas" style="padding:var(--space-24);width:100%;">
+                  <div style="display:flex;align-items:stretch;width:100%;">
+                    <!-- Left gutter -->
+                    <div style="width:var(--space-32);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--surface-brand-03);border-radius:var(--radius-sm) 0 0 var(--radius-sm);">
+                      <span style="font-size:9px;font-weight:700;color:var(--color-secondary);white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg);">GUTTER 32px</span>
+                    </div>
+                    <!-- Columns + gap labels -->
+                    <div style="flex:1;display:flex;align-items:stretch;">
+                      <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:4;"><span class="layout-diagram__label">Column</span></div>
+                      <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--surface-base);">
+                        <span style="font-size:9px;font-weight:700;color:var(--text-body-secondary);white-space:nowrap;writing-mode:vertical-rl;">GAP 24px</span>
+                      </div>
+                      <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:4;"><span class="layout-diagram__label">Column</span></div>
+                      <div style="width:40px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--surface-base);">
+                        <span style="font-size:9px;font-weight:700;color:var(--text-body-secondary);white-space:nowrap;writing-mode:vertical-rl;">GAP 24px</span>
+                      </div>
+                      <div class="layout-diagram__zone layout-diagram__zone--col" style="flex:4;"><span class="layout-diagram__label">Column</span></div>
+                    </div>
+                    <!-- Right gutter -->
+                    <div style="width:var(--space-32);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--surface-brand-03);border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
+                      <span style="font-size:9px;font-weight:700;color:var(--color-secondary);white-space:nowrap;writing-mode:vertical-rl;">GUTTER 32px</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-demo__label"><code>--layout-gutter</code> (32px) pads the outside — <code>--grid-column-gap</code> (24px) sits between columns</div>
+              </div>
+
+              <div class="ds-code-block" style="margin-top:var(--space-24);">
+                <div class="ds-code-block__header">
+                  <span class="ds-code-block__lang">CSS</span>
+                  <button class="ds-code-block__copy">Copy</button>
+                </div>
+                <pre><code>.page-wrapper {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--layout-gutter);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-column-gap);
+}
+
+/* Span examples */
+.col-12 { grid-column: span 12; } /* full width */
+.col-8  { grid-column: span 8;  } /* main content */
+.col-4  { grid-column: span 4;  } /* sidebar */
+.col-6  { grid-column: span 6;  } /* two halves */
+.col-3  { grid-column: span 3;  } /* four quarters */
+
+.page-section {
+  margin-bottom: var(--layout-section-gap);
+}
+
+@media (max-width: 960px) {
+  .page-wrapper {
+    padding: 0 var(--layout-gutter-mobile);
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+              </div>
+            </section>
+
+            <!-- Do / Don't -->
+            <section class="ds-section" id="do-dont" data-section>
+              <h2 class="ds-section__title">Do / Don't</h2>
+              <p class="ds-section__description">Common mistakes to avoid when implementing grid-based layouts.</p>
+
+              <div class="ds-do-dont">
+                <div class="ds-do-dont__col ds-do-dont__col--do">
+                  <div class="ds-do-dont__label">Do</div>
+                  <ul class="ds-do-dont__list">
+                    <li>Use the column span reference to set element widths — never guess pixel values</li>
+                    <li>Use <code>--grid-column-gap</code> for gaps between grid columns</li>
+                    <li>Use <code>--layout-gutter</code> for outer page padding on desktop</li>
+                    <li>Switch to <code>--layout-gutter-mobile</code> below 960px</li>
+                    <li>Always centre the grid container with <code>max-width: var(--layout-max-width)</code></li>
+                    <li>Collapse multi-column layouts to a single column at ≤ 960px</li>
+                  </ul>
+                </div>
+                <div class="ds-do-dont__col ds-do-dont__col--dont">
+                  <div class="ds-do-dont__label">Do Not</div>
+                  <ul class="ds-do-dont__list">
+                    <li>Hardcode pixel widths for layout containers — always derive from column spans</li>
+                    <li>Use <code>--layout-gutter</code> as the column gap — they are different tokens for different purposes</li>
+                    <li>Add extra intermediate breakpoints — the system uses one breakpoint at 960px</li>
+                    <li>Exceed 12 columns in a single row</li>
+                    <li>Apply outer gutter padding inside nested containers — only the outermost wrapper gets it</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+          <div id="ds-page-nav-auto"></div>
+
+          </div>
+
+          <nav class="ds-on-page-nav" aria-label="On this page">
+            <div class="ds-on-page-nav__title">On this page</div>
+            <a href="#column-grid" class="ds-on-page-nav__link">Column Grid</a>
+            <a href="#column-span" class="ds-on-page-nav__link">Column Span Reference</a>
+            <a href="#breakpoints" class="ds-on-page-nav__link">Breakpoints</a>
+            <a href="#layout-tokens" class="ds-on-page-nav__link">Layout Tokens</a>
+            <a href="#gutter-vs-gap" class="ds-on-page-nav__link">Gutter vs Gap</a>
+            <a href="#do-dont" class="ds-on-page-nav__link">Do / Don't</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

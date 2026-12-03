@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    /* ── Hero pattern layout shells — tokens only, no new values ── */
+    .hero {
+      width: 100%;
+      padding: var(--space-64) var(--space-40);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-24);
+    }
+    .hero--navy   { background: var(--surface-brand-06); }
+    .hero__eyebrow {
+      font-size: var(--font-size-body-2);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .hero--navy .hero__eyebrow { color: var(--color-brand-logo); }
+    .hero__heading {
+      font-size: var(--font-size-h2);
+      font-weight: var(--font-weight-bold);
+      line-height: var(--line-height-h2);
+      letter-spacing: var(--letter-spacing-h2);
+      margin: 0;
+      max-width: 680px;
+    }
+    .hero--navy .hero__heading { color: var(--surface-base); }
+    .hero__subheading {
+      font-size: var(--font-size-body-1);
+      font-weight: var(--font-weight-regular);
+      margin: 0;
+      max-width: var(--content-width-xs);
+    }
+    .hero--navy .hero__subheading { color: rgba(255,255,255,0.8); }
+    .hero__trust {
+      font-size: var(--font-size-body-2);
+      margin: 0;
+    }
+    .hero--navy .hero__trust { color: rgba(255,255,255,0.6); }
+    .hero__actions {
+      display: flex;
+      gap: var(--space-12);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero__quote {
+      width: 100%;
+      max-width: 760px;
+    }
+    .hero__trust-strip {
+      display: flex;
+      gap: var(--space-32);
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero__trustpilot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    .hero__stars {
+      color: var(--color-brand-logo);
+      font-size: var(--font-size-subtitle-2);
+      letter-spacing: 2px;
+    }
+    .hero__trustpilot-label {
+      font-size: var(--font-size-body-2);
+      color: rgba(255,255,255,0.7);
+    }
+    .hero__trust-divider {
+      width: var(--border-width-sm);
+      height: var(--space-36);
+      background: rgba(255,255,255,0.2);
+    }
+    .hero__stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    .hero__stat strong {
+      font-size: var(--font-size-subtitle-1);
+      font-weight: var(--font-weight-bold);
+      color: var(--surface-base);
+    }
+    .hero__stat span {
+      font-size: var(--font-size-body-2);
+      color: rgba(255,255,255,0.7);
+    }
+    /* qb inside hero — inherit transparent wrapper */
+    .hero__quote .qb {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="templates.html">Templates</a>
+        <span class="sep">/</span>
+        <span class="current">Hero</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Hero</h1>
+            <p class="ds-page-intro">The hero is the first full-width band beneath the site header. It establishes the page's purpose, communicates the primary value proposition, and drives the main conversion action. Use it on marketing landing pages and category entry points — not on utility or transactional pages.</p>
+          </div>
+
+          <!-- ─── Anatomy ─── -->
+          <section class="ds-section" id="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">The hero is composed entirely from existing tokens and components. No new values are introduced.</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Element</th><th>Token / Component</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td>Band background</td><td><code class="ds-token-name">--surface-brand-06</code></td><td>Darkest brand surface — the default and only supported background</td></tr>
+                  <tr><td>Eyebrow</td><td><code class="ds-token-name">--font-size-body-2</code>, <code class="ds-token-name">--font-weight-semibold</code></td><td>Optional. Use for category or product label.</td></tr>
+                  <tr><td>Heading</td><td><code class="ds-token-name">--font-size-h2</code>, <code class="ds-token-name">--font-weight-bold</code>, <code class="ds-token-name">--letter-spacing-h2</code></td><td>H1 in DOM for SEO — styled at H2 scale for visual balance</td></tr>
+                  <tr><td>Subheading</td><td><code class="ds-token-name">--font-size-body-1</code>, <code class="ds-token-name">--font-weight-regular</code></td><td>One sentence max</td></tr>
+                  <tr><td>Actions</td><td><a href="buttons.html" class="ds-link ds-link--body-2"><code>.btn</code></a> — primary and/or secondary</td><td>One primary CTA. Secondary is optional.</td></tr>
+                  <tr><td>Trust line</td><td><code class="ds-token-name">--font-size-body-2</code></td><td>Optional. Short social proof beneath CTAs.</td></tr>
+                  <tr><td>Padding</td><td><code class="ds-token-name">--space-64</code> vertical, <code class="ds-token-name">--space-40</code> horizontal</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── Navy variant ─── -->
+          <section class="ds-section" id="navy">
+            <h2 class="ds-section__title">Navy</h2>
+            <p class="ds-section__description">Default variant. Use on primary landing pages where brand presence is the priority.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="padding:0; display:block; overflow:hidden; border-radius:var(--radius-md);">
+                <div class="hero hero--navy">
+                  <p class="hero__eyebrow">Parcel Delivery</p>
+                  <h1 class="hero__heading">Send Smarter. Save More.</h1>
+                  <p class="hero__subheading">Compare prices from the UK's most trusted couriers and book in minutes.</p>
+                  <div class="hero__actions">
+                    <button class="btn btn--primary btn--lg">Get a Quote</button>
+                    <button class="btn btn--tertiary btn--lg" style="color:var(--surface-base);border-color:rgba(255,255,255,0.4);">How It Works</button>
+                  </div>
+                  <p class="hero__trust">Trusted by over 1 million customers &middot; No hidden fees</p>
+                </div>
+              </div>
+              <div class="ds-demo__label">Hero — dark variant</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;div class="hero hero--navy"&gt;
+  &lt;p class="hero__eyebrow"&gt;Parcel Delivery&lt;/p&gt;
+  &lt;h1 class="hero__heading"&gt;Send Smarter. Save More.&lt;/h1&gt;
+  &lt;p class="hero__subheading"&gt;Compare prices from the UK's most trusted couriers.&lt;/p&gt;
+  &lt;div class="hero__actions"&gt;
+    &lt;button class="btn btn--primary btn--lg"&gt;Get a Quote&lt;/button&gt;
+    &lt;button class="btn btn--tertiary btn--lg"&gt;How It Works&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="hero__trust"&gt;Trusted by over 1 million customers &amp;middot; No hidden fees&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- ─── Navy + Quote Box variant ─── -->
+          <section class="ds-section" id="navy-quote">
+            <h2 class="ds-section__title">Dark with Quote Box</h2>
+            <p class="ds-section__description">Use on the homepage and primary landing pages where the Quote Box is the main conversion tool. The heading frames the intent; the trust strip below reinforces credibility.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="padding:0; display:block; overflow:hidden; border-radius:var(--radius-md);">
+                <div class="hero hero--navy" style="gap:var(--space-32); padding-bottom:var(--space-40);">
+                  <p class="hero__eyebrow">The UK's trusted shipping platform</p>
+                  <h1 class="hero__heading">Send Smarter. Save More.</h1>
+                  <p class="hero__subheading">Compare prices from the UK's most trusted couriers and book in minutes.</p>
+
+                  <!-- Quote Box -->
+                  <div class="hero__quote">
+                    <div class="qb">
+                      <div class="quote-tabs" role="tablist" aria-label="Delivery type" id="hero-tablist">
+                        <button class="quote-tabs__tab" role="tab" aria-selected="true" aria-controls="hero-panel-uk" id="hero-tab-uk">Send UK to UK</button>
+                        <button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="hero-panel-intl" id="hero-tab-intl">Send Internationally</button>
+                        <button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="hero-panel-multi" id="hero-tab-multi">Multiple Parcels</button>
+                      </div>
+                      <div class="qb__body">
+                        <!-- UK to UK -->
+                        <div class="qb__panel qb__panel--active" id="hero-panel-uk" role="tabpanel" aria-labelledby="hero-tab-uk">
+                          <div class="qb__row">
+                            <div class="qb__field">
+                              <label class="form-label" for="h-uk-to">Send To*</label>
+                              <select class="form-input form-select" id="h-uk-to">
+                                <option>UK - Mainland</option>
+                                <option>Scottish Highlands and Islands</option>
+                                <option>Northern Ireland</option>
+                                <option>Channel Islands</option>
+                                <option>Guernsey</option>
+                                <option>Isle of Man</option>
+                                <option>Jersey</option>
+                              </select>
+                            </div>
+                            <div class="qb__field">
+                              <label class="form-label" for="h-uk-length">Length*</label>
+                              <button type="button" class="form-field qb__trigger" id="h-uk-length" data-qb-open="qb-drawer-length" aria-haspopup="dialog">
+                                <span class="qb__trigger-value">Less Than 1 Metre</span>
+                              </button>
+                            </div>
+                            <div class="qb__field">
+                              <label class="form-label" for="h-uk-weight">Weight*</label>
+                              <button type="button" class="form-field qb__trigger" id="h-uk-weight" data-qb-open="qb-drawer-weight" aria-haspopup="dialog">
+                                <span class="qb__trigger-value">1</span>
+                                <span class="form-field-suffix">kg</span>
+                              </button>
+                            </div>
+                            <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+                          </div>
+                        </div>
+                        <!-- International -->
+                        <div class="qb__panel" id="hero-panel-intl" role="tabpanel" aria-labelledby="hero-tab-intl">
+                          <div class="qb__row">
+                            <div class="qb__field">
+                              <label class="form-label" for="h-intl-from">Send From*</label>
+                              <select class="form-input form-select" id="h-intl-from">
+                                <option>UK - Mainland</option>
+                                <option>Northern Ireland</option>
+                              </select>
+                            </div>
+                            <div class="qb__field">
+                              <label class="form-label" for="h-intl-to">Send To*</label>
+                              <select class="form-input form-select" id="h-intl-to">
+                                <option>France</option>
+                                <option>Germany</option>
+                                <option>Spain</option>
+                                <option selected>United States</option>
+                              </select>
+                            </div>
+                            <div class="qb__field">
+                              <label class="form-label" for="h-intl-length">Length*</label>
+                              <div class="form-field">
+                                <input class="form-input--bare" type="number" id="h-intl-length" min="0">
+                                <span class="form-field-suffix">cm</span>
+                              </div>
+                            </div>
+                            <div class="qb__field">
+                              <label class="form-label" for="h-intl-width">Width*</label>
+                              <div class="form-field">
+                                <input class="form-input--bare" type="number" id="h-intl-width" min="0">
+                                <span class="form-field-suffix">cm</span>
+                              </div>
+                            </div>
+                            <div class="qb__field">
+                              <label class="form-label" for="h-intl-height">Height*</label>
+                              <div class="form-field">
+                                <input class="form-input--bare" type="number" id="h-intl-height" min="0">
+                                <span class="form-field-suffix">cm</span>
+                              </div>
+                            </div>
+                            <div class="qb__field">
+                              <label class="form-label" for="h-intl-weight">Weight*</label>
+                              <div class="form-field">
+                                <input class="form-input--bare" type="number" id="h-intl-weight" min="0" value="1">
+                                <span class="form-field-suffix">kg</span>
+                              </div>
+                            </div>
+                            <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+                          </div>
+                        </div>
+                        <!-- Multiple Parcels -->
+                        <div class="qb__panel" id="hero-panel-multi" role="tabpanel" data-qb-multi aria-labelledby="hero-tab-multi">
+                          <div class="qb__row">
+                            <div class="qb__field">
+                              <label class="form-label" for="h-multi-from">Send From*</label>
+                              <select class="form-input form-select" id="h-multi-from">
+                                <option>UK - Mainland</option>
+                                <option>Northern Ireland</option>
+                              </select>
+                            </div>
+                            <div class="qb__field">
+                              <label class="form-label" for="h-multi-to">Send To*</label>
+                              <select class="form-input form-select" id="h-multi-to">
+                                <option>UK - Mainland</option>
+                                <option>France</option>
+                                <option>Germany</option>
+                              </select>
+                            </div>
+                            <div class="qb__field">
+                              <label class="form-label" for="h-multi-qty">Quantity*</label>
+                              <select class="form-input form-select" id="h-multi-qty" data-qb-qty>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                                <option>6</option>
+                                <option>7</option>
+                                <option>8</option>
+                                <option>9</option>
+                                <option>10</option>
+                                <option>11</option>
+                                <option>12</option>
+                                <option>13</option>
+                                <option>14</option>
+                                <option>15</option>
+                                <option>16</option>
+                                <option>17</option>
+                                <option>18</option>
+                                <option>19</option>
+                                <option>20</option>
+                                <option>21</option>
+                                <option>22</option>
+                                <option>23</option>
+                                <option>24</option>
+                                <option>25</option>
+                                <option>26</option>
+                                <option>27</option>
+                                <option>28</option>
+                                <option>29</option>
+                                <option>30</option>
+                                <option>31</option>
+                                <option>32</option>
+                                <option>33</option>
+                                <option>34</option>
+                                <option>35</option>
+                                <option>36</option>
+                                <option>37</option>
+                                <option>38</option>
+                                <option>39</option>
+                                <option>40</option>
+                                <option>41</option>
+                                <option>42</option>
+                                <option>43</option>
+                                <option>44</option>
+                                <option>45</option>
+                                <option>46</option>
+                                <option>47</option>
+                                <option>48</option>
+                                <option>49</option>
+                                <option>50</option>
+                              </select>
+                            </div>
+                            <div class="qb__check">
+                              <label class="ds-form-check">
+                                <input class="form-check-input" type="checkbox" id="h-multi-same" data-qb-same>
+                                <span class="ds-form-check__body"><span class="ds-form-check__label">Parcels Are the Same Size and Weight</span></span>
+                              </label>
+                            </div>
+                          </div>
+                          <!-- One row per parcel (Length, Width, Height, Weight), drawn from the Quantity -->
+                          <div class="qb__parcel-rows"></div>
+                          <div class="qb__actions">
+                            <button class="btn btn--primary btn--lg">Get a Quote</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Trust strip -->
+                  <div class="hero__trust-strip">
+                    <div class="hero__trustpilot">
+                      <span class="hero__stars">★★★★★</span>
+                      <span class="hero__trustpilot-label">Excellent 4.4/5 on Trustpilot</span>
+                    </div>
+                    <div class="hero__trust-divider"></div>
+                    <div class="hero__stat">
+                      <strong>200,000+</strong>
+                      <span>Reviews</span>
+                    </div>
+                    <div class="hero__trust-divider"></div>
+                    <div class="hero__stat">
+                      <strong>Millions</strong>
+                      <span>Parcels shipped</span>
+                    </div>
+                    <div class="hero__trust-divider"></div>
+                    <div class="hero__stat">
+                      <strong>20+</strong>
+                      <span>Trusted carriers</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="ds-demo__label">Hero — dark with Quote Box</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;div class="hero hero--navy"&gt;
+  &lt;p class="hero__eyebrow"&gt;The UK's trusted shipping platform&lt;/p&gt;
+  &lt;h1 class="hero__heading"&gt;Send Smarter. Save More.&lt;/h1&gt;
+  &lt;p class="hero__subheading"&gt;Compare prices from the UK's most trusted couriers and book in minutes.&lt;/p&gt;
+
+  &lt;div class="hero__quote"&gt;
+    &lt;!-- Quote Box (three tabs) --&gt;
+    &lt;!-- See Quote Box pattern for full markup --&gt;
+  &lt;/div&gt;
+
+  &lt;div class="hero__trust-strip"&gt;
+    &lt;div class="hero__trustpilot"&gt;
+      &lt;span class="hero__stars"&gt;★★★★★&lt;/span&gt;
+      &lt;span class="hero__trustpilot-label"&gt;Excellent 4.4/5 on Trustpilot&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="hero__trust-divider"&gt;&lt;/div&gt;
+    &lt;div class="hero__stat"&gt;
+      &lt;strong&gt;200,000+&lt;/strong&gt;
+      &lt;span&gt;Reviews&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="hero__trust-divider"&gt;&lt;/div&gt;
+    &lt;div class="hero__stat"&gt;
+      &lt;strong&gt;Millions&lt;/strong&gt;
+      &lt;span&gt;Parcels shipped&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="hero__trust-divider"&gt;&lt;/div&gt;
+    &lt;div class="hero__stat"&gt;
+      &lt;strong&gt;20+&lt;/strong&gt;
+      &lt;span&gt;Trusted carriers&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- ─── When to use ─── -->
+          <section class="ds-section" id="when-to-use">
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use a hero when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The page is a marketing landing page or category entry point</li>
+                  <li>You need to communicate a single primary value proposition</li>
+                  <li>There is one clear conversion action (quote, sign up, compare)</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use a hero when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The page is transactional (checkout, form, account) — use a plain page header instead</li>
+                  <li>You have more than two CTAs — pick one primary action</li>
+                  <li>The page already opens with a Quote Box — the two patterns shouldn't stack</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── CSS Tokens ─── -->
+          <section class="ds-section" id="tokens">
+            <h2 class="ds-section__title">CSS Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-brand-06</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-06);"></span></td><td>Dark variant background</td></tr>
+                  <tr><td><code class="ds-token-name">--color-brand-logo</code></td><td class="ds-token-value">#27CE5A</td><td><span class="ds-token-swatch" style="background:var(--color-brand-logo);"></span></td><td>Eyebrow text on dark backgrounds</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-h2</code></td><td class="ds-token-value">36px</td><td></td><td>Hero heading</td></tr>
+                  <tr><td><code class="ds-token-name">--letter-spacing-h2</code></td><td class="ds-token-value">-1px</td><td></td><td>Hero heading tracking</td></tr>
+                  <tr><td><code class="ds-token-name">--space-64</code></td><td class="ds-token-value">64px</td><td></td><td>Vertical padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-40</code></td><td class="ds-token-value">40px</td><td></td><td>Horizontal padding</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+                  <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#navy" class="ds-on-page-nav__link">Navy</a>
+          <a href="#navy-quote" class="ds-on-page-nav__link">Dark with Quote Box</a>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Quote drawers: Length and Weight on the UK tab open these -->
+<div class="drawer-backdrop" id="qb-drawer-length" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-length-title" data-qb-drawer>
+  <div class="drawer" role="document">
+    <div class="drawer__header">
+      <div class="drawer__header-row">
+        <span aria-hidden="true"></span>
+        <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+      </div>
+      <h2 class="drawer__title" id="qb-drawer-length-title">Is Your Parcel Longer Than 1 Metre?</h2>
+    </div>
+    <div class="drawer__body">
+      <div class="quote-drawer">
+        <div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-drawer-length-title">
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-length" value="under" checked>
+            <span class="select-box__label">Less Than 1 Metre</span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-length" value="over">
+            <span class="select-box__label">More Than 1 Metre</span>
+          </label>
+        </div>
+        <button type="button" class="btn btn--primary btn--lg btn--full" data-qb-confirm="length">Confirm Length</button>
+        <h3 class="quote-drawer__subtitle">I Don't Have a Tape Measure</h3>
+        <div class="quote-drawer__help">
+          <div class="quote-drawer__help-text">
+            <p class="quote-drawer__text">A kitchen countertop is roughly 1 metre high from the floor.</p>
+            <p class="quote-drawer__text">Is your parcel's longest side taller than that?</p>
+          </div>
+          <div class="quote-drawer__illustration"><img src="../assets/images/counter_top.png" alt="" width="142" height="146"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="qb-drawer-weight" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-weight-title" data-qb-drawer>
+  <div class="drawer" role="document">
+    <div class="drawer__header">
+      <div class="drawer__header-row">
+        <span aria-hidden="true"></span>
+        <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+      </div>
+      <h2 class="drawer__title" id="qb-drawer-weight-title">Enter Your Parcel Weight</h2>
+    </div>
+    <div class="drawer__body">
+      <div class="quote-drawer">
+        <div class="quote-drawer__weight">
+          <div class="form-group">
+            <label class="form-label" for="qb-drawer-weight-input">Weight*</label>
+            <div class="form-field">
+              <input class="form-input--bare" type="number" id="qb-drawer-weight-input" min="0" value="1" data-qb-weight>
+              <span class="form-field-suffix">kg</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn--secondary btn--lg" data-qb-confirm="weight">Confirm Weight</button>
+        </div>
+        <h3 class="quote-drawer__subtitle" id="qb-weight-cats">Or Choose a Weight Category</h3>
+        <div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-weight-cats">
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="0.75" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">Up to 750g</span>
+              <span class="select-box__support">e.g. Letters and small books</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="1" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">Up to 1kg</span>
+              <span class="select-box__support">e.g. Video games, books, t-shirts or hoodies</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="2" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">1-2kg</span>
+              <span class="select-box__support">e.g. Shoes, boots, children's toys or a steam iron</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="5" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">2-5kg</span>
+              <span class="select-box__support">e.g. Laptops, games consoles or small power tools</span>
+            </span>
+          </label>
+        </div>
+        <h3 class="quote-drawer__subtitle">More Than 5kg?</h3>
+        <p class="quote-drawer__text">Enter the exact weight above. If you're unsure, try using bathroom scales to weigh your parcel.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  document.querySelectorAll('.quote-tabs[role="tablist"]').forEach(function(tablist) {
+    var tabs = Array.from(tablist.querySelectorAll('.quote-tabs__tab'));
+    function activateTab(tab) {
+      tabs.forEach(function(t) {
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        var active = t === tab;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (panel) {
+          panel.classList.toggle('qb__panel--active', active);
+        }
+      });
+    }
+    tabs.forEach(function(tab) { tab.addEventListener('click', function() { activateTab(tab); }); });
+    tablist.addEventListener('keydown', function(e) {
+      var idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); next.focus(); activateTab(next); }
+    });
+  });
+</script>
+<script>
+  (function () {
+    const secs = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.ds-on-page-nav__link');
+    function onScroll() {
+      let cur = '';
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+      links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

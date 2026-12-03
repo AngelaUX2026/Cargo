@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track a Parcel - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    /* Page-specific — Tracking Card / Tracking History aren't yet real
+       design-system components, so their styling lives here rather than in
+       components.css, same as every other page-specific pattern in this
+       docs site. Copied from example-pages/track-a-parcel.html — the
+       component demos below need to render identically to the live page. */
+    .tracking-card {
+      background: var(--surface-base);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-32);
+    }
+    .tracking-card__status { display: flex; align-items: flex-start; gap: var(--space-24); flex-wrap: wrap; }
+    .tracking-card__status-icon {
+      width: var(--icon-size-xl);
+      height: var(--icon-size-xl);
+      border-radius: var(--radius-full);
+      background: var(--surface-brand-01);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tracking-card__status-body { flex: 1 1 280px; min-width: 220px; }
+    .tracking-card__headline {
+      font-size: var(--font-size-h3);
+      line-height: var(--line-height-h3);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-h3);
+      color: var(--text-heading-primary);
+      margin: 0 0 var(--space-8);
+    }
+    .tracking-card__description { font-size: var(--font-size-body-1); line-height: var(--line-height-body-1); color: var(--text-body-primary); margin: 0 0 var(--space-8); max-width: 520px; }
+    .tracking-card__eta-box {
+      border: var(--border-width-sm) solid var(--border-primary);
+      box-shadow: 0 0 0 1px transparent;
+      border-radius: var(--radius-md);
+      padding: var(--space-16) var(--space-24);
+      min-width: 200px;
+    }
+    .tracking-card__eta-box--info { border-color: var(--color-info); box-shadow: 0 0 0 1px var(--color-info); background: var(--alert-info-light); }
+    .tracking-card__eta-box--success { border-color: var(--color-success); box-shadow: 0 0 0 1px var(--color-success); background: var(--alert-success-light); }
+    .tracking-card__eta-box--warning { border-color: var(--color-warning); box-shadow: 0 0 0 1px var(--color-warning); background: var(--alert-warning-light); }
+    .tracking-card__eta-box--error { border-color: var(--color-error); box-shadow: 0 0 0 1px var(--color-error); background: var(--alert-error-light); }
+    .tracking-card__ref-label {
+      font-size: var(--font-size-caption);
+      line-height: var(--line-height-caption);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--letter-spacing-eyebrow);
+      color: var(--color-secondary);
+      text-transform: uppercase;
+    }
+    .tracking-card__eta-date { font-size: var(--font-size-subtitle-1); line-height: var(--line-height-subtitle-1); font-weight: var(--font-weight-bold); color: var(--text-heading-primary); margin-top: var(--space-4); }
+    .tracking-card__eta-time { font-size: var(--font-size-body-2); line-height: var(--line-height-body-2); color: var(--text-body-primary); margin-top: var(--space-2); }
+    .tracking-card__divider { height: var(--border-width-sm); background: var(--border-subtle); margin: var(--space-24) 0; }
+    .tracking-card__actions { display: flex; gap: var(--space-12); flex-wrap: wrap; }
+
+    .tracking-history { background: var(--surface-base); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: var(--space-32); }
+    .tracking-history__intro { color: var(--text-body-primary); margin: 0 0 var(--space-16); }
+    .tracking-history__timeline { list-style: none; margin: 0 0 var(--space-24); padding: 0; }
+    .tracking-history__event { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-16); padding: 0 0 var(--space-24) var(--space-32); }
+    /* .tracking-history__event sets display:flex, which defeats the native
+       [hidden]{display:none} UA rule — same fix as prototype.css. */
+    .tracking-history__event[hidden] { display: none; }
+    .tracking-history__dot {
+      position: absolute;
+      left: var(--space-2);
+      top: 4px;
+      width: var(--space-12);
+      height: var(--space-12);
+      box-sizing: border-box;
+      border-radius: 50%;
+      border: var(--border-width-md) solid var(--border-primary);
+      background: var(--surface-base);
+    }
+    .tracking-history__event--active .tracking-history__dot { left: 0; top: var(--space-2); width: var(--space-16); height: var(--space-16); border: none; background: var(--color-secondary); }
+    .tracking-history__event::after { content: ""; position: absolute; left: 7px; top: 20px; bottom: 0; width: var(--border-width-sm); background: var(--border-subtle); }
+    .tracking-history__event:last-child::after { display: none; }
+    .tracking-history__event-body { flex: 1; min-width: 0; }
+    .tracking-history__event-title { font-size: var(--font-size-body-1); line-height: var(--line-height-body-1); font-weight: var(--font-weight-bold); color: var(--text-heading-primary); margin: 0 0 var(--space-4); }
+    .tracking-history__event--active .tracking-history__event-title { color: var(--color-secondary); }
+    .tracking-history__event-meta { font-size: var(--font-size-body-2); line-height: var(--line-height-body-2); color: var(--text-body-disabled); margin: 0; }
+    .tracking-history__event .badge { flex-shrink: 0; margin-top: var(--space-2); }
+    .tracking-history__more { display: inline-block; margin: 0 0 var(--space-24); }
+    .tracking-history__footer { display: flex; align-items: center; gap: var(--space-16); flex-wrap: wrap; margin-bottom: var(--space-16); }
+    .tracking-history__disclaimer { font-size: var(--font-size-caption); line-height: var(--line-height-caption); color: var(--text-body-disabled); margin: 0; flex: 1 1 240px; }
+    button.ds-link { background: none; border: none; padding: 0; font: inherit; cursor: pointer; }
+  </style>
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="post-purchase.html">Post Purchase</a>
+        <span class="sep">/</span>
+        <span class="current">Track a Parcel</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Track a Parcel</h1>
+            <p class="ds-page-intro">The customer's post-purchase tracking destination — live delivery status, full courier history, and cross-sell promos, assembled from a mix of real design system components and new page-specific patterns.</p>
+            <a href="example-pages/track-a-parcel.html" target="_blank" class="btn btn--primary btn--lg" style="margin-top:var(--space-16);align-self:flex-start;">View live page</a>
+          </div>
+
+          <!-- ─── When to use ─── -->
+          <section class="ds-section" id="when-to-use">
+            <h2 class="ds-section__title">When to Use</h2>
+            <p class="ds-section__description">This page is appropriate when all of the following are true.</p>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use this page when</div>
+                <ul class="ds-do-dont__list">
+                  <li>It's the customer's post-purchase tracking destination for a single order</li>
+                  <li>Delivery status and full courier history need to be shown together</li>
+                  <li>The Recipient needs extra actions (More Details, postcode-gated history) that the Sender doesn't</li>
+                  <li>There's an opportunity to cross-sell without interrupting the tracking task</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use for</div>
+                <ul class="ds-do-dont__list">
+                  <li>Mid-checkout or purchase journey steps</li>
+                  <li>Account management pages</li>
+                  <li>General help or support pages</li>
+                  <li>Tracking multiple orders at once</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── Tracking Card ─── -->
+          <section class="ds-section" id="tracking-card">
+            <h2 class="ds-section__title">Tracking Card</h2>
+            <p class="ds-section__description">The customer's parcel status at a glance — a headline and icon showing what's happening right now, an estimated delivery date (or delivery confirmation once it's arrived), a <a href="stepper.html" class="ds-link ds-link--body-2">Stepper</a> showing where the parcel is on its 6-stage journey, and Share Tracking / More Details actions underneath. Nine status variants shown here today, sourced from the real tracking page — more can be added to this same tab row later. No Tracking has nothing to show progress on, and Return to Sender is moving backward off this path rather than along it, so neither shows the stepper.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Tracking Card variants">
+                  <button class="tag" data-variant="no-tracking">No Tracking</button>
+                  <button class="tag" data-variant="awaiting-drop-off">Awaiting Collection or Drop Off</button>
+                  <button class="tag" data-variant="dropped-off">Collection or Drop Off Tracked</button>
+                  <button class="tag tag--active" data-variant="in-transit">In-Transit</button>
+                  <button class="tag" data-variant="at-depot">At Depot</button>
+                  <button class="tag" data-variant="out-for-delivery">Out for Delivery</button>
+                  <button class="tag" data-variant="delivered">Delivered</button>
+                  <button class="tag" data-variant="return-to-sender">Return to Sender</button>
+                  <button class="tag" data-variant="failed-delivery">Failed Delivery</button>
+                </div>
+
+                <p id="tc-variant-description" class="ds-variant-description"></p>
+
+                <div id="tc-demo-canvas"></div>
+
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="tc-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- ─── Tracking History ─── -->
+          <section class="ds-section" id="tracking-history">
+            <h2 class="ds-section__title">Tracking History</h2>
+            <p class="ds-section__description">The full story behind the parcel's journey — every courier event from booking through to today, each with a status badge, so the customer can see exactly what's happened and when. Older events sit behind a Show More reveal. Seven status variants shown here today, sourced from the real tracking page — the timeline's most recent event changes to match the Tracking Card's status. No Tracking, Awaiting Collection or Drop Off, and Delivered don't have a matching timeline in the real product, so aren't shown here.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Tracking History variants">
+                  <button class="tag" data-variant="dropped-off">Collection or Drop Off Tracked</button>
+                  <button class="tag tag--active" data-variant="in-transit">In-Transit</button>
+                  <button class="tag" data-variant="at-depot">At Depot</button>
+                  <button class="tag" data-variant="out-for-delivery">Out for Delivery</button>
+                  <button class="tag" data-variant="delivered">Delivered</button>
+                  <button class="tag" data-variant="return-to-sender">Return to Sender</button>
+                  <button class="tag" data-variant="failed-delivery">Failed Delivery</button>
+                </div>
+
+                <p id="th-variant-description" class="ds-variant-description"></p>
+
+                <div id="th-demo-canvas"></div>
+
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="th-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- ─── Composition breakdown ─── -->
+          <section class="ds-section" id="composition">
+            <h2 class="ds-section__title">Composition Breakdown</h2>
+            <p class="ds-section__description">Every real component this page uses is documented elsewhere; the two page-specific patterns (Tracking Card, Tracking History) are documented above. Promo Cards aren't yet separately documented.</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Section</th>
+                    <th>Component / Pattern</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Header</td>
+                    <td><a href="header.html" class="ds-link ds-link--body-2">Header pattern</a> — <code>.site-header</code></td>
+                    <td>No changes from the pattern. "Track a Parcel" marked active.</td>
+                  </tr>
+                  <tr>
+                    <td>Tracking Card</td>
+                    <td><a href="#tracking-card" class="ds-link ds-link--body-2">Tracking Card</a></td>
+                    <td>Status headline and icon, an estimated delivery date (or delivery confirmation once it's arrived), and the Share Tracking / More Details actions. Recipient-only More Details reveals a postcode field.</td>
+                  </tr>
+                  <tr>
+                    <td>Progress stepper</td>
+                    <td><a href="stepper.html" class="ds-link ds-link--body-2">Stepper</a> — <code>.stepper</code></td>
+                    <td>Real component, unchanged, at 6 steps (its own documented limit). No Tracking and Return to Sender don't show it.</td>
+                  </tr>
+                  <tr>
+                    <td>Status badges</td>
+                    <td><a href="badges.html" class="ds-link ds-link--body-2">Badges</a> — <code>.badge--success/info/warning/error/neutral</code></td>
+                    <td>Follows the real status-colour mapping documented on that page — success always delivered, error always a problem.</td>
+                  </tr>
+                  <tr>
+                    <td>Tracking History</td>
+                    <td><a href="#tracking-history" class="ds-link ds-link--body-2">Tracking History</a></td>
+                    <td>A timeline of courier events from booking through to today, with older events behind a Show More reveal. On Recipient, the whole section stays hidden until the postcode CTA is used.</td>
+                  </tr>
+                  <tr>
+                    <td>Buttons</td>
+                    <td><a href="buttons.html" class="ds-link ds-link--body-2">Button component</a> — <code>.btn--primary/secondary</code>, <code>.btn--sm/lg</code></td>
+                    <td>Small variant in the action rows, large variant for the postcode/local-tracking CTAs.</td>
+                  </tr>
+                  <tr>
+                    <td>Links</td>
+                    <td><a href="links.html" class="ds-link ds-link--body-2">Links</a> — <code>.ds-link--body-2</code></td>
+                    <td>Used for Show More and the Trust promo card's Learn More CTA.</td>
+                  </tr>
+                  <tr>
+                    <td>Postcode field</td>
+                    <td><a href="forms.html" class="ds-link ds-link--body-2">Forms</a> — <code>.form-input</code></td>
+                    <td>Inside the Recipient-only More Details panel.</td>
+                  </tr>
+                  <tr>
+                    <td>Promo cards</td>
+                    <td>Not yet separately documented</td>
+                    <td>Reassurance and cross-sell content below the tracking details — the delivery guarantee, a prompt to book another parcel, and a discount offer — in a 3-column grid with CTAs aligned along the bottom of each row.</td>
+                  </tr>
+                  <tr>
+                    <td>Footer</td>
+                    <td><a href="footer.html" class="ds-link ds-link--body-2">Footer pattern</a> — <code>.site-footer</code></td>
+                    <td>Real footer, unchanged.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <!-- ─── On-page nav ─── -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#tracking-card" class="ds-on-page-nav__link">Tracking Card</a>
+          <a href="#tracking-history" class="ds-on-page-nav__link">Tracking History</a>
+          <a href="#composition" class="ds-on-page-nav__link">Composition Breakdown</a>
+        </nav>
+
+      </div><!-- /ds-content-with-nav -->
+    </main>
+  </div><!-- /ds-main -->
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+
+<!-- ─── Tracking Card variants ─── -->
+<script>
+(function () {
+  var ICON_TRUCK = '<img src="../assets/icons/ParcelTruck.svg" width="28" height="28" alt="" style="display:block;">';
+  var ICON_CONFIRM = '<img src="../assets/icons/ParcelConfirm.svg" width="28" height="28" alt="" style="display:block;">';
+
+  // etaTone falsy (e.g. before any tracking reference is entered) skips the
+  // ETA box entirely — matches the real "No Tracking" state, which has
+  // nothing to estimate yet. noActions skips the Share Tracking / More
+  // Details row for the same reason.
+  function card(icon, headline, description, etaTone, etaLabel, etaDate, etaTime, noActions, stepIndex) {
+    var etaHtml = etaTone ? (
+      '<div class="tracking-card__eta-box tracking-card__eta-box--' + etaTone + '">' +
+        '<div class="tracking-card__ref-label">' + etaLabel + '</div>' +
+        '<div class="tracking-card__eta-date">' + etaDate + '</div>' +
+        (etaTime ? '<div class="tracking-card__eta-time">' + etaTime + '</div>' : '') +
+      '</div>'
+    ) : '';
+    var actionsHtml = noActions ? '' : (
+      '<div class="tracking-card__divider"></div>' +
+      '<div class="tracking-card__actions">' +
+        '<button class="btn btn--secondary btn--sm">Share Tracking</button>' +
+        '<button class="btn btn--secondary btn--sm">More Details</button>' +
+      '</div>'
+    );
+    return '' +
+      '<div class="tracking-card">' +
+        '<div class="tracking-card__status">' +
+          '<div class="tracking-card__status-icon">' + icon + '</div>' +
+          '<div class="tracking-card__status-body">' +
+            '<h3 class="tracking-card__headline">' + headline + '</h3>' +
+            '<p class="tracking-card__description">' + description + '</p>' +
+          '</div>' +
+          etaHtml +
+        '</div>' +
+        stepper(stepIndex) +
+        actionsHtml +
+      '</div>';
+  }
+
+  // Real .stepper component (css/components.css), unchanged — same
+  // label + filling-bar anatomy documented on pages/stepper.html, just at
+  // 6 steps instead of that page's 4 (still within its own "up to 6 steps"
+  // rule). stepIndex: null/undefined skips the stepper entirely (No
+  // Tracking has nothing to show progress on; Return to Sender is moving
+  // backward off this forward path, not along it) — 'all' marks every step
+  // complete (Delivered) — a number marks that step active and every step
+  // before it complete.
+  var STEPS = ['Dropped Off', 'Collection', 'In Transit', 'At Depot', 'Out for Delivery', 'Delivered'];
+  function stepper(stepIndex) {
+    if (stepIndex === null || stepIndex === undefined) return '';
+    var stepsHtml = STEPS.map(function (label, i) {
+      var state = stepIndex === 'all' || i < stepIndex ? 'stepper__step--complete'
+        : (i === stepIndex ? 'stepper__step--active' : '');
+      var current = state === 'stepper__step--active' ? ' aria-current="step"' : '';
+      return '' +
+        '<div class="stepper__step ' + state + '" role="listitem"' + current + '>' +
+          '<span class="stepper__label">' + label + '</span>' +
+          '<div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>' +
+        '</div>';
+    }).join('');
+    return '<div class="stepper stepper--caption" role="list" aria-label="Tracking progress" style="margin-top:var(--space-24);">' + stepsHtml + '</div>';
+  }
+
+  // Content sourced from the real tracking page (Figma: "Tracking -
+  // Self-Serve"), per Angela, 2026-09-17 — headlines/descriptions/ETA
+  // labels are verbatim from each named status; icon and badge-colour
+  // choices still follow this design system's own conventions rather than
+  // the reference file's (see content.py's equivalent note for the
+  // original two variants).
+  var VARIANTS = {
+    'no-tracking': {
+      label: 'No Tracking — no reference entered yet, or tracking data unavailable',
+      canvas: card(ICON_TRUCK, "We Couldn't Find Any Tracking For This Order", 'To track your parcel, enter your parcel reference number below, then select "Track This Parcel". You’ll receive a live update on its shipments and deliveries.', null, '', '', '', true, null),
+      code: '<section class="tracking-card">\n' +
+        '  <div class="tracking-card__status">\n' +
+        '    <div class="tracking-card__status-icon">…</div>\n' +
+        '    <div class="tracking-card__status-body">\n' +
+        '      <h1 class="tracking-card__headline">We Couldn’t Find Any Tracking For This Order</h1>\n' +
+        '      <p class="tracking-card__description">…</p>\n' +
+        '    </div>\n' +
+        '  </div>\n' +
+        '</section>'
+    },
+    'awaiting-drop-off': {
+      label: 'Awaiting Collection or Drop Off — waiting for the courier to confirm collection',
+      canvas: card(ICON_TRUCK, 'Awaiting Drop-Off', 'We’re waiting for confirmation that your parcel has been dropped off. If you’ve already dropped it off, please allow up to 24 hours for tracking to update.', 'info', 'Estimated Delivery', 'Wed 17 Jun', '', false, 0),
+      code: '<section class="tracking-card">\n' +
+        '  <div class="tracking-card__status">\n' +
+        '    <div class="tracking-card__status-icon">…</div>\n' +
+        '    <div class="tracking-card__status-body">\n' +
+        '      <h1 class="tracking-card__headline">Awaiting Drop-Off</h1>\n' +
+        '      <p class="tracking-card__description">…</p>\n' +
+        '    </div>\n' +
+        '    <div class="tracking-card__eta-box tracking-card__eta-box--info">…</div>\n' +
+        '  </div>\n' +
+        '  <div class="tracking-card__actions">\n' +
+        '    <button class="btn btn--secondary btn--sm">Share Tracking</button>\n' +
+        '    <button class="btn btn--secondary btn--sm">More Details</button>\n' +
+        '  </div>\n' +
+        '</section>'
+    },
+    'dropped-off': {
+      label: 'Collection or Drop Off Tracked — courier attempted collection',
+      canvas: card(ICON_TRUCK, 'Dropped Off', "Not collected — third and final attempt.", 'info', 'Estimated Delivery', 'Mon 15 Jun', '', false, 1),
+      code: '<section class="tracking-card">\n' +
+        '  <div class="tracking-card__status">\n' +
+        '    <div class="tracking-card__status-icon">…</div>\n' +
+        '    <div class="tracking-card__status-body">\n' +
+        '      <h1 class="tracking-card__headline">Dropped Off</h1>\n' +
+        '      <p class="tracking-card__description">…</p>\n' +
+        '    </div>\n' +
+        '    <div class="tracking-card__eta-box tracking-card__eta-box--info">…</div>\n' +
+        '  </div>\n' +
+        '  <div class="tracking-card__actions">\n' +
+        '    <button class="btn btn--secondary btn--sm">Share Tracking</button>\n' +
+        '    <button class="btn btn--secondary btn--sm">More Details</button>\n' +
+        '  </div>\n' +
+        '</section>'
+    },
+    'in-transit': {
+      label: 'In-Transit — parcel has left the UK',
+      canvas: card(ICON_TRUCK, 'Your Parcel Is On Its Way', 'Item leaving the UK.', 'info', 'Estimated Delivery', 'Mon 15 Jun', '', false, 2),
+      code: '<section class="tracking-card">\n' +
+        '  <div class="tracking-card__status">\n' +
+        '    <div class="tracking-card__status-icon">…</div>\n' +
+        '    <div class="tracking-card__status-body">\n' +
+        '      <h1 class="tracking-card__headline">Your Parcel Is On Its Way</h1>\n' +
+        '      <p class="tracking-card__description">…</p>\n' +
+        '    </div>\n' +
+        '    <div class="tracking-card__eta-box tracking-card__eta-box--info">…</div>\n' +
+        '  </div>\n' +
+        '  <div class="tracking-card__actions">\n' +
+        '    <button class="btn btn--secondary btn--sm">Share Tracking</button>\n' +
+        '    <button class="btn btn--secondary btn--sm">More Details</button>\n' +
+        '  </div>\n' +
+        '</section>'
+    },
+    'at-depot': {
+      label: 'At Depot — running later than expected',
+      canvas: card(ICON_TRUCK, 'In Transit', 'We’re very sorry that your parcel has not yet been delivered.', 'warning', 'Estimated Delivery', 'Wed 3 Jun', '', false, 3),
+      code: '<section class="tracking-card">\n' +
+        '  <div class="tracking-card__status">\n' +
+        '    <div class="tracking-card__status-icon">…</div>\n' +
+        '    <div class="tracking-card__status-body">\n' +
+        '      <h1 class="tracking-card__headline">In Transit</h1>\n' +
+        '      <p class="tracking-card__description">…</p>\n' +
+        '    </div>\n' +
+        '    <div class="tracking-card__eta-box tracking-card__eta-box--warning">…</div>\n' +
+        '  </div>\n' +
+        '  <div class="tracking-card__actions">\n' +
+        '    <button class="btn btn--secondary btn--sm">Share Tracking</button>\n' +
+        '    <button class="btn btn--secondary btn--sm">More Details</button>\n' +
+        '  </div>\n' +
+        '</section>'
+    },
+    'out-for-delivery': {
+      label: 'Out for Delivery — arriving today',
+      canvas: card(ICON_TRUCK, 'Out For Delivery Today', 'Released from customs.', 'info', 'Arriving', 'Today', '', false, 4),
+      code: '<section class="tracking-card">\n' +
+        '  <div class="tracking-card__status">\n' +
+        '    <div class="tracking-card__status-icon">…</div>\n' +
+        '    <div class="tracking-card__status-body">\n' +
+        '      <h1 class="tracking-card__headline">Out For Delivery Today</h1>\n' +
+        '      <p class="tracking-card__description">…</p>\n' +
+        '    </div>\n' +
+        '    <div class="tracking-card__eta-box tracking-card__eta-box--info">…</div>\n' +
+        '  </div>\n' +
+        '  <div class="tracking-card__actions">\n' +
+        '    <button class="btn btn--secondary btn--sm">Share Tracking</button>\n' +
+        '    <button class="btn btn--secondary btn--sm">More Details</button>\n' +
+        '  </div>\n' +
+        '</section>'
+    },
+    'delivered': {
+      label: 'Delivered — parcel has arrived',
+      canvas: card(ICON_CONFIRM, 'Delivered', 'Your parcel has been successfully delivered. If there’s been an issue with your parcel, please raise an enquiry.', 'success', 'Delivered', 'Today, 15 Sept', 'At 2:14pm', false, 'all'),
+      code: '<section class="tracking-card">\n' +
+        '  <div class="tracking-card__status">\n' +
+        '    <div class="tracking-card__status-icon">…</div>\n' +
+        '    <div class="tracking-card__status-body">\n' +
+        '      <h1 class="tracking-card__headline">Delivered</h1>\n' +
+        '      <p class="tracking-card__description">…</p>\n' +
+        '    </div>\n' +
+        '    <div class="tracking-card__eta-box tracking-card__eta-box--success">…</div>\n' +
+        '  </div>\n' +
+        '  <div class="tracking-card__actions">\n' +
+        '    <button class="btn btn--secondary btn--sm">Share Tracking</button>\n' +
+        '    <button class="btn btn--secondary btn--sm">More Details</button>\n' +
+        '  </div>\n' +
+        '</section>'
+    },
+    'return-to-sender': {
+      label: 'Return to Sender — parcel is being sent back',
+      canvas: card(ICON_TRUCK, 'Returned To The Sender', 'Depending on the courier, the return of this parcel may take up to 6 weeks. Please raise an enquiry after this time if it hasn’t been received.', 'error', 'Estimated Return', 'Wed 17 Jun'),
+      code: '<section class="tracking-card">\n' +
+        '  <div class="tracking-card__status">\n' +
+        '    <div class="tracking-card__status-icon">…</div>\n' +
+        '    <div class="tracking-card__status-body">\n' +
+        '      <h1 class="tracking-card__headline">Returned To The Sender</h1>\n' +
+        '      <p class="tracking-card__description">…</p>\n' +
+        '    </div>\n' +
+        '    <div class="tracking-card__eta-box tracking-card__eta-box--error">…</div>\n' +
+        '  </div>\n' +
+        '  <div class="tracking-card__actions">\n' +
+        '    <button class="btn btn--secondary btn--sm">Share Tracking</button>\n' +
+        '    <button class="btn btn--secondary btn--sm">More Details</button>\n' +
+        '  </div>\n' +
+        '</section>'
+    },
+    'failed-delivery': {
+      label: 'Failed Delivery — the courier attempted delivery but it was unsuccessful',
+      canvas: card(ICON_TRUCK, 'The Courier Attempted To Deliver Your Parcel', 'The courier attempted to make the delivery but was unsuccessful. Please allow up to 24 hours for tracking to update.', 'info', 'Arriving', 'Today', '', false, 4),
+      code: '<section class="tracking-card">\n' +
+        '  <div class="tracking-card__status">\n' +
+        '    <div class="tracking-card__status-icon">…</div>\n' +
+        '    <div class="tracking-card__status-body">\n' +
+        '      <h1 class="tracking-card__headline">The Courier Attempted To Deliver Your Parcel</h1>\n' +
+        '      <p class="tracking-card__description">…</p>\n' +
+        '    </div>\n' +
+        '    <div class="tracking-card__eta-box tracking-card__eta-box--info">…</div>\n' +
+        '  </div>\n' +
+        '  <div class="tracking-card__actions">\n' +
+        '    <button class="btn btn--secondary btn--sm">Share Tracking</button>\n' +
+        '    <button class="btn btn--secondary btn--sm">More Details</button>\n' +
+        '  </div>\n' +
+        '</section>'
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('tc-demo-canvas').innerHTML = v.canvas;
+    document.getElementById('tc-variant-description').textContent = v.label;
+    document.getElementById('tc-demo-code').textContent = v.code;
+  }
+
+  document.querySelectorAll('#tracking-card .tag[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#tracking-card .tag[data-variant]').forEach(function (b) {
+        b.classList.remove('tag--active');
+      });
+      this.classList.add('tag--active');
+      render(this.dataset.variant);
+    });
+  });
+
+  render('in-transit');
+})();
+</script>
+
+<!-- ─── Tracking History variants ─── -->
+<script>
+(function () {
+  var DUP_ICON = '<img src="../assets/icons/Duplicate.svg" width="16" height="16" alt="" style="display:block;">';
+
+  function event(title, time, location, badgeStyle, badgeLabel, active, hideable) {
+    var meta = location ? (time + ' &middot; ' + location) : time;
+    var attrs = hideable ? ' data-history-more-item hidden' : '';
+    return '' +
+      '<li class="tracking-history__event' + (active ? ' tracking-history__event--active' : '') + '"' + attrs + '>' +
+        '<span class="tracking-history__dot"></span>' +
+        '<div class="tracking-history__event-body">' +
+          '<p class="tracking-history__event-title">' + title + '</p>' +
+          '<p class="tracking-history__event-meta">' + meta + '</p>' +
+        '</div>' +
+        '<span class="badge badge--' + badgeStyle + '">' + badgeLabel + '</span>' +
+      '</li>';
+  }
+
+  function history(eventsHtml) {
+    return '' +
+      '<div class="tracking-history">' +
+        '<p class="tracking-history__intro">With this order you have 1 parcel(s).</p>' +
+        '<ol class="tracking-history__timeline">' +
+          eventsHtml +
+        '</ol>' +
+        '<button class="ds-link ds-link--body-2 tracking-history__more" type="button">Show More</button>' +
+        '<div class="tracking-history__footer">' +
+          '<button class="btn btn--secondary btn--lg">View Local Tracking *</button>' +
+          '<p class="tracking-history__disclaimer">* To view local tracking you will be taken to a third party website which has no association with Parcel2Go</p>' +
+        '</div>' +
+      '</div>';
+  }
+
+  // Event copy sourced from the real tracking page (Figma: "Tracking -
+  // Self-Serve"), per Angela, 2026-09-17 — titles/times/locations are
+  // verbatim from each named status' timeline. Badge colours still follow
+  // this design system's own semantic rule (green delivered, red a
+  // problem, amber delayed, blue in-progress) rather than the reference
+  // file's, which badges almost everything blue — same precedent as the
+  // original two variants (see content.py).
+  var VARIANTS = {
+    'dropped-off': {
+      label: 'Collection or Drop Off Tracked — third and final collection attempt',
+      canvas: history(
+        event("Not Coll'd – 3rd & Final Attempt", '10 Jun, 12:59', '', 'info', 'Collection Attempted', true) +
+        event('Pick-Up Request Manifested', '10 Jun, 07:09', '', 'info', 'Collection Requested', false) +
+        event('Customer Sent Via ParcelShop', '9 Jun, 16:33', '', 'info', 'Dropped Off', false) +
+        event('Pick-Up To Be Reattempted', '9 Jun, 15:16', '', 'info', 'Collection Attempted', false) +
+        event('Pick-Up Request Manifested', '9 Jun, 07:10', '', 'info', 'Collection Requested', false) +
+        event('Label Purchased', '8 Jun, 19:02', '', 'neutral', 'Pending', false, true) +
+        event('Booking Confirmed', '8 Jun, 18:40', '', 'neutral', 'Pending', false, true)
+      ),
+      code: '<section class="tracking-history">\n' +
+        '  <ol class="tracking-history__timeline">\n' +
+        '    <li class="tracking-history__event tracking-history__event--active">\n' +
+        '      …\n' +
+        '      <span class="badge badge--info">Collection Attempted</span>\n' +
+        '    </li>\n' +
+        '    …\n' +
+        '  </ol>\n' +
+        '</section>'
+    },
+    'in-transit': {
+      label: 'In-Transit — most recent event is leaving the UK',
+      canvas: history(
+        event('Item Leaving The UK', '10 Jun, 00:30', 'Langley HWDC', 'info', 'In Transit', true) +
+        event('Item Received By Royal Mail', '10 Jun, 00:28', 'Langley HWDC', 'info', 'Collected', false) +
+        event('Item Received At', '9 Jun, 18:51', 'Swindon MC', 'info', 'Collected', false) +
+        event('Standlake Post Office (OX29 7RH)', '9 Jun, 14:56', 'Accepted At Parcelshop', 'info', 'Dropped Off', false) +
+        event('Label Purchased', '8 Jun, 20:10', '', 'neutral', 'Pending', false, true) +
+        event('Booking Confirmed', '8 Jun, 19:45', '', 'neutral', 'Pending', false, true)
+      ),
+      code: '<section class="tracking-history">\n' +
+        '  <ol class="tracking-history__timeline">\n' +
+        '    <li class="tracking-history__event tracking-history__event--active">\n' +
+        '      …\n' +
+        '      <span class="badge badge--info">In Transit</span>\n' +
+        '    </li>\n' +
+        '    …\n' +
+        '  </ol>\n' +
+        '</section>'
+    },
+    'at-depot': {
+      label: 'At Depot — running later than expected',
+      canvas: history(
+        event('Your Shipment Has Arrived At The Postal Operator Of The Country Of Destination And Will Be Delivered In The Coming Days.', '10 Jun, 06:10', 'France', 'info', 'At Depot', true) +
+        event('Arrival Distribution Office', '10 Jun, 03:34', '', 'info', 'At Depot', false) +
+        event('Item Sorted At Sorting Center', '4 Jun, 20:44', '', 'info', 'At Depot', false) +
+        event('Customs Cleared: Authorized', '3 Jun, 23:53', '', 'info', 'In Transit', false) +
+        event('Item Presented At The Customs', '3 Jun, 21:16', '', 'info', 'At Depot', false) +
+        event('Item Processed At Origin Depot', '2 Jun, 18:30', '', 'info', 'In Transit', false, true) +
+        event('Booking Confirmed', '2 Jun, 09:15', '', 'neutral', 'Pending', false, true)
+      ),
+      code: '<section class="tracking-history">\n' +
+        '  <ol class="tracking-history__timeline">\n' +
+        '    <li class="tracking-history__event tracking-history__event--active">\n' +
+        '      …\n' +
+        '      <span class="badge badge--info">At Depot</span>\n' +
+        '    </li>\n' +
+        '    …\n' +
+        '  </ol>\n' +
+        '</section>'
+    },
+    'out-for-delivery': {
+      label: 'Out for Delivery — arriving today',
+      canvas: history(
+        event('Released From Customs', '12 Jun, 06:10', 'France', 'info', 'Left Customs', true) +
+        event('Due To Be Delivered Today', '12 Jun, 09:40', '', 'neutral', 'Delivery Scheduled', false) +
+        event('Item Has Left The Overseas International Processing Centre', '11 Jun, 07:07', 'Roissy PAIC Export France', 'info', 'In Transit', false) +
+        event('Item Has Left The Overseas International Processing Centre', '10 Jun, 16:17', 'Roissy PAIC Export France', 'info', 'In Transit', false) +
+        event('Your Item Is Currently With Customs In The Destination Country', '10 Jun, 15:32', 'Roissy Courrier International', 'info', 'Entered Customs', false) +
+        event('Item Accepted By Carrier', '9 Jun, 17:20', '', 'info', 'In Transit', false, true) +
+        event('Booking Confirmed', '9 Jun, 08:50', '', 'neutral', 'Pending', false, true)
+      ),
+      code: '<section class="tracking-history">\n' +
+        '  <ol class="tracking-history__timeline">\n' +
+        '    <li class="tracking-history__event tracking-history__event--active">\n' +
+        '      …\n' +
+        '      <span class="badge badge--info">Left Customs</span>\n' +
+        '    </li>\n' +
+        '    …\n' +
+        '  </ol>\n' +
+        '</section>'
+    },
+    'delivered': {
+      label: 'Delivered — most recent event is the successful delivery',
+      canvas: history(
+        event('Delivered', '15 Sept, 14:14', 'London E1', 'success', 'Delivered', true) +
+        event('Out For Delivery Today', '15 Sept, 07:45', 'London E1 Delivery Office', 'info', 'Delivery Scheduled', false) +
+        event('Arrived At Local Delivery Office', '15 Sept, 06:30', 'London E1 Mail Centre', 'info', 'In Transit', false) +
+        event('Processed At Royal Mail Distribution Centre', '14 Sept, 22:10', 'Northampton Mail Centre', 'info', 'In Transit', false) +
+        event('Accepted At Post Office', '14 Sept, 14:05', 'Manchester Post Office', 'info', 'In Transit', false) +
+        event('Parcel Collected', '13 Sept, 09:00', 'Manchester', 'info', 'In Transit', false, true) +
+        event('Booking Confirmed', '13 Sept, 08:15', 'Online', 'neutral', 'Pending', false, true)
+      ),
+      code: '<section class="tracking-history">\n' +
+        '  <ol class="tracking-history__timeline">\n' +
+        '    <li class="tracking-history__event tracking-history__event--active">\n' +
+        '      …\n' +
+        '      <span class="badge badge--success">Delivered</span>\n' +
+        '    </li>\n' +
+        '    …\n' +
+        '  </ol>\n' +
+        '</section>'
+    },
+    'return-to-sender': {
+      label: 'Return to Sender — parcel is being sent back to the sender',
+      canvas: history(
+        event('Parcel Label Applied', '12 Jun, 09:22', '', 'neutral', 'Misc', true) +
+        event('Image Requested For Carrier, Image Exported To Carrier', '12 Jun, 08:24', '', 'info', 'In Transit', false) +
+        event('15508002513984', '12 Jun, 08:24', 'Relabeled', 'info', 'Relabeled', false) +
+        event('Parcel Reconsigned For Onward Journey (Return To Consignor)', '12 Jun, 08:23', 'International Gateway', 'error', 'RTS', false) +
+        event('International Gateway', '11 Jun, 23:33', 'Delayed At Hub', 'warning', 'In Transit', false) +
+        event('Parcel Received At International Gateway', '10 Jun, 14:10', '', 'info', 'In Transit', false, true) +
+        event('Booking Confirmed', '9 Jun, 11:30', '', 'neutral', 'Pending', false, true)
+      ),
+      code: '<section class="tracking-history">\n' +
+        '  <ol class="tracking-history__timeline">\n' +
+        '    <li class="tracking-history__event tracking-history__event--active">\n' +
+        '      …\n' +
+        '      <span class="badge badge--neutral">Misc</span>\n' +
+        '    </li>\n' +
+        '    …\n' +
+        '  </ol>\n' +
+        '</section>'
+    },
+    'failed-delivery': {
+      label: 'Failed Delivery — most recent event is a failed delivery attempt',
+      canvas: history(
+        event("The Receiver Was Not Available For Delivery. We'll Make A Second Attempt The Next Business Day.", '14 Sept, 10:15', 'London E1', 'error', 'Attempted Delivery', true) +
+        event('Out For Delivery Today', '14 Sept, 07:45', 'London E1 Delivery Office', 'info', 'Delivery Scheduled', false) +
+        event('Arrived At Local Delivery Office', '14 Sept, 06:30', 'London E1 Mail Centre', 'info', 'In Transit', false) +
+        event('Processed At Royal Mail Distribution Centre', '13 Sept, 22:10', 'Northampton Mail Centre', 'info', 'In Transit', false) +
+        event('Accepted At Post Office', '13 Sept, 14:05', 'Manchester Post Office', 'info', 'In Transit', false) +
+        event('Parcel Collected', '12 Sept, 09:00', 'Manchester', 'info', 'In Transit', false, true) +
+        event('Booking Confirmed', '12 Sept, 08:15', 'Online', 'neutral', 'Pending', false, true)
+      ),
+      code: '<section class="tracking-history">\n' +
+        '  <ol class="tracking-history__timeline">\n' +
+        '    <li class="tracking-history__event tracking-history__event--active">\n' +
+        '      …\n' +
+        '      <span class="badge badge--error">Attempted Delivery</span>\n' +
+        '    </li>\n' +
+        '    …\n' +
+        '  </ol>\n' +
+        '</section>'
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('th-demo-canvas').innerHTML = v.canvas;
+    document.getElementById('th-variant-description').textContent = v.label;
+    document.getElementById('th-demo-code').textContent = v.code;
+  }
+
+  document.querySelectorAll('#tracking-history .tag[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#tracking-history .tag[data-variant]').forEach(function (b) {
+        b.classList.remove('tag--active');
+      });
+      this.classList.add('tag--active');
+      render(this.dataset.variant);
+    });
+  });
+
+  // Delegated on the canvas (not the button) so it keeps working after
+  // render() replaces the canvas's innerHTML on every tab switch — every
+  // variant has its own hidden [data-history-more-item] rows to reveal.
+  document.getElementById('th-demo-canvas').addEventListener('click', function (e) {
+    var toggle = e.target.closest('.tracking-history__more');
+    if (!toggle) return;
+    var items = Array.prototype.slice.call(document.querySelectorAll('#th-demo-canvas [data-history-more-item]'));
+    if (!items.length) return;
+    var willShow = items[0].hidden;
+    items.forEach(function (li) { li.hidden = !willShow; });
+    toggle.textContent = willShow ? 'Show Less' : 'Show More';
+  });
+
+  render('in-transit');
+})();
+</script>
+</body>
+</html>

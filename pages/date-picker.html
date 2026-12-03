@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Picker - Cargo Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Date Picker</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Date Picker</h1>
+            <p class="ds-page-intro">The date picker lets users select a date or a range of dates. It should be suitable for the context in which it appears.</p>
+          </div>
+
+          <!-- Section: Demo -->
+          <section class="ds-section" id="demo" data-section="demo">
+            <h2 class="ds-section__title">Demo</h2>
+            <p class="ds-section__description">Click any date to select it. Use the arrows to navigate between months.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="justify-content:center;padding:var(--space-40) var(--space-32);">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-16);">
+                  <div id="singleCal" class="ds-calendar" style="box-shadow:var(--shadow-popover);"></div>
+                  <p id="singleOutput" style="font-size:var(--font-size-body-2);color:var(--color-secondary);font-weight:var(--font-weight-bold);min-height:20px;"></p>
+                </div>
+              </div>
+              <div class="ds-demo__label">Single date selection - click a date to select it</div>
+            </div>
+          </section>
+
+          <!-- Section: Anatomy -->
+          <section class="ds-section" id="anatomy" data-section="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">Token values that make up the date picker calendar component.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Calendar background</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Calendar border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Calendar padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Header margin-bottom</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Day font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Month title font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Month title font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Selected / today fill</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring colour</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: States -->
+          <section class="ds-section" id="states" data-section="states">
+            <h2 class="ds-section__title">States</h2>
+            <p class="ds-section__description">Individual date cells have six distinct states.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-wrap:wrap;gap:var(--space-32);padding:var(--space-32);">
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <div class="ds-cal-cell" style="width:var(--space-36);">
+                    <button class="ds-calendar__day" style="pointer-events:none;">14</button>
+                  </div>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-primary);">Default</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <div class="ds-cal-cell" style="width:var(--space-36);">
+                    <button class="ds-calendar__day" style="border-color:var(--color-secondary);color:var(--color-secondary);pointer-events:none;">14</button>
+                  </div>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-primary);">Hover</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <div class="ds-cal-cell" style="width:var(--space-36);">
+                    <button class="ds-calendar__day" style="outline:var(--border-width-lg) solid var(--color-focus-ring);outline-offset:var(--space-2);pointer-events:none;">14</button>
+                  </div>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-primary);">Focus</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <div class="ds-cal-cell" style="width:var(--space-36);">
+                    <button class="ds-calendar__day ds-calendar__day--today" style="pointer-events:none;">14</button>
+                  </div>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-primary);">Today</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <div class="ds-cal-cell" style="width:var(--space-36);">
+                    <button class="ds-calendar__day ds-calendar__day--selected" style="pointer-events:none;">14</button>
+                  </div>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-primary);">Selected</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <div class="ds-cal-cell ds-cal-cell--range-mid" style="width:var(--space-36);">
+                    <button class="ds-calendar__day ds-calendar__day--range-mid" style="pointer-events:none;">14</button>
+                  </div>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-primary);">In range</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <div class="ds-cal-cell" style="width:var(--space-36);">
+                    <button class="ds-calendar__day" disabled style="pointer-events:none;">14</button>
+                  </div>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-primary);">Disabled</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <div class="ds-cal-cell" style="width:var(--space-36);">
+                    <button class="ds-calendar__day ds-calendar__day--other-month" style="pointer-events:none;">30</button>
+                  </div>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-primary);">Other month</span>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Date cell states</div>
+            </div>
+          </section>
+
+          <!-- Section: Variants -->
+          <section class="ds-section" id="variants" data-section="variants">
+            <h2 class="ds-section__title">Variants</h2>
+            <p class="ds-section__description">Two layout variants are available depending on available space and user context.</p>
+
+            <div style="display:flex;flex-direction:column;gap:var(--space-24);">
+
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="justify-content:center;padding:var(--space-40) var(--space-32);">
+                  <div id="variantSingle" class="ds-calendar" style="box-shadow:var(--shadow-popover);"></div>
+                </div>
+                <div class="ds-demo__label">Primary - single month. Default for most contexts.</div>
+              </div>
+
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="justify-content:center;padding:var(--space-40) var(--space-32);">
+                  <div class="ds-calendar-dual" style="max-width:600px;">
+                    <div id="dualCalA" class="ds-calendar" style="box-shadow:var(--shadow-popover);"></div>
+                    <div id="dualCalB" class="ds-calendar" style="box-shadow:var(--shadow-popover);"></div>
+                  </div>
+                </div>
+                <div class="ds-demo__label">Secondary - dual month. Used when selecting a date range.</div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- Section: Range selection -->
+          <section class="ds-section" id="range" data-section="range">
+            <h2 class="ds-section__title">Range Selection</h2>
+            <p class="ds-section__description">Click a start date then an end date to define a range. The dates in between are highlighted with a fill. Used within the purchase journey and in accounts areas.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;align-items:center;gap:var(--space-16);padding:var(--space-40) var(--space-32);">
+                <div class="ds-calendar-dual" style="max-width:600px;">
+                  <div id="rangeCalA" class="ds-calendar" style="box-shadow:var(--shadow-popover);"></div>
+                  <div id="rangeCalB" class="ds-calendar" style="box-shadow:var(--shadow-popover);"></div>
+                </div>
+                <p id="rangeOutput" style="font-size:var(--font-size-body-2);color:var(--color-secondary);font-weight:var(--font-weight-bold);min-height:20px;text-align:center;"></p>
+              </div>
+              <div class="ds-demo__label">Range selection - click a start date, then click an end date</div>
+            </div>
+          </section>
+
+          <!-- Section: Tokens -->
+          <section class="ds-section" id="tokens" data-section="tokens">
+            <h2 class="ds-section__title">Tokens</h2>
+            <p class="ds-section__description">Design tokens used across the date picker component.</p>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Today indicator, selected date fill, navigation arrow hover, hover border</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Month/year title, navigation arrows default colour</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Default date numbers</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-disabled</code></td><td class="ds-token-value">#595959</td><td><span class="ds-token-swatch" style="background:var(--text-body-disabled);"></span></td><td>Day-of-week header labels (Su, Mo, Tu…)</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-disabled</code></td><td class="ds-token-value">#595959</td><td><span class="ds-token-swatch" style="background:var(--text-body-disabled);"></span></td><td>Other-month date numbers (greyed out)</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-disabled</code></td><td class="ds-token-value">#A5A5A5</td><td><span class="ds-token-swatch" style="background:var(--surface-disabled);"></span></td><td>Disabled date numbers</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-03</code></td><td class="ds-token-value">#DFECFF</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-03);"></span></td><td>Range fill background (dates between start and end)</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Calendar background</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-bg</code></td><td class="ds-token-value">#F4F5F7</td><td><span class="ds-token-swatch" style="background:var(--surface-bg);"></span></td><td>Navigation arrow hover background, page canvas</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Keyboard focus outline on all interactive elements</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Calendar container border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-32</code></td><td class="ds-token-value">32px</td><td></td><td>Date cell - Clickable area for each date</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Code -->
+          <section class="ds-section" id="code" data-section="code">
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">The calendar is rendered by the <code>DSCalendar</code> JavaScript class. Pass a container element and options to initialise.</p>
+
+            <div class="ds-card">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span>HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;!-- Single month --&gt;
+&lt;div id="myCalendar" class="ds-calendar"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  const cal = new DSCalendar(
+    document.getElementById('myCalendar'),
+    {
+      mode: 'single',
+      onChange: (date) =&gt; console.log('Selected:', date)
+    }
+  );
+&lt;/script&gt;
+
+&lt;!-- Range (dual month) --&gt;
+&lt;div class="ds-calendar-dual"&gt;
+  &lt;div id="calA" class="ds-calendar"&gt;&lt;/div&gt;
+  &lt;div id="calB" class="ds-calendar"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const range = new DSCalendarRange(
+    document.getElementById('calA'),
+    document.getElementById('calB'),
+    { onChange: (start, end) =&gt; console.log(start, end) }
+  );
+&lt;/script&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: Accessibility -->
+          <section class="ds-section" id="accessibility" data-section="accessibility">
+            <h2 class="ds-section__title">Accessibility</h2>
+            <p class="ds-section__description">The date picker must be fully operable by keyboard and navigable by screen readers.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Navigation label</td>
+                    <td>Wrap in a <code>&lt;div role="application" aria-label="Date Picker"&gt;</code> or equivalent landmark</td>
+                  </tr>
+                  <tr>
+                    <td>Month navigation</td>
+                    <td>Prev/next buttons use <code>aria-label="Previous month"</code> and <code>aria-label="Next month"</code></td>
+                  </tr>
+                  <tr>
+                    <td>Date buttons</td>
+                    <td>Each date cell uses <code>aria-label</code> with the full date (e.g. "14 August 2026") so screen readers announce it in full</td>
+                  </tr>
+                  <tr>
+                    <td>Selected state</td>
+                    <td>Add <code>aria-pressed="true"</code> to the selected date button</td>
+                  </tr>
+                  <tr>
+                    <td>Disabled dates</td>
+                    <td>Use native <code>disabled</code> attribute so the cell is skipped by Tab and announced as unavailable</td>
+                  </tr>
+                  <tr>
+                    <td>Keyboard navigation</td>
+                    <td>Tab moves between month nav arrows and date cells; Enter or Space selects. Arrow key grid navigation is recommended for production implementations</td>
+                  </tr>
+                  <tr>
+                    <td>Focus visibility</td>
+                    <td><code class="ds-token-name">--color-focus-ring</code> outline on all focusable elements</td>
+                  </tr>
+                  <tr>
+                    <td>Other-month dates</td>
+                    <td>Set <code>aria-hidden="true"</code> and <code>tabindex="-1"</code> on greyed-out overflow dates</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Guidelines -->
+          <section class="ds-section" id="guidelines" data-section="guidelines">
+            <h2 class="ds-section__title">When to Use</h2>
+            <p class="ds-section__description">Used within the purchase journey on any signed-in accounts area.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use the date picker when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The user needs to select a specific date (e.g. collection or delivery date)</li>
+                  <li>The user needs to define a date range (e.g. report period, booking window)</li>
+                  <li>The context is a signed-in account area or purchase journey</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Consider alternatives when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The date is well-known and typed directly - use a text input with date format hint instead</li>
+                  <li>Only the month and year are needed - consider a simpler month/year selector</li>
+                  <li>The range of valid dates is very small - use a select or radio group</li>
+                </ul>
+              </div>
+            </div>
+
+          </section>
+
+          <section class="ds-section" id="best-practices" data-section="best-practices">
+            <h2 class="ds-section__title">Best Practices</h2>
+            <div class="card card--elevated">
+              <div class="card__body">
+                <ul class="ds-best-practices">
+              <li>Always pre-select today's date or the most likely date as a starting point</li>
+              <li>Disable dates that are not valid for the user's context (e.g. past dates for future bookings)</li>
+              <li>Show the selected date in a text field alongside the calendar so it is always visible</li>
+              <li>For range selection, use the dual-month layout so users can see both months at once</li>
+              <li>Confirm the selection with a clear action button - don't close on date click alone</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page navigation -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#demo" class="ds-on-page-nav__link">Demo</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#states" class="ds-on-page-nav__link">States</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#range" class="ds-on-page-nav__link">Range Selection</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#guidelines" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#best-practices" class="ds-on-page-nav__link">Best Practices</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+/* ─────────────────────────────────────────────
+   DSCalendar - single-month, single-selection
+   ───────────────────────────────────────────── */
+class DSCalendar {
+  constructor(container, options = {}) {
+    this.el = container;
+    this.el.__cal = this;
+    this.opts = { mode: 'single', onChange: null, linkedNext: null, linkedPrev: null, ...options };
+    this.current = (() => {
+      const d = options.startMonth ? new Date(options.startMonth) : new Date();
+      d.setDate(1); d.setHours(0,0,0,0);
+      return d;
+    })();
+    this.selected = null;
+    this.render();
+  }
+
+  navigate(delta) {
+    this.current = new Date(this.current.getFullYear(), this.current.getMonth() + delta, 1);
+    if (delta > 0 && this.opts.linkedNext) this.opts.linkedNext.navigate(delta);
+    if (delta < 0 && this.opts.linkedPrev) this.opts.linkedPrev.navigate(delta);
+    this.render();
+  }
+
+  selectDate(date) {
+    this.selected = date;
+    this.render();
+    if (this.opts.onChange) this.opts.onChange(date);
+  }
+
+  setRangeHighlight(start, end) {
+    this._rangeStart = start;
+    this._rangeEnd = end;
+    this.render();
+  }
+
+  render() {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const yr = this.current.getFullYear();
+    const mo = this.current.getMonth();
+    const monthName = this.current.toLocaleString('en-GB', { month: 'long' });
+    const days = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+    const firstDow = new Date(yr, mo, 1).getDay();
+    const daysInMo = new Date(yr, mo + 1, 0).getDate();
+    const daysInPrev = new Date(yr, mo, 0).getDate();
+
+    const fmtFull = d => d.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+    const sameDay = (a, b) => a && b && a.getTime() === b.getTime();
+
+    let html = `
+      <div class="ds-calendar__header">
+        <button class="ds-calendar__nav" data-nav="-1" aria-label="Previous month">
+          <svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="ds-calendar__title">${monthName} ${yr}</span>
+        <button class="ds-calendar__nav" data-nav="1" aria-label="Next month">
+          <svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="ds-calendar__weekdays">
+        ${days.map(d => `<div class="ds-calendar__weekday">${d}</div>`).join('')}
+      </div>
+      <div class="ds-calendar__grid">
+    `;
+
+    // Prev-month overflow
+    for (let i = firstDow - 1; i >= 0; i--) {
+      html += `<div class="ds-cal-cell"><button class="ds-calendar__day ds-calendar__day--other-month" tabindex="-1" aria-hidden="true">${daysInPrev - i}</button></div>`;
+    }
+
+    // Current month days
+    for (let d = 1; d <= daysInMo; d++) {
+      const date = new Date(yr, mo, d);
+      date.setHours(0,0,0,0);
+
+      const isToday    = sameDay(date, today);
+      const isSelected = sameDay(date, this.selected);
+      const isRangeStart = this._rangeStart && sameDay(date, this._rangeStart);
+      const isRangeEnd   = this._rangeEnd   && sameDay(date, this._rangeEnd);
+      const inRange = this._rangeStart && this._rangeEnd
+        && date > this._rangeStart && date < this._rangeEnd;
+
+      let dayClass  = 'ds-calendar__day';
+      let cellClass = 'ds-cal-cell';
+
+      if (isRangeStart) { dayClass += ' ds-calendar__day--selected'; cellClass += ' ds-cal-cell--range-start'; }
+      else if (isRangeEnd) { dayClass += ' ds-calendar__day--selected'; cellClass += ' ds-cal-cell--range-end'; }
+      else if (inRange)    { dayClass += ' ds-calendar__day--range-mid'; cellClass += ' ds-cal-cell--range-mid'; }
+      else if (isSelected) { dayClass += ' ds-calendar__day--selected'; }
+      else if (isToday)    { dayClass += ' ds-calendar__day--today'; }
+
+      const ariaLabel = fmtFull(date);
+      const ariaCurrent = (isSelected || isRangeStart || isRangeEnd) ? ' aria-pressed="true"' : '';
+
+      html += `<div class="${cellClass}"><button class="${dayClass}" data-ts="${date.getTime()}"${ariaCurrent} aria-label="${ariaLabel}">${d}</button></div>`;
+    }
+
+    // Next-month overflow
+    const totalCells = firstDow + daysInMo;
+    const trailing = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+    for (let d = 1; d <= trailing; d++) {
+      html += `<div class="ds-cal-cell"><button class="ds-calendar__day ds-calendar__day--other-month" tabindex="-1" aria-hidden="true">${d}</button></div>`;
+    }
+
+    html += '</div>';
+    this.el.innerHTML = html;
+
+    // Bind nav buttons
+    this.el.querySelectorAll('.ds-calendar__nav').forEach(btn => {
+      btn.addEventListener('click', () => this.navigate(parseInt(btn.dataset.nav)));
+    });
+
+    // Bind date buttons
+    this.el.querySelectorAll('button[data-ts]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const date = new Date(parseInt(btn.dataset.ts));
+        if (this.opts.onDateClick) { this.opts.onDateClick(date); }
+        else { this.selectDate(date); }
+      });
+    });
+  }
+}
+
+/* ─────────────────────────────────────────────
+   DSCalendarRange - linked dual-month range
+   ───────────────────────────────────────────── */
+class DSCalendarRange {
+  constructor(elA, elB, options = {}) {
+    this.opts = options;
+    this.rangeStart = null;
+    this.rangeEnd = null;
+
+    const now = new Date(); now.setDate(1); now.setHours(0,0,0,0);
+    const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+
+    this.calA = new DSCalendar(elA, {
+      startMonth: now,
+      onDateClick: d => this._handleClick(d)
+    });
+    this.calB = new DSCalendar(elB, {
+      startMonth: next,
+      onDateClick: d => this._handleClick(d)
+    });
+
+    // Link navigation: next on A advances both, prev on B retreats both
+    this.calA.opts.linkedNext = this.calB;
+    this.calB.opts.linkedPrev = this.calA;
+  }
+
+  _handleClick(date) {
+    if (!this.rangeStart || (this.rangeStart && this.rangeEnd)) {
+      // Start fresh
+      this.rangeStart = date;
+      this.rangeEnd = null;
+    } else {
+      // Set end (swap if needed)
+      if (date < this.rangeStart) {
+        this.rangeEnd = this.rangeStart;
+        this.rangeStart = date;
+      } else if (date.getTime() === this.rangeStart.getTime()) {
+        this.rangeStart = null;
+      } else {
+        this.rangeEnd = date;
+      }
+    }
+    this._updateCalendars();
+    if (this.opts.onChange && this.rangeStart && this.rangeEnd) {
+      this.opts.onChange(this.rangeStart, this.rangeEnd);
+    }
+  }
+
+  _updateCalendars() {
+    [this.calA, this.calB].forEach(cal => {
+      cal._rangeStart = this.rangeStart;
+      cal._rangeEnd   = this.rangeEnd;
+      cal.render();
+    });
+
+    const out = document.getElementById('rangeOutput');
+    if (!out) return;
+    if (this.rangeStart && this.rangeEnd) {
+      const fmt = d => d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+      out.textContent = fmt(this.rangeStart) + ' – ' + fmt(this.rangeEnd);
+    } else if (this.rangeStart) {
+      const fmt = d => d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+      out.textContent = fmt(this.rangeStart) + ' – select an end date';
+    } else {
+      out.textContent = '';
+    }
+  }
+}
+
+/* ─── Init all calendars on page ─── */
+document.addEventListener('DOMContentLoaded', function() {
+  // Demo - single selection
+  const singleCal = new DSCalendar(document.getElementById('singleCal'), {
+    onChange: date => {
+      const el = document.getElementById('singleOutput');
+      if (el) el.textContent = date.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    }
+  });
+
+  // Variants - single (static, no output)
+  new DSCalendar(document.getElementById('variantSingle'));
+
+  // Variants - dual (static)
+  const now = new Date(); now.setDate(1); now.setHours(0,0,0,0);
+  const nextMo = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  const dA = new DSCalendar(document.getElementById('dualCalA'), { startMonth: now });
+  const dB = new DSCalendar(document.getElementById('dualCalB'), { startMonth: nextMo });
+  dA.opts.linkedNext = dB;
+  dB.opts.linkedPrev = dA;
+
+  // Range selection demo
+  new DSCalendarRange(
+    document.getElementById('rangeCalA'),
+    document.getElementById('rangeCalB')
+  );
+});
+
+function copyCode(btn) {
+  const code = btn.closest('.ds-code-block').querySelector('code');
+  navigator.clipboard.writeText(code.textContent).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+</script>
+</body>
+</html>

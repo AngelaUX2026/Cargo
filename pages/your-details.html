@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Details - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="address-details.html">Address Details</a>
+        <span class="sep">/</span>
+        <span class="current">Your Details</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Your Details</h1>
+            <p class="ds-page-intro">The first step of the purchase journey. Captures the customer's name, email address, and mobile number, with an optional marketing question asking why they are shipping. An info alert prompts existing customers to sign in.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use">
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Collecting contact details for a new or unrecognised customer at the start of the purchase journey</li>
+                  <li>The customer has not signed in and their email address is not yet known</li>
+                  <li>A marketing opt-in question is required by the current campaign or legal requirement</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The customer is already signed in - pre-fill their details instead</li>
+                  <li>The email address has already been captured earlier in the session</li>
+                  <li>Collecting delivery address details - use the Address form panel instead</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants">
+            <h2 class="ds-section__title">Variants</h2>
+            <p class="ds-section__description">The panel adapts based on whether the customer is new, returning, or has previously opted in to marketing. Select a variant to see how the layout and content change.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Your Details variants">
+                  <button class="tag tag--active" data-variant="default">Default</button>
+                  <button class="tag" data-variant="new-user">New User</button>
+                  <button class="tag" data-variant="email-recognised">Email Recognised</button>
+                  <button class="tag" data-variant="opted-in">Opted In</button>
+                  <button class="tag" data-variant="opted-out">Opted Out</button>
+                  <button class="tag" data-variant="returning-no">Returning — Opted Out</button>
+                  <button class="tag" data-variant="returning-yes">Returning — Opted In</button>
+                </div>
+
+                <p id="yd-variant-description" class="ds-variant-description"></p>
+
+                <div id="yd-demo-canvas"></div>
+
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code id="yd-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <script>
+          (function () {
+            var INFO_ICON = '<img src="../assets/icons/InfoCircle.svg" width="16" height="16" alt="">';
+            var INFO_ALERT_ICON = '<svg class="alert__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="8.5" width="2" height="7" rx="1"/><circle cx="10" cy="6" r="1.2"/></svg>';
+            var WARN_ICON = '<svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM17.0196 11.1919C16.9093 10.5703 17.3874 9.99998 18.0187 9.99998H21.9816C22.6129 9.99998 23.0909 10.5703 22.9807 11.1919L21.2126 21.1624C21.1267 21.6469 20.7056 22 20.2135 22H19.7868C19.2947 22 18.8736 21.6469 18.7876 21.1624L17.0196 11.1919ZM19.9361 30C18.2618 30 17 28.5355 17 27.0438C17 25.6083 18.0816 24 19.9361 24C21.764 24 23 25.407 23 27.0438C23 28.6504 21.8151 30 19.9361 30Z" fill="currentColor"/></svg>';
+
+            function fields(first, last, email, success) {
+              var cls = 'form-input' + (success ? ' form-input--success' : '');
+              return '<div class="form-stack" style="max-width:var(--content-width-form);">' +
+                '<div class="form-group">' +
+                  '<label class="form-label" for="vd-first">First name<span aria-hidden="true">*</span></label>' +
+                  '<input class="' + cls + '" type="text" id="vd-first" value="' + first + '" autocomplete="given-name">' +
+                '</div>' +
+                '<div class="form-group">' +
+                  '<label class="form-label" for="vd-last">Last name<span aria-hidden="true">*</span></label>' +
+                  '<input class="' + cls + '" type="text" id="vd-last" value="' + last + '" autocomplete="family-name">' +
+                '</div>' +
+                '<div class="form-group">' +
+                  '<label class="form-label" for="vd-email">Email address<span aria-hidden="true">*</span></label>' +
+                  '<input class="' + cls + '" type="email" id="vd-email" value="' + email + '" autocomplete="email">' +
+                  '<span class="form-hint" style="display:flex;align-items:center;gap:var(--space-8);">' + INFO_ICON + " We'll send you a confirmation email of your order.</span>" +
+                '</div>' +
+                '<div class="form-group">' +
+                  '<label class="form-label" for="vd-mobile">Mobile number <span class="form-label__optional">(optional)</span></label>' +
+                  '<input class="form-input" type="tel" id="vd-mobile" autocomplete="tel">' +
+                '</div>' +
+              '</div>';
+            }
+
+            function optinCheckboxes() {
+              return '<div style="display:flex;flex-direction:column;gap:var(--space-16);margin-top:var(--space-24);">' +
+                '<p style="font-size:var(--font-size-caption);line-height:var(--line-height-caption);color:var(--text-body-primary);margin:0;">We will keep you updated with valuable information, such as exclusive offers, products and services. If you prefer not to receive these updates, please check the relevant boxes below:</p>' +
+                '<div style="display:flex;gap:var(--space-32);">' +
+                  '<label class="ds-form-check" style="align-items:center;"><input type="checkbox" class="ds-checkbox"><span class="ds-form-check__body"><span class="ds-form-check__label">Email</span></span></label>' +
+                  '<label class="ds-form-check" style="align-items:center;"><input type="checkbox" class="ds-checkbox"><span class="ds-form-check__body"><span class="ds-form-check__label">Notifications</span></span></label>' +
+                '</div>' +
+                '<p style="font-size:var(--font-size-caption);line-height:var(--line-height-caption);color:var(--text-body-primary);margin:0;">You can change your mind at any time by opting out in your \'My Account\' area or clicking the unsubscribe link. As part of our commitment to enhancing your experience, we will also keep you informed of crucial updates regarding your parcel(s) and Parcel2Go account. We will never trade or disclose your information to any third party. For additional details, please refer to our <a href="#" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">Privacy Policy</a>.</p>' +
+              '</div>';
+            }
+
+            function optinSmallprint() {
+              return '<div style="display:flex;flex-direction:column;gap:var(--space-8);margin-top:var(--space-24);">' +
+                '<p style="font-size:var(--font-size-caption);line-height:var(--line-height-caption);color:var(--text-body-primary);margin:0;">As part of our service to you we will keep you updated with valuable information, such as exclusive offers, products, services and updates about your parcel(s) and your account. You can change your mind at any time by opting out in your \'My Account\' area or clicking unsubscribe link.</p>' +
+                '<p style="font-size:var(--font-size-caption);line-height:var(--line-height-caption);color:var(--text-body-primary);margin:0;">Please note that when we say \'We\', we are referring to Parcel2Go.com, and rest assured, we will never trade or disclose your information to any third party. For additional details, please refer to our <a href="#" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">Privacy Policy</a>.</p>' +
+              '</div>';
+            }
+
+            function signinAlert() {
+              return '<div class="alert alert--warning" role="note" >' + WARN_ICON +
+                '<div class="alert__content"><p class="alert__body">It looks like you\'ve visited before, if you have an account with us <a href="#" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">sign in</a>.</p></div>' +
+              '</div>';
+            }
+
+            function marketing(radioName, checkedVal) {
+              function card(val, label) {
+                return '<label class="select-box">' +
+                  '<input type="radio" class="ds-radio" name="' + radioName + '" value="' + val + '"' + (checkedVal === val ? ' checked' : '') + '>' +
+                  '<span class="select-box__label">' + label + '</span>' +
+                '</label>';
+              }
+              return '<hr>' +
+                '<div style="display:flex;flex-direction:column;gap:var(--space-16);margin-top:var(--space-24);">' +
+                  '<div>' +
+                    '<p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-8);">Why are you shipping today?<span aria-hidden="true">*</span></p>' +
+                    '<p style="font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);color:var(--text-body-primary);margin:0;">This information helps us to provide you with relevant rates and services in the future.</p>' +
+                  '</div>' +
+                  '<div style="display:flex;gap:var(--space-16);" role="radiogroup" aria-label="Reason for shipping">' +
+                    card('personal', 'Personal use') + card('business', 'Business use') +
+                  '</div>' +
+                '</div>';
+            }
+
+            function wrap(inner) {
+              return '<div class="journey-panel" style="max-width:var(--content-width-panel);width:100%;">' + inner + '</div>';
+            }
+
+            var VARIANTS = {
+              'default': {
+                label: 'Blank form, new or unrecognised customer',
+                canvas: wrap(
+                  '<h2 class="journey-panel__heading">Your Details</h2>' +
+                  fields('', '', '') +
+                  '<div class="alert alert--info" role="note" >' +
+                    INFO_ALERT_ICON +
+                    '<div class="alert__content"><p class="alert__body">Already have an account? <a href="#" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">Sign in</a> to speed up your parcel booking.</p></div>' +
+                  '</div>'
+                ),
+                code: '<div class="journey-panel">\n  <h2 class="journey-panel__heading">Your Details</h2>\n\n  <div class="your-details__fields">\n    <div class="form-group">\n      <label class="form-label" for="first-name">First name<span aria-hidden="true">*</span></label>\n      <input class="form-input" type="text" id="first-name" required autocomplete="given-name">\n    </div>\n    <div class="form-group">\n      <label class="form-label" for="last-name">Last name<span aria-hidden="true">*</span></label>\n      <input class="form-input" type="text" id="last-name" required autocomplete="family-name">\n    </div>\n    <div class="form-group">\n      <label class="form-label" for="email">Email address<span aria-hidden="true">*</span></label>\n      <input class="form-input" type="email" id="email" required autocomplete="email">\n      <span class="form-hint">\n        <!-- info circle icon -->\n        We\'ll send you a confirmation email of your order.\n      </span>\n    </div>\n  </div>\n\n  <div class="alert alert--info" role="note">\n    ...\n    <div class="alert__content">\n      <p class="alert__body">Already have an account? <a href="/sign-in">Sign in</a> to speed up your parcel booking.</p>\n    </div>\n  </div>\n</div>'
+              },
+              'new-user': {
+                label: 'First-time customer, email not yet recognised. User has not seen the One Shot Approach. The system does not recognise the email entered.',
+                canvas: wrap(
+                  '<h2 class="journey-panel__heading">Your Details</h2>' +
+                  fields('Angela', 'Welsby', 'angela@email.com', true) +
+                  optinCheckboxes() +
+                  marketing('vd-new', '')
+                ),
+                code: '<div class="journey-panel">\n  <h2 class="journey-panel__heading">Your Details</h2>\n\n  <!-- Form fields -->\n  <div class="your-details__fields">...</div>\n\n  <!-- Opt-in messaging (shown when seenMessaging=No) -->\n  <div class="your-details__optin">\n    <p class="your-details__optin-intro">We will keep you updated with valuable information...</p>\n    <div class="your-details__optin-checkboxes">\n      <label><input type="checkbox" name="optin-email"> Email</label>\n      <label><input type="checkbox" name="optin-notifications"> Notifications</label>\n    </div>\n    <p class="your-details__optin-smallprint">You can change your mind at any time... <a href="/privacy-policy">Privacy Policy</a>.</p>\n  </div>\n\n  <!-- Marketing question -->\n  <hr class="your-details__divider">\n  <div class="your-details__marketing">\n    <p class="your-details__marketing-heading">Why are you shipping today?<span aria-hidden="true">*</span></p>\n    <p class="your-details__marketing-body">This information helps us provide you with relevant rates and services in the future.</p>\n    <div style="display:flex;gap:var(--space-16);" role="radiogroup" aria-label="Reason for shipping">\n      <label class="select-box" style="flex:1;"><input type="radio" name="shipping-reason" value="personal" required><span class="select-box__label">Personal use</span></label>\n      <label class="select-box" style="flex:1;"><input type="radio" name="shipping-reason" value="business" required><span class="select-box__label">Business use</span></label>\n    </div>\n  </div>\n</div>'
+              },
+              'email-recognised': {
+                label: 'Returning email address, prompted to sign in. User has not seen the One Shot Approach before. The system recognises the email.',
+                canvas: wrap(
+                  '<h2 class="journey-panel__heading">Your Details</h2>' +
+                  fields('Angela', 'Welsby', 'angela@email.com') +
+                  optinCheckboxes() +
+                  signinAlert() +
+                  marketing('vd-recog', '')
+                ),
+                code: '<div class="journey-panel">\n  <h2 class="journey-panel__heading">Your Details</h2>\n\n  <!-- Form fields pre-filled when emailRecognised=Yes -->\n  <div class="your-details__fields">...</div>\n\n  <!-- Opt-in messaging -->\n  <div class="your-details__optin">...</div>\n\n  <!-- Sign-in prompt (shown when emailRecognised=Yes) -->\n  <div class="alert alert--warning" role="note">\n    ...\n    <div class="alert__content">\n      <p class="alert__body">It looks like you\'ve visited before, if you have an account with us <a href="/sign-in">sign in</a>.</p>\n    </div>\n  </div>\n\n  <!-- Marketing question -->\n  <hr class="your-details__divider">\n  <div class="your-details__marketing">...</div>\n</div>'
+              },
+              'opted-in': {
+                label: 'User has seen the One Shot Approach. The user has opted in. The system recognises the email.',
+                canvas: wrap(
+                  '<h2 class="journey-panel__heading">Your Details</h2>' +
+                  fields('Angela', 'Welsby', 'angela@email.com') +
+                  optinSmallprint() +
+                  marketing('vd-opted', 'personal')
+                ),
+                code: '<div class="journey-panel">\n  <h2 class="journey-panel__heading">Your Details</h2>\n\n  <!-- Form fields -->\n  <div class="your-details__fields">...</div>\n\n  <!-- Opted-in smallprint only (no checkboxes) when optedIn=Yes -->\n  <div class="your-details__optin">\n    <p class="your-details__optin-smallprint">As part of our service to you we will keep you updated with valuable information... <a href="/privacy-policy">Privacy Policy</a>.</p>\n  </div>\n\n  <!-- Marketing question (one option pre-selected) -->\n  <hr class="your-details__divider">\n  <div class="your-details__marketing">\n    <p class="your-details__marketing-heading">Why are you shipping today?<span aria-hidden="true">*</span></p>\n    <div style="display:flex;gap:var(--space-16);" role="radiogroup" aria-label="Reason for shipping">\n      <label class="select-box" style="flex:1;"><input type="radio" name="shipping-reason" value="personal" checked><span class="select-box__label">Personal use</span></label>\n      <label class="select-box" style="flex:1;"><input type="radio" name="shipping-reason" value="business"><span class="select-box__label">Business use</span></label>\n    </div>\n  </div>\n</div>'
+              },
+              'opted-out': {
+                label: 'User has seen the One Shot Approach. The user has opted out. The system recognises the email.',
+                canvas: wrap(
+                  '<h2 class="journey-panel__heading">Your Details</h2>' +
+                  fields('Angela', 'Welsby', 'angela@email.com') +
+                  optinSmallprint() +
+                  marketing('vd-optout', '')
+                ),
+                code: '<div class="journey-panel">\n  <h2 class="journey-panel__heading">Your Details</h2>\n\n  <!-- Form fields -->\n  <div class="your-details__fields">...</div>\n\n  <!-- Opted-out smallprint only (seenMessaging=Yes, optedIn=No) -->\n  <div class="your-details__optin">\n    <p class="your-details__optin-smallprint">As part of our service to you we will keep you updated... <a href="/privacy-policy">Privacy Policy</a>.</p>\n  </div>\n\n  <!-- Marketing question (no pre-selection) -->\n  <hr class="your-details__divider">\n  <div class="your-details__marketing">\n    <p class="your-details__marketing-heading">Why are you shipping today?<span aria-hidden="true">*</span></p>\n    <div style="display:flex;gap:var(--space-16);" role="radiogroup" aria-label="Reason for shipping">\n      <label class="select-box" style="flex:1;"><input type="radio" name="shipping-reason" value="personal"><span class="select-box__label">Personal use</span></label>\n      <label class="select-box" style="flex:1;"><input type="radio" name="shipping-reason" value="business"><span class="select-box__label">Business use</span></label>\n    </div>\n  </div>\n</div>'
+              },
+              'returning-no': {
+                label: 'Personalised welcome message. User is signed in and has opted out of marketing.',
+                canvas: wrap(
+                  '<div style="margin-bottom:var(--space-24);">' +
+                    '<h2 class="journey-panel__heading" style="margin-bottom:var(--space-4);">Welcome back, Angela</h2>' +
+                    '<a href="#" style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--color-secondary);">Not you? Sign out</a>' +
+                  '</div>' +
+                  '<p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-16);">Confirm your contact details</p>' +
+                  '<div class="form-stack" style="max-width:var(--content-width-form);">' +
+                    '<div class="form-group">' +
+                      '<label class="form-label" for="vd-rno-email">Email address<span aria-hidden="true">*</span></label>' +
+                      '<input class="form-input" type="email" id="vd-rno-email" value="angela@email.com" autocomplete="email">' +
+                      '<span class="form-hint" style="display:flex;align-items:center;gap:var(--space-8);">' + INFO_ICON + " We'll send you a confirmation email of your order.</span>" +
+                    '</div>' +
+                    '<div class="form-group">' +
+                      '<label class="form-label" for="vd-rno-mobile">Mobile number (optional)</label>' +
+                      '<input class="form-input" type="tel" id="vd-rno-mobile" autocomplete="tel">' +
+                    '</div>' +
+                  '</div>' +
+                  optinCheckboxes()
+                ),
+                code: '<div class="journey-panel">\n  <!-- Welcome back heading (seenMessaging=Returning) -->\n  <div class="your-details__welcome">\n    <h2 class="journey-panel__heading">Welcome back, Angela</h2>\n    <a href="/sign-out">Not you? Sign out</a>\n  </div>\n\n  <p class="your-details__confirm-heading">Confirm your contact details</p>\n\n  <!-- Returning users: email + mobile only, not full name fields -->\n  <div class="your-details__fields">\n    <div class="form-group">\n      <label class="form-label" for="email">Email address<span aria-hidden="true">*</span></label>\n      <input class="form-input" type="email" id="email" value="angela@email.com" autocomplete="email">\n      <span class="form-hint">\n        <!-- info circle icon -->\n        We\'ll send you a confirmation email of your order.\n      </span>\n    </div>\n    <div class="form-group">\n      <label class="form-label" for="mobile">Mobile number <span class="form-label__optional">(optional)</span></label>\n      <input class="form-input" type="tel" id="mobile" autocomplete="tel">\n    </div>\n  </div>\n\n  <!-- Opt-in messaging (optedIn=No) -->\n  <div class="your-details__optin">...</div>\n</div>'
+              },
+              'returning-yes': {
+                label: 'Personalised welcome message. User is signed in and has opted in to marketing.',
+                canvas: wrap(
+                  '<div style="margin-bottom:var(--space-24);">' +
+                    '<h2 class="journey-panel__heading" style="margin-bottom:var(--space-4);">Welcome back, Angela</h2>' +
+                    '<a href="#" style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--color-secondary);">Not you? Sign out</a>' +
+                  '</div>' +
+                  '<p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-16);">Confirm your contact details</p>' +
+                  '<div class="form-stack" style="max-width:var(--content-width-form);">' +
+                    '<div class="form-group">' +
+                      '<label class="form-label" for="vd-ryes-email">Email address<span aria-hidden="true">*</span></label>' +
+                      '<input class="form-input" type="email" id="vd-ryes-email" value="angela@email.com" autocomplete="email">' +
+                      '<span class="form-hint" style="display:flex;align-items:center;gap:var(--space-8);">' + INFO_ICON + " We'll send you a confirmation email of your order.</span>" +
+                    '</div>' +
+                    '<div class="form-group">' +
+                      '<label class="form-label" for="vd-ryes-mobile">Mobile number (optional)</label>' +
+                      '<input class="form-input" type="tel" id="vd-ryes-mobile" autocomplete="tel">' +
+                    '</div>' +
+                  '</div>' +
+                  optinSmallprint()
+                ),
+                code: '<div class="journey-panel">\n  <!-- Welcome back heading (seenMessaging=Returning) -->\n  <div class="your-details__welcome">\n    <h2 class="journey-panel__heading">Welcome back, Angela</h2>\n    <a href="/sign-out">Not you? Sign out</a>\n  </div>\n\n  <p class="your-details__confirm-heading">Confirm your contact details</p>\n\n  <div class="your-details__fields">\n    <div class="form-group">\n      <label class="form-label" for="email">Email address<span aria-hidden="true">*</span></label>\n      <input class="form-input" type="email" id="email" value="angela@email.com" autocomplete="email">\n      <span class="form-hint">\n        <!-- info circle icon -->\n        We\'ll send you a confirmation email of your order.\n      </span>\n    </div>\n    <div class="form-group">\n      <label class="form-label" for="mobile">Mobile number <span class="form-label__optional">(optional)</span></label>\n      <input class="form-input" type="tel" id="mobile" autocomplete="tel">\n    </div>\n  </div>\n\n  <!-- Opted-in smallprint only (optedIn=Yes) -->\n  <div class="your-details__optin">\n    <p class="your-details__optin-smallprint">As part of our service to you we will keep you updated... <a href="/privacy-policy">Privacy Policy</a>.</p>\n  </div>\n</div>'
+              }
+            };
+
+            function render(key) {
+              var v = VARIANTS[key];
+              document.getElementById('yd-demo-canvas').innerHTML = v.canvas;
+              document.getElementById('yd-variant-description').textContent = v.label;
+              document.getElementById('yd-demo-code').textContent = v.code;
+            }
+
+            document.querySelectorAll('.tag[data-variant]').forEach(function(btn) {
+              btn.addEventListener('click', function() {
+                document.querySelectorAll('.tag[data-variant]').forEach(function(b) {
+                  b.classList.remove('tag--active');
+                });
+                this.classList.add('tag--active');
+                render(this.dataset.variant);
+              });
+            });
+
+            render('default');
+          })();
+          </script>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">The panel is composed of four distinct areas, each using existing DS components.</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Element</th><th>Component</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Panel container</td>
+                    <td><code>journey-panel</code></td>
+                    <td>Card with border, shadow, and 32px padding</td>
+                  </tr>
+                  <tr>
+                    <td>Section title</td>
+                    <td><code>journey-panel__heading</code></td>
+                    <td>Subtitle 2 — 18px bold</td>
+                  </tr>
+                  <tr>
+                    <td>Form fields</td>
+                    <td><code>form-group</code> + <code>form-label</code> + <code>form-input</code></td>
+                    <td>Constrained to ~50% of the panel width at desktop — forms do not need to span full width</td>
+                  </tr>
+                  <tr>
+                    <td>Email hint</td>
+                    <td><code>form-hint</code></td>
+                    <td>Shown below the email field only. Uses the info icon from the icon set.</td>
+                  </tr>
+                  <tr>
+                    <td>Sign-in alert</td>
+                    <td><code>alert alert--info</code></td>
+                    <td>Full panel width. Uses <code>role="note"</code> not <code>role="alert"</code> as it is not a time-sensitive message</td>
+                  </tr>
+                  <tr>
+                    <td>Divider</td>
+                    <td>HR with <code class="ds-token-name">--border-primary</code></td>
+                    <td>Separates the contact fields from the marketing section</td>
+                  </tr>
+                  <tr>
+                    <td>Radio select cards</td>
+                    <td><code>select-box</code> — see <a href="select-box.html" class="ds-link ds-link--body-2">Select Box</a></td>
+                    <td>Two equal-width bordered radio options side by side. Collapses to a single column on mobile.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Form field width -->
+          <section class="ds-section" id="field-width">
+            <h2 class="ds-section__title">Form Field Width</h2>
+            <p class="ds-section__description">Fields are constrained to approximately half the panel width at desktop. A 400–420px max-width is appropriate. This follows the principle that input width should reflect the expected length of the answer — names and email addresses do not need a full-width field.</p>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Do</div>
+                <ul class="ds-do-dont__list">
+                  <li>Constrain text inputs to roughly half the panel width at desktop</li>
+                  <li>Let the radio select cards span the full panel width — they are a layout element, not a short text answer</li>
+                  <li>Keep the sign-in alert full width so it stands out as a distinct call to action</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Don't</div>
+                <ul class="ds-do-dont__list">
+                  <li>Stretch text inputs to fill the full panel width — it makes short fields feel oversized</li>
+                  <li>Place form labels inside the input as placeholders — placeholders disappear on focus, reducing accessibility</li>
+                  <li>Remove the asterisk from required fields — customers need to know what is mandatory</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+
+          <!-- Accessibility -->
+          <section class="ds-section" id="accessibility">
+            <h2 class="ds-section__title">Accessibility</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Requirement</th><th>Implementation</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Required fields</td>
+                    <td>Use <code>required</code> on each input and an asterisk in the label. Add a note at the top of the form: "Fields marked * are required." Do not rely on the asterisk alone.</td>
+                  </tr>
+                  <tr>
+                    <td>Labels</td>
+                    <td>Every input has a <code>&lt;label&gt;</code> linked via <code>for</code>/<code>id</code>. Never use placeholder text as the only label.</td>
+                  </tr>
+                  <tr>
+                    <td>Hint text</td>
+                    <td>Associate hint text with its input using <code>aria-describedby</code> so screen readers announce it alongside the label.</td>
+                  </tr>
+                  <tr>
+                    <td>Sign-in alert</td>
+                    <td>Use <code>role="note"</code> — it is informational, not urgent. Do not use <code>role="alert"</code> as that announces immediately on page load.</td>
+                  </tr>
+                  <tr>
+                    <td>Radio group</td>
+                    <td>Wrap the group of <code>.select-box</code> radio options in <code>role="radiogroup"</code> with a descriptive <code>aria-label</code>. Each <code>&lt;input type="radio"&gt;</code> is labelled by its parent <code>&lt;label&gt;</code>.</td>
+                  </tr>
+                  <tr>
+                    <td>Sign-in link</td>
+                    <td>The "Sign in" link in the alert must have descriptive text — it is clear in context, but if used elsewhere add <code>aria-label="Sign in to your account"</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens">
+            <h2 class="ds-section__title">CSS Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Panel and input backgrounds</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Panel border</td></tr>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Input borders and radio card borders</td></tr>
+                  <tr><td><code class="ds-token-name">--border-selected</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--border-selected);"></span></td><td>Radio card selected border</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-card</code></td><td class="ds-token-value">0 2px 8px 0 rgba(70, 70, 70, 0.12)</td><td></td><td>Panel shadow</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Panel corner radius</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-sm</code></td><td class="ds-token-value">4px</td><td></td><td>Input and radio card corner radius</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Panel heading and marketing heading</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Hint text and sign-in link</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-1</code></td><td class="ds-token-value">20px</td><td></td><td>Marketing section heading</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#field-width" class="ds-on-page-nav__link">Form Field Width</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+    </main>
+  </div>
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  (function () {
+    const secs = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.ds-on-page-nav__link');
+    function onScroll() {
+      let cur = '';
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+      links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

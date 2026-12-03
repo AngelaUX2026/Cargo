@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Header - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="templates.html">Templates</a>
+        <span class="sep">/</span>
+        <span class="current">Header</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Header</h1>
+            <p class="ds-page-intro">The site header sits at the top of every page. It anchors the brand, provides access to primary navigation, and surfaces the most important conversion action. There are two variants: Default for marketing pages, and Purchase for the buying journey.</p>
+          </div>
+
+          <!-- ─── Section: Default variant ─── -->
+          <section class="ds-section" id="default" data-section>
+            <h2 class="ds-section__title">Default</h2>
+            <p class="ds-section__description">Used across the majority of the site. Contains the logo, primary nav links, a basket icon, and a Sign In button. Nav links collapse to a hamburger menu on smaller screens.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="padding: 0; display: block; overflow: hidden; border-radius: var(--radius-md);">
+                <!-- Desktop -->
+                <header class="site-header" style="border-radius: 0;">
+                  <a href="#" class="site-header__logo" aria-label="Parcel2Go home" data-theme-aria-label="{brand} home">
+                    <img src="../assets/logos/p2g-logo-on-light.svg" alt="Parcel2Go" data-theme-alt="{brand}" data-theme-logo="logo-on-light" style="height: 40px;">
+                  </a>
+                  <nav class="site-header__nav" aria-label="Main navigation">
+                    <a href="#" class="site-header__nav-link">Smart Send</a>
+                    <a href="#" class="site-header__nav-link">Get a Quote</a>
+                    <a href="#" class="site-header__nav-link">Services</a>
+                    <a href="#" class="site-header__nav-link">Track a Parcel</a>
+                    <a href="#" class="site-header__nav-link">Seller Hub</a>
+                    <a href="#" class="site-header__nav-link">Help</a>
+                    <a href="#" class="site-header__nav-link">My Account</a>
+                  </nav>
+                  <div class="site-header__actions">
+                    <div class="site-header__basket" role="button" aria-label="Basket, 1 item">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="#002060" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 6h18M16 10a4 4 0 01-8 0" stroke="#002060" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <span class="site-header__basket-badge" aria-hidden="true">1</span>
+                    </div>
+                    <a href="#" class="btn btn--primary" style="height:40px;padding:0 var(--space-16);font-size:var(--font-size-body-1);line-height:40px;flex-shrink:0;">Sign In</a>
+                  </div>
+                </header>
+              </div>
+              <div class="ds-demo__label">Default - desktop (1366px)</div>
+            </div>
+
+            <!-- Mobile state -->
+            <div class="ds-demo" style="margin-top: var(--space-16);">
+              <div class="ds-demo__canvas" style="padding: 0; display: flex; justify-content: center; background: var(--surface-bg); border-radius: var(--radius-md);">
+                <div style="width: 375px; border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.12);">
+                  <header class="site-header" style="border-radius: 0;">
+                    <a href="#" class="site-header__logo" aria-label="Parcel2Go home">
+                      <img src="../assets/logos/p2g-app-on-light.svg" width="40" height="40" alt="Parcel2Go">
+                    </a>
+                    <div class="site-header__actions">
+                      <div class="site-header__basket" role="button" aria-label="Basket, 1 item">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="#002060" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M3 6h18M16 10a4 4 0 01-8 0" stroke="#002060" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="site-header__basket-badge" aria-hidden="true">1</span>
+                      </div>
+                      <a href="#" class="btn btn--primary" style="height:40px;padding:0 var(--space-16);font-size:var(--font-size-body-2);line-height:40px;flex-shrink:0;">Sign In</a>
+                      <button class="site-header__hamburger" aria-label="Open menu" style="display:flex;">
+                        <span></span><span></span><span></span>
+                      </button>
+                    </div>
+                  </header>
+                </div>
+              </div>
+              <div class="ds-demo__label">Default - mobile (375px) - nav collapsed, App logomark</div>
+            </div>
+          </section>
+
+          <!-- ─── Section: Purchase variant ─── -->
+          <section class="ds-section" id="purchase" data-section>
+            <h2 class="ds-section__title">Purchase</h2>
+            <p class="ds-section__description">Used during the buying journey. Contains only the logo and a Trustpilot rating - no nav links, basket, or Sign In. Keeps the user focused on completing their purchase. The App logomark replaces the wordmark on mobile.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="padding: 0; display: block; overflow: hidden; border-radius: var(--radius-md);">
+                <header class="site-header" style="border-radius: 0;">
+                  <a href="#" class="site-header__logo" aria-label="Parcel2Go home" data-theme-aria-label="{brand} home">
+                    <img src="../assets/logos/p2g-logo-on-light.svg" alt="Parcel2Go" data-theme-alt="{brand}" data-theme-logo="logo-on-light" style="height: 40px;">
+                  </a>
+                  <!-- Trustpilot widget -->
+                  <div class="site-header__trustpilot" aria-label="Trustpilot rating: 4.5 out of 5, Great">
+                    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
+                      <div style="display:flex;align-items:center;gap:5px;">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                          <rect width="18" height="18" rx="2" fill="#00B67A"/>
+                          <path d="M9 2.5L10.5 7H15.5L11.5 9.8L13 14.3L9 11.5L5 14.3L6.5 9.8L2.5 7H7.5L9 2.5Z" fill="white"/>
+                        </svg>
+                        <span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#191919;letter-spacing:-0.2px;">Trustpilot</span>
+                      </div>
+                    </div>
+                  </div>
+                </header>
+              </div>
+              <div class="ds-demo__label">Purchase - desktop (1366px)</div>
+            </div>
+
+            <!-- Purchase mobile -->
+            <div class="ds-demo" style="margin-top: var(--space-16);">
+              <div class="ds-demo__canvas" style="padding: 0; display: flex; justify-content: center; background: var(--surface-bg); border-radius: var(--radius-md);">
+                <div style="width: 375px; border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.12);">
+                  <header class="site-header" style="border-radius: 0;">
+                    <a href="#" class="site-header__logo" aria-label="Parcel2Go home">
+                      <img src="../assets/logos/p2g-app-on-light.svg" width="40" height="40" alt="Parcel2Go">
+                    </a>
+                    <div class="site-header__trustpilot" aria-label="Trustpilot rating: 4.5 out of 5, Great">
+                      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
+                        <div style="display:flex;align-items:center;gap:var(--space-4);">
+                          <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect width="18" height="18" rx="2" fill="#00B67A"/><path d="M9 2.5L10.5 7H15.5L11.5 9.8L13 14.3L9 11.5L5 14.3L6.5 9.8L2.5 7H7.5L9 2.5Z" fill="white"/></svg>
+                          <span style="font-family:Arial,sans-serif;font-size:11px;font-weight:700;color:#191919;">Trustpilot</span>
+                        </div>
+                      </div>
+                    </div>
+                  </header>
+                </div>
+              </div>
+              <div class="ds-demo__label">Purchase - mobile (375px) - App logomark replaces wordmark</div>
+            </div>
+          </section>
+
+          <!-- ─── Section: Anatomy ─── -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">Both header variants share the same shell. The contents differ based on context.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class</th>
+                    <th>Variant</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Header shell</td>
+                    <td><code>.site-header</code></td>
+                    <td>Both</td>
+                    <td><code class="ds-token-name">--surface-base</code> background, <code class="ds-token-name">--border-width-sm</code> <code class="ds-token-name">--border-subtle</code> bottom border, <code class="ds-token-name">--header-height</code> height, sticky top: 0</td>
+                  </tr>
+                  <tr>
+                    <td>Logo - wordmark</td>
+                    <td><code>.site-header__logo</code></td>
+                    <td>Both (desktop)</td>
+                    <td>Light Background logo variant. Links to home. Always left-aligned.</td>
+                  </tr>
+                  <tr>
+                    <td>Logo - App mark</td>
+                    <td><code>.site-header__logo</code></td>
+                    <td>Both (mobile ≤744px)</td>
+                    <td>Replace wordmark with the App logomark at narrow viewports</td>
+                  </tr>
+                  <tr>
+                    <td>Nav links</td>
+                    <td><code>.site-header__nav</code></td>
+                    <td>Default only</td>
+                    <td>7 links: Smart Send, Get a quote, Services, Track a parcel, Seller Hub, Help, My Account</td>
+                  </tr>
+                  <tr>
+                    <td>Basket icon</td>
+                    <td><code>.site-header__basket</code></td>
+                    <td>Default only</td>
+                    <td>32px icon with optional red badge showing item count</td>
+                  </tr>
+                  <tr>
+                    <td>Sign In button</td>
+                    <td><code>.btn.btn--primary</code></td>
+                    <td>Default only</td>
+                    <td>Primary button, 40px height. Switches to Sign Out when authenticated.</td>
+                  </tr>
+                  <tr>
+                    <td>Hamburger menu</td>
+                    <td><code>.site-header__hamburger</code></td>
+                    <td>Default only</td>
+                    <td>Shown at ≤1024px when nav links are hidden</td>
+                  </tr>
+                  <tr>
+                    <td>Trustpilot widget</td>
+                    <td><code>.site-header__trustpilot</code></td>
+                    <td>Purchase only</td>
+                    <td>Embedded Trustpilot rating widget. Always right-aligned.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── Section: Tokens ─── -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <p class="ds-section__description">Design tokens used by the header component.</p>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Header background - both variants</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Border-bottom - 1px bottom border separating header from page content</td></tr>
+                  <tr><td><code class="ds-token-name">--header-height</code></td><td class="ds-token-value">68px</td><td></td><td>Height - Fixed height - do not change</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Left/right padding and gap between nav links (desktop)</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary-strong</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--color-secondary-strong);"></span></td><td>Nav link text colour</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Nav link font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Nav link and Sign In button font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Nav link hover and active state colour</td></tr>
+                  <tr><td><code class="ds-token-name">--color-primary</code></td><td class="ds-token-value">#038800</td><td><span class="ds-token-swatch" style="background:var(--color-primary);"></span></td><td>Sign In button background (primary)</td></tr>
+                  <tr><td><code class="ds-token-name">--color-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--color-error);"></span></td><td>Basket badge - Badge background on basket icon when items present</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── Section: Code ─── -->
+          <section class="ds-section" id="code" data-section>
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">HTML for both header variants.</p>
+
+            <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Default</h3>
+            <div class="ds-card">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span class="ds-code-block__lang">HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;header class="site-header"&gt;
+  &lt;a href="/" class="site-header__logo" aria-label="Parcel2Go home"&gt;
+    &lt;img src="/logos/parcel2go-light.svg" alt="Parcel2Go"&gt;
+  &lt;/a&gt;
+
+  &lt;nav class="site-header__nav" aria-label="Main navigation"&gt;
+    &lt;a href="/smart-send" class="site-header__nav-link"&gt;Smart Send&lt;/a&gt;
+    &lt;a href="/quote" class="site-header__nav-link"&gt;Get a quote&lt;/a&gt;
+    &lt;a href="/services" class="site-header__nav-link"&gt;Services&lt;/a&gt;
+    &lt;a href="/track" class="site-header__nav-link"&gt;Track a parcel&lt;/a&gt;
+    &lt;a href="/seller-hub" class="site-header__nav-link"&gt;Seller Hub&lt;/a&gt;
+    &lt;a href="/help" class="site-header__nav-link"&gt;Help&lt;/a&gt;
+    &lt;a href="/account" class="site-header__nav-link"&gt;My Account&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;div class="site-header__actions"&gt;
+    &lt;a href="/basket" class="site-header__basket" aria-label="Basket, 1 item"&gt;
+      &lt;!-- basket SVG icon --&gt;
+      &lt;span class="site-header__basket-badge" aria-hidden="true"&gt;1&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;a href="/signin" class="btn btn--primary"&gt;Sign In&lt;/a&gt;
+    &lt;button class="site-header__hamburger" aria-label="Open menu" aria-expanded="false"&gt;
+      &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+              </div>
+            </div>
+
+            <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:var(--space-24) 0 var(--space-12);">Purchase</h3>
+            <div class="ds-card">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span class="ds-code-block__lang">HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;header class="site-header"&gt;
+  &lt;a href="/" class="site-header__logo" aria-label="Parcel2Go home"&gt;
+    &lt;img src="/logos/parcel2go-light.svg" alt="Parcel2Go"&gt;
+  &lt;/a&gt;
+
+  &lt;!-- Trustpilot embedded widget --&gt;
+  &lt;div class="site-header__trustpilot"
+       data-locale="en-GB"
+       data-template-id="[trustpilot-template-id]"
+       data-businessunit-id="[businessunit-id]"
+       aria-label="Trustpilot rating: 4.5 out of 5, Great"&gt;
+    &lt;!-- Trustpilot script injects content here --&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── Section: Responsive behaviour ─── -->
+          <section class="ds-section" id="responsive" data-section>
+            <h2 class="ds-section__title">Responsive Behaviour</h2>
+            <p class="ds-section__description">The header adapts across breakpoints. Height and padding stay fixed; content changes.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Breakpoint</th>
+                    <th>Default</th>
+                    <th>Purchase</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1366px</strong></td>
+                    <td>Full wordmark + all 7 nav links + basket + Sign In</td>
+                    <td>Full wordmark + Trustpilot widget</td>
+                  </tr>
+                  <tr>
+                    <td><strong>1024px</strong></td>
+                    <td>Full wordmark + basket + Sign In + hamburger (nav hidden)</td>
+                    <td>Full wordmark + Trustpilot widget</td>
+                  </tr>
+                  <tr>
+                    <td><strong>960px</strong></td>
+                    <td>Full wordmark + basket + Sign In + hamburger</td>
+                    <td>Full wordmark + Trustpilot widget</td>
+                  </tr>
+                  <tr>
+                    <td><strong>744px</strong></td>
+                    <td>"go" logomark + basket + Sign In + hamburger</td>
+                    <td>"go" logomark + Trustpilot widget</td>
+                  </tr>
+                  <tr>
+                    <td><strong>375px</strong></td>
+                    <td>"go" logomark + basket + Sign In + hamburger</td>
+                    <td>"go" logomark + Trustpilot widget (compact)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="alert alert--info" role="alert" style="margin-top:var(--space-16);">
+              <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+              <div class="alert__content">
+                <p class="alert__body">The CSS breakpoint for collapsing nav links is <code>max-width: 1024px</code>. The switch from wordmark to "go" logomark happens at <code>max-width: 744px</code> and is handled in the template layer, not via CSS alone.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── Section: Accessibility ─── -->
+          <section class="ds-section" id="accessibility" data-section>
+            <h2 class="ds-section__title">Accessibility</h2>
+            <p class="ds-section__description">The header must meet WCAG 2.1 AA. These requirements apply to both variants unless noted.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                    <th>Variant</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Use <code>&lt;header&gt;</code> landmark</td>
+                    <td>Wrap in a native <code>&lt;header&gt;</code> - screen readers expose this as a landmark for quick navigation</td>
+                    <td>Both</td>
+                  </tr>
+                  <tr>
+                    <td>Logo links to home</td>
+                    <td>Wrap the logo <code>&lt;img&gt;</code> in <code>&lt;a href="/" aria-label="Parcel2Go home"&gt;</code></td>
+                    <td>Both</td>
+                  </tr>
+                  <tr>
+                    <td><code>aria-label</code> on main nav</td>
+                    <td>Add <code>aria-label="Main navigation"</code> to the <code>&lt;nav&gt;</code> to distinguish it from other nav landmarks</td>
+                    <td>Default</td>
+                  </tr>
+                  <tr>
+                    <td>Contrast: nav links on white</td>
+                    <td><code class="ds-token-name">--text-heading-primary</code> on <code class="ds-token-name">--surface-base</code> achieves &gt;7:1 - well above the 4.5:1 minimum</td>
+                    <td>Default</td>
+                  </tr>
+                  <tr>
+                    <td>Basket accessible label</td>
+                    <td>Add <code>aria-label="Basket, N items"</code> on the basket link. Add <code>aria-hidden="true"</code> to the badge count.</td>
+                    <td>Default</td>
+                  </tr>
+                  <tr>
+                    <td>Hamburger state</td>
+                    <td>Add <code>aria-expanded="false/true"</code> to the hamburger button. Update on toggle.</td>
+                    <td>Default</td>
+                  </tr>
+                  <tr>
+                    <td>Skip link</td>
+                    <td>Place a visually hidden skip link as the first <code>&lt;body&gt;</code> child: <code>&lt;a class="skip-link" href="#main-content"&gt;Skip to main content&lt;/a&gt;</code></td>
+                    <td>Both</td>
+                  </tr>
+                  <tr>
+                    <td>Trustpilot widget label</td>
+                    <td>Add <code>aria-label="Trustpilot rating: 4.5 out of 5, Great"</code> on the widget container</td>
+                    <td>Purchase</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── Section: Guidelines ─── -->
+          <section class="ds-section" id="guidelines" data-section>
+            <h2 class="ds-section__title">Guidelines</h2>
+            <p class="ds-section__description">Which variant to use and when.</p>
+
+            <div class="ds-use-when">
+              <div class="ds-use-when__col">
+                <div class="ds-use-when__label">Use Default when</div>
+                <ul class="ds-use-when__list">
+                  <li>On any marketing or informational page</li>
+                  <li>On the homepage, landing pages, and help centre</li>
+                  <li>The user should be able to navigate freely</li>
+                  <li>The user is not mid-purchase</li>
+                </ul>
+              </div>
+              <div class="ds-use-when__col">
+                <div class="ds-use-when__label">Use Purchase when</div>
+                <ul class="ds-use-when__list">
+                  <li>The user is in the buying journey (quote through to payment)</li>
+                  <li>You need to reduce navigation distractions</li>
+                  <li>Trustpilot social proof supports the conversion goal</li>
+                  <li>On the order confirmation page</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="ds-section__title" style="margin-top:var(--space-32);">Usage</h3>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Do</div>
+                <ul class="ds-do-dont__list">
+                  <li>Keep nav links to 7 items maximum</li>
+                  <li>Use the Light Background logo variant on the white header</li>
+                  <li>Maintain 68px height across all pages</li>
+                  <li>Always show Sign In (or Sign Out when authenticated)</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Don't</div>
+                <ul class="ds-do-dont__list">
+                  <li>Add a second CTA alongside Sign In</li>
+                  <li>Change the header background colour on any page</li>
+                  <li>Remove the basket icon from the Default header</li>
+                  <li>Include promotional messages or banners inside the header</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+                  <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#default" class="ds-on-page-nav__link">Default</a>
+          <a href="#purchase" class="ds-on-page-nav__link">Purchase</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+          <a href="#responsive" class="ds-on-page-nav__link">Responsive</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#guidelines" class="ds-on-page-nav__link">Guidelines</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </div><!-- /ds-main -->
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  function copyCode(btn) {
+    const code = btn.closest('.ds-code-block').querySelector('code');
+    navigator.clipboard.writeText(code.innerText).then(function () {
+      btn.textContent = 'Copied!';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+    });
+  }
+
+  (function () {
+    const secs = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.ds-on-page-nav__link');
+    function onScroll() {
+      let cur = '';
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+      links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

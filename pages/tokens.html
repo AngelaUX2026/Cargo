@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tokens - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    .table td { vertical-align: middle; }
+    .ds-token-section-intro {
+      font-size: var(--font-size-body-2);
+      color: var(--text-body-disabled);
+      margin: 0 0 var(--space-16);
+    }
+    .ds-shadow-preview {
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      background: var(--surface-base);
+      border-radius: var(--radius-sm);
+    }
+  </style>
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+
+  <!-- Main -->
+  <main class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="foundations.html">Foundations</a>
+        <span class="sep">/</span>
+        <span class="current">Tokens</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-main">
+
+          <div class="ds-page-header">
+            <h1>Tokens</h1>
+            <p class="ds-page-intro">Every CSS custom property defined in the system, in one place. Use these variable names directly in your CSS — never hardcode raw values.</p>
+          </div>
+
+          <!-- ─── Colour: Primitives ─── -->
+          <section class="ds-section" id="colour-primitives">
+            <h2 class="ds-section__title">Primitives</h2>
+            <p class="ds-token-section-intro">Raw colour values - either standalone, or part of the Neutral/Brand 100–800 lightness scales (lightest to darkest) that every other colour token in this system is built from. Use semantic colour tokens below in preference to these wherever possible.</p>
+
+            <h3 class="ds-section__subtitle" id="primitives-standalone">Standalone</h3>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="color-brand-logo"><td class="ds-token-name">--color-brand-logo</td><td class="ds-token-value">#27CE5A</td><td><span class="ds-token-swatch" style="background:var(--color-brand-logo);"></span></td><td>Used for the brand logomark</td></tr>
+                <tr id="color-primary"><td class="ds-token-name">--color-primary</td><td class="ds-token-value">#038800</td><td><span class="ds-token-swatch" style="background:var(--color-primary);"></span></td><td>Primary CTA — default state of .btn--primary</td></tr>
+                <tr id="color-primary-hover"><td class="ds-token-name">--color-primary-hover</td><td class="ds-token-value">#346917</td><td><span class="ds-token-swatch" style="background:var(--color-primary-hover);"></span></td><td>Primary CTA hover state</td></tr>
+                <tr id="color-primary-press"><td class="ds-token-name">--color-primary-press</td><td class="ds-token-value">#244A0F</td><td><span class="ds-token-swatch" style="background:var(--color-primary-press);"></span></td><td>Primary CTA pressed/active state</td></tr>
+                <tr id="color-error"><td class="ds-token-name">--color-error</td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--color-error);"></span></td><td>Error — destructive actions and validation failures</td></tr>
+                <tr id="color-error-hover"><td class="ds-token-name">--color-error-hover</td><td class="ds-token-value">#8B0F0F</td><td><span class="ds-token-swatch" style="background:var(--color-error-hover);"></span></td><td>Error button hover state — destructive action hover</td></tr>
+                <tr id="color-warning"><td class="ds-token-name">--color-warning</td><td class="ds-token-value">#FF6F00</td><td><span class="ds-token-swatch" style="background:var(--color-warning);"></span></td><td>Warning — caution states and advisory alerts</td></tr>
+                <tr id="color-success"><td class="ds-token-name">--color-success</td><td class="ds-token-value">#197A3A</td><td><span class="ds-token-swatch" style="background:var(--color-success);"></span></td><td>Success — confirmation, positive feedback and ticks</td></tr>
+                <tr id="color-info"><td class="ds-token-name">--color-info</td><td class="ds-token-value">#031BA1</td><td><span class="ds-token-swatch" style="background:var(--color-info);"></span></td><td>Info — information alerts, badges and icons</td></tr>
+                <tr id="color-focus-ring"><td class="ds-token-name">--color-focus-ring</td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring colour — applied on keyboard focus for accessibility</td></tr>
+                <tr id="color-vip"><td class="ds-token-name">--color-vip</td><td class="ds-token-value">#FFC700</td><td><span class="ds-token-swatch" style="background:var(--color-vip);"></span></td><td>VIP — star ratings and premium badge accents</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <div data-theme-only="parcel2go smartsend parcelmonkey">
+            <h3 class="ds-section__subtitle" id="primitives-couriers">Couriers</h3>
+            <p class="ds-token-section-intro">Promo Panel brand bands only, never other UI. Each matches the courier's logo file. Shown for themes that sell these courier services; a white-label theme with its own services hides this table.</p>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="courier-dhl"><td class="ds-token-name">--courier-dhl</td><td class="ds-token-value">#FFCC00</td><td><span class="ds-token-swatch" style="background:var(--courier-dhl);"></span></td><td>DHL band</td></tr>
+                <tr id="courier-dpd"><td class="ds-token-name">--courier-dpd</td><td class="ds-token-value">#D8062E</td><td><span class="ds-token-swatch" style="background:var(--courier-dpd);"></span></td><td>DPD band</td></tr>
+                <tr id="courier-evri"><td class="ds-token-name">--courier-evri</td><td class="ds-token-value">#007BC4</td><td><span class="ds-token-swatch" style="background:var(--courier-evri);"></span></td><td>Evri band</td></tr>
+                <tr id="courier-fedex"><td class="ds-token-name">--courier-fedex</td><td class="ds-token-value">#4D148C</td><td><span class="ds-token-swatch" style="background:var(--courier-fedex);"></span></td><td>FedEx band</td></tr>
+                <tr id="courier-inpost"><td class="ds-token-name">--courier-inpost</td><td class="ds-token-value">#FFCD00</td><td><span class="ds-token-swatch" style="background:var(--courier-inpost);"></span></td><td>InPost band</td></tr>
+                <tr id="courier-multi"><td class="ds-token-name">--courier-multi</td><td class="ds-token-value">var(--tint-brand-800)</td><td><span class="ds-token-swatch" style="background:var(--courier-multi);"></span></td><td>Multi Courier band. The brand's own service, so it follows the theme</td></tr>
+                <tr id="courier-parcelforce"><td class="ds-token-name">--courier-parcelforce</td><td class="ds-token-value">#ED2929</td><td><span class="ds-token-swatch" style="background:var(--courier-parcelforce);"></span></td><td>Parcelforce band</td></tr>
+                <tr id="courier-post-office"><td class="ds-token-name">--courier-post-office</td><td class="ds-token-value">#E51636</td><td><span class="ds-token-swatch" style="background:var(--courier-post-office);"></span></td><td>Post Office band</td></tr>
+                <tr id="courier-royal-mail"><td class="ds-token-name">--courier-royal-mail</td><td class="ds-token-value">#E32621</td><td><span class="ds-token-swatch" style="background:var(--courier-royal-mail);"></span></td><td>Royal Mail band</td></tr>
+                <tr id="courier-ups"><td class="ds-token-name">--courier-ups</td><td class="ds-token-value">#513628</td><td><span class="ds-token-swatch" style="background:var(--courier-ups);"></span></td><td>UPS band</td></tr>
+                <tr id="courier-ups-access-point"><td class="ds-token-name">--courier-ups-access-point</td><td class="ds-token-value">var(--courier-ups)</td><td><span class="ds-token-swatch" style="background:var(--courier-ups-access-point);"></span></td><td>UPS Access Point band. Same colour as UPS</td></tr>
+              </tbody>
+            </table>
+            </div>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="primitives-neutral">Neutral</h3>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="tint-neutral-100"><td class="ds-token-name">--tint-neutral-100</td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--tint-neutral-100);"></span></td><td>Multiple uses throughout the site.</td></tr>
+                <tr id="tint-neutral-200"><td class="ds-token-name">--tint-neutral-200</td><td class="ds-token-value">#F4F5F7</td><td><span class="ds-token-swatch" style="background:var(--tint-neutral-200);"></span></td><td>The site's main background colour.</td></tr>
+                <tr id="tint-neutral-300"><td class="ds-token-name">--tint-neutral-300</td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--tint-neutral-300);"></span></td><td>Option for a background colour, works well with Tint 02/800.</td></tr>
+                <tr id="tint-neutral-400"><td class="ds-token-name">--tint-neutral-400</td><td class="ds-token-value">#A5A5A5</td><td><span class="ds-token-swatch" style="background:var(--tint-neutral-400);"></span></td><td>Option for disabled elements, usually borders and/or backgrounds.</td></tr>
+                <tr id="tint-neutral-500"><td class="ds-token-name">--tint-neutral-500</td><td class="ds-token-value">#595959</td><td><span class="ds-token-swatch" style="background:var(--tint-neutral-500);"></span></td><td>Option for disabled elements, usually borders and/or backgrounds.</td></tr>
+                <tr id="tint-neutral-600"><td class="ds-token-name">--tint-neutral-600</td><td class="ds-token-value">#404040</td><td><span class="ds-token-swatch" style="background:var(--tint-neutral-600);"></span></td><td>Secondary option for body content/text.</td></tr>
+                <tr id="tint-neutral-700"><td class="ds-token-name">--tint-neutral-700</td><td class="ds-token-value">#323C46</td><td><span class="ds-token-swatch" style="background:var(--tint-neutral-700);"></span></td><td>Secondary body text and/or subheading.</td></tr>
+                <tr id="tint-neutral-800"><td class="ds-token-name">--tint-neutral-800</td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--tint-neutral-800);"></span></td><td>Primary body content/text.</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="primitives-brand">Brand</h3>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="tint-brand-100"><td class="ds-token-name">--tint-brand-100</td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--tint-brand-100);"></span></td><td>Background colour option, works well with Tint 02/800.</td></tr>
+                <tr id="tint-brand-200"><td class="ds-token-name">--tint-brand-200</td><td class="ds-token-value">#EAEFF4</td><td><span class="ds-token-swatch" style="background:var(--tint-brand-200);"></span></td><td>Background colour option, works well with Tint 02/800.</td></tr>
+                <tr id="tint-brand-300"><td class="ds-token-name">--tint-brand-300</td><td class="ds-token-value">#DFECFF</td><td><span class="ds-token-swatch" style="background:var(--tint-brand-300);"></span></td><td>Background colour option, works well with Tint 02/800.</td></tr>
+                <tr id="tint-brand-400"><td class="ds-token-name">--tint-brand-400</td><td class="ds-token-value">#C5DFEF</td><td><span class="ds-token-swatch" style="background:var(--tint-brand-400);"></span></td><td>Option for a background colour as well as the background colour for table headers.</td></tr>
+                <tr id="tint-brand-500"><td class="ds-token-name">--tint-brand-500</td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--tint-brand-500);"></span></td><td>Default border colour or for divider on a page.</td></tr>
+                <tr id="tint-brand-600"><td class="ds-token-name">--tint-brand-600</td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--tint-brand-600);"></span></td><td>Mid brand step. Secondary actions and links in themes that point --color-secondary here.</td></tr>
+                <tr id="tint-brand-700"><td class="ds-token-name">--tint-brand-700</td><td class="ds-token-value">#00366C</td><td><span class="ds-token-swatch" style="background:var(--tint-brand-700);"></span></td><td>Option for a background colour.</td></tr>
+                <tr id="tint-brand-800"><td class="ds-token-name">--tint-brand-800</td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--tint-brand-800);"></span></td><td>Use for the main headings as well as an option for a background colour.</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <!-- ─── Semantic ─── -->
+          <section class="ds-section" id="semantic">
+            <h2 class="ds-section__title">Semantic</h2>
+            <p class="ds-token-section-intro">Role-based tokens that alias the primitives above. Always use these in component CSS in preference to primitives or raw hex.</p>
+
+            <h3 class="ds-section__subtitle" id="colour-interactive">Interactive</h3>
+            <p class="ds-token-section-intro">Secondary action colours. These are semantic aliases of the Brand tint scale above, not primitives themselves.</p>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="color-secondary"><td class="ds-token-name">--color-secondary</td><td class="ds-token-value" data-ref-smartsend="--tint-brand-800">--tint-brand-600</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Secondary action — .btn--secondary and links</td></tr>
+                <tr id="color-secondary-hover"><td class="ds-token-name">--color-secondary-hover</td><td class="ds-token-value">--tint-brand-700</td><td><span class="ds-token-swatch" style="background:var(--color-secondary-hover);"></span></td><td>Secondary action hover state</td></tr>
+                <tr id="color-secondary-strong"><td class="ds-token-name">--color-secondary-strong</td><td class="ds-token-value">--tint-brand-800</td><td><span class="ds-token-swatch" style="background:var(--color-secondary-strong);"></span></td><td>Strongest brand colour — primary heading, sidebar background, and secondary-action pressed state</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="alert">Alert</h3>
+            <p class="ds-token-section-intro">Background fills for each alert variant. The icon and border use the matching status colour: --color-info, --color-warning, --color-error or --color-success.</p>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="alert-info-light"><td class="ds-token-name">--alert-info-light</td><td class="ds-token-value">#DFECFF</td><td><span class="ds-token-swatch" style="background:var(--alert-info-light);"></span></td><td>Info alert — background fill. The same in every theme</td></tr>
+                <tr id="alert-warning-light"><td class="ds-token-name">--alert-warning-light</td><td class="ds-token-value">#FFF1E5</td><td><span class="ds-token-swatch" style="background:var(--alert-warning-light);"></span></td><td>Warning alert — background fill</td></tr>
+                <tr id="alert-error-light"><td class="ds-token-name">--alert-error-light</td><td class="ds-token-value">#F7E8E8</td><td><span class="ds-token-swatch" style="background:var(--alert-error-light);"></span></td><td>Error alert — background fill</td></tr>
+                <tr id="alert-success-light"><td class="ds-token-name">--alert-success-light</td><td class="ds-token-value">#E9FAEE</td><td><span class="ds-token-swatch" style="background:var(--alert-success-light);"></span></td><td>Success alert — background fill</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="text">Text</h3>
+            <p class="ds-token-section-intro">Semantic tokens for all text colours. Always use these over raw hex values so dark mode and theming work automatically.</p>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="text-heading-primary"><td class="ds-token-name">--text-heading-primary</td><td class="ds-token-value">--tint-brand-800</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Default heading colour — used on all h1–h4 on white backgrounds</td></tr>
+                <tr id="text-heading-secondary"><td class="ds-token-name">--text-heading-secondary</td><td class="ds-token-value" data-ref-smartsend="--tint-brand-800">--tint-brand-600</td><td><span class="ds-token-swatch" style="background:var(--text-heading-secondary);"></span></td><td>Secondary heading — section headings on light tinted surfaces</td></tr>
+                <tr id="text-heading-brand"><td class="ds-token-name">--text-heading-brand</td><td class="ds-token-value">--color-primary</td><td><span class="ds-token-swatch" style="background:var(--text-heading-brand);"></span></td><td>Brand heading — used for brand-led promotional headings</td></tr>
+                <tr id="text-heading-white"><td class="ds-token-name">--text-heading-inverse</td><td class="ds-token-value">--tint-neutral-100</td><td><span class="ds-token-swatch" style="background:var(--text-heading-inverse);"></span></td><td>Inverse heading — headings on dark backgrounds</td></tr>
+                <tr id="text-heading-dark"><td class="ds-token-name">--text-heading-muted</td><td class="ds-token-value">--tint-neutral-800</td><td><span class="ds-token-swatch" style="background:var(--text-heading-muted);"></span></td><td>Muted heading — used when the primary heading colour would be too heavy</td></tr>
+                <tr id="text-body-primary"><td class="ds-token-name">--text-body-primary</td><td class="ds-token-value">--tint-neutral-800</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Default body text — paragraphs, labels, table cells</td></tr>
+                <tr id="text-body-secondary"><td class="ds-token-name">--text-body-secondary</td><td class="ds-token-value" data-ref-smartsend="--tint-brand-800">--tint-brand-600</td><td><span class="ds-token-swatch" style="background:var(--text-body-secondary);"></span></td><td>Secondary body text — hints, supporting copy on white</td></tr>
+                <tr id="text-body-white"><td class="ds-token-name">--text-body-inverse</td><td class="ds-token-value">--tint-neutral-100</td><td><span class="ds-token-swatch" style="background:var(--text-body-inverse);"></span></td><td>Inverse body text — copy on dark backgrounds</td></tr>
+                <tr id="text-body-error"><td class="ds-token-name">--text-body-error</td><td class="ds-token-value">--color-error</td><td><span class="ds-token-swatch" style="background:var(--text-body-error);"></span></td><td>Error message text — inline form validation errors</td></tr>
+                <tr id="text-body-disabled"><td class="ds-token-name">--text-body-disabled</td><td class="ds-token-value">--tint-neutral-500</td><td><span class="ds-token-swatch" style="background:var(--text-body-disabled);"></span></td><td>Disabled and secondary UI text — placeholders, metadata, captions</td></tr>
+                <tr id="text-hyperlink-primary"><td class="ds-token-name">--text-hyperlink-primary</td><td class="ds-token-value" data-ref-smartsend="--tint-brand-800">--tint-brand-600</td><td><span class="ds-token-swatch" style="background:var(--text-hyperlink-primary);"></span></td><td>Link colour on light backgrounds</td></tr>
+                <tr id="text-hyperlink-secondary"><td class="ds-token-name">--text-hyperlink-secondary</td><td class="ds-token-value">--tint-neutral-100</td><td><span class="ds-token-swatch" style="background:var(--text-hyperlink-secondary);"></span></td><td>Link colour on dark backgrounds</td></tr>
+                <tr id="text-on-primary"><td class="ds-token-name">--text-on-primary</td><td class="ds-token-value" data-ref-smartsend="--tint-brand-800">--tint-neutral-100</td><td><span class="ds-token-swatch" style="background:var(--text-on-primary);"></span></td><td>Text and icons on a --color-primary fill, e.g. .btn--primary. Set per theme</td></tr>
+                <tr id="text-on-secondary"><td class="ds-token-name">--text-on-secondary</td><td class="ds-token-value">--tint-neutral-100</td><td><span class="ds-token-swatch" style="background:var(--text-on-secondary);"></span></td><td>Text and icons on a --color-secondary or --color-secondary-strong fill, e.g. active pagination, selected dates, checked checkboxes</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="surface">Surface</h3>
+            <p class="ds-token-section-intro">Background colours for cards, pages, tooltips, and layered UI surfaces.</p>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="surface-white"><td class="ds-token-name">--surface-base</td><td class="ds-token-value">--tint-neutral-100</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Base surface — card and modal backgrounds</td></tr>
+                <tr id="surface-bg"><td class="ds-token-name">--surface-bg</td><td class="ds-token-value">--tint-neutral-200</td><td><span class="ds-token-swatch" style="background:var(--surface-bg);"></span></td><td>Page background — the default canvas behind all content</td></tr>
+                <tr id="surface-overlay"><td class="ds-token-name">--surface-overlay</td><td class="ds-token-value">--tint-neutral-800 at 50%</td><td><span class="ds-token-swatch" style="background:var(--surface-overlay);"></span></td><td>Every overlay that dims the page behind a layer: Drawer and Modal backdrops, the mobile menu. Neutral, the same in every theme</td></tr>
+                <tr id="surface-grey-light"><td class="ds-token-name">--surface-subtle</td><td class="ds-token-value">--tint-neutral-300</td><td><span class="ds-token-swatch" style="background:var(--surface-subtle);"></span></td><td>Subtle surface — zebra rows, subtle dividers</td></tr>
+                <tr id="surface-disabled"><td class="ds-token-name">--surface-disabled</td><td class="ds-token-value">--tint-neutral-400</td><td><span class="ds-token-swatch" style="background:var(--surface-disabled);"></span></td><td>Disabled element background</td></tr>
+                <tr id="surface-tooltip"><td class="ds-token-name">--surface-tooltip</td><td class="ds-token-value">--tint-neutral-700</td><td><span class="ds-token-swatch" style="background:var(--surface-tooltip);"></span></td><td>Tooltip background</td></tr>
+                <tr id="surface-footer"><td class="ds-token-name">--surface-footer</td><td class="ds-token-value">--tint-neutral-700</td><td><span class="ds-token-swatch" style="background:var(--surface-footer);"></span></td><td>Footer background</td></tr>
+                <tr id="surface-brand-01"><td class="ds-token-name">--surface-brand-01</td><td class="ds-token-value">--tint-brand-100</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Lightest brand tint — hover states, selected nav items, card tints</td></tr>
+                <tr id="surface-brand-02"><td class="ds-token-name">--surface-brand-02</td><td class="ds-token-value">--tint-brand-200</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-02);"></span></td><td>Brand tint — subtle section backgrounds</td></tr>
+                <tr id="surface-brand-03"><td class="ds-token-name">--surface-brand-03</td><td class="ds-token-value">--tint-brand-300</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-03);"></span></td><td>Medium brand tint — info alert backgrounds, diagram fills</td></tr>
+                <tr id="surface-brand-04"><td class="ds-token-name">--surface-brand-04</td><td class="ds-token-value">--tint-brand-400</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-04);"></span></td><td>Strong brand tint — highlighted rows, feature callouts</td></tr>
+                <tr id="surface-brand-06"><td class="ds-token-name">--surface-brand-06</td><td class="ds-token-value">--tint-brand-800</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-06);"></span></td><td>Darkest brand surface — brand panels, sidebar brand area</td></tr>
+                <tr id="surface-gradient"><td class="ds-token-name">--surface-gradient</td><td class="ds-token-value" style="font-size:11px;">linear-gradient(171.76deg, #0188EF 0%, #005CB9 99.32%)</td><td><span class="ds-token-swatch" style="background:var(--surface-gradient);"></span></td><td>One-off background gradient for marketing-style panels. Not a brand colour - never use it for text, buttons or other UI fills</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="icon">Icon</h3>
+            <p class="ds-token-section-intro">Fill/stroke colours for SVG icons. Match the icon token to the text token used in the same context.</p>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="icon-dark"><td class="ds-token-name">--icon-muted</td><td class="ds-token-value">--tint-neutral-800</td><td><span class="ds-token-swatch" style="background:var(--icon-muted);"></span></td><td>Default icon — body-level icons on light backgrounds</td></tr>
+                <tr id="icon-primary"><td class="ds-token-name">--icon-primary</td><td class="ds-token-value">--tint-brand-800</td><td><span class="ds-token-swatch" style="background:var(--icon-primary);"></span></td><td>Primary icon — heading-level and brand icons</td></tr>
+                <tr id="icon-secondary"><td class="ds-token-name">--icon-secondary</td><td class="ds-token-value" data-ref-smartsend="--tint-brand-800">--tint-brand-600</td><td><span class="ds-token-swatch" style="background:var(--icon-secondary);"></span></td><td>Secondary icon — interactive and link-associated icons</td></tr>
+                <tr id="icon-brand"><td class="ds-token-name">--icon-brand</td><td class="ds-token-value">--color-primary</td><td><span class="ds-token-swatch" style="background:var(--icon-brand);"></span></td><td>Brand icon — CTA-associated icons. Use --color-success for ticks</td></tr>
+                <tr id="icon-error"><td class="ds-token-name">--icon-error</td><td class="ds-token-value">--color-error</td><td><span class="ds-token-swatch" style="background:var(--icon-error);"></span></td><td>Error icon — validation and destructive state icons</td></tr>
+                <tr id="icon-star"><td class="ds-token-name">--icon-star</td><td class="ds-token-value">--color-vip</td><td><span class="ds-token-swatch" style="background:var(--icon-star);"></span></td><td>Star/rating — Trustpilot, NPS, and review components</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="buttons">Buttons</h3>
+            <p class="ds-token-section-intro">Secondary and Tertiary CTAs have their own tokens, so a theme can change a CTA without changing links or headings. By default they follow the secondary colour.</p>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="button-secondary"><td class="ds-token-name">--button-secondary</td><td class="ds-token-value">--color-secondary</td><td><span class="ds-token-swatch" style="background:var(--button-secondary);"></span></td><td>Secondary CTA — border, and the default text colour</td></tr>
+                <tr id="button-secondary-hover"><td class="ds-token-name">--button-secondary-hover</td><td class="ds-token-value">--color-secondary-hover</td><td><span class="ds-token-swatch" style="background:var(--button-secondary-hover);"></span></td><td>Secondary CTA — hover</td></tr>
+                <tr id="button-secondary-press"><td class="ds-token-name">--button-secondary-press</td><td class="ds-token-value">--color-secondary-strong</td><td><span class="ds-token-swatch" style="background:var(--button-secondary-press);"></span></td><td>Secondary CTA — pressed border</td></tr>
+                <tr id="button-secondary-text"><td class="ds-token-name">--button-secondary-text</td><td class="ds-token-value">--button-secondary</td><td><span class="ds-token-swatch" style="background:var(--button-secondary-text);"></span></td><td>Secondary CTA — text. Defaults to the button colour</td></tr>
+                <tr id="button-secondary-text-hover"><td class="ds-token-name">--button-secondary-text-hover</td><td class="ds-token-value">--button-secondary-hover</td><td><span class="ds-token-swatch" style="background:var(--button-secondary-text-hover);"></span></td><td>Secondary CTA — text on hover and press</td></tr>
+                <tr id="button-tertiary"><td class="ds-token-name">--button-tertiary</td><td class="ds-token-value">--color-secondary</td><td><span class="ds-token-swatch" style="background:var(--button-tertiary);"></span></td><td>Tertiary CTA — text</td></tr>
+                <tr id="button-tertiary-hover"><td class="ds-token-name">--button-tertiary-hover</td><td class="ds-token-value">--color-secondary-hover</td><td><span class="ds-token-swatch" style="background:var(--button-tertiary-hover);"></span></td><td>Tertiary CTA — hover</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="form">Form</h3>
+            <p class="ds-token-section-intro">Tokens specific to form field styling.</p>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="form-bg"><td class="ds-token-name">--form-bg</td><td class="ds-token-value">--tint-neutral-100</td><td><span class="ds-token-swatch" style="background:var(--form-bg);"></span></td><td>Form field background — default state</td></tr>
+                <tr id="form-bg-hover"><td class="ds-token-name">--form-bg-hover</td><td class="ds-token-value">--tint-brand-100</td><td><span class="ds-token-swatch" style="background:var(--form-bg-hover);"></span></td><td>Form field background — hover state</td></tr>
+                <tr id="form-label"><td class="ds-token-name">--form-label</td><td class="ds-token-value">--tint-neutral-800</td><td><span class="ds-token-swatch" style="background:var(--form-label);"></span></td><td>Form label text colour</td></tr>
+                <tr id="form-border-active"><td class="ds-token-name">--form-border-active</td><td class="ds-token-value" data-ref-smartsend="--tint-brand-800">--tint-brand-600</td><td><span class="ds-token-swatch" style="background:var(--form-border-active);"></span></td><td>Form field border — focused/active state</td></tr>
+                <tr id="form-disabled"><td class="ds-token-name">--form-disabled</td><td class="ds-token-value">--tint-neutral-200</td><td><span class="ds-token-swatch" style="background:var(--form-disabled);"></span></td><td>Form field background — disabled state</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="code">Commodity Code</h3>
+            <p class="ds-token-section-intro">Background colours for commodity code band visualisations used in the booking flow.</p>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="code-ch"><td class="ds-token-name">--code-ch</td><td class="ds-token-value">#DBDCEB</td><td><span class="ds-token-swatch" style="background:var(--code-ch);"></span></td><td>Chapter heading band</td></tr>
+                <tr id="code-c1"><td class="ds-token-name">--code-c1</td><td class="ds-token-value">#CAE2F0</td><td><span class="ds-token-swatch" style="background:var(--code-c1);"></span></td><td>Code level 1 band</td></tr>
+                <tr id="code-c2-4"><td class="ds-token-name">--code-c2-4</td><td class="ds-token-value">#C9E8E5</td><td><span class="ds-token-swatch" style="background:var(--code-c2-4);"></span></td><td>Code levels 2–4 band</td></tr>
+                <tr id="code-c5"><td class="ds-token-name">--code-c5</td><td class="ds-token-value">#FFF4DE</td><td><span class="ds-token-swatch" style="background:var(--code-c5);"></span></td><td>Code level 5 band</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="border">Border Colours</h3>
+            <p class="ds-token-section-intro">Border colour tokens. For border thickness use the border-width tokens below.</p>
+            <div class="table-wrapper">
+            <table class="table ds-token-colour-table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="border-primary"><td class="ds-token-name">--border-primary</td><td class="ds-token-value">--tint-brand-500</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Default border — inputs, cards, dividers</td></tr>
+                <tr id="border-secondary"><td class="ds-token-name">--border-secondary</td><td class="ds-token-value">--tint-brand-800</td><td><span class="ds-token-swatch" style="background:var(--border-secondary);"></span></td><td>Strong border — emphasis or brand borders</td></tr>
+                <tr id="border-selected"><td class="ds-token-name">--border-selected</td><td class="ds-token-value" data-ref-smartsend="--tint-brand-800">--tint-brand-600</td><td><span class="ds-token-swatch" style="background:var(--border-selected);"></span></td><td>Selected/active border — focused inputs, selected tabs</td></tr>
+                <tr id="border-dark"><td class="ds-token-name">--border-muted</td><td class="ds-token-value">--tint-neutral-800</td><td><span class="ds-token-swatch" style="background:var(--border-muted);"></span></td><td>High-contrast border</td></tr>
+                <tr id="border-white"><td class="ds-token-name">--border-inverse</td><td class="ds-token-value">--tint-neutral-100</td><td><span class="ds-token-swatch" style="background:var(--border-inverse);"></span></td><td>Inverse border — elements on dark backgrounds</td></tr>
+                <tr id="border-disabled"><td class="ds-token-name">--border-disabled</td><td class="ds-token-value">--tint-neutral-400</td><td><span class="ds-token-swatch" style="background:var(--border-disabled);"></span></td><td>Disabled element border</td></tr>
+                <tr id="border-error"><td class="ds-token-name">--border-error</td><td class="ds-token-value">--color-error</td><td><span class="ds-token-swatch" style="background:var(--border-error);"></span></td><td>Error state border — invalid form fields</td></tr>
+                <tr id="border-grey"><td class="ds-token-name">--border-subtle</td><td class="ds-token-value">--tint-neutral-300</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Subtle border — table rows, light separators</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <!-- ─── Numbers ─── -->
+          <section class="ds-section" id="numbers">
+            <h2 class="ds-section__title">Numbers</h2>
+            <p class="ds-token-section-intro">Non-colour scales - dimensions, spacing, and structural values used across all components and layouts.</p>
+
+            <h3 class="ds-section__subtitle" id="radius">Border Radius</h3>
+            <p class="ds-token-section-intro">Corner rounding for all UI elements. Use consistently — don't mix sizes within the same component.</p>
+            <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="radius-none"><td class="ds-token-name">--radius-none</td><td class="ds-token-value">0</td><td>No rounding — full-bleed panels, table cells</td></tr>
+                <tr id="radius-sm"><td class="ds-token-name">--radius-sm</td><td class="ds-token-value">4px</td><td>Small radius — buttons, inputs, badges, tags</td></tr>
+                <tr id="radius-md"><td class="ds-token-name">--radius-md</td><td class="ds-token-value">8px</td><td>Medium radius — nested/inner cards, modals, dropdowns, alerts</td></tr>
+                <tr id="radius-lg"><td class="ds-token-name">--radius-lg</td><td class="ds-token-value">16px</td><td>Large radius — standard .card, content cards, promotional panels</td></tr>
+                <tr id="radius-full"><td class="ds-token-name">--radius-full</td><td class="ds-token-value">9999px</td><td>Full pill — toggle tracks, pill badges, avatar containers</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="border-width">Border Width</h3>
+            <p class="ds-token-section-intro">Three standard border thicknesses used across all components.</p>
+            <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="border-width-sm"><td class="ds-token-name">--border-width-sm</td><td class="ds-token-value">1px</td><td>Default border — inputs, cards, dividers</td></tr>
+                <tr id="border-width-md"><td class="ds-token-name">--border-width-md</td><td class="ds-token-value">2px</td><td>Emphasis border — error states, active tab underline</td></tr>
+                <tr id="border-width-lg"><td class="ds-token-name">--border-width-lg</td><td class="ds-token-value">3px</td><td>Strong border — active nav indicator, selected states</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="space">Spacing</h3>
+            <p class="ds-token-section-intro">Base-8 spacing scale. Use these tokens for all margins, padding, and gaps — never use arbitrary pixel values.</p>
+            <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="space-2"><td class="ds-token-name">--space-2</td><td class="ds-token-value">2px</td><td>Hairline gap — badge dot offsets, micro nudges</td></tr>
+                <tr id="space-4"><td class="ds-token-name">--space-4</td><td class="ds-token-value">4px</td><td>Tight gap — icon-to-label spacing, tag padding</td></tr>
+                <tr id="space-8"><td class="ds-token-name">--space-8</td><td class="ds-token-value">8px</td><td>Small gap — button padding (vertical), list item gap</td></tr>
+                <tr id="space-12"><td class="ds-token-name">--space-12</td><td class="ds-token-value">12px</td><td>Compact gap — input internal padding, card inner gap</td></tr>
+                <tr id="space-16"><td class="ds-token-name">--space-16</td><td class="ds-token-value">16px</td><td>Base gap — default component padding, form field gap</td></tr>
+                <tr id="space-20"><td class="ds-token-name">--space-20</td><td class="ds-token-value">20px</td><td>Medium gap — sidebar padding, nav item spacing</td></tr>
+                <tr id="space-24"><td class="ds-token-name">--space-24</td><td class="ds-token-value">24px</td><td>Large gap — button horizontal padding, card padding</td></tr>
+                <tr id="space-32"><td class="ds-token-name">--space-32</td><td class="ds-token-value">32px</td><td>Section gap — spacing between form groups and content blocks</td></tr>
+                <tr id="space-40"><td class="ds-token-name">--space-40</td><td class="ds-token-value">40px</td><td>Large section gap</td></tr>
+                <tr id="space-48"><td class="ds-token-name">--space-48</td><td class="ds-token-value">48px</td><td>Page section gap — spacing between major page sections</td></tr>
+                <tr id="space-64"><td class="ds-token-name">--space-64</td><td class="ds-token-value">64px</td><td>Content padding — main content top/bottom padding</td></tr>
+                <tr id="space-80"><td class="ds-token-name">--space-80</td><td class="ds-token-value">80px</td><td>Wide content padding — main content left/right padding</td></tr>
+                <tr id="space-96"><td class="ds-token-name">--space-96</td><td class="ds-token-value">96px</td><td>Maximum spacing — large layout gaps</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="icon-size">Icon Sizes</h3>
+            <p class="ds-token-section-intro">Fixed dimensions for SVG icons. Match the size to the text or component it sits alongside.</p>
+            <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="icon-size-xs"><td class="ds-token-name">--icon-size-xs</td><td class="ds-token-value">12px</td><td>Extra small — inline with caption-sized text</td></tr>
+                <tr id="icon-size-sm"><td class="ds-token-name">--icon-size-sm</td><td class="ds-token-value">16px</td><td>Small — inline with body text, form field icons</td></tr>
+                <tr id="icon-size-md"><td class="ds-token-name">--icon-size-md</td><td class="ds-token-value">20px</td><td>Medium — default icon size across most UI</td></tr>
+                <tr id="icon-size-lg"><td class="ds-token-name">--icon-size-lg</td><td class="ds-token-value">24px</td><td>Large — buttons, nav items, standalone icons</td></tr>
+                <tr id="icon-size-xl"><td class="ds-token-name">--icon-size-xl</td><td class="ds-token-value">56px</td><td>Extra large — empty states, feature illustrations</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="ds-section__subtitle" id="layout">Layout</h3>
+            <p class="ds-token-section-intro">Structural tokens that control page-level layout across all product pages.</p>
+            <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="layout-max-width"><td class="ds-token-name">--layout-max-width</td><td class="ds-token-value">1200px</td><td>Maximum content container width — centres content on wide screens</td></tr>
+                <tr id="layout-gutter"><td class="ds-token-name">--layout-gutter</td><td class="ds-token-value">32px</td><td>Horizontal page padding — desktop and tablet</td></tr>
+                <tr id="layout-gutter-mobile"><td class="ds-token-name">--layout-gutter-mobile</td><td class="ds-token-value">24px</td><td>Horizontal page padding — mobile viewports</td></tr>
+                <tr id="layout-section-gap"><td class="ds-token-name">--layout-section-gap</td><td class="ds-token-value">64px</td><td>Vertical padding for full-width page sections</td></tr>
+                <tr id="grid-column-gap"><td class="ds-token-name">--grid-column-gap</td><td class="ds-token-value">24px</td><td>Gap between columns inside the 12-column grid</td></tr>
+                <tr id="content-width-xl"><td class="ds-token-name">--content-width-xl</td><td class="ds-token-value">960px</td><td>Content column — card grids and wide multi-column layouts</td></tr>
+                <tr id="content-width-lg"><td class="ds-token-name">--content-width-lg</td><td class="ds-token-value">900px</td><td>Content column — feature stacks and mid-width content</td></tr>
+                <tr id="content-width-md"><td class="ds-token-name">--content-width-md</td><td class="ds-token-value">720px</td><td>Content column — FAQs and comfortable reading width</td></tr>
+                <tr id="content-width-sm"><td class="ds-token-name">--content-width-sm</td><td class="ds-token-value">680px</td><td>Content column — hero headings and short-form titles</td></tr>
+                <tr id="content-width-xs"><td class="ds-token-name">--content-width-xs</td><td class="ds-token-value">560px</td><td>Content column — subheadings and body intro text</td></tr>
+                <tr id="header-height"><td class="ds-token-name">--header-height</td><td class="ds-token-value">68px</td><td>Site header height (Header component)</td></tr>
+                <tr id="button-height-lg"><td class="ds-token-name">--button-height-lg</td><td class="ds-token-value">40px</td><td>Large button height (btn--lg)</td></tr>
+                <tr id="button-height-sm"><td class="ds-token-name">--button-height-sm</td><td class="ds-token-value">32px</td><td>Small button height (btn--sm)</td></tr>
+                <tr id="journey-sidebar-width"><td class="ds-token-name">--journey-sidebar-width</td><td class="ds-token-value">360px</td><td>Purchase journey order summary column</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <!-- ─── Shadow ─── -->
+          <section class="ds-section" id="shadow">
+            <h2 class="ds-section__title">Shadow</h2>
+            <p class="ds-token-section-intro">Three elevation levels. Use the lightest shadow that creates sufficient separation from the background.</p>
+            <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Preview</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="shadow-soft"><td class="ds-token-name">--shadow-soft</td><td class="ds-token-value" style="font-size:11px;">0 0 10px 0 rgba(70,70,70,0.15)</td><td><span class="ds-shadow-preview" style="box-shadow:0 0 10px 0 rgba(70,70,70,0.15);"></span></td><td>Subtle glow — card hover state</td></tr>
+                <tr id="shadow-card"><td class="ds-token-name">--shadow-card</td><td class="ds-token-value" style="font-size:11px;">0 2px 8px 0 rgba(70,70,70,0.12)</td><td><span class="ds-shadow-preview" style="box-shadow:0 2px 8px 0 rgba(70,70,70,0.12);"></span></td><td>Card lift — standard card and dropdown shadow</td></tr>
+                <tr id="shadow-modal"><td class="ds-token-name">--shadow-modal</td><td class="ds-token-value" style="font-size:11px;">0 8px 32px 0 rgba(0,32,96,0.16)</td><td><span class="ds-shadow-preview" style="box-shadow:0 8px 32px 0 rgba(0,32,96,0.16);"></span></td><td>Modal elevation — dialogs and overlays</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <!-- ─── Typography ─── -->
+          <section class="ds-section" id="typography">
+            <h2 class="ds-section__title">Typography</h2>
+            <p class="ds-token-section-intro">Font family, size scale, line heights, and weights. Always pair a <code>--font-size-*</code> token with its matching <code>--line-height-*</code> token.</p>
+            <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr><th>Token</th><th>Value</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr id="font-family"><td class="ds-token-name">--font-family</td><td class="ds-token-value">'Plus Jakarta Sans', sans-serif</td><td>The typeface for the active theme, used across the entire system</td></tr>
+                <tr id="font-weight-regular"><td class="ds-token-name">--font-weight-regular</td><td class="ds-token-value">400</td><td>Body text weight</td></tr>
+                <tr id="font-weight-medium"><td class="ds-token-name">--font-weight-medium</td><td class="ds-token-value">500</td><td>Medium emphasis — labels and subtle hierarchy</td></tr>
+                <tr id="font-weight-semibold"><td class="ds-token-name">--font-weight-semibold</td><td class="ds-token-value">600</td><td>Strong emphasis — use sparingly</td></tr>
+                <tr id="font-weight-bold"><td class="ds-token-name">--font-weight-bold</td><td class="ds-token-value">700</td><td>Heading and button weight</td></tr>
+                <tr class="table__subheader"><td colspan="3">Font Size</td></tr>
+                <tr id="font-size-h1-oversized"><td class="ds-token-name">--font-size-h1-oversized</td><td class="ds-token-value">90px</td><td>Hero display heading — marketing and hero sections only</td></tr>
+                <tr id="font-size-h1"><td class="ds-token-name">--font-size-h1</td><td class="ds-token-value">48px</td><td>Page title</td></tr>
+                <tr id="font-size-h2"><td class="ds-token-name">--font-size-h2</td><td class="ds-token-value">36px</td><td>Section heading</td></tr>
+                <tr id="font-size-h3"><td class="ds-token-name">--font-size-h3</td><td class="ds-token-value">28px</td><td>Sub-section heading</td></tr>
+                <tr id="font-size-h4"><td class="ds-token-name">--font-size-h4</td><td class="ds-token-value">24px</td><td>Card heading and panel title</td></tr>
+                <tr id="font-size-subtitle-1"><td class="ds-token-name">--font-size-subtitle-1</td><td class="ds-token-value">20px</td><td>Large subtitle</td></tr>
+                <tr id="font-size-subtitle-2"><td class="ds-token-name">--font-size-subtitle-2</td><td class="ds-token-value">18px</td><td>Standard subtitle</td></tr>
+                <tr id="font-size-body-1"><td class="ds-token-name">--font-size-body-1</td><td class="ds-token-value">16px</td><td>Large body text — primary reading size</td></tr>
+                <tr id="font-size-body-2"><td class="ds-token-name">--font-size-body-2</td><td class="ds-token-value">14px</td><td>Standard body text — used across most UI</td></tr>
+                <tr id="font-size-button-lg"><td class="ds-token-name">--font-size-button-lg</td><td class="ds-token-value">18px</td><td>Large button label</td></tr>
+                <tr id="font-size-button-sm"><td class="ds-token-name">--font-size-button-sm</td><td class="ds-token-value">16px</td><td>Standard button label</td></tr>
+                <tr id="font-size-caption"><td class="ds-token-name">--font-size-caption</td><td class="ds-token-value">12px</td><td>Caption and metadata text</td></tr>
+                <tr id="font-size-small"><td class="ds-token-name">--font-size-small</td><td class="ds-token-value">10px</td><td>Smallest text — nav group labels, legal micro-copy</td></tr>
+                <tr class="table__subheader"><td colspan="3">Line Height</td></tr>
+                <tr id="line-height-h1"><td class="ds-token-name">--line-height-h1</td><td class="ds-token-value">60px</td><td>Paired with --font-size-h1</td></tr>
+                <tr id="line-height-h2"><td class="ds-token-name">--line-height-h2</td><td class="ds-token-value">48px</td><td>Paired with --font-size-h2</td></tr>
+                <tr id="line-height-h3"><td class="ds-token-name">--line-height-h3</td><td class="ds-token-value">36px</td><td>Paired with --font-size-h3</td></tr>
+                <tr id="line-height-h4"><td class="ds-token-name">--line-height-h4</td><td class="ds-token-value">32px</td><td>Paired with --font-size-h4</td></tr>
+                <tr id="line-height-subtitle-1"><td class="ds-token-name">--line-height-subtitle-1</td><td class="ds-token-value">26px</td><td>Paired with --font-size-subtitle-1</td></tr>
+                <tr id="line-height-subtitle-2"><td class="ds-token-name">--line-height-subtitle-2</td><td class="ds-token-value">24px</td><td>Paired with --font-size-subtitle-2</td></tr>
+                <tr id="line-height-body-1"><td class="ds-token-name">--line-height-body-1</td><td class="ds-token-value">22px</td><td>Paired with --font-size-body-1</td></tr>
+                <tr id="line-height-body-2"><td class="ds-token-name">--line-height-body-2</td><td class="ds-token-value">20px</td><td>Paired with --font-size-body-2</td></tr>
+                <tr id="line-height-button-lg"><td class="ds-token-name">--line-height-button-lg</td><td class="ds-token-value">24px</td><td>Paired with --font-size-button-lg</td></tr>
+                <tr id="line-height-button-sm"><td class="ds-token-name">--line-height-button-sm</td><td class="ds-token-value">22px</td><td>Paired with --font-size-button-sm</td></tr>
+                <tr id="line-height-caption"><td class="ds-token-name">--line-height-caption</td><td class="ds-token-value">16px</td><td>Paired with --font-size-caption</td></tr>
+                <tr id="line-height-small"><td class="ds-token-name">--line-height-small</td><td class="ds-token-value">14px</td><td>Paired with --font-size-small</td></tr>
+                <tr class="table__subheader"><td colspan="3">Letter Spacing</td></tr>
+                <tr id="letter-spacing-h1"><td class="ds-token-name">--letter-spacing-h1</td><td class="ds-token-value">-2px</td><td>Tight tracking — H1 only</td></tr>
+                <tr id="letter-spacing-h2"><td class="ds-token-name">--letter-spacing-h2</td><td class="ds-token-value">-1px</td><td>Slight tightening — H2 only</td></tr>
+                <tr id="letter-spacing-h3"><td class="ds-token-name">--letter-spacing-h3</td><td class="ds-token-value">-1px</td><td>Default tracking — H3 and below</td></tr>
+                <tr id="letter-spacing-h4"><td class="ds-token-name">--letter-spacing-h4</td><td class="ds-token-value">0px</td><td>Default tracking — H3 and below</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-main -->
+
+        <!-- On-page nav -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#colour-primitives" class="ds-on-page-nav__link">Primitives</a>
+          <a href="#semantic" class="ds-on-page-nav__link">Semantic</a>
+          <a href="#numbers" class="ds-on-page-nav__link">Numbers</a>
+          <a href="#shadow" class="ds-on-page-nav__link">Shadow</a>
+          <a href="#typography" class="ds-on-page-nav__link">Typography</a>
+        </nav>
+
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </main>
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Page - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="pages.html">Pages</a>
+        <span class="sep">/</span>
+        <span class="current">SEO Page</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>SEO Page</h1>
+            <p class="ds-page-intro">A keyword-focused marketing page designed to rank for specific search queries. Built entirely from existing design system components and tokens — no new values introduced. Use this for category entry pages, service pages, and any page where organic search traffic is the primary acquisition channel.</p>
+            <div class="ds-links" style="margin-top:var(--space-16);gap:var(--space-12);">
+              <a href="example-pages/seo-page.html" target="_blank" class="btn btn--primary btn--lg">View Live Page</a>
+              <a href="example-pages/seo-page-usa.html" target="_blank" class="btn btn--secondary btn--lg">View USA Example</a>
+            </div>
+          </div>
+
+          <!-- ─── When to use ─── -->
+          <section class="ds-section" id="when-to-use">
+            <h2 class="ds-section__title">When to Use</h2>
+            <p class="ds-section__description">This page is appropriate when all of the following are true.</p>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use this page when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The page targets a specific search keyword or query</li>
+                  <li>Organic search is the primary traffic source</li>
+                  <li>The page needs breadcrumbs for navigation context</li>
+                  <li>Content depth matters — more text than a homepage</li>
+                  <li>You need an FAQ section for structured data markup</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use for</div>
+                <ul class="ds-do-dont__list">
+                  <li>The site homepage — use the Homepage page instead</li>
+                  <li>Checkout or payment flows</li>
+                  <li>Account management pages</li>
+                  <li>Time-sensitive campaign pages that won't rank organically</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── Composition breakdown ─── -->
+          <section class="ds-section" id="composition">
+            <h2 class="ds-section__title">Composition Breakdown</h2>
+            <p class="ds-section__description">Every section of this page is built from documented components, patterns, and tokens. No new values are introduced.</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Section</th>
+                    <th>Component / Pattern</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Header</td>
+                    <td><a href="header.html" class="ds-link ds-link--body-2">Header pattern</a> — <code>.site-header</code></td>
+                    <td>Logo, primary nav, basket icon, Sign In CTA. No changes from the pattern.</td>
+                  </tr>
+                  <tr>
+                    <td>Hero</td>
+                    <td><a href="hero.html" class="ds-link ds-link--body-2">Hero pattern</a> — <code>.hero.hero--navy</code></td>
+                    <td>Standard dark variant without quote box. Eyebrow, keyword-focused H1, subheading, primary and secondary CTAs.</td>
+                  </tr>
+                  <tr>
+                    <td>Breadcrumbs</td>
+                    <td><a href="breadcrumbs.html">Breadcrumb component</a> — <code>.breadcrumb</code></td>
+                    <td>Shown immediately below the hero on a brand-04 background strip. Provides navigation context and supports structured data.</td>
+                  </tr>
+                  <tr>
+                    <td>Intro section</td>
+                    <td><a href="typography.html" class="ds-link ds-link--body-2">Typography</a> — <code class="ds-token-name">--font-size-h3</code>, <code class="ds-token-name">--font-size-body-1</code></td>
+                    <td>Two-column layout: body text + SVG placeholder. Page-local grid using token-based gap values.</td>
+                  </tr>
+                  <tr>
+                    <td>Feature blocks</td>
+                    <td><a href="cards.html" class="ds-link ds-link--body-2">Card component</a> — <code>.card--content</code> with <code>.card--image-left</code> / <code>.card--image-right</code></td>
+                    <td>Alternating image/text layout on a brand-04 band. Inline SVG placeholders replace real imagery.</td>
+                  </tr>
+                  <tr>
+                    <td>FAQ</td>
+                    <td><a href="accordions.html" class="ds-link ds-link--body-2">Accordion component</a> — <code>.ds-accordion</code> with <code>data-single="true"</code></td>
+                    <td>Five questions. Single-open mode. Keyword-rich copy supports FAQ structured data markup.</td>
+                  </tr>
+                  <tr>
+                    <td>Footer</td>
+                    <td><a href="footer.html" class="ds-link ds-link--body-2">Footer pattern</a></td>
+                    <td>Three link columns (Send, Help, Company) + legal strip. Matches the documented pattern values.</td>
+                  </tr>
+                  <tr>
+                    <td>Section backgrounds</td>
+                    <td><a href="../pages/tokens.html" class="ds-link ds-link--body-2">Tokens</a> — <code class="ds-token-name">--surface-base</code>, <code class="ds-token-name">--surface-brand-04</code></td>
+                    <td>Alternating base / brand-04 bands create visual rhythm without new values.</td>
+                  </tr>
+                  <tr>
+                    <td>Buttons</td>
+                    <td><a href="buttons.html" class="ds-link ds-link--body-2">Button component</a> — <code>.btn--primary</code>, <code>.btn--secondary</code>, <code>.btn--tertiary</code></td>
+                    <td>Large variant (<code>.btn--lg</code>) throughout. Tertiary used for the secondary hero CTA on the dark background.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+                  <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <!-- ─── On-page nav ─── -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">ON THIS PAGE</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#composition" class="ds-on-page-nav__link">Composition Breakdown</a>
+        </nav>
+
+      </div><!-- /ds-content-with-nav -->
+    </main>
+  </div><!-- /ds-main -->
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

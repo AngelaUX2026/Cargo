@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listed Items - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="order-summary-page.html">Order Summary Page</a>
+        <span class="sep">/</span>
+        <span class="current">Listed Items</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Listed Items</h1>
+            <p class="ds-page-intro">Shows what is actually being sent. Parcels list every declared item with the dimensions and weight of the parcel holding them. Boxes and pallets summarise the quantity chosen rather than listing contents, because the customer buys them by the unit.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Confirming parcel contents inside a <a href="summary-accordion.html" class="ds-link ds-link--body-2">Summary Accordion</a></li>
+                  <li>The customer needs to check declared items before paying</li>
+                  <li>A parcel needs removing from a multi-parcel order</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Capturing item details — use <a href="parcel-item-entry.html" class="ds-link ds-link--body-2">Item Entry</a></li>
+                  <li>Showing what is included in the service — use <a href="inclusions-extras.html" class="ds-link ds-link--body-2">Inclusions &amp; Extras</a></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Listed Items variants">
+                  <button class="tag tag--active" data-variant="parcels">Parcels</button>
+                  <button class="tag" data-variant="multi-parcel">Multiple Parcels</button>
+                  <button class="tag" data-variant="boxes">Boxes</button>
+                  <button class="tag" data-variant="pallets">Pallets</button>
+                </div>
+                <p id="li-variant-description" class="ds-variant-description"></p>
+                <div id="li-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="li-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Wrapper</td>
+                    <td><code>listed-items</code></td>
+                    <td>Holds the section title and one or more boxes</td>
+                  </tr>
+                  <tr>
+                    <td>Title</td>
+                    <td><code>listed-items__title</code></td>
+                    <td>Body 1 bold. One of Parcels, Boxes, or Pallets</td>
+                  </tr>
+                  <tr>
+                    <td>Box</td>
+                    <td><code>listed-items__box</code></td>
+                    <td>Bordered white container. One per parcel — a three-parcel order renders three boxes</td>
+                  </tr>
+                  <tr>
+                    <td>Row</td>
+                    <td><code>listed-items__row</code></td>
+                    <td>Icon plus text. Bold by default, since item names are the primary content</td>
+                  </tr>
+                  <tr>
+                    <td>Item name</td>
+                    <td><code>listed-items__name</code></td>
+                    <td>Truncates with an ellipsis rather than wrapping, keeping row height even</td>
+                  </tr>
+                  <tr>
+                    <td>Spec row</td>
+                    <td><code>listed-items__row listed-items__spec</code></td>
+                    <td>Regular weight. Carries dimensions, weight, and the delete link as a <code>ds-links</code> group</td>
+                  </tr>
+                  <tr>
+                    <td>Note</td>
+                    <td><code>listed-items__note</code></td>
+                    <td>Used by Boxes and Pallets instead of item rows. Quantity is wrapped in <code>&lt;strong&gt;</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Behaviour -->
+          <section class="ds-section" id="behaviour" data-section>
+            <h2 class="ds-section__title">Behaviour</h2>
+            <ul class="ds-best-practices">
+              <li>Each parcel renders its own box. The spec row belongs to the parcel, not to any single item.</li>
+              <li>Item names truncate rather than wrap — the full name is available on the Parcel Details step.</li>
+              <li>Delete Parcel confirms before removing. Removing the last parcel removes the whole order.</li>
+              <li>Boxes and pallets never list contents. They show the quantity chosen and a link to change it.</li>
+              <li>Dimensions always read <em>L x W x H</em> in centimetres, weight in kilograms.</li>
+            </ul>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Box background</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Box border</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Box radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code> / <code class="ds-token-name">--space-16</code></td><td class="ds-token-value">12px / 16px</td><td></td><td>Box padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Row gap</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-size-md</code></td><td class="ds-token-value">20px</td><td></td><td>Icon size</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--icon-secondary);"></span></td><td>Icon colour</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Title size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Row text size</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#behaviour" class="ds-on-page-nav__link">Behaviour</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+
+  // Real icons from the Icons page: Clipboard for a declared item,
+  // Parcel for a parcel's spec row or a box count, Pallet Box for pallets.
+  var DOC_ICON = 'icon--clipboard';
+  var BOX_ICON = 'icon--parcel';
+  var PALLET_ICON = 'icon--pallet-box';
+
+  function icon(iconClass) {
+    return '<span class="listed-items__icon icon ' + iconClass + '" aria-hidden="true"></span>';
+  }
+
+  function itemRow(name) {
+    return '\n    <div class="listed-items__row">\n' +
+'      ' + icon(DOC_ICON) + '\n' +
+'      <span class="listed-items__name">' + name + '</span>\n' +
+'    </div>';
+  }
+
+  function specRow(dims, weight) {
+    return '\n    <div class="listed-items__row listed-items__spec">\n' +
+'      ' + icon(BOX_ICON) + '\n' +
+'      <div class="ds-links">\n' +
+'        <span class="ds-link-plain ds-link--body-2">' + dims + '</span>\n' +
+'        <span class="ds-links__sep ds-link--body-2">|</span>\n' +
+'        <span class="ds-link-plain ds-link--body-2">' + weight + '</span>\n' +
+'        <span class="ds-links__sep ds-link--body-2">|</span>\n' +
+'        <a href="#" class="ds-link ds-link--body-2">Delete Parcel</a>\n' +
+'      </div>\n' +
+'    </div>';
+  }
+
+  function parcelBox(items, dims, weight) {
+    return '\n  <div class="listed-items__box">' +
+      items.map(itemRow).join('') +
+      specRow(dims, weight) +
+'\n  </div>';
+  }
+
+  function noteBox(iconPath, html) {
+    return '\n  <div class="listed-items__box">\n' +
+'    <div class="listed-items__row listed-items__note">\n' +
+'      ' + icon(iconPath) + '\n' +
+'      <span>' + html + '</span>\n' +
+'    </div>\n' +
+'  </div>';
+  }
+
+  var ITEMS_A = [
+    'Apple 2022 10.9-inch iPad (Wi-Fi, 64GB) - Blue (10th generation)',
+    'Speck IPAD 10.9 Inch and 11 Inch PRO BALANCE FOLIO W/MB - BLACK/BLACK'
+  ];
+  var ITEMS_B = ['Sony WH-1000XM5 Wireless Noise Cancelling Headphones - Black'];
+
+  var VARIANTS = {
+    'parcels': {
+      description: 'A single parcel listing every declared item, with the dimensions and weight of the parcel itself on the spec row.',
+      html: '<div class="listed-items">\n  <h4 class="listed-items__title">Parcels</h4>' +
+        parcelBox(ITEMS_A, '32 x 21 x 10 cm', '2 kg') + '\n</div>'
+    },
+    'multi-parcel': {
+      description: 'Two parcels in one order. Each gets its own box and its own delete link, so the customer can remove one without losing the other.',
+      html: '<div class="listed-items">\n  <h4 class="listed-items__title">Parcels</h4>' +
+        parcelBox(ITEMS_A, '32 x 21 x 10 cm', '2 kg') +
+        parcelBox(ITEMS_B, '25 x 18 x 8 cm', '1 kg') + '\n</div>'
+    },
+    'boxes': {
+      description: 'Used for services like Letters, where the customer packs and labels their own contents. We do not declare or list what is inside - only the quantity of boxes we are collecting and delivering to the sorting centre, with a link to change it.',
+      html: '<div class="listed-items">\n  <h4 class="listed-items__title">Boxes</h4>' +
+        noteBox(BOX_ICON, 'You have chosen to send your items in <strong>1 box(es)</strong>. If you need more <a href="#" class="ds-link ds-link--body-2">click here</a>.') + '\n</div>'
+    },
+    'pallets': {
+      description: 'Used for pallet freight, where the customer packs and labels their own contents. We do not declare or list what is inside - only the quantity of pallets we are collecting and delivering to the sorting centre, with a link to change it.',
+      html: '<div class="listed-items">\n  <h4 class="listed-items__title">Pallets</h4>' +
+        noteBox(PALLET_ICON, 'You have chosen to send your items on <strong>1 pallet(s)</strong>. If you need more <a href="#" class="ds-link ds-link--body-2">click here</a>.') + '\n</div>'
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('li-variant-description').textContent = v.description;
+    document.getElementById('li-demo-canvas').innerHTML = v.html;
+    document.getElementById('li-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('parcels');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

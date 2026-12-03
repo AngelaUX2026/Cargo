@@ -1,0 +1,264 @@
+/* ============================================================
+   Smart Send brand guide 2026 - page styles for examples.html and ad-examples.html
+   Loaded after brand.css. Tokens only (brand.css :root). No new colours.
+   ============================================================ */
+
+/* ---------- Browser-window gallery (examples.html) ---------- */
+.flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; gap: 24px; } }
+
+.win-card { position: relative; background: var(--elev-dark-fill); box-shadow: var(--elev-dark-shadow); border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--elev-dark-edge); transition: transform 200ms cubic-bezier(0.2,0,0,1), border-color 200ms ease, box-shadow 200ms ease; }
+.win-card:hover { transform: translateY(-4px); background: var(--elev-dark-fill-2); border-color: var(--elev-dark-edge-2); box-shadow: var(--elev-dark-shadow-2); }
+.win-card .card-link { position: absolute; inset: 0; z-index: 4; }
+.win { position: relative; background: var(--white); border-bottom: 1px solid var(--line-on-navy); }
+.win-bar { height: 38px; background: var(--navy); display: flex; align-items: center; gap: 14px; padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.win-dots { display: flex; gap: 6px; flex-shrink: 0; }
+.win-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; background: rgba(255,255,255,0.28); }
+.win-url { flex: 1; min-width: 0; background: rgba(255,255,255,0.08); border-radius: var(--r-sm); height: 22px; display: flex; align-items: center; padding: 0 10px; font-size: 11.5px; color: var(--on-navy-muted); font-family: ui-monospace, 'SF Mono', Menlo, monospace; overflow: hidden; white-space: nowrap; }
+.win-url svg { margin-right: 6px; flex-shrink: 0; }
+.win-shot { position: relative; height: 300px; overflow: hidden; background: var(--white); }
+.win-shot iframe { width: 1440px; height: 1700px; border: 0; transform: scale(0.4); transform-origin: top left; pointer-events: none; }
+@media (max-width: 1180px) { .win-shot iframe { transform: scale(0.34); } }
+@media (max-width: 760px) { .win-shot { height: 320px; } .win-shot iframe { transform: scale(0.46); } }
+@media (max-width: 520px) { .win-shot { height: 260px; } .win-shot iframe { transform: scale(0.235); } }
+.win-step { position: absolute; top: 52px; left: 16px; z-index: 3; width: 36px; height: 36px; border-radius: var(--r-md); background: var(--navy); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; box-shadow: 0 6px 16px rgba(0,10,40,0.35); border: 2px solid rgba(255,255,255,0.9); }
+.win-caption { padding: 20px 22px 24px; }
+.win-caption h3 { font-size: 20px; font-weight: 600; color: var(--white); letter-spacing: -0.01em; }
+.win-caption p { font-size: 14px; line-height: 1.6; color: var(--on-navy-muted); margin-top: 8px; }
+.win-caption .based { display: inline-flex; margin-top: 12px; font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--on-navy-faint); }
+.win-open { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--white); display: inline-flex; align-items: center; gap: 6px; }
+.win-card:hover .win-open { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Ad examples ---------- */
+.principle { border-left: 2px solid var(--navy); padding-left: 18px; }
+.principle h3 { color: var(--navy); font-size: 18px; font-weight: 600; }
+.principle p { font-size: 14px; line-height: 1.6; margin-top: 6px; }
+
+.dad-board { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.dad-board .col { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+@media (max-width: 860px) { .dad-board { grid-template-columns: 1fr; } }
+.dad-note { font-size: 13px; line-height: 1.5; color: var(--grey-600); margin-top: 10px; max-width: 46ch; }
+.on-navy .dad-meta, .on-navy2 .dad-meta, .on-grid .dad-meta { color: var(--on-navy-faint); }
+.on-navy .dad-note, .on-navy2 .dad-note { color: var(--on-navy-muted); }
+
+/* 9:16 story - built at 360 x 640 (a third of 1080 x 1920) */
+.dad-story { width: 360px; height: 640px; padding: 28px 24px 24px; display: flex; flex-direction: column; border-radius: var(--r-md); }
+.dad-story .dad-logo { width: 104px; }
+.dad-story .dad-h { font-size: 34px; margin-top: 28px; }
+.dad-story .dad-sub { font-size: 15px; margin-top: 12px; }
+.dad-story .dad-ui { position: relative; width: 100%; margin-top: 24px; }
+.dad-story .dad-proof { font-size: 12px; margin-top: auto; justify-content: center; }
+.dad-story .dad-cta { font-size: 17px; padding: 14px 0; width: 100%; margin-top: 12px; }
+.dad-story .swipe { margin-top: 10px; text-align: center; font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--on-hero-muted); }
+
+/* Richer UI crops inside ads (real screens: orders, rules, rates, integrations).
+   The product's own green Book button goes navy inside an ad so the ad keeps one green CTA. */
+.dad-ui .dui-tabs { display: flex; gap: 4px; padding: 6px 8px 0; border-bottom: 1px solid var(--grey-200); }
+.dad-ui .dui-tabs span { font-size: 8.5px; font-weight: 500; color: var(--grey-600); padding: 3px 4px 5px; border-bottom: 1.5px solid transparent; white-space: nowrap; }
+.dad-ui .dui-tabs span.on { color: var(--navy); font-weight: 600; border-bottom-color: var(--green); }
+.dad-ui .dui-chip { display: inline-flex; font-size: 8px; font-weight: 600; color: var(--navy); padding: 1px 5px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--grey-300); background: var(--white); }
+.dad-ui .dui-status { display: inline-flex; align-items: center; gap: 3px; font-size: 8px; font-weight: 600; color: var(--navy); padding: 1px 5px; border-radius: 3px; background: rgba(245,166,35,0.16); }
+.dad-ui .dui-status::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--warning); }
+.dad-ui .dui-status.ok { background: rgba(39,206,90,0.14); } .dad-ui .dui-status.ok::before { background: var(--success); }
+.dad-ui .dui-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; border-top: 1px solid var(--grey-200); background: var(--grey-50); font-size: 8.5px; color: var(--grey-700); }
+.dad-ui .dui-foot b { color: var(--navy); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dad-ui .dui-book { background: var(--navy); color: var(--white); font-weight: 600; font-size: 8.5px; padding: 3px 8px; border-radius: 4px; }
+.dad-ui .dui-tok { display: inline-flex; font-size: 8px; font-weight: 600; color: var(--navy); padding: 1px 5px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--grey-300); white-space: nowrap; }
+.dad-ui .dui-tok.k { background: var(--navy); color: var(--white); box-shadow: none; }
+.dad-ui .dui-cond { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; font-size: 7.5px; color: var(--grey-600); margin-top: 4px; }
+.dad-ui .dui-rule { padding: 6px 0; border-bottom: 1px solid var(--grey-100); }
+.dad-ui .dui-rule:last-child { border-bottom: 0; }
+.dad-ui .dui-rule b { font-size: 9.5px; color: var(--navy); font-weight: 600; }
+.dad-ui .dui-rate { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--grey-100); font-size: 9px; }
+.dad-ui .dui-rate:last-child { border-bottom: 0; }
+.dad-ui .dui-rate img { height: 12px; width: auto; border-radius: 2px; }
+.dad-ui .dui-rate b { color: var(--navy); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dad-ui .dui-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.dad-ui .dui-tile { border: 1px solid var(--grey-200); border-radius: 4px; padding: 6px 5px 5px; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+.dad-ui .dui-tile.on { border-color: rgba(0,32,96,0.4); box-shadow: inset 0 0 0 1px rgba(0,32,96,0.2); }
+.dad-ui .dui-tile .m { height: 12px; width: 100%; background-color: var(--navy); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: left center; mask-position: left center; -webkit-mask-size: contain; mask-size: contain; }
+.dad-ui .dui-tile span { font-size: 7.5px; font-weight: 600; color: var(--navy); }
+.dad-ui .dui-tile span.l { color: var(--grey-600); font-weight: 500; box-shadow: inset 0 0 0 1px var(--grey-300); border-radius: 3px; padding: 0 4px; }
+
+/* Feed post frame around a 1:1 */
+.post { background: var(--white); border-radius: var(--r-md); overflow: hidden; box-shadow: 0 12px 32px rgba(0,16,48,0.25); max-width: 540px; }
+.post-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.post-av { width: 36px; height: 36px; flex-shrink: 0; }
+.post-handle { font-size: 13px; font-weight: 600; color: var(--navy); }
+.post-sub { font-size: 11px; color: var(--grey-600); }
+.post-body { font-size: 13.5px; line-height: 1.55; color: var(--grey-700); padding: 0 14px 12px; }
+.post-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: var(--grey-50); border-top: 1px solid var(--grey-200); }
+.post-foot .u { font-size: 11px; color: var(--grey-600); text-transform: uppercase; letter-spacing: 0.5px; }
+.post-foot .h { font-size: 13px; font-weight: 600; color: var(--navy); }
+.post .dad-fit { max-width: 540px; }
+.post .dad { border: 0; box-shadow: none; }
+
+/* Paid search */
+.search-ad { background: var(--white); border-radius: var(--r-md); padding: 18px 20px; border: 1px solid var(--border-grey); }
+.search-ad .sp { display: flex; align-items: center; gap: 10px; }
+.search-ad .fav { width: 28px; height: 28px; flex-shrink: 0; }
+.search-ad .site { font-size: 13px; color: var(--grey-700); line-height: 1.3; }
+.search-ad .site small { display: block; font-size: 12px; color: var(--grey-600); }
+.search-ad .tag { font-size: 11px; font-weight: 700; color: var(--grey-700); margin-top: 10px; display: inline-block; }
+.search-ad .headline { font-size: 19px; color: var(--navy); font-weight: 600; margin-top: 2px; line-height: 1.3; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(0,32,96,0.25); }
+.search-ad .desc { font-size: 13.5px; color: var(--grey-700); margin-top: 6px; line-height: 1.55; }
+.search-ad .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--navy); }
+.search-ad .chars { font-size: 11px; color: var(--grey-600); margin-top: 10px; font-variant-numeric: tabular-nums; }
+
+/* Marketplace app store listing (generic store chrome - not any store's own UI) */
+.listing { background: var(--white); border-radius: var(--r-md); border: 1px solid var(--border-grey); overflow: hidden; color: var(--grey-700); }
+.listing-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--grey-50); border-bottom: 1px solid var(--border-grey); font-size: 12px; color: var(--grey-600); }
+.listing-bar .crumbs b { color: var(--grey-700); font-weight: 600; }
+.listing-head { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 24px; }
+.listing-head .icon { width: 72px; height: 72px; border-radius: var(--r-md); }
+.listing-head h3 { font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.listing-head .by { font-size: 13px; color: var(--grey-600); margin-top: 2px; }
+.listing-head .first { font-size: 15px; color: var(--grey-700); margin-top: 8px; line-height: 1.5; max-width: 58ch; }
+.listing-head .cta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.listing-head .cta small { font-size: 12px; color: var(--grey-600); }
+@media (max-width: 720px) { .listing-head { grid-template-columns: 56px minmax(0, 1fr); } .listing-head .icon { width: 56px; height: 56px; } .listing-head .cta { grid-column: 1 / -1; align-items: stretch; } }
+.listing-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0 24px 24px; }
+@media (max-width: 720px) { .listing-shots { grid-template-columns: 1fr; } }
+.shot { border-radius: var(--r-md); padding: 16px; min-height: 200px; display: flex; flex-direction: column; gap: 10px; }
+.shot .cap { font-size: 13px; font-weight: 600; color: var(--white); line-height: 1.35; }
+.shot .dad-ui { position: relative; width: 100%; overflow: hidden; background: var(--white); color: var(--grey-700); border-radius: 6px; border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 14px 30px rgba(0,0,0,0.34), 0 2px 6px rgba(0,0,0,0.2); font-family: var(--font); font-size: 10px; line-height: 1.3; text-align: left; }
+.listing-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; padding: 24px; border-top: 1px solid var(--border-grey); }
+@media (max-width: 720px) { .listing-body { grid-template-columns: 1fr; } }
+.listing-body h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+.listing-body ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; }
+.listing-body li { display: flex; gap: 8px; align-items: flex-start; }
+.listing-body li svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 3px; stroke: var(--navy); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.listing-body dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 13px; }
+.listing-body dt { color: var(--grey-600); }
+.listing-body dd { color: var(--grey-700); }
+.listing-body .mkt { margin: 0 4px 4px 0; }
+
+/* Rule list (same pattern as brand-guide.html) */
+.rule-list { list-style: none; }
+.rule-list li { padding: 12px 0 12px 26px; position: relative; line-height: 1.55; border-bottom: 1px solid var(--border-grey); font-size: 15px; }
+.rule-list li:last-child { border-bottom: none; }
+.rule-list li::before { content: ""; position: absolute; left: 2px; top: 22px; width: 10px; height: 2px; background: var(--navy); }
+.rule-list li b { color: var(--navy); font-weight: 600; }
+
+/* ---------- Image-led ads (the imagery system) ----------
+   A sending-space photo, a kit cutout or a person cutout on the grid ground, with ONE floating
+   card from a real screen. In ads the CTA is the only green button, so the card never carries Book. */
+.dad .fui { font-size: 11px; box-shadow: 0 12px 28px rgba(0,10,40,0.42); }
+.dad-im .im-photo { position: relative; }
+.dad-im .im-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dad-im .im-cut { position: absolute; display: block; height: auto; pointer-events: none; filter: drop-shadow(0 16px 20px rgba(0,8,32,0.45)); }
+
+/* 1:1 - photo on top, copy on the grid ground below */
+.dad-square.dad-im { padding: 0; }
+.dad-square.dad-im .im-photo { height: 318px; flex-shrink: 0; }
+.dad-square.dad-im .im-photo > img { object-position: center 42%; }
+.dad-square.dad-im .dad-logo { position: absolute; left: 26px; top: 22px; width: 116px; z-index: 3; }
+.dad-square.dad-im .fui { font-size: 13px; }
+.dad-square.dad-im .im-body { flex: 1; display: flex; flex-direction: column; padding: 22px 30px 26px; }
+.dad-square.dad-im .dad-h { font-size: 33px; margin-top: 0; max-width: 17ch; }
+.dad-square.dad-im .dad-sub { font-size: 14.5px; margin-top: 8px; max-width: 44ch; }
+.dad-square.dad-im .dad-row { margin-top: auto; }
+
+/* Half page - photo band, the card across its lower edge, copy below */
+.dad-half.dad-im .im-photo { height: 196px; margin: 20px -22px 0; }
+.dad-half.dad-im .im-photo .fui { left: 14px; right: 14px; bottom: -34px; font-size: 11px; }
+.dad-half.dad-im .dad-h { margin-top: 52px; font-size: 28px; }
+
+/* MPU - kit cutout bottom right, one card above it */
+.dad-mpu.dad-im .im-cut { right: -8px; bottom: -6px; width: 156px; }
+.dad-mpu.dad-im .fui { right: 12px; top: 20px; width: 128px; font-size: 10px; padding: 8px 10px; }
+
+/* Leaderboard - logo | copy | cutout + card | CTA */
+.dad-leader.dad-im .im-kit { position: relative; width: 196px; height: 90px; flex-shrink: 0; }
+.dad-leader.dad-im .im-cut { left: -6px; bottom: -14px; width: 104px; }
+.dad-leader.dad-im .fui { right: 0; top: 50%; translate: 0 -50%; width: 124px; font-size: 10px; padding: 7px 9px; }
+.dad-leader.dad-im .fui .chip { white-space: normal; }
+
+/* 9:16 story - a seller cutout standing on the bottom edge, one card beside them */
+.dad-story.dad-im .im-cut { right: -72px; bottom: 0; width: 300px; z-index: 0; }
+.dad-story.dad-im .dad-h { max-width: 11ch; }
+.dad-story.dad-im .dad-sub { max-width: 20ch; }
+.dad-story.dad-im .fui { left: 20px; top: 318px; width: 188px; font-size: 11px; z-index: 2; }
+.dad-story.dad-im .dad-proof { justify-content: flex-start; max-width: 15ch; white-space: normal; line-height: 1.35; }
+.dad-story.dad-im .dad-cta { width: 168px; }
+.dad-story.dad-im .swipe { text-align: left; }
+.dad-story.dad-im > :not(.im-cut):not(.fui) { position: relative; z-index: 1; }
+
+/* Real logos inside ad crops (never masked or recoloured) */
+.dad-ui .dui-tile .mi { height: 12px; width: auto; max-width: 100%; display: block; }
+/* Chart-led 1:1 - the chart pack on a white card on the grid ground */
+.dad-chart .dad-top { display: flex; justify-content: space-between; align-items: center; }
+.dad-chart .dad-h { font-size: 36px; margin-top: 18px; max-width: 16ch; }
+.dad-chart .ssc { margin: 18px 0 18px; padding: 12px 16px 8px; box-shadow: 0 14px 30px rgba(0,0,0,0.34), 0 2px 6px rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.16); }
+.dad-chart .dad-row { margin-top: auto; }
+
+
+/* ============================================================
+   Special events - event grounds for display ads (2026-09-30)
+   Navy is the default. A display ad for a specific event may swap the
+   dark colour UNDER the grid. The grid lines, the white logo, Inter, the
+   green CTA (navy text, 7.3:1) and the one highlight box stay exactly the
+   same, so every event ad still reads as Smart Send.
+   Contrast measured at the lightest point (the lift):
+     white text >= 9.0:1, muted 72% white >= 5.5:1, green CTA vs ground >= 4.3:1
+   ============================================================ */
+.dad.ev {
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(var(--grid-major) 1px, transparent 1px) 0 0 / 160px 160px,
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px) 0 0 / 160px 160px,
+    radial-gradient(90% 70% at 70% 0%, var(--ev-lift) 0%, transparent 65%),   /* soft lift at the top */
+    linear-gradient(180deg, transparent 0%, var(--ev-deep) 100%),             /* darkens to the base */
+    var(--ev-base);
+}
+.ev-black-friday { --ev-base: #0B0B0D; --ev-lift: rgba(46,46,54,0.80);  --ev-deep: rgba(0,0,0,0.55); }
+.ev-red-letter   { --ev-base: #4A0E16; --ev-lift: rgba(118,30,42,0.70); --ev-deep: rgba(18,0,4,0.55); }
+.ev-temu         { --ev-base: #5A2604; --ev-lift: rgba(140,60,12,0.65); --ev-deep: rgba(24,8,0,0.55); }
+.ev-new-year     { --ev-base: #063A3E; --ev-lift: rgba(18,88,92,0.65);  --ev-deep: rgba(0,14,16,0.55); }
+.ev-year-end     { --ev-base: #1B2128; --ev-lift: rgba(56,66,76,0.70);  --ev-deep: rgba(4,6,8,0.55); }
+
+/* Event tag - names the moment, never the offer. Label type, hairline, no fill. */
+.ev-tag {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  font-size: 10px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase;
+  color: var(--on-hero-muted); padding: 4px 8px; border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--line-on-hero); white-space: nowrap;
+}
+.ev-tag img { height: 13px; width: auto; border-radius: 3px; }
+
+/* Visual block: one cutout standing on the ground + one floating card from a real screen */
+.ev-vis { position: relative; flex: 1; min-height: 0; margin-top: 12px; }
+.ev-vis .ev-cut { position: absolute; right: -6px; bottom: 0; height: 100%; max-width: 88%; object-fit: contain; object-position: right bottom; filter: drop-shadow(0 18px 24px rgba(0,0,0,0.45)); }
+.ev-vis .dad-ui { position: absolute; left: 0; bottom: 6px; width: 176px; }
+
+.dad-ui .dui-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.dad-ui .dui-col { border-radius: 3px; box-shadow: inset 0 0 0 1px var(--grey-200); padding: 4px; }
+.dad-ui .dui-col .dui-k { display: block; margin-bottom: 3px; }
+.dad-ui .dui-col img { display: block; height: 10px; width: auto; border-radius: 2px; }
+.dad-ui .dui-col b { display: block; font-size: 9px; color: var(--navy); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.dad-ui .dui-dl { font-size: 7.5px; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Half page tweaks for event ads (headline sits under the tag) */
+.dad-half.ev .ev-tag { margin-top: 18px; }
+.dad-half.ev .dad-h { margin-top: 10px; font-size: 27px; }
+.dad-half.ev .dad-sub { font-size: 13px; }
+.dad-half.ev .dad-proof { margin-top: 12px; }
+
+/* MPU: no tag at this size - the ground and the headline carry the event */
+.dad-mpu.ev .dad-h { font-size: 19px; }
+
+/* The highlight box never splits: the whole boxed phrase moves to the next line */
+.dad.ev .hl-box { white-space: nowrap; }
+
+/* Crop titles in event ads carry a small 'Demo data' label on the right */
+.dad-ui .dui-title { justify-content: space-between; }
+.dad-ui .dui-title i { font-style: normal; font-weight: 500; font-size: 7px; letter-spacing: 0.4px; text-transform: uppercase; opacity: 0.72; }
+/* Section layout */
+.ev-rules .principle h3 { font-size: 16px; }
+.ev-block { margin-top: var(--s-7); }
+.ev-block .dad-meta { display: flex; align-items: center; gap: 8px; }
+.ev-sw { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+.ev-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-top: 14px; }
+.ev-row > .dad-fit { flex: 0 1 300px; }
+.ev-col { display: flex; flex-direction: column; gap: 28px; flex: 0 1 320px; min-width: 0; }

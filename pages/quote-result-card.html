@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Result Card - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="quote-results.html">Quote Results</a>
+        <span class="sep">/</span>
+        <span class="current">Quote Result Card</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Quote Result Card</h1>
+            <p class="ds-page-intro">One courier service and its price. The card is the building block of the Quote Results list: it names the service, shows when it collects and delivers, and offers the two ways to buy. It adapts to the width of its container, so it works in a full-width list, a narrow column or a phone.</p>
+          </div>
+
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Listing courier services and prices on the Quote Results page</li>
+                  <li>The customer is comparing services before choosing one</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Showing an order that is already booked - use the <a href="order-summary-page.html" class="ds-link ds-link--body-2">Order Summary Page</a></li>
+                  <li>Advertising a single deal - use the <a href="promo-panel.html" class="ds-link ds-link--body-2">Promo Panel</a></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Quote Result Card variants">
+                  <button class="tag tag--active" data-variant="auto">Default</button>
+                  <button class="tag" data-variant="compact">Compact</button>
+                  <button class="tag" data-variant="stacked">Stacked</button>
+                  <button class="tag" data-variant="text">Text Only</button>
+                  <button class="tag" data-variant="disabled">Unavailable</button>
+                </div>
+                <p id="qc-variant-description" class="ds-variant-description"></p>
+                <div id="qc-demo-canvas" style="min-width:0;"></div>
+              </div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="qc-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Element</th><th>Class</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td>Container</td><td><code>quote-card</code></td><td>Sets the container the card measures itself against. Add <code>quote-card--default</code>, <code>--compact</code> or <code>--stacked</code> to force a layout</td></tr>
+                  <tr><td>Promotion tag</td><td><code>quote-tag quote-tag--promo</code></td><td>Sits above the card. Also <code>--warning</code>, <code>--social</code>. Only the first two lines of tags are meant to show</td></tr>
+                  <tr><td>Feature tab</td><td><code>quote-tag quote-tag--feature</code></td><td>Right-hand tabs above the card from tablet up. Below that they become <code>quote-chip</code> items inside the card</td></tr>
+                  <tr><td>Service header</td><td><code>service-header</code></td><td>Courier logo, service name and maximum weight. Use <code>service-header--text-only</code> when there is no logo</td></tr>
+                  <tr><td>Delivery details</td><td><code>quote-card__pickup</code>, <code>quote-card__delivery</code></td><td>Collection and delivery dates. Bold text marks the date</td></tr>
+                  <tr><td>Rating</td><td><code>quote-rating</code></td><td>Star row and review count</td></tr>
+                  <tr><td>Price and button</td><td><code>quote-card__cta</code>, <code>quote-price</code>, <code>btn btn--quote</code></td><td><code>--standard</code> is a bordered white box. <code>--highlight</code> is the brand tint for the recommended option</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="ds-section" id="content-rules" data-section>
+            <h2 class="ds-section__title">Content Rules</h2>
+            <ul class="ds-best-practices">
+              <li>Tag text is written in Title Case in the markup. The component shows it in capitals.</li>
+              <li>Each price box shows the price exc VAT, with the price inc VAT (20% added) underneath in caption text: <em>&pound;2.15</em> then <em>&pound;2.58 Inc VAT</em>.</li>
+              <li>Buttons say what happens next, for example <em>Book Service</em> or <em>Add Parcel</em>.</li>
+              <li>There is no success or error state. A service that cannot be booked uses the Unavailable variant.</li>
+            </ul>
+          </section>
+
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Card background</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Recommended price box</td></tr>
+                  <tr><td><code class="ds-token-name">--color-warning</code></td><td class="ds-token-value">#FF6F00</td><td><span class="ds-token-swatch" style="background:var(--color-warning);"></span></td><td>Promotion tag</td></tr>
+                  <tr><td><code class="ds-token-name">--color-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--color-error);"></span></td><td>Warning tag</td></tr>
+                  <tr><td><code class="ds-token-name">--color-success</code></td><td class="ds-token-value">#197A3A</td><td><span class="ds-token-swatch" style="background:var(--color-success);"></span></td><td>Social validation tag</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-star</code></td><td class="ds-token-value">#FFC700</td><td><span class="ds-token-swatch" style="background:var(--icon-star);"></span></td><td>Rating stars</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-soft</code></td><td class="ds-token-value">0 0 10px 0 rgba(70, 70, 70, 0.15)</td><td></td><td>Resting shadow</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-card</code></td><td class="ds-token-value">0 2px 8px 0 rgba(70, 70, 70, 0.12)</td><td></td><td>Hover shadow</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#content-rules" class="ds-on-page-nav__link">Content Rules</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  var STAR = '<span class="icon icon--star-full" aria-hidden="true"></span>';
+  var HALF = '<span class="icon icon--star-half" aria-hidden="true"></span>';
+  var OUT = '<span class="icon icon--star-outline" aria-hidden="true"></span>';
+
+  /* Adds 20% VAT to a price such as '&pound;2.15' and returns '&pound;2.58 Inc VAT' */
+  function incVat(price) {
+    var n = parseFloat(String(price).replace(/[^0-9.]/g, ''));
+    return '&pound;' + (Math.round(n * 120) / 100).toFixed(2) + ' Inc VAT';
+  }
+  function card(o) {
+    o = o || {};
+    var cls = 'quote-card' + (o.mod ? ' quote-card--' + o.mod : '');
+    var promos = (o.promos || []).map(function (p) {
+      return '\n        <span class="quote-tag quote-tag--' + p[0] + '">' + p[1] + '</span>';
+    }).join('');
+    var feats = (o.features || []).map(function (f) { return f; });
+    var tabs = feats.map(function (f) {
+      return '\n        <li class="quote-tag quote-tag--feature"><span class="icon icon--' + f[0] + '" aria-hidden="true"></span>' + f[1] + '</li>';
+    }).join('');
+    var chips = feats.map(function (f) {
+      return '\n        <li class="quote-chip quote-chip--plain"><span class="icon icon--' + f[0] + '" aria-hidden="true"></span>' + f[1] + '</li>';
+    }).join('');
+    var logo = o.logo
+      ? '<img class="service-header__logo" src="../assets/partners/couriers/' + o.logo + '.svg" alt="' + o.logoAlt + '">'
+      : '';
+    var hdrCls = 'service-header' + (o.logo ? '' : ' service-header--text-only');
+    var title = o.title;
+    var labels = (promos || tabs)
+      ? '\n    <div class="quote-card__labels">\n      <div class="quote-card__promos">' + promos + '\n      </div>\n      <ul class="quote-card__features quote-card__features--tabs">' + tabs + '\n      </ul>\n    </div>'
+      : '';
+    var btnAttr = o.disabled ? ' disabled' : '';
+    return '<div class="' + cls + '">\n  <div class="quote-card__inner">' + labels + '\n    <div class="quote-card__body">\n' +
+'      <div class="' + hdrCls + '">\n        <div class="service-header__name">' + logo + '<h3 class="service-header__title">' + title + '</h3></div>\n        <div class="service-header__info"><span class="service-header__max">Max Weight: ' + o.max + '</span></div>\n      </div>\n' +
+'      <ul class="quote-card__features quote-card__features--chips">' + chips + '\n      </ul>\n' +
+'      <hr class="quote-card__divider">\n' +
+'      <div class="quote-card__highlights">\n        <div class="quote-rating"><div class="quote-rating__stars" role="img" aria-label="' + o.rating + ' out of 5">' + STAR + STAR + STAR + STAR + HALF + '</div><span>' + o.reviews + ' Reviews</span></div>\n        <div class="quote-card__info">\n' +
+'          <div class="quote-card__pickup"><span>Collection:</span><span class="quote-card__strong">' + o.pickup + '</span></div>\n' +
+'          <div class="quote-card__delivery"><span>Delivery:</span><span class="quote-card__strong">' + o.delivery + '</span></div>\n        </div>\n      </div>\n' +
+'      <div class="quote-card__ctas">\n' +
+'        <div class="quote-card__cta quote-card__cta--standard">\n          <div class="quote-price"><span class="quote-price__amount">' + o.price + '</span><span class="quote-price__vat">' + incVat(o.price) + '</span></div>\n          <button class="btn btn--secondary btn--quote"' + btnAttr + '>Book Service</button>\n        </div>\n' +
+'        <div class="quote-card__cta quote-card__cta--highlight">\n          <div class="quote-price"><span class="quote-price__amount">' + o.price2 + '</span><span class="quote-price__vat">' + incVat(o.price2) + '</span></div>\n          <button class="btn btn--primary btn--quote"' + btnAttr + '>Book &amp; Protect</button>\n        </div>\n' +
+'      </div>\n    </div>\n  </div>\n</div>';
+  }
+
+  var BASE = { logo: 'Evri', logoAlt: 'Evri', title: 'Evri Home Collection', max: '15kg', pickup: 'Tue 14 Oct', delivery: 'Thu 16 Oct', rating: 4.5, reviews: '1,284', price: '&pound;4.99', price2: '&pound;6.49',
+    promos: [['promo', 'Promotion'], ['social', 'Most Popular']],
+    features: [['printer', 'Printer Needed'], ['parcel', 'Tracked']] };
+  function mk(extra) { var o = {}; Object.keys(BASE).forEach(function (k) { o[k] = BASE[k]; }); Object.keys(extra || {}).forEach(function (k) { o[k] = extra[k]; }); return o; }
+
+  var VARIANTS = {
+    auto: { d: 'Fully responsive. The card measures its own container and chooses a layout: from 960px, the rating, collection and delivery dates, and both prices sit on one line (Default); from 640px the prices drop underneath (Compact); below that everything stacks (Stacked). Resize the window to watch it change.', o: mk() },
+    compact: { d: 'Container 640px to 959px. The price boxes drop underneath. They stay side by side and fill the width.', o: mk({ mod: 'compact' }) },
+    stacked: { d: 'Container under 640px. Everything sits in one column, including the dates and the price boxes, and the feature tabs become chips inside the card.', o: mk({ mod: 'stacked' }) },
+    text: { d: 'Use when a courier has no logo file. The service name is shown on its own.', o: mk({ logo: '', title: 'Local Courier Next Day', promos: [] }) },
+    disabled: { d: 'The service cannot be booked for this parcel. Buttons are disabled and the card loses its shadow.', o: mk({ disabled: true, promos: [] }) }
+  };
+
+  var canvas = document.getElementById('qc-demo-canvas');
+  var desc = document.getElementById('qc-variant-description');
+  var code = document.getElementById('qc-demo-code');
+  var btns = document.querySelectorAll('[data-variant]');
+  function render(key) {
+    var v = VARIANTS[key];
+    var html = card(v.o);
+    desc.textContent = v.d;
+    canvas.innerHTML = html;
+    code.textContent = html;
+    btns.forEach(function (b) { b.classList.toggle('tag--active', b.getAttribute('data-variant') === key); });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { render(b.getAttribute('data-variant')); }); });
+  render('auto');
+})();
+</script>
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

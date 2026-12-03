@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cargo",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["scripts/serve.py"],
+      "port": 8765
+    },
+    {
+      "name": "cargo-attach",
+      "url": "http://localhost:8765",
+      "port": 8765
+    }
+  ]
+}

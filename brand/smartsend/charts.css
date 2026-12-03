@@ -1,0 +1,234 @@
+/* ============================================================
+   Smart Send chart pack - charts.css (pairs with charts.js)
+   Vanilla, self-contained, works on file://. Tokens are namespaced
+   (--ssc-*) so the pack drops into the guide, the design system and
+   the example pages without touching their own stylesheets.
+
+   Two surfaces, both validated with the dataviz six-checks validator:
+     .ssc              white card (light)              - validated vs #FFFFFF
+     .ssc.ssc-dark     navy-2 card on navy (dark)      - validated vs #16325C
+     .ssc.ssc-dark.ssc-bare   straight on the navy ground - validated vs #002060
+
+   Data palette - fixed order, never cycled, colour follows the entity:
+     1 You / your total  green   #27CE5A light   #05B047 dark
+     2 eBay              blue    #2B4FCC         #6A86FF
+     3 Etsy              teal    #018D82         #00A8A2
+     4 Shopify           violet  #864FD8         #A36FFA
+     5 Amazon            pink    #D13D91         #E652A3
+     6 TikTok Shop       sky     #0398CD         #049FD6
+     Other               grey    #9E9E9E         white 42%
+   Status colours (#F5A623 warning, #E53935 error) are never a series.
+   ============================================================ */
+
+.ssc {
+  --ssc-surface: #FFFFFF;
+  --ssc-ring:    #FFFFFF;
+  --ssc-border:  #E0E0E0;
+  --ssc-border-2:#C8C8C8;
+  --ssc-ink:     #002060;             /* titles, values */
+  --ssc-ink-2:   #444444;             /* legend, labels */
+  --ssc-muted:   #666666;             /* axis ticks, subtitles */
+  --ssc-grid:    #EFEFEF;             /* hairline gridlines */
+  --ssc-base:    #C8C8C8;             /* baseline */
+  --ssc-tip-bg:  #002060;
+  --ssc-tip-ink: #FFFFFF;
+  --ssc-tip-2:   rgba(255,255,255,0.72);
+  --ssc-logo-ring: inset 0 0 0 1px #E0E0E0;
+  --ssc-1: #27CE5A; --ssc-2: #2B4FCC; --ssc-3: #018D82;
+  --ssc-4: #864FD8; --ssc-5: #D13D91; --ssc-6: #0398CD;
+  --ssc-other: #9E9E9E;
+  --ssc-wash: 0.12;
+  --ssc-up:   rgba(39,206,90,0.16);
+  --ssc-down: rgba(229,57,53,0.12);
+
+  position: relative; margin: 0; min-width: 0;
+  padding: 18px 20px 16px;
+  background: var(--ssc-surface);
+  border: 1px solid var(--ssc-border);
+  border-radius: 8px;
+  color: var(--ssc-ink-2);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  font-size: 13px; line-height: 1.45; text-align: left;
+}
+.ssc.ssc-dark {
+  --ssc-surface: #102E68;   /* the raised card (white wash over solid navy) - used for segment gaps and dot rings */
+  --ssc-ring:    #102E68;
+  --ssc-border:  rgba(255,255,255,0.12);
+  --ssc-border-2:rgba(255,255,255,0.28);
+  --ssc-ink:     #FFFFFF;
+  --ssc-ink-2:   rgba(255,255,255,0.80);
+  --ssc-muted:   rgba(255,255,255,0.62);
+  --ssc-grid:    rgba(255,255,255,0.08);
+  --ssc-base:    rgba(255,255,255,0.26);
+  --ssc-tip-bg:  #FFFFFF;
+  --ssc-tip-ink: #002060;
+  --ssc-tip-2:   #666666;
+  --ssc-logo-ring: none;
+  --ssc-1: #05B047; --ssc-2: #6A86FF; --ssc-3: #00A8A2;
+  --ssc-4: #A36FFA; --ssc-5: #E652A3; --ssc-6: #049FD6;
+  --ssc-other: rgba(255,255,255,0.42);
+  --ssc-wash: 0.16;
+  --ssc-up:   rgba(39,206,90,0.18);
+  --ssc-down: rgba(229,57,53,0.22);
+}
+.ssc.ssc-flat { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.ssc-head-min { justify-content: flex-end; margin-bottom: -6px; }
+.ssc.ssc-dark.ssc-bare { --ssc-surface: transparent; --ssc-ring: #002060; background: transparent; border-color: transparent; padding-left: 0; padding-right: 0; }
+
+/* ---------- Head: title, subtitle, table toggle ---------- */
+.ssc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ssc-title { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ssc-ink); letter-spacing: -0.005em; }
+.ssc-sub { margin: 2px 0 0; font-size: 12px; color: var(--ssc-muted); }
+.ssc-tbtn {
+  flex-shrink: 0; font: inherit; font-size: 11px; font-weight: 600; line-height: 1.3; color: var(--ssc-ink);
+  background: transparent; border: 1px solid var(--ssc-border-2); border-radius: 4px; padding: 4px 9px; cursor: pointer;
+}
+.ssc-tbtn:hover { background: rgba(127,127,127,0.1); }
+.ssc-tbtn[aria-pressed="true"] { background: var(--ssc-ink); color: var(--ssc-surface); border-color: var(--ssc-ink); }
+.ssc.ssc-dark.ssc-bare .ssc-tbtn[aria-pressed="true"] { color: #002060; }
+.ssc :focus-visible { outline: 2px solid var(--ssc-ink); outline-offset: 2px; }
+
+/* ---------- Legend: the mark, the real logo, the name ---------- */
+.ssc-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 12px; color: var(--ssc-ink-2); }
+.ssc-key { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.ssc-key .lk { width: 14px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+.ssc-key .rk { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.ssc-logo {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  height: 20px; min-width: 20px; padding: 0 5px; background: #FFFFFF; border-radius: 4px; box-shadow: var(--ssc-logo-ring);
+}
+.ssc-logo img { height: 12px; width: auto; max-width: 64px; display: block; }
+.ssc-logo.wide img { height: 9px; }
+
+/* ---------- Plot (SVG forms) ---------- */
+.ssc-plot { position: relative; margin-top: 14px; }
+.ssc-svg { display: block; overflow: visible; touch-action: pan-y; }
+.ssc-svg:focus { outline: none; }
+.ssc-svg:focus-visible .ssc-hit { stroke: var(--ssc-ink); stroke-opacity: 0.35; stroke-width: 1; }
+.ssc-grid { stroke: var(--ssc-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.ssc-base { stroke: var(--ssc-base); stroke-width: 1; shape-rendering: crispEdges; }
+.ssc-tick { font-size: 11px; fill: var(--ssc-muted); font-variant-numeric: tabular-nums; }
+.ssc-dlab { font-size: 11.5px; font-weight: 600; fill: var(--ssc-ink); font-variant-numeric: tabular-nums; }
+.ssc-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ssc-area { opacity: var(--ssc-wash); }
+.ssc-dot { stroke: var(--ssc-ring); stroke-width: 2; }
+.ssc-cross { stroke: var(--ssc-ink); stroke-opacity: 0.4; stroke-width: 1; shape-rendering: crispEdges; }
+.ssc-bar { transition: opacity 120ms ease; }
+.ssc-bar.is-hover { opacity: 0.78; }
+.ssc-hit { fill: transparent; cursor: crosshair; }
+.ssc-bhit { fill: transparent; cursor: default; outline: none; }
+.ssc-bhit:focus-visible { stroke: var(--ssc-ink); stroke-width: 1.5; stroke-opacity: 0.6; }
+
+/* ---------- Tooltip: value leads, name follows, line keys ---------- */
+.ssc-tip {
+  position: absolute; z-index: 6; pointer-events: none; top: 0; left: 0;
+  min-width: 124px; max-width: 220px; padding: 8px 10px 9px;
+  background: var(--ssc-tip-bg); color: var(--ssc-tip-ink);
+  border-radius: 6px; box-shadow: 0 8px 24px rgba(0,10,40,0.28);
+  font-size: 12px; line-height: 1.35; opacity: 0; transition: opacity 120ms ease;
+}
+.ssc-tip.on { opacity: 1; }
+.ssc-tip-h { font-size: 11px; font-weight: 500; color: var(--ssc-tip-2); margin-bottom: 5px; }
+.ssc-tip-r { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.ssc-tip-r + .ssc-tip-r { margin-top: 3px; }
+.ssc-tip-r i { width: 12px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+.ssc-tip-r i.rk { width: 8px; height: 8px; border-radius: 2px; }
+.ssc-tip-r b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ssc-tip-r span { color: var(--ssc-tip-2); }
+
+/* ---------- Horizontal bars (categories, logos as the axis labels) ---------- */
+.ssc-hbars { position: relative; margin-top: 14px; --ssc-hlab-w: 128px; }   /* logo + courier name */
+.ssc-hrow { display: flex; align-items: center; gap: 12px; height: 34px; border-radius: 4px; outline: none; }
+.ssc-hrow:focus-visible { box-shadow: 0 0 0 2px var(--ssc-ink); }
+.ssc-hlab { width: var(--ssc-hlab-w); flex-shrink: 0; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ssc-hlab img { height: 18px; width: auto; border-radius: 3px; display: block; flex-shrink: 0; box-shadow: var(--ssc-logo-ring); }
+.ssc-hlab .nm { font-size: 11.5px; font-weight: 600; color: var(--ssc-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* the name, so identity never rests on a tiny logo */
+.ssc-hlab .txt { font-size: 12px; font-weight: 600; color: var(--ssc-ink); }
+.ssc-htrack { position: relative; flex: 1; min-width: 0; height: 100%; margin-right: 44px; }
+.ssc-hbar { position: absolute; left: 0; top: 50%; height: 18px; margin-top: -9px; border-radius: 0 4px 4px 0; transform-origin: left center; }
+.ssc-hrow.is-hover .ssc-hbar { opacity: 0.78; }
+.ssc-hval { position: absolute; top: 50%; transform: translateY(-50%); padding-left: 8px; font-size: 12px; font-weight: 600; color: var(--ssc-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ssc-hgrid { position: absolute; top: 0; bottom: 22px; left: calc(var(--ssc-hlab-w) + 12px); right: 44px; pointer-events: none; }
+.ssc-hgrid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ssc-grid); }
+.ssc-hgrid i.b { background: var(--ssc-base); }
+.ssc-hgrid span { position: absolute; bottom: -20px; transform: translateX(-50%); font-size: 11px; color: var(--ssc-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ssc-haxis { height: 22px; }
+
+/* ---------- 100% stacked bars (part-to-whole) ---------- */
+.ssc-stack { position: relative; margin-top: 14px; display: grid; gap: 10px; }
+.ssc-srow { display: grid; grid-template-columns: minmax(0, 88px) minmax(0, 1fr); gap: 12px; align-items: center; }
+.ssc-srow.no-lab { grid-template-columns: minmax(0, 1fr); }
+.ssc-slab { font-size: 12px; font-weight: 500; color: var(--ssc-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ssc-sbar { display: flex; gap: 2px; height: 28px; transform-origin: left center; }
+.ssc-seg { position: relative; min-width: 0; display: flex; align-items: center; justify-content: center; outline: none; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ssc-seg:first-child { border-radius: 4px 0 0 4px; }
+.ssc-seg:last-child { border-radius: 0 4px 4px 0; }
+.ssc-seg.is-hover { opacity: 0.8; }
+.ssc-seg:focus-visible { box-shadow: 0 0 0 2px var(--ssc-surface), 0 0 0 4px var(--ssc-ink); z-index: 1; }
+.ssc-seg > span { white-space: nowrap; }
+.ssc-seg.hide-lab > span { visibility: hidden; }
+
+/* ---------- Stat tile: value, delta vs a named period, sparkline ---------- */
+.ssc.ssc-kpi { padding: 16px 18px 14px; }
+.ssc-klabel { margin: 0; font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ssc-muted); }
+.ssc-krow { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.ssc-kval { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.1; color: var(--ssc-ink); letter-spacing: -0.02em; white-space: nowrap; }
+.ssc-kdelta { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; padding: 2px 7px 2px 5px; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--ssc-ink); white-space: nowrap; }
+.ssc-kdelta svg { width: 12px; height: 12px; flex-shrink: 0; stroke: var(--ssc-ink); }
+.ssc-kdelta.good { background: var(--ssc-up); }   /* direction reads from the arrow and the sign; the tint only supports it */
+.ssc-kdelta.bad { background: var(--ssc-down); }
+.ssc-kdelta small { font-size: 12px; font-weight: 400; color: var(--ssc-muted); }
+.ssc-spark { width: 96px; height: 36px; flex-shrink: 0; overflow: visible; }
+
+/* ---------- Meter: one ratio against a limit ---------- */
+.ssc.ssc-meter { padding: 14px 16px; }
+.ssc-mtop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ssc-mlabel { font-size: 13px; font-weight: 600; color: var(--ssc-ink); }
+.ssc-mval { font-size: 13px; color: var(--ssc-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ssc-mval b { color: var(--ssc-ink); font-weight: 700; }
+.ssc-mtrack { position: relative; height: 8px; margin-top: 10px; border-radius: 4px; overflow: hidden; }
+.ssc-mtrack::before { content: ""; position: absolute; inset: 0; background: var(--ssc-1); opacity: 0.22; }
+.ssc-mtrack i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ssc-1); border-radius: 4px; transform-origin: left center; }
+
+/* ---------- Mini columns (inside floating cards and ads) ---------- */
+.ssc-mini { display: flex; align-items: flex-end; gap: 4px; height: 3.4em; margin-top: 0.8em; }
+.ssc-mini i { display: block; flex: 1; max-width: 9px; border-radius: 2px 2px 0 0; background: rgba(255,255,255,0.32); transform-origin: bottom center; }
+.ssc-mini i.on { background: #05B047; }
+.ssc-mini.on-light i { background: #C8C8C8; }
+.ssc-mini.on-light i.on { background: #27CE5A; }
+
+/* ---------- Table view: the accessible twin of every chart ---------- */
+.ssc-table { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 12px; color: var(--ssc-ink-2); }
+.ssc-table th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ssc-muted); padding: 6px 8px; border-bottom: 1px solid var(--ssc-base); white-space: nowrap; }
+.ssc-table td { padding: 6px 8px; border-bottom: 1px solid var(--ssc-grid); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ssc-table td:first-child { color: var(--ssc-ink); font-weight: 600; }
+.ssc-table th:not(:first-child), .ssc-table td:not(:first-child) { text-align: right; }
+.ssc-twrap { overflow-x: auto; }
+.ssc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ssc-demo { display: inline-flex; margin-top: 10px; font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ssc-muted); }
+
+/* ---------- Motion: armed state (charts.js), reduced motion = final state ---------- */
+.ssc-anim .ssc-hbar, .ssc-anim .ssc-mtrack i { transition: transform 800ms cubic-bezier(0.2,0,0,1); }
+.ssc-anim .ssc-sbar { transition: clip-path 900ms cubic-bezier(0.2,0,0,1); }
+.ssc-anim .ssc-hval { transition: opacity 300ms ease; }
+.ssc-armed .ssc-hbar, .ssc-armed .ssc-mtrack i { transform: scaleX(0); }
+.ssc-armed .ssc-sbar { clip-path: inset(0 100% 0 0); }
+.ssc-armed .ssc-hval { opacity: 0; }
+.ssc-mini.ssc-armed i { transform: scaleY(0); }
+.ssc-mini i { transition: transform 700ms cubic-bezier(0.2,0,0,1); }
+@media (prefers-reduced-motion: reduce) {
+  .ssc *, .ssc-mini i { transition: none !important; animation: none !important; }
+  .ssc-armed .ssc-hbar, .ssc-armed .ssc-mtrack i, .ssc-mini.ssc-armed i { transform: none; }
+  .ssc-armed .ssc-sbar { clip-path: none; }
+  .ssc-armed .ssc-hval { opacity: 1; }
+}
+@media (max-width: 520px) {
+  .ssc { padding: 14px 14px 12px; }
+  .ssc-srow { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .ssc-hbars { --ssc-hlab-w: 112px; }
+  .ssc-hlab { gap: 6px; } .ssc-hlab img { height: 14px; }   /* full courier names still fit at 375 */
+}
+
+/* Dark on dark: the chart card is brighter than the ground under it. Wash capped at 7.5% at the top - at 10%
+   two dark series fall below 3:1 - and no hover brightening on charts. */
+.ssc.ssc-dark:not(.ssc-bare) { background: var(--elev-dark-fill, linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.04)), #002060); border-color: var(--elev-dark-edge, rgba(255,255,255,0.10)); box-shadow: var(--elev-dark-shadow, none); }

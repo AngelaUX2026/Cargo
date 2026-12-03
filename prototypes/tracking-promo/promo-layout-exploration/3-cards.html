@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>3 Cards — Promo Layout Exploration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../../css/tokens.css">
+  <link rel="stylesheet" href="../../../css/components.css">
+  <link rel="stylesheet" href="../css/demo-switcher.css?v=6">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-family); font-size: var(--font-size-body-1); color: var(--text-body-primary); background: var(--surface-bg); }
+    .page-shell { min-height: 100%; display: flex; flex-direction: column; }
+    .page-container { width: 100%; margin: 0 auto; max-width: var(--layout-max-width); padding: var(--space-32) var(--space-32) var(--space-80); }
+    button { font-family: inherit; cursor: pointer; }
+    button.ds-link { background: none; border: none; padding: 0; font: inherit; cursor: pointer; }
+
+    .shape-note { font-size: var(--font-size-body-1); line-height: var(--line-height-body-1); color: var(--text-body-primary); margin: 0 0 var(--space-8); max-width: 520px; }
+
+    /* ── Tracking card (real, unchanged — copied from pages/track-a-parcel.html) ── */
+    .tracking-card { background: var(--surface-base); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: var(--space-32); margin-bottom: var(--space-24); }
+    .tracking-card__refs { display: flex; align-items: center; justify-content: space-between; gap: var(--space-24) var(--space-32); flex-wrap: wrap; }
+    .tracking-card__courier { display: flex; align-items: center; gap: var(--space-12); flex-shrink: 0; }
+    .tracking-card__courier-logo { height: var(--space-32); width: auto; display: block; }
+    .tracking-card__refs-secondary { display: flex; align-items: center; gap: var(--space-32); flex-wrap: wrap; }
+    .tracking-card__ref-label { font-size: var(--font-size-caption); line-height: var(--line-height-caption); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-eyebrow); color: var(--color-secondary); text-transform: uppercase; }
+    .tracking-card__ref-value { font-size: var(--font-size-body-1); line-height: var(--line-height-body-1); font-weight: var(--font-weight-bold); color: var(--text-heading-primary); margin-top: var(--space-2); }
+    .tracking-card__ref-value--copy { display: flex; align-items: center; gap: var(--space-6); }
+    .tracking-card__divider { height: var(--border-width-sm); background: var(--border-subtle); margin: var(--space-24) 0; }
+    .tracking-card__status { display: flex; align-items: flex-start; gap: var(--space-24); flex-wrap: wrap; }
+    .tracking-card__status-icon { width: var(--icon-size-xl); height: var(--icon-size-xl); border-radius: var(--radius-full); background: var(--surface-brand-01); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tracking-card__status-body { flex: 1 1 280px; min-width: 220px; }
+    .tracking-card__headline { font-size: var(--font-size-h3); line-height: var(--line-height-h3); font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-h3); color: var(--text-heading-primary); margin: 0 0 var(--space-8); }
+    .tracking-card__description { font-size: var(--font-size-body-1); line-height: var(--line-height-body-1); color: var(--text-body-primary); margin: 0 0 var(--space-8); max-width: 520px; }
+    .tracking-card__eta-box { border: var(--border-width-sm) solid var(--border-primary); box-shadow: 0 0 0 1px transparent; border-radius: var(--radius-md); padding: var(--space-16) var(--space-24); min-width: 200px; }
+    .tracking-card__eta-box--info { border-color: var(--color-info); box-shadow: 0 0 0 1px var(--color-info); background: var(--alert-info-light); }
+    .tracking-card__eta-date { font-size: var(--font-size-subtitle-1); line-height: var(--line-height-subtitle-1); font-weight: var(--font-weight-bold); color: var(--text-heading-primary); margin-top: var(--space-4); }
+    .tracking-card__eta-time { font-size: var(--font-size-body-2); line-height: var(--line-height-body-2); color: var(--text-body-primary); margin-top: var(--space-2); }
+    .tracking-card__actions { display: flex; gap: var(--space-12); flex-wrap: wrap; }
+
+    /* ── Tracking history (real, unchanged — copied from prototype.css) ── */
+    .tracking-history { background: var(--surface-base); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: var(--space-32); margin-bottom: var(--space-24); }
+    .tracking-history__intro { color: var(--text-body-primary); margin: 0 0 var(--space-16); }
+    .tracking-history__ref { display: flex; align-items: center; gap: var(--space-6); font-size: var(--font-size-body-1); line-height: var(--line-height-body-1); font-weight: var(--font-weight-bold); color: var(--text-heading-primary); margin-bottom: var(--space-24); }
+    .tracking-history__timeline { list-style: none; margin: 0 0 var(--space-24); padding: 0; }
+    .tracking-history__event { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-16); padding: 0 0 var(--space-24) var(--space-32); }
+    .tracking-history__event[hidden] { display: none; }
+    .tracking-history__dot { position: absolute; left: var(--space-2); top: 4px; width: var(--space-12); height: var(--space-12); box-sizing: border-box; border-radius: 50%; border: var(--border-width-md) solid var(--border-primary); background: var(--surface-base); }
+    .tracking-history__event--active .tracking-history__dot { left: 0; top: var(--space-2); width: var(--space-16); height: var(--space-16); border: none; background: var(--color-secondary); }
+    .tracking-history__event::after { content: ""; position: absolute; left: 7px; top: 20px; bottom: 0; width: var(--border-width-sm); background: var(--border-subtle); }
+    .tracking-history__event:last-child::after, .tracking-history__event:has(+ [hidden])::after { display: none; }
+    .tracking-history__event-body { flex: 1; min-width: 0; }
+    .tracking-history__event-title { font-size: var(--font-size-body-1); line-height: var(--line-height-body-1); font-weight: var(--font-weight-bold); color: var(--text-heading-primary); margin: 0 0 var(--space-4); }
+    .tracking-history__event--active .tracking-history__event-title { color: var(--color-secondary); }
+    .tracking-history__event-meta { font-size: var(--font-size-body-2); line-height: var(--line-height-body-2); color: var(--text-body-disabled); margin: 0; }
+    .tracking-history__event .badge { flex-shrink: 0; margin-top: var(--space-2); }
+    .tracking-history__more { display: inline-block; margin: 0 0 var(--space-24); }
+    .tracking-history__footer { display: flex; align-items: center; gap: var(--space-16); flex-wrap: wrap; margin-bottom: var(--space-16); }
+    .tracking-history__disclaimer { font-size: var(--font-size-caption); line-height: var(--line-height-caption); color: var(--text-body-disabled); margin: 0; flex: 1 1 240px; }
+
+    /* ── Details toggle (exploration-only chrome, real .toggle component from
+       forms.html, sitting in the dark demo-switcher-bar — only the label
+       text colour needs overriding for that background, same precedent as
+       .btn--secondary-inverse on the purchase-journey demo panels) ── */
+    .demo-switcher-bar .toggle { flex-shrink: 0; gap: var(--space-8); }
+    .demo-switcher-bar .toggle span { font-size: 12px; font-weight: 600; color: #cdd3da; }
+    html.details-hidden .intro-block,
+    html.details-hidden .shape-note,
+    html.details-hidden .shape-label { display: none; }
+    html.details-hidden .shape-section { border-top: none; padding-top: 0; margin-top: var(--space-24); }
+    html.details-hidden .shape-section:first-child { margin-top: 0; }
+
+    /* ── Demo bar now carries a lot (counts, shape filter, details toggle) —
+       let it wrap to as many rows as it needs rather than horizontal-scroll
+       the real component's default single-line behaviour (Angela: "not too
+       worried about the depth of this"). Scoped to this page only. ── */
+    .demo-switcher-bar { flex-wrap: wrap; height: auto; padding: var(--space-8) 12px; overflow-x: visible; }
+
+    /* Shape filter — real .ds-links/.ds-link pipe-separated pattern (already
+       wraps on its own), with colours overridden for the dark bar the same
+       way .toggle was above. */
+    .demo-switcher-bar .ds-link { color: #cdd3da; text-decoration: none; font-size: 12px; }
+    .demo-switcher-bar .ds-link:hover { color: #ffffff; }
+    .demo-switcher-bar .shape-link--current { color: #ffffff; text-decoration: underline; }
+    .demo-switcher-bar .ds-links__sep { color: #5b6472; font-size: 12px; }
+
+    /* ── Promo card (real component, unchanged) ── */
+    .promo-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-20); background: var(--surface-base); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: var(--space-24); }
+    .promo-card__icon { width: var(--space-48); height: var(--space-48); border-radius: var(--radius-full); background: var(--surface-brand-01); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .promo-card__body { flex: none; width: 100%; }
+    .promo-card__heading { font-size: var(--font-size-subtitle-2); line-height: var(--line-height-subtitle-2); font-weight: var(--font-weight-bold); color: var(--text-heading-primary); }
+    .promo-card__text { font-size: var(--font-size-body-2); line-height: var(--line-height-body-2); color: var(--text-body-primary); margin-top: var(--space-4); }
+    .promo-card__cta { flex-shrink: 0; margin-top: auto; }
+
+    /* ── EXPLORATION ONLY below this line — not part of the real system ── */
+
+    /* Size modifier — bigger padding/icon/heading only; body text stays
+       body-2 so the "hero" card never approaches the tracking card's own
+       weight (h3 headline, body-1 description). */
+    .promo-card--large { padding: var(--space-32); gap: var(--space-24); }
+    .promo-card--large .promo-card__icon { width: var(--icon-size-xl); height: var(--icon-size-xl); }
+    .promo-card--large .promo-card__heading { font-size: var(--font-size-subtitle-1); line-height: var(--line-height-subtitle-1); }
+
+    /* 1-card "Full-width bar" — low-weight row layout (icon, text, CTA). */
+    .promo-card--bar { flex-direction: row; align-items: center; gap: var(--space-20); }
+    .promo-card--bar .promo-card__body { flex: 1; }
+    .promo-card--bar .promo-card__cta { margin-top: 0; }
+
+    /* 1-card "Full-width block" — centred stack, carries more weight alone. */
+    .promo-card--centered { align-items: center; text-align: center; }
+
+    .shape-section { margin-top: var(--space-40); padding-top: var(--space-32); border-top: var(--border-width-sm) solid var(--border-subtle); }
+    .shape-section:first-child { border-top: none; }
+    .shape-section .eyebrow { display: block; margin: 0 0 var(--space-16); }
+
+    .shape-stack { display: flex; flex-direction: column; gap: var(--space-16); }
+
+    .shape-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-16); }
+    .shape-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-16); }
+    @media (max-width: 700px) { .shape-row-2, .shape-row-3 { grid-template-columns: 1fr; } }
+
+    .shape-hero-side { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-16); }
+    @media (max-width: 700px) { .shape-hero-side { grid-template-columns: 1fr; } }
+
+    .shape-hero-top__row { display: grid; gap: var(--space-16); margin-top: var(--space-16); }
+    .shape-hero-top__row--2 { grid-template-columns: repeat(2, 1fr); }
+    .shape-hero-top__row--3 { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 700px) { .shape-hero-top__row { grid-template-columns: 1fr; } }
+
+    .shape-hero-left { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, 1fr); gap: var(--space-16); }
+    .shape-hero-left .is-hero { grid-row: 1 / 3; }
+    .shape-hero-left-3 { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(3, 1fr); gap: var(--space-16); }
+    .shape-hero-left-3 .is-hero { grid-row: 1 / 4; }
+    @media (max-width: 700px) {
+      .shape-hero-left, .shape-hero-left-3 { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .shape-hero-left .is-hero, .shape-hero-left-3 .is-hero { grid-row: auto; }
+    }
+
+    .shape-hero-row3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-16); }
+    @media (max-width: 700px) { .shape-hero-row3 { grid-template-columns: 1fr; } }
+
+    .shape-grid-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-16); }
+
+    /* Hero spans a 2-column x 2-row block; 3 fillers tile the rest with no
+       gaps: two 1x1 cells beside it, one 2x1 cell below — see the
+       comparison-page note on why this shape needed reinterpreting. */
+    .shape-bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, auto); gap: var(--space-16); }
+    .shape-bento .is-hero { grid-column: 1 / 3; grid-row: 1 / 3; align-self: stretch; }
+    .shape-bento .is-f1 { grid-column: 3 / 4; grid-row: 1 / 2; }
+    .shape-bento .is-f2 { grid-column: 4 / 5; grid-row: 1 / 2; }
+    .shape-bento .is-f3 { grid-column: 3 / 5; grid-row: 2 / 3; }
+
+    /* These two are the ones that fall back to a mobile carousel rather
+       than a stack — 4 cards stacked gets long fast (per Angela). */
+    @media (max-width: 700px) {
+      .shape-grid-2x2, .shape-bento {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-8);
+      }
+      .shape-grid-2x2 > *, .shape-bento > * { flex: 0 0 260px; scroll-snap-align: start; grid-column: auto; grid-row: auto; }
+    }
+
+    .shape-carousel { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--space-16); }
+    @media (max-width: 700px) { .shape-carousel { grid-template-columns: 1fr; } }
+
+  </style>
+  <script>
+(function () {
+  try {
+    if (localStorage.getItem('promo-explore-hide-details') === '1') {
+      document.documentElement.classList.add('details-hidden');
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+  <div class="page-shell">
+  <div class="demo-switcher-bar" data-demo-bar>
+    <span class="demo-switcher-bar__label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/></svg> Demo</span>
+    <span class="demo-switcher-bar__divider"></span>
+    <div class="demo-switcher-bar__types" data-demo-counts>
+      <a class="demo-switcher-bar__link" href="1-card.html">1 Card</a>
+      <a class="demo-switcher-bar__link" href="2-cards.html">2 Cards</a>
+      <a class="demo-switcher-bar__link demo-switcher-bar__link--current" href="3-cards.html">3 Cards</a>
+      <a class="demo-switcher-bar__link" href="4-cards.html">4 Cards</a>
+    </div>
+    <span class="demo-switcher-bar__divider"></span>
+    <div class="ds-links" data-shape-filter>
+        <button type="button" class="ds-link ds-link--body-2 shape-link--current" data-shape-filter-option="all">All</button>
+        <span class="ds-links__sep ds-link--body-2">|</span>
+        <button type="button" class="ds-link ds-link--body-2" data-shape-filter-option="equal-stack">Equal Stack</button>
+        <span class="ds-links__sep ds-link--body-2">|</span>
+        <button type="button" class="ds-link ds-link--body-2" data-shape-filter-option="equal-columns-3-up-grid">Equal Columns (3-Up Grid)</button>
+        <span class="ds-links__sep ds-link--body-2">|</span>
+        <button type="button" class="ds-link ds-link--body-2" data-shape-filter-option="hero-top-2-equal-below">Hero Top, 2 Equal Below</button>
+        <span class="ds-links__sep ds-link--body-2">|</span>
+        <button type="button" class="ds-link ds-link--body-2" data-shape-filter-option="hero-left-full-height-2-stacked-right">Hero Left (Full Height), 2 Stacked Right</button>
+        <span class="ds-links__sep ds-link--body-2">|</span>
+        <button type="button" class="ds-link ds-link--body-2" data-shape-filter-option="hero-first-in-row-asymmetric-50-25-25">Hero First In Row (Asymmetric 50/25/25)</button>
+        <span class="ds-links__sep ds-link--body-2">|</span>
+        <button type="button" class="ds-link ds-link--body-2" data-shape-filter-option="equal-row-of-3-cards">Equal Row Of 3 Cards</button>
+    </div>
+    <span class="demo-switcher-bar__divider"></span>
+    <label class="toggle" id="hide-details-toggle">
+      <input type="checkbox">
+      <div class="toggle__track"><div class="toggle__thumb"></div></div>
+      <span>Hide Details</span>
+    </label>
+    <button class="demo-switcher-bar__close" type="button" data-demo-close aria-label="Hide demo bar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9aa3ad" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <script>
+  (function () {
+    var bar = document.querySelector('[data-demo-bar]');
+    if (!bar) return;
+    var closeBtn = bar.querySelector('[data-demo-close]');
+    if (closeBtn) closeBtn.addEventListener('click', function () { bar.setAttribute('hidden', ''); });
+  })();
+  (function () {
+    var row = document.querySelector('[data-shape-filter]');
+    if (!row) return;
+    var buttons = Array.prototype.slice.call(row.querySelectorAll('[data-shape-filter-option]'));
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-shape-filter-option');
+        buttons.forEach(function (b) { b.classList.toggle('shape-link--current', b === btn); });
+        // Queried lazily (not cached above) since this script runs before
+        // the shape sections further down the page exist yet.
+        var sections = Array.prototype.slice.call(document.querySelectorAll('.shape-section'));
+        sections.forEach(function (s) {
+          s.hidden = !(key === 'all' || s.getAttribute('data-shape') === key);
+        });
+      });
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    var STORAGE_KEY = 'promo-explore-hide-details';
+    var input = document.querySelector('#hide-details-toggle input');
+    if (!input) return;
+    try { input.checked = localStorage.getItem(STORAGE_KEY) === '1'; } catch (e) {}
+    input.addEventListener('change', function () {
+      document.documentElement.classList.toggle('details-hidden', input.checked);
+      try { localStorage.setItem(STORAGE_KEY, input.checked ? '1' : '0'); } catch (e) {}
+    });
+  })();
+  </script>
+  <header class="site-header">
+    <a href="#" class="site-header__logo" aria-label="Parcel2Go home"><img src="../../../assets/logos/p2g-logo-on-light.svg" alt="Parcel2Go" style="height:40px;"></a>
+    <nav class="site-header__nav" aria-label="Main navigation">
+        <a href="#" class="site-header__nav-link">Smart Send</a>
+        <a href="#" class="site-header__nav-link">Get a Quote</a>
+        <a href="#" class="site-header__nav-link">Services</a>
+        <a href="#" class="site-header__nav-link site-header__nav-link--active">Track a Parcel</a>
+        <a href="#" class="site-header__nav-link">Seller Hub</a>
+        <a href="#" class="site-header__nav-link">Help</a>
+        <a href="#" class="site-header__nav-link">My Account</a>
+      </nav>
+    <div class="site-header__actions">
+      <a href="#" class="site-header__basket" aria-label="Basket"><img src="../../../assets/icons/Basket.svg" width="24" height="24" alt="" style="display:block;"></a>
+      <a href="#" class="btn btn--primary btn--lg">Sign In</a>
+    </div>
+  </header>
+    <main class="page-container">
+
+    <section class="tracking-card">
+      <div class="tracking-card__refs">
+        <div class="tracking-card__courier">
+          <img class="tracking-card__courier-logo" src="../../../assets/partners/couriers/Royal%20Mail.svg" alt="Royal Mail">
+          <div>
+            <div class="tracking-card__ref-label">Courier</div>
+            <div class="tracking-card__ref-value">Royal Mail Tracked 24</div>
+          </div>
+        </div>
+        <div class="tracking-card__refs-secondary">
+          <div>
+            <div class="tracking-card__ref-label">Order</div>
+            <div class="tracking-card__ref-value">P2G147611741</div>
+          </div>
+          <div>
+            <div class="tracking-card__ref-label">Courier Tracking</div>
+            <div class="tracking-card__ref-value tracking-card__ref-value--copy">
+              <span>MZ549537487GB</span>
+              <img src="../../../assets/icons/Duplicate.svg" width="16" height="16" alt="" style="display:block;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tracking-card__divider"></div>
+
+      <div class="tracking-card__status">
+        <div class="tracking-card__status-icon"><img src="../../../assets/icons/ParcelTruck.svg" width="28" height="28" alt="" style="display:block;"></div>
+        <div class="tracking-card__status-body">
+          <h1 class="tracking-card__headline">Your Parcel Is On Its Way</h1>
+          <p class="tracking-card__description">Item leaving the UK.</p>
+        </div>
+        <div class="tracking-card__eta-box tracking-card__eta-box--info">
+          <div class="tracking-card__ref-label">Estimated Delivery</div>
+          <div class="tracking-card__eta-date">Mon 15 Jun</div>
+        </div>
+      </div>
+
+      <div class="tracking-card__divider"></div>
+
+      <div class="tracking-card__actions">
+        <button class="btn btn--secondary btn--sm">Share Tracking</button>
+        <button class="btn btn--secondary btn--sm" data-more-details-toggle>More Details</button>
+      </div>
+    </section>
+
+    <section class="tracking-history" data-tracking-history hidden>
+      <h2 class="h3">Tracking History</h2>
+      <p class="tracking-history__intro">With this order you have 1 parcel(s).</p>
+      <div class="tracking-history__ref">
+        <span>MZ549537487GB</span>
+        <img src="../../../assets/icons/Duplicate.svg" width="16" height="16" alt="" style="display:block;">
+      </div>
+
+      <ol class="tracking-history__timeline">
+        <li class="tracking-history__event tracking-history__event--active">
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Item Leaving The UK</p>
+            <p class="tracking-history__event-meta">10 Jun, 00:30 &middot; Langley HWDC</p>
+          </div>
+          <span class="badge badge--info">In Transit</span>
+        </li>
+        <li class="tracking-history__event">
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Item Received By Royal Mail</p>
+            <p class="tracking-history__event-meta">10 Jun, 00:28 &middot; Langley HWDC</p>
+          </div>
+          <span class="badge badge--info">Collected</span>
+        </li>
+        <li class="tracking-history__event">
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Item Received At</p>
+            <p class="tracking-history__event-meta">9 Jun, 18:51 &middot; Swindon MC</p>
+          </div>
+          <span class="badge badge--info">Collected</span>
+        </li>
+        <li class="tracking-history__event">
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Standlake Post Office (OX29 7RH)</p>
+            <p class="tracking-history__event-meta">9 Jun, 14:56 &middot; Accepted At Parcelshop</p>
+          </div>
+          <span class="badge badge--info">Dropped Off</span>
+        </li>
+        <li class="tracking-history__event" data-history-more-item hidden>
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Label Purchased</p>
+            <p class="tracking-history__event-meta">8 Jun, 20:10</p>
+          </div>
+          <span class="badge badge--neutral">Pending</span>
+        </li>
+        <li class="tracking-history__event" data-history-more-item hidden>
+          <span class="tracking-history__dot"></span>
+          <div class="tracking-history__event-body">
+            <p class="tracking-history__event-title">Booking Confirmed</p>
+            <p class="tracking-history__event-meta">8 Jun, 19:45</p>
+          </div>
+          <span class="badge badge--neutral">Pending</span>
+        </li>
+      </ol>
+
+      <button class="ds-link ds-link--body-2 tracking-history__more" type="button" data-history-more-toggle>Show More</button>
+
+      <div class="tracking-history__footer">
+        <button class="btn btn--secondary btn--lg">View Local Tracking *</button>
+        <p class="tracking-history__disclaimer">* To view local tracking you will be taken to a third party website which has no association with Parcel2Go</p>
+      </div>
+    </section>
+    <script>
+    (function () {
+      var toggle = document.querySelector('[data-history-more-toggle]');
+      var items = document.querySelectorAll('[data-history-more-item]');
+      if (!toggle || !items.length) return;
+      var expanded = false;
+      toggle.addEventListener('click', function () {
+        expanded = !expanded;
+        items.forEach(function (el) { el.hidden = !expanded; });
+        toggle.textContent = expanded ? 'Show Less' : 'Show More';
+      });
+    })();
+    (function () {
+      var btn = document.querySelector('[data-more-details-toggle]');
+      var history = document.querySelector('[data-tracking-history]');
+      if (!btn || !history) return;
+      btn.addEventListener('click', function () {
+        var reveal = !!history.hidden;
+        history.hidden = !reveal;
+        btn.textContent = reveal ? 'Less Details' : 'More Details';
+      });
+    })();
+    </script>
+
+      <div class="intro-block">
+        <h2 class="h3" style="margin:0 0 var(--space-8);">Promo Area — Layout Exploration: 3 Cards</h2>
+        <p class="shape-note" style="max-width:720px;">Every shape below reuses the same three (or four) promo cards — only the container layout changes. This is a spatial comparison pass, not a finished build.</p>
+      </div>
+
+    <section class="shape-section" data-shape="equal-stack">
+      <div class="caption eyebrow shape-label">Shape &mdash; Equal Stack</div>
+      <p class="shape-note" style="margin:0 0 var(--space-16);max-width:640px;">Three full-width rows, same size.</p>
+      <div class="shape-stack"><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/DeliveryGuarantee.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Backed By Our Delivery Guarantee</div>
+            <div class="promo-card__text">If anything goes wrong, our UK-based support team is on hand every day to help put things right.</div>
+          </div>
+          <a href="#" class="ds-link ds-link--body-2 promo-card__cta">Learn More &rarr;</a>
+        </div><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Parcel.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Need To Send Another Parcel?</div>
+            <div class="promo-card__text">Get an instant quote and book your next delivery in under two minutes, with the same trusted couriers.</div>
+          </div>
+          <button class="btn btn--secondary btn--sm promo-card__cta">Get A Quote</button>
+        </div><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Reward.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">10% Off Your Next Parcel</div>
+            <div class="promo-card__text">New customers only. Applied automatically at checkout, ends 30 September 2026.</div>
+          </div>
+          <button class="btn btn--primary btn--sm promo-card__cta">Claim Offer</button>
+        </div></div>
+    </section>
+
+    <section class="shape-section" data-shape="equal-columns-3-up-grid">
+      <div class="caption eyebrow shape-label">Shape &mdash; Equal Columns (3-Up Grid)</div>
+      <p class="shape-note" style="margin:0 0 var(--space-16);max-width:640px;">Desktop only. Falls back to a stack on mobile.</p>
+      <div class="shape-row-3"><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/DeliveryGuarantee.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Backed By Our Delivery Guarantee</div>
+            <div class="promo-card__text">If anything goes wrong, our UK-based support team is on hand every day to help put things right.</div>
+          </div>
+          <a href="#" class="ds-link ds-link--body-2 promo-card__cta">Learn More &rarr;</a>
+        </div><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Parcel.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Need To Send Another Parcel?</div>
+            <div class="promo-card__text">Get an instant quote and book your next delivery in under two minutes, with the same trusted couriers.</div>
+          </div>
+          <button class="btn btn--secondary btn--sm promo-card__cta">Get A Quote</button>
+        </div><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Reward.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">10% Off Your Next Parcel</div>
+            <div class="promo-card__text">New customers only. Applied automatically at checkout, ends 30 September 2026.</div>
+          </div>
+          <button class="btn btn--primary btn--sm promo-card__cta">Claim Offer</button>
+        </div></div>
+    </section>
+
+    <section class="shape-section" data-shape="hero-top-2-equal-below">
+      <div class="caption eyebrow shape-label">Shape &mdash; Hero Top, 2 Equal Below</div>
+      <p class="shape-note" style="margin:0 0 var(--space-16);max-width:640px;">One larger card on top, two equal cards in a row underneath — the row below is desktop only and falls back to a stack on mobile.</p>
+      <div class="shape-stack"><div class="promo-card promo-card--large">
+          <div class="promo-card__icon"><img src="../../../assets/icons/DeliveryGuarantee.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Backed By Our Delivery Guarantee</div>
+            <div class="promo-card__text">If anything goes wrong, our UK-based support team is on hand every day to help put things right.</div>
+          </div>
+          <a href="#" class="ds-link ds-link--body-2 promo-card__cta">Learn More &rarr;</a>
+        </div><div class="shape-hero-top__row shape-hero-top__row--2"><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Parcel.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Need To Send Another Parcel?</div>
+            <div class="promo-card__text">Get an instant quote and book your next delivery in under two minutes, with the same trusted couriers.</div>
+          </div>
+          <button class="btn btn--secondary btn--sm promo-card__cta">Get A Quote</button>
+        </div><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Reward.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">10% Off Your Next Parcel</div>
+            <div class="promo-card__text">New customers only. Applied automatically at checkout, ends 30 September 2026.</div>
+          </div>
+          <button class="btn btn--primary btn--sm promo-card__cta">Claim Offer</button>
+        </div></div></div>
+    </section>
+
+    <section class="shape-section" data-shape="hero-left-full-height-2-stacked-right">
+      <div class="caption eyebrow shape-label">Shape &mdash; Hero Left (Full Height), 2 Stacked Right</div>
+      <p class="shape-note" style="margin:0 0 var(--space-16);max-width:640px;">Like a featured story next to a “more” list — desktop only. Falls back to a stack on mobile (hero first, then the two smaller cards).</p>
+      <div class="shape-hero-left"><div class="promo-card promo-card--large is-hero">
+          <div class="promo-card__icon"><img src="../../../assets/icons/DeliveryGuarantee.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Backed By Our Delivery Guarantee</div>
+            <div class="promo-card__text">If anything goes wrong, our UK-based support team is on hand every day to help put things right.</div>
+          </div>
+          <a href="#" class="ds-link ds-link--body-2 promo-card__cta">Learn More &rarr;</a>
+        </div><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Parcel.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Need To Send Another Parcel?</div>
+            <div class="promo-card__text">Get an instant quote and book your next delivery in under two minutes, with the same trusted couriers.</div>
+          </div>
+          <button class="btn btn--secondary btn--sm promo-card__cta">Get A Quote</button>
+        </div><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Reward.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">10% Off Your Next Parcel</div>
+            <div class="promo-card__text">New customers only. Applied automatically at checkout, ends 30 September 2026.</div>
+          </div>
+          <button class="btn btn--primary btn--sm promo-card__cta">Claim Offer</button>
+        </div></div>
+    </section>
+
+    <section class="shape-section" data-shape="hero-first-in-row-asymmetric-50-25-25">
+      <div class="caption eyebrow shape-label">Shape &mdash; Hero First In Row (Asymmetric 50/25/25)</div>
+      <p class="shape-note" style="margin:0 0 var(--space-16);max-width:640px;">Desktop only. Falls back to a stack on mobile.</p>
+      <div class="shape-hero-row3"><div class="promo-card promo-card--large">
+          <div class="promo-card__icon"><img src="../../../assets/icons/DeliveryGuarantee.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Backed By Our Delivery Guarantee</div>
+            <div class="promo-card__text">If anything goes wrong, our UK-based support team is on hand every day to help put things right.</div>
+          </div>
+          <a href="#" class="ds-link ds-link--body-2 promo-card__cta">Learn More &rarr;</a>
+        </div><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Parcel.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Need To Send Another Parcel?</div>
+            <div class="promo-card__text">Get an instant quote and book your next delivery in under two minutes, with the same trusted couriers.</div>
+          </div>
+          <button class="btn btn--secondary btn--sm promo-card__cta">Get A Quote</button>
+        </div><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Reward.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">10% Off Your Next Parcel</div>
+            <div class="promo-card__text">New customers only. Applied automatically at checkout, ends 30 September 2026.</div>
+          </div>
+          <button class="btn btn--primary btn--sm promo-card__cta">Claim Offer</button>
+        </div></div>
+    </section>
+
+    <section class="shape-section" data-shape="equal-row-of-3-cards">
+      <div class="caption eyebrow shape-label">Shape &mdash; Equal Row Of 3 Cards</div>
+      <p class="shape-note" style="margin:0 0 var(--space-16);max-width:640px;">Equal-width row across the page — desktop only. Falls back to a stack on mobile.</p>
+      <div class="shape-carousel"><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/DeliveryGuarantee.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Backed By Our Delivery Guarantee</div>
+            <div class="promo-card__text">If anything goes wrong, our UK-based support team is on hand every day to help put things right.</div>
+          </div>
+          <a href="#" class="ds-link ds-link--body-2 promo-card__cta">Learn More &rarr;</a>
+        </div><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Parcel.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">Need To Send Another Parcel?</div>
+            <div class="promo-card__text">Get an instant quote and book your next delivery in under two minutes, with the same trusted couriers.</div>
+          </div>
+          <button class="btn btn--secondary btn--sm promo-card__cta">Get A Quote</button>
+        </div><div class="promo-card">
+          <div class="promo-card__icon"><img src="../../../assets/icons/Reward.svg" width="24" height="24" alt="" style="display:block;"></div>
+          <div class="promo-card__body">
+            <div class="promo-card__heading">10% Off Your Next Parcel</div>
+            <div class="promo-card__text">New customers only. Applied automatically at checkout, ends 30 September 2026.</div>
+          </div>
+          <button class="btn btn--primary btn--sm promo-card__cta">Claim Offer</button>
+        </div></div>
+    </section>
+
+    </main>
+  </div>
+</body>
+</html>

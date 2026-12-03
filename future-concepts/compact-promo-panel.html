@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Future Concepts is unlisted: reached only by its direct address, and kept out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Compact Promo Panel - Future Concepts</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body class="ds-fc-page">
+<main class="ds-fc">
+  <nav class="ds-fc__crumbs" aria-label="Breadcrumb"><a href="index.html" class="ds-link ds-link--body-2">Future Concepts</a> <span aria-hidden="true">/</span> <span>Compact Promo Panel</span></nav>
+  <article class="ds-concept" id="concept-2026-10-16-compact-promo-panel">
+            <div class="ds-concept__header">
+              <div>
+                <p class="ds-concept__component">Component Change · Promo Panel</p>
+                <h1 class="ds-concept__title">Compact Promo Panel</h1>
+              </div>
+              <span class="badge badge--neutral">Proposed</span>
+            </div>
+
+            <dl class="ds-concept__meta">
+              <div><dt>Author</dt><dd>Alex Sample</dd></div>
+              <div><dt>Role</dt><dd>UX Designer</dd></div>
+              <div><dt>Date Added</dt><dd>16 Oct 2026</dd></div>
+              <div><dt>Figma</dt><dd><a href="#" class="ds-link ds-link--body-2">View Design</a></dd></div>
+            </dl>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">Current vs Proposed</h2>
+              <div class="ds-concept__compare">
+                <div class="ds-demo">
+                  <div class="ds-demo__canvas">
+                    <div class="card card--content card--image-top promo-panel promo-panel--fedex ds-fc-narrow">
+                      <div class="card__image promo-panel__brand"><img class="promo-panel__logo" src="../assets/partners/couriers/FedEx.svg" alt="FedEx"></div>
+                      <div class="card__content promo-panel__body"><h3 class="promo-panel__title">Recommended</h3><div class="promo-panel__price"><div class="promo-panel__price-main"><span class="promo-panel__amount">&pound;5.49</span></div><span class="promo-panel__vat">&pound;6.59 Inc VAT</span></div><div class="card__cta promo-panel__cta"><button type="button" class="btn btn--primary btn--sm btn--full">Book</button></div></div>
+                    </div>
+                  </div>
+                  <div class="ds-demo__label">Current - Small, about 300px tall</div>
+                </div>
+                <div class="ds-demo">
+                  <div class="ds-demo__canvas">
+                    <div class="card card--content card--image-left promo-panel promo-panel--fedex ds-fc-promo-compact">
+                      <div class="card__image promo-panel__brand"><img class="promo-panel__logo" src="../assets/partners/couriers/FedEx.svg" alt="FedEx"></div>
+                      <div class="card__content promo-panel__body"><h3 class="promo-panel__title">Recommended</h3><div class="promo-panel__price"><span class="promo-panel__amount">&pound;5.49</span><span class="promo-panel__vat">&pound;6.59 Inc VAT</span></div><button type="button" class="btn btn--primary btn--sm">Book</button></div>
+                    </div>
+                  </div>
+                  <div class="ds-demo__label">Proposed - Compact, about 80px tall</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">Explanation</h2>
+              <p>A new Compact variant of the Promo Panel: the courier band sits on the left and the title, price and Book button sit in one row on the right. It is built on the Content Card, like the other variants, using <code>card--image-left</code>.</p>
+            </div>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">Reasoning</h2>
+              <p>On phones the Small panel pushes the first quote result below the fold. Customers scroll past the offer without reading it. A compact panel keeps the offer visible while the results start higher up the screen.</p>
+            </div>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">What's Changed</h2>
+              <div class="table-wrapper">
+                <table class="table">
+                  <thead><tr><th>Area</th><th>Current</th><th>Proposed</th></tr></thead>
+                  <tbody>
+                    <tr><td>Layout</td><td>Brand band on top, body below</td><td>Brand band left, body in one row</td></tr>
+                    <tr><td>Height on mobile</td><td>About 300px</td><td>About 80px</td></tr>
+                    <tr><td>Selling points</td><td>Three bullet points</td><td>Hidden; the title carries the offer</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">Cargo Check</h2>
+              <div class="table-wrapper">
+                <table class="table">
+                  <thead><tr><th>Rule</th><th>Result</th></tr></thead>
+                  <tbody>
+                    <tr><td>Tokens only, no hardcoded values</td><td><span class="badge badge--success">Pass</span></td></tr>
+                    <tr><td>Title Case labels</td><td><span class="badge badge--success">Pass</span></td></tr>
+                    <tr><td>Reuses an existing component</td><td><span class="badge badge--success">Pass</span> Promo Panel on the Content Card, new modifier only</td></tr>
+                    <tr><td>Works in both brand themes</td><td><span class="badge badge--success">Pass</span></td></tr>
+                    <tr><td>Accessibility</td><td><span class="badge badge--neutral">Flagged</span> Touch target checked: the Book button stays 44px tall. Agreed with the designer</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ds-concept__block">
+              <h2 class="ds-concept__block-title">Code</h2>
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span class="ds-code-block__lang">HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;div class="card card--content card--image-left promo-panel promo-panel--fedex promo-panel--compact"&gt;
+  &lt;div class="card__image promo-panel__brand"&gt;...&lt;/div&gt;
+  &lt;div class="card__content promo-panel__body"&gt;
+    &lt;h3 class="promo-panel__title"&gt;Recommended&lt;/h3&gt;
+    &lt;div class="promo-panel__price"&gt;...&lt;/div&gt;
+    &lt;button type="button" class="btn btn--primary btn--sm"&gt;Book&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+          </article>
+</main>
+<script>
+/* Demo behaviour for the concepts on this page */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-fc-copy]').forEach(function (btn) {
+    btn.setAttribute('aria-live', 'polite');
+    btn.addEventListener('click', function () {
+      btn.innerHTML = '<span class="icon icon--confirm-circle-fill ds-fc-copy__tick" aria-hidden="true"></span><span class="ds-fc-copy__label">Copied</span>';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.innerHTML = '<span class="ds-fc-copy__label">Copy</span>'; }, 2000);
+    });
+  });
+  document.querySelectorAll('[data-fc-step]').forEach(function (btn) {
+    var stepper = btn.previousElementSibling;
+    btn.addEventListener('click', function () {
+      var steps = stepper.querySelectorAll('.stepper__step');
+      var active = stepper.querySelector('.stepper__step--active');
+      var i = Array.prototype.indexOf.call(steps, active);
+      if (i === -1 || i === steps.length - 1) {
+        steps.forEach(function (s, n) { s.className = 'stepper__step' + (n === 0 ? ' stepper__step--complete' : n === 1 ? ' stepper__step--active' : ''); });
+        return;
+      }
+      active.className = 'stepper__step stepper__step--complete';
+      steps[i + 1].className = 'stepper__step stepper__step--active';
+    });
+  });
+})();
+</script>
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

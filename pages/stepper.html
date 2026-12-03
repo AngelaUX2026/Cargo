@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stepper - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+  <div class="ds-layout">
+
+    <!-- SIDEBAR -->
+    <nav class="ds-sidebar" id="sidebar"></nav>
+    <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN -->
+    <div class="ds-main">
+
+      <!-- TOPBAR -->
+      <div class="ds-topbar">
+        <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+        <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+          <a href="../design-system/index.html">Home</a>
+          <span class="sep">/</span>
+          <a href="components.html">Components</a>
+          <span class="sep">/</span>
+          <span class="current">Stepper</span>
+        </nav>
+        <span class="ds-topbar__version">v1.0.0</span>
+      </div>
+
+      <!-- CONTENT -->
+      <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Stepper</h1>
+            <p class="ds-page-intro">The stepper shows a user's progress through a multi-step flow. It gives context for where they are in the journey and how many steps remain.</p>
+          </div>
+
+          <!-- ─── 1. Demo ─── -->
+          <section class="ds-section" id="demo" data-section="demo">
+            <h2 class="ds-section__title">Demo</h2>
+            <p class="ds-section__description">A four-step checkout flow. Step 1 is complete, step 2 is active, steps 3 and 4 are upcoming.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="padding: var(--space-32) var(--space-32); background: var(--surface-bg);">
+                <div class="stepper" role="list" aria-label="Checkout progress">
+                  <div class="stepper__step stepper__step--complete" role="listitem">
+                    <span class="stepper__label">Address Details</span>
+                    <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+                  </div>
+                  <div class="stepper__step stepper__step--active" role="listitem" aria-current="step">
+                    <span class="stepper__label">Parcel Details</span>
+                    <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+                  </div>
+                  <div class="stepper__step" role="listitem">
+                    <span class="stepper__label">Order Summary</span>
+                    <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+                  </div>
+                  <div class="stepper__step" role="listitem">
+                    <span class="stepper__label">Payment Options</span>
+                    <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">4-step checkout — step 2 active, step 1 complete</div>
+            </div>
+          </section>
+
+          <!-- ─── Anatomy ─── -->
+          <section class="ds-section" id="anatomy" data-section="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">Each step consists of a text label above and a pill-shaped progress bar below. The bar fill is white on a brand-tint track.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-brand-04</code></td><td class="ds-token-value">#C5DFEF</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-04);"></span></td><td>Bar track background</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Bar fill (active / complete)</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Label colour</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Label font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Active / complete label weight</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-regular</code></td><td class="ds-token-value">400</td><td></td><td>Upcoming label weight</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Gap between label and bar</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Gap between steps</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Bar height - Height of each step bar</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── 2. States ─── -->
+          <section class="ds-section" id="states" data-section="states">
+            <h2 class="ds-section__title">States</h2>
+            <p class="ds-section__description">Three visual states communicate progress at a glance. Each step can only be in one state at a time.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background: var(--surface-bg); padding: var(--space-32);">
+                <div class="stepper" role="list" aria-label="Step states example">
+                  <div class="stepper__step stepper__step--complete" role="listitem">
+                    <span class="stepper__label">Complete</span>
+                    <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+                  </div>
+                  <div class="stepper__step stepper__step--active" role="listitem" aria-current="step">
+                    <span class="stepper__label">Active</span>
+                    <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+                  </div>
+                  <div class="stepper__step" role="listitem">
+                    <span class="stepper__label">Upcoming</span>
+                    <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">All three step states</div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>State</th>
+                    <th>Modifier Class</th>
+                    <th>Indicator</th>
+                    <th>Usage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Upcoming</td>
+                    <td><code>stepper__step</code></td>
+                    <td>Regular label, empty bar track</td>
+                    <td>Steps not yet reached</td>
+                  </tr>
+                  <tr>
+                    <td>Active</td>
+                    <td><code>stepper__step--active</code></td>
+                    <td>Bold label, bar ~55% filled</td>
+                    <td>The step the user is currently on</td>
+                  </tr>
+                  <tr>
+                    <td>Complete</td>
+                    <td><code>stepper__step--complete</code></td>
+                    <td>Bold label, bar 100% filled</td>
+                    <td>Steps the user has completed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── Responsive ─── -->
+          <section class="ds-section" id="responsive" data-section="responsive">
+            <h2 class="ds-section__title">Responsive Behaviour</h2>
+            <p class="ds-section__description">Multi-word labels (especially on steppers with 5+ steps) start wrapping to two lines once the container gets too narrow for every label to fit on one line. Rather than shrinking text further or truncating words, only the active step's label stays visible below 640px, floated as a single line centred above the full bar row rather than squeezed into its own narrow column — every step's bar still shows its complete/active/upcoming state, so no progress information is lost. That one visible label always reverts to the default body-2 size at this point too, even inside a <code>stepper--caption</code> instance — the size modifier only applies while every label is shown.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Breakpoint</th>
+                    <th>Behaviour</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>&gt; 640px</td>
+                    <td>Every step's label is visible.</td>
+                  </tr>
+                  <tr>
+                    <td>&le; 640px</td>
+                    <td>Only the active step's label is shown. Complete and upcoming steps show their bar only.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── 3. Tokens ─── -->
+          <section class="ds-section" id="tokens" data-section="tokens">
+            <h2 class="ds-section__title">Tokens</h2>
+            <p class="ds-section__description">Design tokens used by the stepper component.</p>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-brand-04</code></td><td class="ds-token-value">#C5DFEF</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-04);"></span></td><td>Bar track background (all states)</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Bar fill colour (active and complete)</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Label colour (all states)</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Label font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Active and complete label weight</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-regular</code></td><td class="ds-token-value">400</td><td></td><td>Upcoming label weight</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Gap between steps, and gap between label and bar</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── 4. Code ─── -->
+          <section class="ds-section" id="code" data-section="code">
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">Copy the markup below. Update modifier classes and <code>aria-current</code> as the user moves between steps. Add <code>stepper--caption</code> to the outer <code>.stepper</code> where the default body-2 label is too large for the space available (e.g. a longer stepper like the Tracking Card's 6 steps) — it only changes label size, every other rule above still applies.</p>
+
+            <div class="ds-card">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span>HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+<pre><code>&lt;div class="stepper" role="list" aria-label="Checkout progress"&gt;
+
+  &lt;!-- Complete step --&gt;
+  &lt;div class="stepper__step stepper__step--complete" role="listitem"&gt;
+    &lt;span class="stepper__label"&gt;Parcel details&lt;/span&gt;
+    &lt;div class="stepper__bar" aria-hidden="true"&gt;&lt;div class="stepper__bar-fill"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Active step --&gt;
+  &lt;div class="stepper__step stepper__step--active" role="listitem" aria-current="step"&gt;
+    &lt;span class="stepper__label"&gt;Choose carrier&lt;/span&gt;
+    &lt;div class="stepper__bar" aria-hidden="true"&gt;&lt;div class="stepper__bar-fill"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Upcoming steps --&gt;
+  &lt;div class="stepper__step" role="listitem"&gt;
+    &lt;span class="stepper__label"&gt;Your details&lt;/span&gt;
+    &lt;div class="stepper__bar" aria-hidden="true"&gt;&lt;div class="stepper__bar-fill"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="stepper__step" role="listitem"&gt;
+    &lt;span class="stepper__label"&gt;Payment&lt;/span&gt;
+    &lt;div class="stepper__bar" aria-hidden="true"&gt;&lt;div class="stepper__bar-fill"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── 5. Accessibility ─── -->
+          <section class="ds-section" id="accessibility" data-section="accessibility">
+            <h2 class="ds-section__title">Accessibility</h2>
+            <p class="ds-section__description">Requirements to meet WCAG 2.1 AA. Update ARIA attributes dynamically as the user progresses through the flow.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>List semantics</td>
+                    <td>Add <code>role="list"</code> to the <code>.stepper</code> container</td>
+                  </tr>
+                  <tr>
+                    <td>List item semantics</td>
+                    <td>Add <code>role="listitem"</code> to each <code>.stepper__step</code></td>
+                  </tr>
+                  <tr>
+                    <td>Current step</td>
+                    <td>Add <code>aria-current="step"</code> to the active step element only</td>
+                  </tr>
+                  <tr>
+                    <td>Decorative indicator</td>
+                    <td>Add <code>aria-hidden="true"</code> to <code>.stepper__indicator</code> - the number or tick is decorative; the label conveys meaning</td>
+                  </tr>
+                  <tr>
+                    <td>Visible labels</td>
+                    <td>Always include a <code>.stepper__label</code> for every step - never rely on the indicator alone</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── 6. Guidelines ─── -->
+          <section class="ds-section" id="guidelines" data-section="guidelines">
+            <h2 class="ds-section__title">When to Use</h2>
+            <p class="ds-section__description">Use the stepper component to guide users through a structured, sequential process.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use Stepper when</div>
+                <ul class="ds-do-dont__list">
+                  <li>A task has 2 or more distinct, ordered steps (e.g. checkout, booking, onboarding)</li>
+                  <li>Users benefit from knowing how many steps remain to reduce drop-off</li>
+                  <li>Each step is a discrete stage that must be completed before moving on</li>
+                  <li>The flow spans a full page or multiple screens</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use Stepper when</div>
+                <ul class="ds-do-dont__list">
+                  <li>There is only one step - use a standard form or page instead</li>
+                  <li>Steps can be completed in any order - use a task list or checklist instead</li>
+                  <li>There are more than 6 steps - consider splitting the flow into separate stages</li>
+                  <li>The step labels are unclear or overly long - keep labels to 1-3 words</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /.ds-content-body -->
+
+        <!-- On-page nav -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#demo" class="ds-on-page-nav__link">Demo</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#states" class="ds-on-page-nav__link">States</a>
+          <a href="#responsive" class="ds-on-page-nav__link">Responsive Behaviour</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#guidelines" class="ds-on-page-nav__link">When to Use</a>
+        </nav>
+
+      </div><!-- /.ds-content-with-nav -->
+      </main>
+    </div><!-- /.ds-main -->
+  </div><!-- /.ds-layout -->
+
+  <script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+  <script>
+    function copyCode(btn) {
+      const pre = btn.closest('.ds-code-block').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      });
+    }
+  </script>
+  <script>
+    (function() {
+      const links = document.querySelectorAll('.ds-on-page-nav__link');
+      const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+      window.addEventListener('scroll', function() {
+        let cur = '';
+        sections.forEach(s => { if (s && s.getBoundingClientRect().top <= 120) cur = s.id; });
+        links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

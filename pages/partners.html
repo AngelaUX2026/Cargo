@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partners - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Topbar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="foundations.html">Foundations</a>
+        <span class="sep">/</span>
+        <span class="current">Partners</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div id="ds-copy-announce" aria-live="polite" aria-atomic="true" class="ds-visually-hidden"></div>
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Partners</h1>
+            <p class="ds-page-intro">Courier and marketplace logos used across the product. Always use the approved logo files supplied by each partner - never recreate or modify them.</p>
+          </div>
+
+          <!-- Section: Couriers -->
+          <section class="ds-section" id="couriers">
+            <h2 class="ds-section__title">Couriers</h2>
+            <p class="ds-section__description">Logos for the courier services available. Click a logo to copy its file path.</p>
+
+            <div class="partner-logo-grid" id="courier-logo-grid"></div>
+          </section>
+
+          <!-- Section: Marketplaces -->
+          <section class="ds-section" id="marketplaces">
+            <h2 class="ds-section__title">Marketplaces</h2>
+            <p class="ds-section__description">Logos for marketplace and platform integrations. Click a logo to copy its file path.</p>
+
+            <div class="partner-logo-grid" id="marketplace-logo-grid"></div>
+          </section>
+
+          <!-- Section: Usage Rules -->
+          <section class="ds-section" id="rules">
+            <h2 class="ds-section__title">Usage Rules</h2>
+            <p class="ds-section__description">Partner logos are trademarks owned by each courier or marketplace. Follow these rules whenever they appear in our product.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Identifying a courier or marketplace option in the UI</li>
+                  <li>Using the exact file supplied by the partner</li>
+                  <li>Maintaining the partner's own aspect ratio and colours</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Recreating, recolouring, or modifying a partner logo</li>
+                  <li>Combining a partner logo with our own brand mark</li>
+                  <li>Using an outdated or unapproved version of a logo</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#couriers" class="ds-on-page-nav__link">Couriers</a>
+          <a href="#marketplaces" class="ds-on-page-nav__link">Marketplaces</a>
+          <a href="#rules" class="ds-on-page-nav__link">Usage Rules</a>
+        </nav>
+
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </main>
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  (function () {
+    var COPY_ICON = '<svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>' +
+      '<svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<span class="ds-copy-badge__text">Copy</span>';
+
+    var COURIERS = ['DHL', 'DPD', 'Evri', 'FedEx', 'InPostDirect', 'Multi Courier', 'Parcelforce', 'Post Office', 'Royal Mail', 'UPS Access Point', 'UPS'];
+    var MARKETPLACES = ['Amazon', 'EKM', 'Ebay', 'Etsy', 'NOTHS', 'Shopify', 'Temu', 'TikTok', 'Vinted', 'Wix', 'Woocommerce'];
+
+    function renderGrid(containerId, folder, names) {
+      var grid = document.getElementById(containerId);
+      grid.innerHTML = names.map(function (name) {
+        var path = '../assets/partners/' + folder + '/' + encodeURIComponent(name + '.svg');
+        return '<div class="partner-logo-card ds-copyable" onclick="copyToClipboard(this, \'' + path + '\', \'' + name + ' logo path\')" title="Copy file path">' +
+          '<img src="' + path + '" alt="' + name + ' logo">' +
+          '<span class="ds-copy-badge">' + COPY_ICON + '</span>' +
+        '</div>';
+      }).join('');
+    }
+
+    renderGrid('courier-logo-grid', 'couriers', COURIERS);
+    renderGrid('marketplace-logo-grid', 'marketplaces', MARKETPLACES);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad examples - Parcel2Go brand guide 2026</title>
+<meta name="description" content="How the Parcel2Go brand shows up in advertising - social, search and display.">
+<link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="brand.css">
+<style>
+  .ad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  @media (max-width: 900px) { .ad-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .ad-grid { grid-template-columns: 1fr; } }
+
+  .ad-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+
+  /* Social feed ad card */
+  .feed-ad { background: #fff; border-radius: var(--r-md); overflow: hidden; box-shadow: var(--elev-2); }
+  .feed-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+  .feed-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; }
+  .feed-avatar img { width: 22px; }
+  .feed-handle { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .feed-sub { font-size: 11px; color: var(--text-disabled); }
+  .feed-body { font-size: 13px; color: var(--text-body); padding: 0 14px 12px; line-height: 1.5; }
+  .feed-visual { aspect-ratio: 1/1; position: relative; }
+  .feed-cta { display: flex; align-items: center; justify-content: space-between; background: var(--surface-light); padding: 12px 14px; }
+  .feed-cta .u { font-size: 11px; color: var(--text-disabled); text-transform: uppercase; letter-spacing: 0.04em; }
+  .feed-cta .h { font-size: 13px; font-weight: 700; color: var(--navy); }
+
+  /* Story / reel vertical */
+  .story-ad { aspect-ratio: 9/16; border-radius: var(--r-lg); overflow: hidden; position: relative; background: var(--navy); display: flex; flex-direction: column; justify-content: space-between; padding: 20px; color: #fff; max-width: 260px; margin: 0 auto; }
+  .story-ad .ph-frame { position: absolute; inset: 0; z-index: 0; border-radius: var(--r-lg); }
+  .story-ad > * { position: relative; z-index: 1; }
+  .story-scrim { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(0,32,96,0.2), rgba(0,32,96,0.85)); }
+
+  /* Search ad */
+  .search-ad { background: #fff; border-radius: var(--r-md); padding: 18px 20px; border: 1px solid transparent; box-shadow: var(--elev-1); }
+  .search-ad .tag { font-size: 11px; font-weight: 700; color: var(--text-body); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+  .search-ad .url { font-size: 13px; color: #1c2936; margin-top: 8px; }
+  .search-ad .headline { font-size: 18px; color: #0054a9; font-weight: 700; margin-top: 2px; line-height: 1.3; }
+  .search-ad .desc { font-size: 13px; color: var(--text-body); margin-top: 6px; line-height: 1.5; }
+
+  .real-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 820px) { .real-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .real-grid { grid-template-columns: 1fr 1fr; gap: 12px; } }
+  .real-ad { margin: 0; border-radius: var(--r-md); overflow: hidden; background: var(--white); box-shadow: var(--elev-2); }
+  .real-ad img { width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block; transition: transform 400ms cubic-bezier(0.22,1,0.36,1); }
+  .real-ad:hover img { transform: scale(1.04); }
+  .real-ad figcaption { font-size: 12px; color: var(--text-body); padding: 10px 12px 12px; line-height: 1.4; }
+
+  .display-row { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; }
+  .display-col { flex: 0 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .display-col > .dad-meta { margin-bottom: -12px; } /* label sits 10px above its ad, like the stacked column */
+
+  .ph-frame.light { background: var(--hero-gradient); border-color: transparent; box-shadow: var(--elev-1); } /* P2G film stays on the light ground */
+
+  .film { margin-left: 0; margin-right: 0; margin-bottom: 0; max-width: 980px; border-radius: var(--r-lg); overflow: hidden; background: var(--white); box-shadow: var(--elev-2); }
+  .film video { display: block; width: 100%; aspect-ratio: 1280 / 712; background: #0b1a33; }
+  .film figcaption { font-size: 12px; color: var(--text-body); padding: 10px 14px 12px; }
+  /* 15-second storyboard - stills in the photography style, words set in code */
+  .sb-frame { margin: 0; background: var(--white); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--elev-1); }
+  .sb-shot { position: relative; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; }
+  .sb-shot > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sb-frame figcaption { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .sb-time { align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border-radius: var(--r-full); background: rgba(0,32,96,0.08); color: var(--navy); }
+  .sb-desc { font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+  .sb-quote { position: absolute; right: 3.5cqw; top: 7cqw; background: var(--white); border-radius: 2.6cqw; padding: 2cqw 2.8cqw; box-shadow: var(--elev-2); display: flex; flex-direction: column; gap: 0.6cqw; }
+  .sb-quote b { font-size: 3.5cqw; color: var(--navy); line-height: 1.1; }
+  .sb-quote > span { font-size: 2.5cqw; color: var(--text-body); white-space: nowrap; }
+  .sb-quote .stars { font-size: 2.7cqw; letter-spacing: 0.2cqw; }
+  /* End card: the white logo over a navy fade from the right edge (like the Valentine's film), never the default logo on a busy frame */
+  .sb-dark::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgba(0,20,60,0.86) 0%, rgba(0,20,60,0.62) 30%, rgba(0,20,60,0) 60%); }
+  .sb-dark .sb-end { z-index: 1; }
+  .sb-dark .sb-end span { color: var(--white); }
+  .sb-end { position: absolute; right: 5cqw; top: 50%; transform: translateY(-50%); width: 34cqw; display: flex; flex-direction: column; gap: 2cqw; }
+  .sb-end img { width: 100%; height: auto; display: block; }
+  .sb-end span { font-size: 4.6cqw; font-weight: 700; color: var(--navy); line-height: 1.15; letter-spacing: -0.01em; }
+  .rule-list { list-style: none; padding: 0; }
+  .rule-list li { padding: 12px 0 12px 30px; position: relative; line-height: 1.55; border-bottom: 1px solid var(--border-grey); font-size: 15px; }
+  .rule-list li:last-child { border-bottom: none; }
+  .rule-list li::before { content: "-"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+  .rule-list b { color: var(--navy); }
+
+  /* Special moments - event grounds (tokens in brand.css: .on-event + .ev-*) */
+  .ev-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 26px; }
+  @media (max-width: 900px) { .ev-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 560px) { .ev-grid { grid-template-columns: minmax(0,1fr); } }
+  .dad-event { width: 432px; height: 540px; padding: 28px; display: flex; flex-direction: column; }
+  .dad-event .dad-top, .dad-story .dad-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; z-index: 1; }
+  .dad-event .dad-logo { width: 112px; }
+  .dad-event .ev-badge { font-size: 12.5px; padding: 7px 13px; }
+  .dad-event .dad-h { font-size: 37px; margin-top: 26px; max-width: 10ch; position: relative; z-index: 1; }
+  .dad-event .dad-sub { font-size: 15px; margin-top: 12px; max-width: 17ch; position: relative; z-index: 1; }
+  .dad-event .dad-parcel { right: -8px; bottom: 58px; width: 252px; }
+  .dad-event .dad-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; position: relative; z-index: 1; }
+  .dad-event .dad-cta { font-size: 15px; padding: 11px 22px; }
+  .dad-event .dad-proof { font-size: 11px; }
+  .ev-price { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; background: var(--white); border-radius: 14px; padding: 10px 16px 10px 10px; box-shadow: var(--elev-2); align-self: flex-start; }
+  .ev-price img { width: 72px; height: auto; border-radius: 8px; display: block; }
+  .ev-price small { display: block; font-size: 11px; color: var(--on-hero-muted); }
+  .ev-price b { display: block; font-size: 24px; line-height: 1.05; color: var(--navy); letter-spacing: -0.02em; }
+  .ev-price b sup { font-size: 12px; }
+  .ev-badge img { height: 14px; width: auto; display: block; }
+  .dad-story { width: 360px; height: 640px; }
+  .dad-story .ev-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dad-story .dad-top { position: absolute; left: 22px; right: 22px; top: 22px; }
+  .dad-story .dad-logo { width: 100px; }
+  .dad-story .ev-badge { font-size: 11.5px; padding: 6px 12px; }
+  .dad-story .dad-h { position: absolute; left: 22px; right: 22px; top: 78px; font-size: 34px; max-width: 11ch; z-index: 1; }
+  .dad-story .dad-foot { position: absolute; left: 22px; right: 22px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; z-index: 1; }
+  .dad-story .dad-cta { font-size: 16px; padding: 12px 26px; }
+  .dad-story .dad-proof { font-size: 11px; background: rgba(255,255,255,0.86); padding: 4px 10px; border-radius: var(--r-full); }
+  .principle { border-left: 2px solid var(--border); padding-left: 18px; }
+  .principle h3 { color: var(--navy); font-size: 18px; }
+  .principle p { font-size: 14px; line-height: 1.55; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+  <!-- Site header: js/site-header.js (shared with the design system) -->
+
+<header class="section on-hero" style="padding-top:clamp(64px,8vw,100px);padding-bottom:var(--s-8)">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Ad examples</p>
+    <h1 class="t-h1 reveal reveal-d1" style="color:var(--navy);margin-top:16px;max-width:20ch">Trust-led. Occasion-first. Never a race to the bottom.</h1>
+    <p class="lede reveal reveal-d2" style="margin-top:20px">How the brand shows up in display, in the feed and on the search page. Display ads sit on the same white, soft-gradient ground as our heroes, with a custom parcel or a person leading. Lead with the moment and the trust; let price prove the point. Placeholder creative for direction - final imagery and copy to follow.</p>
+  </div>
+</header>
+
+<!-- Principles -->
+<section class="section on-white" style="padding-top:var(--s-7);padding-bottom:var(--s-7)">
+  <div class="section-inner">
+    <div class="grid-3">
+      <div class="principle reveal"><h3>Occasion, not object</h3><p>Lead with the reason to send - a gift, a return, a care package - not a photo of a box.</p></div>
+      <div class="principle reveal reveal-d1"><h3>Proof, not price</h3><p>4.4/5 from 200,000 reviews does the persuading. Price is the closer, not the hook.</p></div>
+      <div class="principle reveal reveal-d2"><h3>One green CTA</h3><p>A single green action per ad. Everything else is navy, white and real life.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Display ads -->
+<section id="display" class="section on-light">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Display ads</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">The hero, at every size.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">Display ads sit on the same white, soft-gradient ground as our heroes. A custom parcel or a person leads, the navy headline names the occasion or the feeling, and there is one green action. Trustpilot proof stays small, and the Lowest Price Guarantee is a proof point, never the headline. Coded at real sizes and scaled to fit - the rules are in the <a href="brand-guide.html#hero">brand guide</a>.</p>
+
+    <div class="mt-7 reveal">
+      <p class="dad-meta">Leaderboard · 728 x 90</p>
+      <div class="dad-fit" style="max-width:728px">
+        <div class="dad dad-leader on-hero" data-w="728" data-h="90">
+          <img class="dad-logo" src="logo-default.svg" alt="Parcel2Go">
+          <div class="dad-copy">
+            <p class="dad-h">Sending love to Lisbon?<br>Book in 2 minutes.</p>
+            <span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> from 200,000+ reviews on Trustpilot</span>
+          </div>
+          <img class="dad-parcel" src="imagery/parcel-gift-abroad.png" alt="Gift tagged All the way to Lisbon" loading="lazy">
+          <span class="dad-cta">Compare prices</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="display-row mt-6">
+      <div class="display-col reveal">
+        <div>
+          <p class="dad-meta">MPU · 300 x 250</p>
+          <div class="dad-fit" style="max-width:300px">
+            <div class="dad dad-mpu on-hero" data-w="300" data-h="250">
+              <img class="dad-logo" src="logo-default.svg" alt="Parcel2Go">
+              <p class="dad-h">Good luck, from home.</p>
+              <img class="dad-parcel" src="imagery/parcel-uni-welcome.png" alt="Uni welcome pack" loading="lazy">
+              <span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span>
+              <span class="dad-cta">Get a quote</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="dad-meta">Mobile banner · 320 x 100</p>
+          <div class="dad-fit" style="max-width:320px">
+            <div class="dad dad-mobile on-hero" data-w="320" data-h="100">
+              <div class="dad-copy">
+                <img class="dad-logo" src="logo-default.svg" alt="Parcel2Go">
+                <p class="dad-h">Ship like it matters.</p>
+                <div class="dad-row"><span class="dad-cta">Get a quote</span><span class="dad-proof"><b>4.4/5</b> · 200,000+ reviews</span></div>
+              </div>
+              <img class="dad-parcel" src="imagery/parcel-birthday.png" alt="Birthday box with a yellow ribbon and a child's crayon drawings" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="display-col reveal reveal-d1">
+        <p class="dad-meta">Half page · 300 x 600</p>
+        <div class="dad-fit" style="max-width:300px">
+          <div class="dad dad-half on-hero" data-w="300" data-h="600">
+            <img class="dad-logo" src="logo-default.svg" alt="Parcel2Go">
+            <img class="dad-parcel" src="imagery/parcel-care-package.png" alt="Open care package with a Thinking of you note" loading="lazy">
+            <p class="dad-h">Every parcel carries something that matters.</p>
+            <p class="dad-sub">Thinking of someone? Compare 20+ couriers and book in 2 minutes.</p>
+            <span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span>
+            <span class="dad-cta">Get a quote</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="display-col reveal reveal-d2" style="flex-basis:540px">
+        <p class="dad-meta">1:1 social · 1080 x 1080 - a person leads</p>
+        <div class="dad-fit" style="max-width:540px">
+          <div class="dad dad-square on-hero" data-w="540" data-h="540">
+            <div class="dad-top">
+              <img class="dad-logo" src="logo-default.svg" alt="Parcel2Go">
+              <img class="dad-photo" src="imagery/photo-family-gift.jpg" alt="A family wrapping a gift at the kitchen table" loading="lazy">
+            </div>
+            <p class="dad-h">Ship like it matters.</p>
+            <p class="dad-sub">Wrapped at home, sent abroad with care. Compare 20+ couriers and book in 2 minutes.</p>
+            <div class="dad-row"><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews on Trustpilot</span><span class="dad-cta">Get a quote</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="t-caption reveal" style="color:var(--text-disabled);margin-top:24px">Match the line to the parcel: the Lisbon parcel gets a sending-abroad line, the uni pack a good luck line. One green button per ad, always.</p>
+  </div>
+</section>
+
+<!-- Special moments -->
+<section id="moments" class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Special moments</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">A colour for the day.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">Big days can borrow a colour - Black Friday, Valentine's, a courier's price drop, Diwali. The ground still stays light. The colour arrives as a soft tint of our white hero ground, and at full strength only once.</p>
+    <ul class="rule-list mt-6 reveal" style="max-width:860px">
+      <li><b>One colour per moment, borrowed for the day.</b> It lives in that campaign's ads and nowhere else - never in the product, never in the palette.</li>
+      <li><b>The ground stays light.</b> The event colour tints the white hero ground, lightest where the text sits. Never a solid fill and never dark - even for Black Friday.</li>
+      <li><b>Full strength once.</b> The badge, and the ribbon or tag on the parcel. Headlines stay navy, body stays body colour, and the one CTA stays green.</li>
+      <li><b>The parcel dresses for the day.</b> A custom parcel still leads - ribboned, tagged and decorated for the moment.</li>
+      <li><b>Partner moments take the partner's colour and logo, not their layout.</b> Evri's blue tints the ground and its logo sits in the badge and price card. The ad is still ours.</li>
+      <li><b>Seller moments are Smart Send's.</b> Black Friday volume, Prime Day and marketplace deals for sellers run as Smart Send ads, on navy and the grid. Our Black Friday talks to people sending what they bought.</li>
+    </ul>
+
+    <h3 class="t-h3 mt-8 reveal">Feed · 4:5</h3>
+    <p class="t-body mt-2 reveal" style="max-width:640px;line-height:1.6">Coded at real size on the event grounds, with custom parcels made in Higgsfield.</p>
+    <div class="ev-grid mt-5">
+      <div class="reveal">
+        <p class="dad-meta">Black Friday · 4:5 feed</p>
+        <div class="dad-fit"><div class="dad dad-event on-event ev-blackfriday" data-w="432" data-h="540">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge">Black Friday</span></div>
+          <p class="dad-h">Bagged a bargain? Send it on.</p>
+          <p class="dad-sub">Gifts, swaps and returns. Compare 20+ couriers.</p>
+          <img class="dad-parcel" src="imagery/parcel-event-blackfriday.png" alt="A parcel tied with a black satin bow and a For you tag" loading="lazy">
+          <div class="dad-row"><span class="dad-cta">Get a quote</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+      <div class="reveal">
+        <p class="dad-meta">Valentine's Day · 4:5 feed</p>
+        <div class="dad-fit"><div class="dad dad-event on-event ev-valentines" data-w="432" data-h="540">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge">Valentine's Day</span></div>
+          <p class="dad-h">Send a little love.</p>
+          <p class="dad-sub">Book early for the 14th. Tracked all the way.</p>
+          <img class="dad-parcel" src="imagery/parcel-event-valentines.png" alt="A parcel with a rose-pink ribbon, hearts and a Love you tag" loading="lazy">
+          <div class="dad-row"><span class="dad-cta">Get a quote</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+      <div class="reveal">
+        <p class="dad-meta">Evri price drop · 4:5 feed</p>
+        <div class="dad-fit"><div class="dad dad-event on-event ev-evri" data-w="432" data-h="540">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge"><img src="courier-logos/evri.webp" alt="Evri"> Price drop</span></div>
+          <p class="dad-h">Evri just got cheaper.</p>
+          <div class="ev-price"><img src="courier-logos/evri.webp" alt="Evri"><span><small>Evri, from</small><b>£X.XX<sup>*</sup></b></span></div>
+          <img class="dad-parcel" src="imagery/parcel-event-evri.png" alt="A parcel sealed with blue tape, ready to go" loading="lazy">
+          <div class="dad-row"><span class="dad-cta">Compare prices</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+      <div class="reveal">
+        <p class="dad-meta">Last posting dates · 4:5 feed</p>
+        <div class="dad-fit"><div class="dad dad-event on-event ev-christmas" data-w="432" data-h="540">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge">Last posting dates</span></div>
+          <p class="dad-h">Home for Christmas.</p>
+          <p class="dad-sub">Even if you can't be. Check the last posting dates.</p>
+          <img class="dad-parcel" src="imagery/parcel-event-christmas.png" alt="A parcel tied with red-and-white twine, holly and a Merry Christmas tag" loading="lazy">
+          <div class="dad-row"><span class="dad-cta">Check the dates</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+      <div class="reveal">
+        <p class="dad-meta">Mother's Day · 4:5 feed</p>
+        <div class="dad-fit"><div class="dad dad-event on-event ev-mothersday" data-w="432" data-h="540">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge">Mother's Day</span></div>
+          <p class="dad-h">For Mum, with love.</p>
+          <p class="dad-sub">Can't be there on the day? Send something that is.</p>
+          <img class="dad-parcel" src="imagery/parcel-event-mothersday.png" alt="A parcel with a lilac ribbon, sweet peas and a For Mum tag" loading="lazy">
+          <div class="dad-row"><span class="dad-cta">Get a quote</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+      <div class="reveal">
+        <p class="dad-meta">Diwali · 4:5 feed</p>
+        <div class="dad-fit"><div class="dad dad-event on-event ev-diwali" data-w="432" data-h="540">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge">Diwali</span></div>
+          <p class="dad-h">Share the light, near and far.</p>
+          <p class="dad-sub">Sweets and gifts to family, here or abroad.</p>
+          <img class="dad-parcel" src="imagery/parcel-event-diwali.png" alt="A parcel with a marigold garland and a Happy Diwali tag" loading="lazy">
+          <div class="dad-row"><span class="dad-cta">Get a quote</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <h3 class="t-h3 mt-8 reveal">Stories · 9:16</h3>
+    <p class="t-body mt-2 reveal" style="max-width:640px;line-height:1.6">Each parcel set in a light, event-tinted scene made with Higgsfield Marketing Studio. The logo, headline, badge and button are set in code on top, so the words are always exact.</p>
+    <div class="ev-grid mt-5">
+      <div class="reveal">
+        <div class="dad-fit"><div class="dad dad-story on-event ev-blackfriday" data-w="360" data-h="640">
+          <img class="ev-scene" src="imagery/ad-event-blackfriday.jpg" alt="A black-ribboned parcel on a white table with a black gift bag" loading="lazy">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge">Black Friday</span></div>
+          <p class="dad-h">Bagged a bargain? Send it on.</p>
+          <div class="dad-foot"><span class="dad-cta">Get a quote</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+      <div class="reveal">
+        <div class="dad-fit"><div class="dad dad-story on-event ev-valentines" data-w="360" data-h="640">
+          <img class="ev-scene" src="imagery/ad-event-valentines.jpg" alt="A ribboned parcel on blush pink with paper hearts" loading="lazy">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge">Valentine's Day</span></div>
+          <p class="dad-h">Send a little love.</p>
+          <div class="dad-foot"><span class="dad-cta">Get a quote</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+      <div class="reveal">
+        <div class="dad-fit"><div class="dad dad-story on-event ev-evri" data-w="360" data-h="640">
+          <img class="ev-scene" src="imagery/ad-event-evri.jpg" alt="A blue-taped parcel on a white plinth against pale blue" loading="lazy">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge"><img src="courier-logos/evri.webp" alt="Evri"> Price drop</span></div>
+          <p class="dad-h">Evri just got cheaper.</p>
+          <div class="dad-foot"><span class="dad-cta">Compare prices</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+      <div class="reveal">
+        <div class="dad-fit"><div class="dad dad-story on-event ev-christmas" data-w="360" data-h="640">
+          <img class="ev-scene" src="imagery/ad-event-christmas.jpg" alt="A twine-tied parcel with holly and frosted pine" loading="lazy">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge">Last posting dates</span></div>
+          <p class="dad-h">Home for Christmas.</p>
+          <div class="dad-foot"><span class="dad-cta">Check the dates</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+      <div class="reveal">
+        <div class="dad-fit"><div class="dad dad-story on-event ev-mothersday" data-w="360" data-h="640">
+          <img class="ev-scene" src="imagery/ad-event-mothersday.jpg" alt="A lilac-ribboned parcel with sweet peas on lavender" loading="lazy">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge">Mother's Day</span></div>
+          <p class="dad-h">For Mum, with love.</p>
+          <div class="dad-foot"><span class="dad-cta">Get a quote</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+      <div class="reveal">
+        <div class="dad-fit"><div class="dad dad-story on-event ev-diwali" data-w="360" data-h="640">
+          <img class="ev-scene" src="imagery/ad-event-diwali.jpg" alt="A marigold-garlanded parcel with lit diyas" loading="lazy">
+          <div class="dad-top"><img class="dad-logo" src="logo-default.svg" alt="Parcel2Go"><span class="ev-badge">Diwali</span></div>
+          <p class="dad-h">Share the light, near and far.</p>
+          <div class="dad-foot"><span class="dad-cta">Get a quote</span><span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <p class="t-body2 reveal mt-7" style="max-width:760px;line-height:1.6"><b style="color:var(--navy)">Valentine's on film:</b> see <a href="#film">Send something real</a>, our 23-second Valentine's film, further down this page.</p>
+    <p class="t-body2 reveal mt-3" style="max-width:760px;line-height:1.6"><b style="color:var(--navy)">Other moments worth a colour:</b> Eid, Lunar New Year, Hanukkah, Easter, Father's Day, and any courier's price drop.</p>
+    <p class="t-caption reveal" style="color:var(--text-disabled);margin-top:10px;max-width:760px">In code: <code>.on-event</code> plus one <code>.ev-*</code> class (brand.css). A new moment sets <code>--ev</code>, <code>--ev-solid</code>, <code>--ev-ink</code> and <code>--ev-wash</code>. Check that navy on the deepest tint stays above 7:1 and that the badge text passes 4.5:1. Prices shown as £X.XX are placeholders - use the live rate.</p>
+  </div>
+</section>
+
+<!-- Real campaign library -->
+<section class="section on-light">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Live campaign creative</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">The real ad library</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">Recent Parcel2Go social creative, grouped by job. Vertical 9:16 for stories and reels. Every Parcel2Go ad sits on a light ground - white with the soft blue-grey gradient, like our heroes. Most of this work predates the 2026 refresh and has been re-grounded to match. Use the occasion-led work as the reference for tone and layout; treat the price-drop creative as the old, price-led positioning - in new work, lead with trust and let price prove the point.</p>
+
+    <p class="t-eyebrow reveal mt-7">Occasion-led</p>
+    <div class="real-grid mt-4">
+      <figure class="real-ad reveal"><img src="imagery/ad-occasion-blunder.jpg" alt="Save the day when your mate's done a blunder" loading="lazy"><figcaption>Save the day - relatable, chat-led</figcaption></figure>
+      <figure class="real-ad reveal reveal-d1"><img src="imagery/ad-occasion-mate.jpg" alt="Make your mate's day" loading="lazy"><figcaption>Make your mate's day</figcaption></figure>
+      <figure class="real-ad reveal reveal-d2"><img src="imagery/ad-fathers-day.jpg" alt="Father's Day shipping sorted from £1.99" loading="lazy"><figcaption>Father's Day - seasonal moment</figcaption></figure>
+      <figure class="real-ad reveal reveal-d3"><img src="imagery/ad-worldcup.jpg" alt="Go global this World Cup with Parcel2Go" loading="lazy"><figcaption>World Cup - cultural moment</figcaption></figure>
+    </div>
+
+    <p class="t-eyebrow reveal mt-7">Price &amp; courier - pre-refresh, use with care</p>
+    <div class="real-grid mt-4">
+      <figure class="real-ad reveal"><img src="imagery/ad-royalmail.jpg" alt="New price drop with Royal Mail" loading="lazy"><figcaption>Royal Mail price drop</figcaption></figure>
+      <figure class="real-ad reveal reveal-d1"><img src="imagery/ad-55percent.jpg" alt="55% of UK parcels sent through Royal Mail, RM Tracked 24 from 2.40" loading="lazy"><figcaption>Stat-led - 55% proof point</figcaption></figure>
+    </div>
+
+    <p class="t-eyebrow reveal mt-7">Customs and international</p>
+    <div class="real-grid mt-4">
+      <figure class="real-ad reveal"><img src="imagery/ad-customs.jpg" alt="About the 3 euro charge, customs update" loading="lazy"><figcaption>Customs - the 3 euro charge</figcaption></figure>
+    </div>
+    <p class="t-caption reveal" style="color:var(--text-disabled);margin-top:20px">Never navy with a grid - that is Smart Send's ground, and its ads live in the Smart Send guide. Figures inside legacy creative (percentages, prices) have not been re-verified for this guide.</p>
+  </div>
+</section>
+
+<!-- Social feed ads -->
+<section class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Paid social - feed</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Feed ads</h2>
+    <div class="ad-grid mt-7">
+
+      <div class="reveal">
+        <div class="ad-label">Occasion-led · 1:1</div>
+        <div class="feed-ad">
+          <div class="feed-top">
+            <span class="feed-avatar"><img src="go-mark-white.svg" alt=""></span>
+            <div><div class="feed-handle">Parcel2Go</div><div class="feed-sub">Sponsored</div></div>
+          </div>
+          <div class="feed-body">Uni drop-off done, but the snacks live at home? Send a care package that actually arrives.</div>
+          <div class="feed-visual">
+            <img src="imagery/ad-feed-care.jpg" alt="A parent packing a care package at the kitchen table" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+          </div>
+          <div class="feed-cta">
+            <div><div class="u">parcel2go.com</div><div class="h">Send from £2.99</div></div>
+            <span class="btn btn-primary btn-sm">Get a quote</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-d1">
+        <div class="ad-label">Trust-led · 1:1</div>
+        <div class="feed-ad">
+          <div class="feed-top">
+            <span class="feed-avatar"><img src="go-mark-white.svg" alt=""></span>
+            <div><div class="feed-handle">Parcel2Go</div><div class="feed-sub">Sponsored</div></div>
+          </div>
+          <div class="feed-body">200,000 customers trust us. Compare 20+ couriers and book in 2 minutes.</div>
+          <div class="feed-visual" style="background:var(--hero-gradient);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--navy)">
+            <span class="stars" style="font-size:26px">★★★★<span style="opacity:0.45">★</span></span>
+            <div style="font-size:44px;font-weight:700;margin-top:8px">4.4/5</div>
+            <div style="color:var(--text-body);font-size:13px;margin-top:4px">Rated Excellent · 200,000+ reviews</div>
+          </div>
+          <div class="feed-cta">
+            <div><div class="u">parcel2go.com</div><div class="h">Lowest price guaranteed</div></div>
+            <span class="btn btn-primary btn-sm">Get a quote</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-d2">
+        <div class="ad-label">Problem-solve · 1:1</div>
+        <div class="feed-ad">
+          <div class="feed-top">
+            <span class="feed-avatar"><img src="go-mark-white.svg" alt=""></span>
+            <div><div class="feed-handle">Parcel2Go</div><div class="feed-sub">Sponsored</div></div>
+          </div>
+          <div class="feed-body">Lost parcel? We don't hide behind the courier. We sort it.</div>
+          <div class="feed-visual">
+            <img src="imagery/ad-feed-support.jpg" alt="A friendly Parcel2Go support person on a headset" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+          </div>
+          <div class="feed-cta">
+            <div><div class="u">parcel2go.com</div><div class="h">Help when it counts</div></div>
+            <span class="btn btn-primary btn-sm">See how we help</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Stories / reels + search -->
+<section class="section on-light">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start" class="sr-grid">
+
+      <div>
+        <p class="t-eyebrow reveal">Stories &amp; reels</p>
+        <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Vertical · 9:16</h2>
+        <figure class="real-ad reveal reveal-d2 mt-6" style="max-width:260px;margin-left:0;margin-right:0">
+          <img src="imagery/ad-occasion-mate.jpg" alt="Make your mate's day - Parcel2Go story ad">
+          <figcaption>Finished story ad - light ground, logo top, the chat tells the story, one green CTA.</figcaption>
+        </figure>
+      </div>
+
+      <div>
+        <p class="t-eyebrow reveal">Paid search</p>
+        <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Search ads</h2>
+        <p class="lede reveal reveal-d2" style="margin-top:12px">Price plus trust proof - the one place price leads, because intent is already high.</p>
+        <div class="reveal mt-6" style="display:flex;flex-direction:column;gap:16px">
+          <div class="search-ad">
+            <span class="tag">Sponsored</span>
+            <div class="url">parcel2go.com</div>
+            <div class="headline">Compare parcel delivery prices | Send from £2.99</div>
+            <div class="desc">Compare 20+ trusted couriers in one place. Rated 4.4/5 from 200,000+ reviews. Lowest price guaranteed. Book in 2 minutes.</div>
+          </div>
+          <div class="search-ad">
+            <span class="tag">Sponsored</span>
+            <div class="url">parcel2go.com › tracked-delivery</div>
+            <div class="headline">Tracked parcel delivery | We sort it if it goes wrong</div>
+            <div class="desc">Every parcel tracked as standard. Real support and claims handled for you. Trusted by millions of UK senders.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Video -->
+<section class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Video / social film</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Send something real.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:14px">Our Valentine's film, 23 seconds. A jumper and a photo packed with care, a heart drawn on the box, the journey, and the moment it lands. The people and the parcel lead - the logo arrives once, at the end.</p>
+    <figure id="film" class="film reveal mt-7">
+      <video src="imagery/video-valentines-film.mp4" poster="imagery/video-valentines-film.jpg" controls playsinline preload="metadata" aria-label="Valentine's film: a man packs his jumper and a photo into a box, draws a heart on it, and it travels by van and plane to his partner, who opens it and holds the jumper close. Ends on 'Send something real' and the Parcel2Go logo."></video>
+      <figcaption>Valentine's Day · 16:9 · 23s, with sound</figcaption>
+    </figure>
+    <ul class="rule-list mt-6 reveal" style="max-width:860px">
+      <li><b>A real reason to send.</b> His jumper and a photo from October 2023 - the parcel carries the relationship.</li>
+      <li><b>The custom parcel is the hero.</b> Plain kraft, made personal with a heart drawn by hand.</li>
+      <li><b>Trust shown, not told.</b> The journey is quick and calm - van, plane, doorstep - then the tracking pays off on the bed.</li>
+      <li><b>One line, then the logo.</b> "Send something real" and the white logo over the last frame. No price, no offer.</li>
+    </ul>
+
+    <h3 class="t-h3 mt-8 reveal">The 15-second story</h3>
+    <p class="t-body mt-2 reveal" style="max-width:640px;line-height:1.6">Shorter cuts follow the same shape: a real moment, a moment of doubt, and Parcel2Go making it land. One person, one parcel, all the way through.</p>
+    <div class="grid-4 mt-5">
+      <figure class="sb-frame reveal">
+        <div class="sb-shot"><img src="imagery/story-15s-1.jpg" alt="A woman smiling as she ties a mustard ribbon around a parcel at her kitchen table, a Happy birthday, Mum tag beside it" loading="lazy"></div>
+        <figcaption><span class="sb-time">0-3s</span><span class="sb-desc">Someone wraps a gift, smiling</span></figcaption>
+      </figure>
+      <figure class="sb-frame reveal reveal-d1">
+        <div class="sb-shot"><img src="imagery/story-15s-2.jpg" alt="She holds the wrapped parcel and pauses, a flicker of doubt" loading="lazy"></div>
+        <figcaption><span class="sb-time">4-7s</span><span class="sb-desc">"But will it get there?" - the doubt</span></figcaption>
+      </figure>
+      <figure class="sb-frame reveal reveal-d2">
+        <div class="sb-shot"><img src="imagery/story-15s-3.jpg" alt="She books on her phone with a relieved smile, the parcel beside her" loading="lazy">
+          <div class="sb-quote"><b>Booked in 2 minutes</b><span><span class="stars">★★★★<span style="opacity:0.45">★</span></span> 4.4/5 · 200,000+ reviews</span></div></div>
+        <figcaption><span class="sb-time">8-12s</span><span class="sb-desc">P2G quote + book, 4.4/5 proof</span></figcaption>
+      </figure>
+      <figure class="sb-frame reveal reveal-d3">
+        <div class="sb-shot sb-dark"><img src="imagery/story-15s-4.jpg" alt="Her mum at the front door, holding the parcel close, delighted" loading="lazy">
+          <div class="sb-end"><img src="logo-white.svg" alt="Parcel2Go"><span>Ship like it matters.</span></div></div>
+        <figcaption><span class="sb-time">13-15s</span><span class="sb-desc">Delivered. Logo + "Ship like it matters"</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer">
+  <div class="footer-inner">
+    <img src="logo-white.svg" alt="Parcel2Go" style="height:22px;width:auto">
+    <span>Brand guide 2026 - internal reference. Ship like it matters.</span>
+    <span><a href="examples.html">Example pages</a> · <a href="index.html">Brand identity</a></span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Display ads are built at real pixel sizes; scale each one down to fit its column
+  function fitAds() {
+    document.querySelectorAll('.dad-fit').forEach(function (w) {
+      var ad = w.querySelector('.dad'); if (!ad) return;
+      var W = +ad.dataset.w, H = +ad.dataset.h, k = Math.min(1, w.clientWidth / W);
+      ad.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+      w.style.height = Math.ceil(H * k) + 'px';
+    });
+  }
+  fitAds();
+  window.addEventListener('resize', fitAds);
+</script>
+
+<style>
+  @media (max-width: 800px) { .sr-grid { grid-template-columns: 1fr !important; } }
+</style>
+<script src="../../js/site-header.js"></script>
+</body>
+</html>

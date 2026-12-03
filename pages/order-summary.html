@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Summary - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="templates.html">Templates</a>
+        <span class="sep">/</span>
+        <span class="current">Order Summary</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Order Summary</h1>
+            <p class="ds-page-intro">The order summary sits in the sticky sidebar of every purchase journey page. It gives the customer a persistent view of what they are booking — courier, service, parcel spec, and price — without leaving the step they are on.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use">
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The customer is mid-journey and needs a persistent reminder of what they have selected</li>
+                  <li>There are multiple steps between quote selection and payment</li>
+                  <li>The price or service details could change based on choices made on the current step</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The page is a confirmation screen - use a dedicated confirmation layout instead</li>
+                  <li>The user has not yet selected a service - the summary requires a populated quote</li>
+                  <li>The layout is single-column (mobile) - move it below the form, not above</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">Tokens that make up the order summary component.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Panel background</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Panel border and dividers</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code></td><td class="ds-token-value">1px</td><td></td><td>Border width</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Panel corner radius</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-card</code></td><td class="ds-token-value">0 2px 8px 0 rgba(70, 70, 70, 0.12)</td><td></td><td>Panel shadow</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Section horizontal padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-20</code></td><td class="ds-token-value">20px</td><td></td><td>Section vertical padding</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-1</code></td><td class="ds-token-value">20px</td><td></td><td>Service heading</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-h3</code></td><td class="ds-token-value">28px</td><td></td><td>Total price</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-2</code></td><td class="ds-token-value">18px</td><td></td><td>Total label and price</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Section titles</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Checklist items, price row labels, and sub-line</td></tr>
+                  <tr><td><code class="ds-token-name">--color-success</code></td><td class="ds-token-value">#197A3A</td><td><span class="ds-token-swatch" style="background:var(--color-success);"></span></td><td>Checklist tick icon colour</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Default variant -->
+          <section class="ds-section" id="default">
+            <h2 class="ds-section__title">Default</h2>
+            <p class="ds-section__description">The full order summary with courier banner, service features, price breakdown, and total. The checklist and breakdown rows are data-driven — supply a different array per courier/service to vary the content.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="align-items: flex-start; background: var(--surface-bg); padding: var(--space-32);">
+                <div style="width: 360px;">
+                  <div class="order-summary">
+
+                    <!-- 1. Courier banner + service name, grouped so the heading sits directly under the logo -->
+                    <div class="order-summary__banner-group">
+                      <div class="order-summary__banner" style="background: var(--surface-base);">
+                        <img src="../assets/partners/couriers/FedEx.svg" alt="FedEx" class="order-summary__banner-logo">
+                      </div>
+                      <h3 class="order-summary__service-heading">FedEx International Economy&#174; DropOff</h3>
+                      <p class="order-summary__service-sub">Nearest Drop Off: <a href="#" class="ds-link">492 m</a></p>
+                    </div>
+                    <hr class="order-summary__divider">
+
+                    <!-- 3. Why You Chose This Service -->
+                    <div class="order-summary__section">
+                      <h4 class="order-summary__section-title">Why You Chose This Service</h4>
+                      <ul class="order-summary__checklist">
+                        <li class="order-summary__checklist-item">
+                          <svg class="order-summary__check-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>
+                          Delivery within 5 working days
+                        </li>
+                        <li class="order-summary__checklist-item">
+                          <svg class="order-summary__check-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>
+                          £20.00 Inclusive Parcel Protection
+                        </li>
+                        <li class="order-summary__checklist-item">
+                          <svg class="order-summary__check-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>
+                          Free parcel tracking
+                        </li>
+                        <li class="order-summary__checklist-item">
+                          <svg class="order-summary__check-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>
+                          Printer required
+                        </li>
+                        <li class="order-summary__checklist-item">
+                          <svg class="order-summary__check-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>
+                          Over 4,000 drop off points across the UK
+                        </li>
+                      </ul>
+                    </div>
+                    <hr class="order-summary__divider">
+
+                    <!-- 4. Order Breakdown -->
+                    <div class="order-summary__section">
+                      <h4 class="order-summary__section-title">Order Breakdown</h4>
+                      <ul class="order-summary__breakdown">
+                        <li class="order-summary__price-row">
+                          <span>Base Price</span>
+                          <span class="order-summary__price-row-value">£19.29</span>
+                        </li>
+                        <li class="order-summary__price-row">
+                          <span>Full Parcel Protection</span>
+                          <span class="order-summary__price-row-value">£3.99</span>
+                        </li>
+                        <li class="order-summary__price-row">
+                          <span>Delivery Guarantee</span>
+                          <span class="order-summary__price-row-value">£1.53</span>
+                        </li>
+                        <li class="order-summary__price-row">
+                          <span>SMS</span>
+                          <span class="order-summary__price-row-value">£0.50</span>
+                        </li>
+                        <li class="order-summary__price-row">
+                          <span>VAT</span>
+                          <span class="order-summary__price-row-value">£0.00</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- 5. Total -->
+                    <div class="order-summary__total" aria-live="polite" aria-atomic="true">
+                      <span class="order-summary__total-label">Total:</span>
+                      <span class="order-summary__total-price">£31.41</span>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Default order summary — FedEx example</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;div class="order-summary"&gt;
+
+  &lt;!-- Courier banner + service name, grouped so the heading sits directly under the logo --&gt;
+  &lt;div class="order-summary__banner-group"&gt;
+    &lt;div class="order-summary__banner" style="background: var(--surface-base);"&gt;
+      &lt;img src="../assets/partners/couriers/FedEx.svg" alt="FedEx" class="order-summary__banner-logo"&gt;
+    &lt;/div&gt;
+    &lt;h3 class="order-summary__service-heading"&gt;FedEx International Economy&amp;#174; DropOff&lt;/h3&gt;
+    &lt;p class="order-summary__service-sub"&gt;Nearest Drop Off: &lt;a href="#" class="ds-link"&gt;492 m&lt;/a&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;hr class="order-summary__divider"&gt;
+
+  &lt;!-- Why You Chose This Service (data-driven: one &lt;li&gt; per feature) --&gt;
+  &lt;div class="order-summary__section"&gt;
+    &lt;h4 class="order-summary__section-title"&gt;Why You Chose This Service&lt;/h4&gt;
+    &lt;ul class="order-summary__checklist"&gt;
+      &lt;li class="order-summary__checklist-item"&gt;
+        &lt;svg class="order-summary__check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;...&lt;/svg&gt;
+        Delivery within 5 working days
+      &lt;/li&gt;
+      &lt;!-- repeat per feature --&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;hr class="order-summary__divider"&gt;
+
+  &lt;!-- Order Breakdown (data-driven: one .order-summary__price-row per line item) --&gt;
+  &lt;div class="order-summary__section"&gt;
+    &lt;h4 class="order-summary__section-title"&gt;Order Breakdown&lt;/h4&gt;
+    &lt;div class="order-summary__price-row"&gt;
+      &lt;span&gt;Base Price&lt;/span&gt;
+      &lt;span class="order-summary__price-row-value"&gt;&amp;pound;19.29&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;!-- repeat per line item --&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Total --&gt;
+  &lt;div class="order-summary__total" aria-live="polite" aria-atomic="true"&gt;
+    &lt;span class="order-summary__total-label"&gt;Total:&lt;/span&gt;
+    &lt;span class="order-summary__total-price"&gt;&amp;pound;31.41&lt;/span&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- No logo -->
+          <section class="ds-section" id="no-logo">
+            <h2 class="ds-section__title">No Logo</h2>
+            <p class="ds-section__description">Use when a courier logo is unavailable. Replaces the banner with the courier name and a sub-line showing the service type and nearest drop-off location.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="align-items: flex-start; background: var(--surface-bg); padding: var(--space-32);">
+                <div style="width: 360px;">
+                  <div class="order-summary">
+
+                    <!-- Service name -->
+                    <h3 class="order-summary__service-heading">Evri Parcelshop Drop Off</h3>
+                    <p class="order-summary__service-sub">Nearest Drop Off: <a href="#" class="ds-link">492 m</a></p>
+                    <hr class="order-summary__divider">
+
+                    <!-- Why You Chose This Service -->
+                    <div class="order-summary__section">
+                      <h4 class="order-summary__section-title">Why You Chose This Service</h4>
+                      <ul class="order-summary__checklist">
+                        <li class="order-summary__checklist-item">
+                          <svg class="order-summary__check-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>
+                          Drop off at 6,000+ locations
+                        </li>
+                        <li class="order-summary__checklist-item">
+                          <svg class="order-summary__check-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>
+                          Free parcel tracking
+                        </li>
+                        <li class="order-summary__checklist-item">
+                          <svg class="order-summary__check-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>
+                          No printer needed
+                        </li>
+                      </ul>
+                    </div>
+                    <hr class="order-summary__divider">
+
+                    <!-- Order Breakdown -->
+                    <div class="order-summary__section">
+                      <h4 class="order-summary__section-title">Order Breakdown</h4>
+                      <ul class="order-summary__breakdown">
+                        <li class="order-summary__price-row">
+                          <span>Delivery</span>
+                          <span class="order-summary__price-row-value">£3.49</span>
+                        </li>
+                        <li class="order-summary__price-row">
+                          <span>Enhanced compensation</span>
+                          <span class="order-summary__price-row-value">£1.20</span>
+                        </li>
+                        <li class="order-summary__price-row">
+                          <span>SMS notifications</span>
+                          <span class="order-summary__price-row-value">£0.30</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- Total -->
+                    <div class="order-summary__total" aria-live="polite" aria-atomic="true">
+                      <span class="order-summary__total-label">Total:</span>
+                      <span class="order-summary__total-price">£4.99</span>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">No logo — Evri example</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;div class="order-summary"&gt;
+
+  &lt;!-- Service name --&gt;
+  &lt;h3 class="order-summary__service-heading"&gt;Evri Parcelshop Drop Off&lt;/h3&gt;
+  &lt;p class="order-summary__service-sub"&gt;Nearest Drop Off: &lt;a href="#" class="ds-link"&gt;492 m&lt;/a&gt;&lt;/p&gt;
+  &lt;hr class="order-summary__divider"&gt;
+
+  &lt;!-- Why You Chose This Service --&gt;
+  &lt;div class="order-summary__section"&gt;
+    &lt;h4 class="order-summary__section-title"&gt;Why You Chose This Service&lt;/h4&gt;
+    &lt;ul class="order-summary__checklist"&gt;
+      &lt;li class="order-summary__checklist-item"&gt;
+        &lt;svg class="order-summary__check-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;...&lt;/svg&gt;
+        Drop off at 6,000+ locations
+      &lt;/li&gt;
+      &lt;!-- repeat per feature --&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;hr class="order-summary__divider"&gt;
+
+  &lt;!-- Order Breakdown --&gt;
+  &lt;div class="order-summary__section"&gt;
+    &lt;h4 class="order-summary__section-title"&gt;Order Breakdown&lt;/h4&gt;
+    &lt;div class="order-summary__price-row"&gt;
+      &lt;span&gt;Delivery&lt;/span&gt;
+      &lt;span class="order-summary__price-row-value"&gt;&amp;pound;3.49&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;!-- repeat per line item --&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Total --&gt;
+  &lt;div class="order-summary__total" aria-live="polite" aria-atomic="true"&gt;
+    &lt;span class="order-summary__total-label"&gt;Total:&lt;/span&gt;
+    &lt;span class="order-summary__total-price"&gt;&amp;pound;4.99&lt;/span&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Compact -->
+          <section class="ds-section" id="compact">
+            <h2 class="ds-section__title">Compact</h2>
+            <p class="ds-section__description">A stripped-back variant with no courier banner or feature checklist. Use when the context is clear and only the breakdown and total need to be shown — for example, a payment confirmation step.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="align-items: flex-start; background: var(--surface-bg); padding: var(--space-32);">
+                <div style="width: 360px;">
+                  <div class="order-summary">
+
+                    <!-- Service name -->
+                    <h3 class="order-summary__service-heading">Payment Due:</h3>
+                    <hr class="order-summary__divider">
+
+                    <!-- Order Breakdown -->
+                    <div class="order-summary__section">
+                      <h4 class="order-summary__section-title">Order Breakdown</h4>
+                      <ul class="order-summary__breakdown">
+                        <li class="order-summary__price-row">
+                          <span>Base Price</span>
+                          <span class="order-summary__price-row-value">£6.99</span>
+                        </li>
+                        <li class="order-summary__price-row">
+                          <span>VAT</span>
+                          <span class="order-summary__price-row-value">£0.70</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- 5. Total -->
+                    <div class="order-summary__total" aria-live="polite" aria-atomic="true">
+                      <span class="order-summary__total-label">Total:</span>
+                      <span class="order-summary__total-price">£7.69</span>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Compact — DPD Next Day example</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;div class="order-summary"&gt;
+
+  &lt;h3 class="order-summary__service-heading"&gt;Payment Due:&lt;/h3&gt;
+  &lt;hr class="order-summary__divider"&gt;
+
+  &lt;div class="order-summary__section"&gt;
+    &lt;h4 class="order-summary__section-title"&gt;Order Breakdown&lt;/h4&gt;
+    &lt;ul class="order-summary__breakdown"&gt;
+      &lt;li class="order-summary__price-row"&gt;
+        &lt;span&gt;Base Price&lt;/span&gt;
+        &lt;span class="order-summary__price-row-value"&gt;&amp;pound;6.99&lt;/span&gt;
+      &lt;/li&gt;
+      &lt;!-- repeat per line item --&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+
+  &lt;div class="order-summary__total" aria-live="polite" aria-atomic="true"&gt;
+    &lt;span class="order-summary__total-label"&gt;Total:&lt;/span&gt;
+    &lt;span class="order-summary__total-price"&gt;&amp;pound;7.69&lt;/span&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Layout context -->
+          <section class="ds-section" id="layout">
+            <h2 class="ds-section__title">Layout Context</h2>
+            <p class="ds-section__description">The order summary always lives inside <code>journey-sidebar</code>. It is sticky on desktop — the customer can see it throughout a long form. On mobile it stacks below <code>journey-main</code>.</p>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;div class="journey-layout"&gt;
+  &lt;div class="journey-shell"&gt;
+
+    &lt;div class="journey-main"&gt;
+      &lt;!-- journey-panel steps go here --&gt;
+    &lt;/div&gt;
+
+    &lt;aside class="journey-sidebar" aria-label="Order summary"&gt;
+      &lt;div class="order-summary"&gt;
+        &lt;!-- ... --&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Accessibility -->
+          <section class="ds-section" id="accessibility">
+            <h2 class="ds-section__title">Accessibility</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Requirement</th><th>Implementation</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Landmark</td>
+                    <td>Wrap in <code>&lt;aside aria-label="Order summary"&gt;</code> so screen reader users can jump directly to it</td>
+                  </tr>
+                  <tr>
+                    <td>Heading hierarchy</td>
+                    <td>The service name uses <code>&lt;h3&gt;</code> — ensure the page <code>&lt;h1&gt;</code> and any <code>&lt;h2&gt;</code> section titles appear before it in the DOM</td>
+                  </tr>
+                  <tr>
+                    <td>Courier banner alt text</td>
+                    <td>Set <code>alt</code> to the courier name on the banner logo — the service heading immediately below provides additional context</td>
+                  </tr>
+                  <tr>
+                    <td>Checklist icons</td>
+                    <td>Tick SVGs use <code>aria-hidden="true"</code> — the list item text alone conveys the meaning</td>
+                  </tr>
+                  <tr>
+                    <td>Price updates</td>
+                    <td>Wrap the total in <code>&lt;div aria-live="polite" aria-atomic="true"&gt;</code> so screen readers announce changes when add-ons are toggled</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens">
+            <h2 class="ds-section__title">CSS Tokens</h2>
+            <p class="ds-section__description">All visual values come from the token system. No hardcoded hex or pixel values appear in the component.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Panel background</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Panel border and dividers</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Panel corner radius</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-card</code></td><td class="ds-token-value">0 2px 8px 0 rgba(70, 70, 70, 0.12)</td><td></td><td>Panel shadow</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Service heading, section titles, price values, total</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Checklist item text, price row labels, service meta</td></tr>
+                  <tr><td><code class="ds-token-name">--color-success</code></td><td class="ds-token-value">#197A3A</td><td><span class="ds-token-swatch" style="background:var(--color-success);"></span></td><td>Checklist tick icon</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-1</code></td><td class="ds-token-value">20px</td><td></td><td>Service heading</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-2</code></td><td class="ds-token-value">18px</td><td></td><td>Total label and price</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Section titles</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Checklist items, price row labels, and sub-line</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Service heading, section titles, total price</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-semibold</code></td><td class="ds-token-value">600</td><td></td><td>Price row values</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+                  <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#default" class="ds-on-page-nav__link">Default</a>
+          <a href="#no-logo" class="ds-on-page-nav__link">No Logo</a>
+          <a href="#compact" class="ds-on-page-nav__link">Compact</a>
+          <a href="#layout" class="ds-on-page-nav__link">Layout Context</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+    </main>
+  </div>
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  (function () {
+    const secs = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.ds-on-page-nav__link');
+    function onScroll() {
+      let cur = '';
+      secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+      links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

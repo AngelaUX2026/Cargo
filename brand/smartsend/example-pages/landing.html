@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-brand="smartsend">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Send by Parcel2Go - multi-channel shipping, automated (example page)</title>
+<meta name="description" content="Example page: the Smart Send landing page rebuilt on the 2026 brand guide. Connect every shop, let your rules pick the service, print the batch. Free plan, no subscription needed.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet"><!-- P2G typeface: the Parcel2Go header only -->
+<link rel="stylesheet" href="../../../css/tokens.css">
+  <link rel="stylesheet" href="../brand.css">
+<link rel="stylesheet" href="../charts.css">
+<style>
+  /* ============================================================
+     Landing page (example) - v2, 1 October 2026.
+     The product is the hero (the real Orders screen, framed on the grid ground).
+     The grid on white runs the full width of one section - never a panel with boxes on it.
+     Cards on navy are opaque: the grid never shows through a card or a table.
+     Benchmarked on Mobbin: Linear, Notion, incident.io (product hero); Zendesk, Intercom
+     (logo strip); Braintrust, Browserbase (steps with UI); Retool, Windsurf (bento with
+     cropped UI); Apollo, Attio (testimonial with a result); Tailscale (final CTA).
+     ============================================================ */
+  body { background: var(--white); }
+  h1 .hl-box, h2 .hl-box { white-space: nowrap; }   /* the boxed phrase never splits across lines */
+  .guide-ribbon { background: var(--navy-2); color: var(--white); font-size: 12px; text-align: center; padding: 7px 16px; border-bottom: 1px solid var(--line-on-navy); }
+  .guide-ribbon a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- The Parcel2Go header: the page lives on parcel2go.com - mirrored, never restyled ---------- */
+  .p2g-header { background: var(--white); border-bottom: 1px solid var(--grey-200); font-family: 'Plus Jakarta Sans', var(--font); position: relative; z-index: 5; }
+  .p2g-in { max-width: 1280px; margin: 0 auto; height: 64px; display: flex; align-items: center; gap: 30px; padding: 0 24px; }
+  .p2g-logo { height: 30px; width: auto; display: block; }
+  .p2g-nav { display: flex; gap: 24px; font-size: 15px; font-weight: 700; }
+  .p2g-nav a, .p2g-end a { color: var(--navy); white-space: nowrap; }
+  .p2g-end { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 700; }
+  .p2g-end a { display: inline-flex; align-items: center; gap: 8px; }
+  .p2g-end svg { width: 22px; height: 22px; }
+  .p2g-signin { padding: 8px 14px; border-radius: var(--r-md); background: #EEF1F4; box-shadow: inset 0 0 0 1px #DFE4EA; }
+  .p2g-signin svg { width: 18px; height: 18px; }
+  .p2g-end .p2g-menu { display: none; }
+  @media (max-width: 1000px) { .p2g-nav { display: none; } .p2g-end .p2g-menu { display: inline-flex; } .p2g-in { gap: 16px; padding: 0 16px; } }
+  @media (max-width: 440px) { .p2g-logo { height: 26px; } .p2g-signin span { display: none; } }
+
+  /* ---------- Offer strip (a promo, not the proposition - delete with the offer card when it ends) ---------- */
+  .offer-strip { background: var(--grey-50); border-bottom: 1px solid var(--grey-200); }
+  .offer-strip .in { max-width: 1200px; margin: 0 auto; padding: 9px 24px; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; font-size: 13.5px; color: var(--grey-700); text-align: center; }
+  .offer-strip b { color: var(--navy); }
+  .offer-strip a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .offer-strip svg { width: 18px; height: 18px; color: var(--navy); flex-shrink: 0; }
+
+  /* ---------- Shared ---------- */
+  .lp-head { max-width: 640px; }
+  .lp-head.center { margin: 0 auto; text-align: center; }
+  .lp-head h2 { margin-top: 14px; }
+  .lp-head .lede { margin-top: 14px; }
+  .lp-head.center .lede { margin-left: auto; margin-right: auto; }
+  .btn-ghost-dark { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.55); }
+  .btn-ghost-dark:hover { background: rgba(255,255,255,0.08); }
+  .tk { width: 18px; height: 18px; border-radius: 50%; background: var(--green); display: inline-grid; place-items: center; flex-shrink: 0; }
+  .tk svg { width: 10px; height: 10px; }
+  .st { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--navy); padding: 2px 7px; border-radius: var(--r-sm); white-space: nowrap; }
+  .st::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+  .st.ready { background: rgba(39,206,90,0.14); } .st.ready::before { background: var(--success); }
+  .st.booked { background: rgba(0,32,96,0.07); } .st.booked::before { background: var(--navy); }
+  .st.wait { background: rgba(245,166,35,0.16); } .st.wait::before { background: var(--warning); }
+
+  /* ================= 1. Hero: short copy, the real Orders screen as the hero ================= */
+  #hero { padding: clamp(56px, 7vw, 88px) 24px clamp(64px, 7vw, 104px); overflow: hidden; }
+  .hero-c { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero-c h1 { margin-top: 16px; line-height: 1.16; }   /* room for the highlight box under the descenders */
+  .hero-sub { margin: 20px auto 0; max-width: 540px; font-size: 18px; line-height: 1.55; color: var(--on-hero-body); }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .btn-note { margin-top: 14px; font-size: 13px; color: var(--on-hero-muted); display: inline-flex; gap: 8px; align-items: center; }
+  #hero h1 .hl-box { --hl-delay: 0.9s; }
+  @media (max-width: 560px) { .br-d { display: none; } }
+
+  .lp-hero-shot { position: relative; max-width: 1120px; margin: clamp(44px, 5vw, 64px) auto 0; }
+  .lp-shot {
+    position: relative; overflow: hidden; background: var(--white); border-radius: 12px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.16), 0 2px 6px rgba(0,8,30,0.3), 0 40px 100px -24px rgba(0,8,30,0.7);
+  }
+  .lp-shot iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: var(--white); }
+  .shot-cap { margin-top: 16px; text-align: center; font-size: 12.5px; color: var(--on-hero-muted); display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lp-float { position: absolute; z-index: 3; font-size: 13px; }
+  .lp-float.fa { left: -36px; top: 64%; }   /* over the empty sidebar, never over the order list */
+  .lp-float.fb { right: -36px; top: 15%; width: 262px; }
+  .lp-float .ln2 { display: flex; align-items: center; gap: 0.5em; margin-top: 0.55em; color: var(--navy); font-weight: 600; }
+  .lp-float .ln2 .arr { color: var(--grey-600); font-weight: 400; }
+  .toggle { width: 26px; height: 15px; border-radius: 8px; background: var(--success); position: relative; flex-shrink: 0; }
+  .toggle::after { content: ''; position: absolute; top: 2px; right: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--white); }
+  .toggle.off { background: var(--grey-300); } .toggle.off::after { right: auto; left: 2px; }
+  @media (max-width: 1240px) { .lp-float.fa { left: 12px; } .lp-float.fb { right: 12px; } }
+  @media (max-width: 900px) { .lp-float.fb { display: none; } }
+  @media (max-width: 640px) {
+    .lp-hero-shot { max-width: 320px; }
+    .lp-shot { border-radius: 24px; box-shadow: 0 0 0 7px #0A1A42, 0 0 0 8px rgba(255,255,255,0.18), 0 40px 80px -20px rgba(0,8,30,0.7); }
+    .lp-float { font-size: 11px; }
+    .lp-float.fa { display: none; }   /* the phone frame is the hero on its own - no card over a small screen */
+  }
+
+  /* ================= 2. Logo strip: the channels, as a slow marquee straight on white ================= */
+  .lp-logos { padding: 44px 0 52px; }   /* the grid band below brings its own top hairline */
+  .lp-logos-k { text-align: center; font-size: 14px; color: var(--grey-700); padding: 0 24px; }
+  .lp-logos-k b { color: var(--navy); }
+  .lp-mq { margin-top: 26px; }
+  .lp-mq + .lp-mq { margin-top: 22px; }
+  .lp-mq .mq-set { gap: 56px; padding-right: 56px; }
+  .lp-mq .mq-set img { height: 30px; width: auto; max-width: 150px; object-fit: contain; display: block; }
+  .lp-mq .mq-set img.wide { height: 22px; }
+  .lp-mq .mq-track { animation-duration: 70s; }
+  .lp-mq.rev .mq-track { animation-direction: reverse; animation-duration: 80s; }
+  @media (max-width: 600px) { .lp-mq .mq-set { gap: 40px; padding-right: 40px; } .lp-mq .mq-set img { height: 26px; } .lp-mq .mq-set img.wide { height: 19px; } }
+  @media (prefers-reduced-motion: reduce) { .lp-mq .mq-set { justify-content: center; row-gap: 22px; padding: 0 24px; } }
+
+  /* ================= 3. How it works: the grid on white, edge to edge; channels in, couriers out ================= */
+  /* .section.on-gridlight (the grid on white, edge to edge) is in brand.css */
+  .hub { position: relative; display: grid; grid-template-columns: 196px minmax(0, 1fr) 236px; align-items: center; gap: 0 clamp(56px, 8vw, 128px); margin-top: 56px; }
+  .hub-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+  .hub-lines .ln { fill: none; stroke: rgba(0,32,96,0.18); stroke-width: 1.5; }
+  .hub-lines .pl { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 94; animation: hubFlow 3.4s linear infinite; }
+  .hub-lines .pl.in { stroke: var(--navy); }
+  .hub-lines .pl.out { stroke: var(--green); }
+  @keyframes hubFlow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .hub-lines .pl { display: none; } }
+  .hub-col { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; position: relative; z-index: 1; }
+  .node { height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; background: var(--white); border-radius: var(--r-md); box-shadow: 0 0 0 1px rgba(0,32,96,0.08), 0 1px 2px rgba(0,32,96,0.06), 0 6px 16px -8px rgba(0,32,96,0.18); }
+  .node img { height: 24px; width: auto; max-width: 120px; display: block; }
+  .node img.wide { height: 18px; }
+  .hub-out .node { justify-content: flex-start; }
+  .hub-out .node img { height: 26px; aspect-ratio: 3 / 1; border-radius: 4px; }
+  .hub-out .node span { font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.25; }
+  .hub-out .node span small { display: block; font-size: 11.5px; font-weight: 400; color: var(--grey-600); }
+  .hub-more { font-size: 13px; font-weight: 600; color: var(--navy); text-align: center; padding-top: 4px; }
+  .hub-core { position: relative; z-index: 1; max-width: 420px; justify-self: center; width: 100%; }
+  .core { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,32,96,0.10), 0 2px 4px rgba(0,32,96,0.06), 0 28px 60px -20px rgba(0,32,96,0.35); font-size: 13px; color: var(--grey-700); }
+  .core-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--grey-200); }
+  .core-hd img { height: 26px; width: auto; display: block; }
+  .core-hd .demo-tag { color: var(--grey-600); }
+  .core-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 4px; }
+  .core-rows { list-style: none; margin: 0; padding: 4px 0; }
+  .core-rows li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 9px 16px; border-bottom: 1px solid var(--grey-100); }
+  .core-rows .it { color: var(--navy); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .core-rows .svc-l { color: var(--navy); font-weight: 600; font-size: 12.5px; }
+  .core-ft { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--grey-50); }
+  .core-ft p { font-size: 12.5px; line-height: 1.35; }
+  .core-ft b { color: var(--navy); font-variant-numeric: tabular-nums; }
+  .core-ft .btn { font-size: 13px; padding: 9px 18px; flex-shrink: 0; }
+  .hub-cap { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--grey-600); margin-bottom: 12px; text-align: center; }
+  .hub-steps { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: st; }
+  .hub-steps li { padding-top: 18px; border-top: 2px solid var(--navy); }
+  .hub-steps .n { font-size: 13px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  .hub-steps h3 { font-size: 20px; margin-top: 8px; }
+  .hub-steps p { font-size: 15px; line-height: 1.6; color: var(--grey-700); margin-top: 8px; max-width: 34ch; }
+  @media (max-width: 900px) {
+    .hub { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 40px; }
+    .hub-lines { display: none; }
+    .hub-in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hub-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hub-in .hub-more, .hub-out .hub-more { grid-column: 1 / -1; }
+    .hub-core { margin: 44px auto; max-width: 440px; }
+    .hub-core::before, .hub-core::after { content: ''; position: absolute; left: 50%; width: 2px; height: 32px; background: rgba(0,32,96,0.18); }
+    .hub-core::before { bottom: 100%; margin-bottom: 6px; } .hub-core::after { top: 100%; margin-top: 6px; }
+    .hub-steps { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 48px; }
+  }
+  @media (max-width: 480px) {
+    .hub-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .hub-out { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .node { height: 48px; }
+  }
+
+  /* ================= 4. Features: one at a time - a numbered list, one image with the product floating on it =================
+     (Jay, 1 Oct: seven equal cards was "too much all at once". Pattern: 21st.dev Feature Section / Feature List Showcase,
+     Mobbin Anchor, Heron. Desktop: click a feature or let it advance; phone: swipe.) */
+  .fx { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; margin-top: 48px; }
+  .fx-list { display: grid; }
+  .fx-tab { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 8px; cursor: pointer; padding: 18px 0; position: relative; border-top: 1px solid var(--grey-200); }
+  .fx-tab:last-child { border-bottom: 1px solid var(--grey-200); }
+  .fx-tab .n { font-size: 13px; font-weight: 700; color: var(--grey-600); font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .fx-tab .tt { font-size: 18px; font-weight: 600; color: var(--grey-600); letter-spacing: -0.01em; line-height: 1.35; transition: color 150ms ease; }
+  .fx-tab .dd { grid-column: 2; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms cubic-bezier(0.2,0,0,1); }
+  .fx-tab .dd > span { overflow: hidden; font-size: 15px; line-height: 1.6; color: var(--grey-700); }
+  .fx-tab .dd > span > span { display: block; padding-top: 8px; }
+  .fx-tab:hover .tt, .fx-tab:focus-visible .tt { color: var(--navy); }
+  .fx-tab:focus-visible { outline: 2px solid var(--focus, #0072CE); outline-offset: 4px; border-radius: 2px; }
+  .fx-tab[aria-selected="true"] .n, .fx-tab[aria-selected="true"] .tt { color: var(--navy); }
+  .fx-tab[aria-selected="true"] .dd { grid-template-rows: 1fr; }
+  .fx-tab .pb { position: absolute; left: 0; right: 0; top: -1px; height: 2px; overflow: hidden; }
+  .fx-tab .pb i { display: block; height: 100%; width: 0; background: var(--navy); }
+  .fx-tab[aria-selected="true"] .pb i { width: 100%; }
+  .fx.playing .fx-tab[aria-selected="true"] .pb i { width: 0; animation: fxProg 7s linear forwards; }
+  .fx.playing.hold .fx-tab[aria-selected="true"] .pb i { animation-play-state: paused; }
+  @keyframes fxProg { to { width: 100%; } }
+  .fx-panels { display: grid; }
+  .fx-panel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 450ms cubic-bezier(0.2,0,0,1), visibility 0s linear 450ms; }
+  .fx-panel.on { opacity: 1; visibility: visible; transition: opacity 450ms cubic-bezier(0.2,0,0,1); }
+  .fx-stage { aspect-ratio: 4 / 3; box-shadow: var(--shadow-lg); }
+  .fx-stage > img { transition: scale 1200ms cubic-bezier(0.2,0,0,1); scale: 1.04; }
+  .fx-panel.on .fx-stage > img { scale: 1; }
+  .fx-stage .fui { opacity: 0; translate: 0 12px; transition: opacity 400ms ease 200ms, translate 500ms cubic-bezier(0.34,1.3,0.64,1) 200ms; }
+  .fx-panel.on .fx-stage .fui { opacity: 1; translate: 0 0; }
+  .fx-cap { display: none; }
+  .fx-dots { display: none; }
+  /* the floating cards: slices of the real screens, sized in em so they scale with the image */
+  .fxc .ttl { font-weight: 600; margin-top: 0.5em; }
+  .fxc .toks { display: flex; flex-wrap: wrap; gap: 0.35em; margin-top: 0.55em; }
+  .fxc .tok { font-size: 0.88em; padding: 0.2em 0.55em; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--grey-300); color: var(--navy); background: var(--white); font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.4em; }
+  .fxc .tok.kw { background: var(--navy); color: var(--white); box-shadow: none; font-weight: 600; }   /* not .k - that is the faded card label in brand.css */
+  .fxc .tok .clg { height: 1.25em; } .fxc .tok img.mk { height: 0.8em; display: block; }
+  .fxc .toggle { width: 2.1em; height: 1.2em; border-radius: 0.6em; }
+  .fxc .toggle::after { top: 0.15em; right: 0.15em; width: 0.9em; height: 0.9em; }
+  .fxt { width: 100%; border-collapse: collapse; margin-top: 0.5em; font-variant-numeric: tabular-nums; }
+  .fxt th { font-size: 0.8em; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--grey-600); text-align: right; padding: 0.3em 0 0.4em 0.8em; }
+  .fxt td { text-align: right; font-weight: 700; padding: 0.5em 0 0.5em 0.8em; border-top: 1px solid var(--grey-100); white-space: nowrap; }
+  .fxt td:first-child, .fxt th:first-child { text-align: left; padding-left: 0; font-weight: 600; }
+  .fxt .svc-l { gap: 0.45em; } .fxt .clg { height: 1.4em; }
+  .fxc .rw { display: flex; align-items: center; gap: 0.6em; padding: 0.55em 0; border-top: 1px solid var(--grey-100); }
+  .fxc .rw:first-of-type { margin-top: 0.5em; }
+  .fxc .rw .it { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fxc .rw .end { margin-left: auto; display: inline-flex; align-items: center; gap: 0.5em; flex-shrink: 0; }
+  .fxc .sent { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.9em; font-weight: 600; background: rgba(39,206,90,0.14); padding: 0.2em 0.55em; border-radius: var(--r-sm); white-space: nowrap; }
+  .fxc .sent .tick { width: 1.1em; height: 1.1em; }
+  .fxc .cbx { width: 1.2em; height: 1.2em; border-radius: 0.25em; box-shadow: inset 0 0 0 1.5px var(--grey-300); flex-shrink: 0; display: grid; place-items: center; }
+  .fxc .cbx.on { background: var(--navy); box-shadow: none; } .fxc .cbx svg { width: 0.75em; height: 0.75em; }
+  .fxc .sku { display: block; font-size: 0.85em; font-weight: 400; color: var(--grey-600); }
+  .fxc .qty { font-weight: 700; }
+  .fxc .mi { display: flex; align-items: center; gap: 0.6em; padding: 0.55em 0.6em; border-radius: var(--r-sm); font-weight: 500; }
+  .fxc .mi.hi { background: var(--grey-50); }
+  .fxc .mi svg { width: 1.2em; height: 1.2em; flex-shrink: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-panel, .fx-panel.on, .fx-stage > img, .fx-stage .fui { transition: none; }
+    .fx-stage > img { scale: 1; }
+  }
+  /* phone and small tablet: the list becomes a swipe - one image card at a time, its caption under it */
+  @media (max-width: 900px) {
+    .fx { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 32px; }
+    .fx-list { display: none; }
+    .fx-panels { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; margin: 0 -24px; padding: 0 24px 4px; scrollbar-width: none; }
+    .fx-panels::-webkit-scrollbar { display: none; }
+    .fx-panel { flex: 0 0 86%; opacity: 1; visibility: visible; scroll-snap-align: start; transition: none; }
+    .fx-stage { aspect-ratio: 4 / 5; }
+    .fx-stage > img { scale: 1; }
+    .fx-stage .fui { opacity: 1; translate: none; }
+    .fx-cap { display: block; padding: 16px 4px 0; }
+    .fx-cap .n { font-size: 12px; font-weight: 700; color: var(--grey-600); font-variant-numeric: tabular-nums; }
+    .fx-cap h3 { font-size: 18px; margin-top: 4px; color: var(--navy); }
+    .fx-cap p { font-size: 14.5px; line-height: 1.55; color: var(--grey-700); margin-top: 6px; }
+    .fx-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+    .fx-dots button { all: unset; cursor: pointer; width: 8px; height: 8px; border-radius: 4px; background: var(--grey-300); transition: width 200ms ease, background 200ms ease; }
+    .fx-dots button[aria-current="true"] { width: 22px; background: var(--navy); }
+  }
+  @media (max-width: 720px) { .fx-panels { margin: 0 -16px; padding: 0 16px 4px; scroll-padding: 0 16px; } }   /* match the section's 16px phone gutter */
+  @media (min-width: 601px) and (max-width: 900px) { .fx-panel { flex-basis: 76%; } .fx-stage { aspect-ratio: 4 / 3; } }   /* tablet: landscape cards, the next one peeking */
+  /* desktop with room: the section pins and the mouse wheel steps through the six (Jay, 1 Oct). JS sets .pin and the track height */
+  .fx-sec.pinned { padding-top: 0; padding-bottom: 0; }
+  .fx-track.pin .fx-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+  .fx-track.pin .fx-pin > .section-inner { width: 100%; }
+  .fx-track.pin .fx-stage { max-height: calc(100vh - 230px); }
+  .fx-track.pin .fx-tab[aria-selected="true"] .pb i { width: calc(var(--p, 0) * 100%); animation: none; }
+
+  /* ================= 5. Analytics: the real screen's tiles and charts, dark on dark, opaque ================= */
+  .an-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; }
+  .an-head .lp-head { max-width: 720px; }
+  .an-note { font-size: 13px; color: var(--on-navy-muted); display: flex; gap: 8px; align-items: center; }
+  .an { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+  .an-kpi { padding: 18px 20px; border-radius: var(--r-md); }
+  .an-kpi .kl { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--on-navy-muted); }
+  .an-kpi .kv { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--white); margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .an-kpi .ks { font-size: 13px; color: var(--on-navy-muted); margin-top: 4px; }
+  .an-kpi .kk { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--white); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.4); }
+  .an .card-dark { padding: 18px 20px; }
+  .an .span2 { grid-column: span 2; }
+  .an .ssc { margin: 0; }
+  .exp { display: inline-flex; gap: 6px; }
+  .exp span { font-size: 11px; font-weight: 600; color: var(--white); padding: 3px 8px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28); }
+  @media (max-width: 960px) { .an { grid-template-columns: repeat(2, minmax(0, 1fr)); } .an .span2 { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { .an-kpi .kv { font-size: 26px; } .an-kpi { padding: 16px; } }
+
+  /* ================= 6. Proof: one seller's words with the result, then the verified figures ================= */
+  .pf { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 72px; align-items: center; }
+  .pf blockquote { margin: 0; font-size: clamp(26px, 3.4vw, 38px); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; color: var(--navy); }
+  .pf blockquote .hl-box { font-weight: 700; white-space: nowrap; }
+  .pf-by { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 14px; color: var(--grey-700); }
+  .pf-by b { color: var(--navy); }
+  .pf-by .lgs { display: inline-flex; gap: 6px; }
+  .tcard { background: var(--grey-50); border-radius: 12px; padding: 28px; }
+  .tcard .k { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--grey-600); }
+  .tbar { margin-top: 22px; }
+  .tbar + .tbar { margin-top: 18px; }
+  .tbar .lab { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--grey-700); }
+  .tbar .lab b { color: var(--navy); font-variant-numeric: tabular-nums; }
+  .tbar .track { margin-top: 8px; height: 14px; border-radius: 4px; background: var(--white); box-shadow: inset 0 0 0 1px var(--grey-200); overflow: hidden; }
+  .tbar .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--grey-400, #9AA3B2); width: var(--w); transform-origin: left; transform: scaleX(0); transition: transform 900ms cubic-bezier(0.2,0,0,1) 200ms; }
+  .tbar.you .fill { background: #05B047; }   /* chart slot 1: the seller's own figure */
+  .in .tbar .fill, .tcard.in .fill { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .tbar .fill { transform: none; transition: none; } }
+  .tcard .fn { margin-top: 18px; font-size: 12.5px; color: var(--grey-600); }
+  .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 80px; }
+  .fig { padding-top: 20px; border-top: 1px solid var(--grey-200); }
+  .fig .v { font-size: clamp(36px, 4.4vw, 48px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .fig .l { font-size: 14px; line-height: 1.5; color: var(--grey-700); margin-top: 10px; max-width: 26ch; }
+  .fig .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }   /* logos sit side by side - never overlapped or cropped */
+  .fig .stack .clg { height: 22px; }
+  .trust { margin-top: 36px; padding: 16px 20px; border-radius: var(--r-md); background: var(--grey-50); font-size: 14px; color: var(--grey-700); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .trust b { color: var(--navy); }
+  @media (max-width: 900px) { .pf { grid-template-columns: minmax(0, 1fr); } .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 56px; gap: 28px 20px; } }
+
+  /* ================= 7. Who it's for: three sellers, three sending spaces ================= */
+  .segs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+  .sg { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,32,96,0.06), 0 1px 2px rgba(0,32,96,0.05), 0 12px 28px -18px rgba(0,32,96,0.28); display: flex; flex-direction: column; }
+  .sg-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--navy); }
+  .sg-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sg-b { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+  .sg .k { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--grey-600); }
+  .sg .vol { margin-top: 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; color: var(--navy); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .sg .vol small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--grey-700); margin-left: 4px; }
+  .sg p { margin-top: 10px; font-size: 14.5px; line-height: 1.55; color: var(--grey-700); }
+  .sg .trig { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--grey-100); font-size: 13px; color: var(--grey-600); }
+  .sg .trig b { color: var(--navy); font-weight: 600; }
+  .sg .lgs { display: flex; gap: 6px; margin-top: 14px; margin-bottom: 18px; }
+  @media (max-width: 900px) { .segs { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-left: auto; margin-right: auto; } }
+
+  /* ================= 8. FAQ: heading left, questions right ================= */
+  .faq-w { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px 80px; align-items: start; }
+  .faq-w .lp-head { position: sticky; top: 32px; }
+  .faq-w .help { margin-top: 20px; font-size: 15px; color: var(--grey-700); }
+  .faq-w .help a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .faq { border-top: 1px solid var(--grey-200); }
+  .faq details { border-bottom: 1px solid var(--grey-200); }
+  .faq summary { list-style: none; cursor: pointer; padding: 20px 44px 20px 0; font-size: 16px; font-weight: 600; color: var(--navy); position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ''; position: absolute; right: 8px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: translateY(-70%) rotate(45deg); transition: transform 200ms ease; }
+  .faq details[open] summary::after { transform: translateY(-30%) rotate(225deg); }
+  .faq .a { padding: 0 0 20px; font-size: 15px; line-height: 1.65; color: var(--grey-700); max-width: 62ch; }
+  @media (max-width: 900px) { .faq-w { grid-template-columns: minmax(0, 1fr); } .faq-w .lp-head { position: static; } }
+
+  /* ================= 9. Final CTA: the offer on an opaque raised card, the seller standing on the ground ================= */
+  #get-started { padding-bottom: 0; overflow: hidden; }
+  .fc { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 0 48px; align-items: end; }
+  .fc-copy { padding-bottom: var(--s-9); }
+  .fc-copy .hero-sub { margin: 18px 0 0; }
+  .fc-copy .hero-actions { justify-content: flex-start; }
+  .offer { margin-top: 40px; padding: 24px; }
+  .offer-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .offer-top h3 { font-size: 24px; color: var(--white); letter-spacing: -0.01em; }
+  .offer-top .t-eyebrow { color: var(--on-navy-faint); }
+  .offer-steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .offer-steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .offer-steps .n { width: 30px; height: 30px; border-radius: var(--r-sm); background: rgba(255,255,255,0.10); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); color: var(--white); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+  .offer-steps h4 { font-size: 14.5px; color: var(--white); line-height: 1.3; }
+  .offer-steps p { font-size: 13px; color: var(--on-hero-muted); margin-top: 2px; line-height: 1.45; }
+  .offer-tc { margin-top: 16px; font-size: 11.5px; color: var(--on-navy-faint); }
+  .fc-cut { align-self: end; justify-self: center; height: 560px; }   /* stands on the section's bottom edge - never floating */
+  .fc-cut img { height: 100%; width: auto; display: block; filter: drop-shadow(0 18px 24px rgba(0,8,32,0.45)); }
+  @media (max-width: 1000px) { .offer-steps { grid-template-columns: minmax(0, 1fr); } .fc-cut { height: 480px; } }
+  @media (max-width: 760px) { .fc { grid-template-columns: minmax(0, 1fr); } .fc-copy { padding-bottom: 32px; } .fc-cut { height: 340px; } }
+
+  /* ---------- Footer (parcel2go.com) ---------- */
+  .lp-footer { background: #00133C; color: var(--on-navy-muted); padding: 56px 24px 28px; }
+  .lp-footer .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .lp-footer h4 { color: var(--white); font-size: 14px; margin-bottom: 10px; }
+  .lp-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 13.5px; }
+  .lp-footer a { color: var(--on-navy-muted); }
+  .lp-footer a:hover { color: var(--white); }
+  .lp-footer .base { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line-on-navy); font-size: 12px; color: var(--on-navy-faint); }
+  @media (max-width: 700px) { .lp-footer .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* ---------- Sticky mobile CTA ---------- */
+  .sticky-cta { display: none; }
+  @media (max-width: 700px) {
+    .sticky-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; gap: 12px; align-items: center; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 -1px 0 var(--grey-200); }
+    .sticky-cta .btn { flex: 1; justify-content: center; }
+    .sticky-cta small { font-size: 11px; color: var(--grey-600); line-height: 1.3; }
+    body { padding-bottom: 76px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-tick" viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#002060" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tick-w" viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12m-4.5-4.5L16 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-refund" viewBox="0 0 20 20"><path d="M4 8h9a3.5 3.5 0 0 1 0 7H9M4 8l3-3M4 8l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-van" viewBox="0 0 20 20"><path d="M2.5 5.5h9v8h-9zM11.5 8.5h3l2.5 2.5v2.5h-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="6" cy="14.5" r="1.5" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14.5" r="1.5" fill="#fff" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 20 20"><path d="M3.5 8.5V16h13V8.5M2.5 5l1.5-2.5h12L17.5 5v1.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 16v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 20 20"><path d="M10 2.5l6 2.5v4.5c0 3.8-2.6 6.6-6 8-3.4-1.4-6-4.2-6-8V5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="guide-ribbon">Example page - the Smart Send landing page, rebuilt on the 2026 brand guide. Demo data only · <a href="../examples.html">Back to the guide</a></div>
+
+<!-- ===================== The Parcel2Go header (host) ===================== -->
+<header class="p2g-header" aria-label="Parcel2Go">
+  <div class="p2g-in">
+    <a href="#" aria-label="Parcel2Go home"><img class="p2g-logo" src="assets/p2g-logo.svg" alt="Parcel2Go"></a>
+    <nav class="p2g-nav" aria-label="Parcel2Go"><a href="#" aria-current="page">Smart Send</a><a href="#">Get a quote</a><a href="#">Services</a><a href="#">Track a parcel</a><a href="#">Seller hub</a><a href="#">Help</a></nav>
+    <div class="p2g-end">
+      <a href="#" aria-label="Basket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.3 10.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></a>
+      <a class="p2g-signin" href="#"><span>Sign in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.4a6.5 6.5 0 0 1 11 0"/></svg></a>
+      <a class="p2g-menu" href="#" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== PrePay offer strip - delete with the offer card when the offer ends ===================== -->
+<div class="offer-strip">
+  <div class="in">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 1 1 4.5-1.5A2.5 2.5 0 1 1 16.5 8"/></svg>
+    <span><b>&pound;30 PrePay credit</b> when you ship your first parcel.</span>
+    <a href="#get-started">See how</a>
+  </div>
+</div>
+
+<!-- ===================== 1. Hero: short copy, then the real Orders screen - the product is the hero ===================== -->
+<header id="hero" class="section on-grid" data-grid-pulse="6">
+  <div class="section-inner hero-c">
+    <p class="t-eyebrow reveal">Smart Send by Parcel2Go</p>
+    <h1 class="t-oversized reveal reveal-d1">Every order, every channel,<br class="br-d"> <span class="hl-box">one screen.</span></h1>
+    <p class="hero-sub reveal reveal-d2">Connect your shops, let your rules pick the courier, and print the whole batch at once.</p>
+    <div class="hero-actions reveal reveal-d3">
+      <a class="btn btn-primary btn-lg" href="#get-started">Connect your first shop</a>
+      <a class="btn btn-ghost-dark btn-lg" href="#how">See how it works</a>
+    </div>
+    <p class="btn-note reveal reveal-d3">Free plan. No subscription needed. Takes 4 minutes.</p>
+  </div>
+
+  <div class="lp-hero-shot reveal reveal-d2">
+    <div class="lp-shot" data-shot role="img" aria-label="The Smart Send Orders screen, demo data: 42 new orders from eBay, Etsy and Shopify, each with a courier service and price, and 38 ready to book in one go">
+      <iframe src="orders.html#embed" title="Smart Send Orders screen (demo)" aria-hidden="true" tabindex="-1" scrolling="no"></iframe>
+    </div>
+    <p class="shot-cap"><span class="demo-tag">Demo data</span></p>
+    <div class="lp-float fb fui light f2">
+      <div class="row"><span class="k">Rule applied</span><span class="toggle" aria-hidden="true"></span></div>
+      <div class="ln2">eBay UK orders</div>
+      <div class="ln2"><span class="lg w"><img src="../partner-logos/ebay.svg" alt="eBay"></span><span class="arr">to</span><span class="svc-l"><img class="clg" src="../courier-logos/evri.svg" alt="Evri" width="54" height="18">Standard</span></div>
+    </div>
+    <div class="lp-float fa fui light"><span class="chip"><span class="tick"><svg><use href="#i-tick"/></svg></span>Tracking sent to eBay</span></div>
+  </div>
+</header>
+
+<!-- ===================== 2. The channels: a slow marquee of real logos, straight on white ===================== -->
+<section class="lp-logos" aria-label="Marketplaces and shop platforms">
+  <p class="lp-logos-k reveal">Works with the <b>25 marketplaces and shop platforms</b> you already sell on</p>
+  <div class="mq lp-mq">
+    <div class="mq-track">
+      <div class="mq-set">
+        <img class="wide" src="../partner-logos/ebay.svg" alt="eBay"><img src="../partner-logos/amazon.svg" alt="Amazon"><img src="../partner-logos/shopify.svg" alt="Shopify"><img src="../partner-logos/etsy.svg" alt="Etsy"><img src="../partner-logos/tiktok.svg" alt="TikTok Shop"><img class="wide" src="../partner-logos/woocommerce.svg" alt="WooCommerce"><img class="wide" src="../partner-logos/wix.svg" alt="Wix"><img src="../partner-logos/squarespace.svg" alt="Squarespace"><img src="../partner-logos/magento.svg" alt="Magento"><img src="../partner-logos/prestashop.svg" alt="PrestaShop"><img src="../partner-logos/bigcommerce.svg" alt="BigCommerce"><img class="wide" src="../partner-logos/tesco.svg" alt="Tesco"><img src="../partner-logos/temu.svg" alt="Temu">
+      </div>
+      <div class="mq-set" aria-hidden="true">
+        <img class="wide" src="../partner-logos/ebay.svg" alt=""><img src="../partner-logos/amazon.svg" alt=""><img src="../partner-logos/shopify.svg" alt=""><img src="../partner-logos/etsy.svg" alt=""><img src="../partner-logos/tiktok.svg" alt=""><img class="wide" src="../partner-logos/woocommerce.svg" alt=""><img class="wide" src="../partner-logos/wix.svg" alt=""><img src="../partner-logos/squarespace.svg" alt=""><img src="../partner-logos/magento.svg" alt=""><img src="../partner-logos/prestashop.svg" alt=""><img src="../partner-logos/bigcommerce.svg" alt=""><img class="wide" src="../partner-logos/tesco.svg" alt=""><img src="../partner-logos/temu.svg" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="mq lp-mq rev">
+    <div class="mq-track">
+      <div class="mq-set">
+        <img class="wide" src="../partner-logos/onbuy.svg" alt="OnBuy"><img src="../partner-logos/notonthehighstreet.svg" alt="Not On The High Street"><img class="wide" src="../partner-logos/ekm.svg" alt="EKM"><img class="wide" src="../partner-logos/shopwired.svg" alt="ShopWired"><img class="wide" src="../partner-logos/bluepark.svg" alt="Bluepark"><img src="../partner-logos/bandq.svg" alt="B&amp;Q"><img class="wide" src="../partner-logos/debenhams.svg" alt="Debenhams"><img class="wide" src="../partner-logos/decathlon.svg" alt="Decathlon"><img class="wide" src="../partner-logos/superdrug.svg" alt="Superdrug"><img class="wide" src="../partner-logos/the-range.webp" alt="The Range"><img class="wide" src="../partner-logos/mountain-warehouse.svg" alt="Mountain Warehouse"><img class="wide" src="../partner-logos/freemans.svg" alt="Freemans">
+      </div>
+      <div class="mq-set" aria-hidden="true">
+        <img class="wide" src="../partner-logos/onbuy.svg" alt=""><img src="../partner-logos/notonthehighstreet.svg" alt=""><img class="wide" src="../partner-logos/ekm.svg" alt=""><img class="wide" src="../partner-logos/shopwired.svg" alt=""><img class="wide" src="../partner-logos/bluepark.svg" alt=""><img src="../partner-logos/bandq.svg" alt=""><img class="wide" src="../partner-logos/debenhams.svg" alt=""><img class="wide" src="../partner-logos/decathlon.svg" alt=""><img class="wide" src="../partner-logos/superdrug.svg" alt=""><img class="wide" src="../partner-logos/the-range.webp" alt=""><img class="wide" src="../partner-logos/mountain-warehouse.svg" alt=""><img class="wide" src="../partner-logos/freemans.svg" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. How it works: the grid on white, edge to edge. Channels in, one screen, couriers out ===================== -->
+<section class="section on-gridlight" id="how">
+  <div class="section-inner">
+    <div class="lp-head center">
+      <p class="t-eyebrow reveal">How it works</p>
+      <h2 class="t-h2 reveal reveal-d1">Every channel in. Every courier out.</h2>
+      <p class="lede reveal reveal-d2">Orders land in one list, your rules pick the service, and the tracking goes back to the channel on its own.</p>
+    </div>
+
+    <div class="hub reveal" data-hub>
+      <svg class="hub-lines" aria-hidden="true" focusable="false"></svg>
+      <div>
+        <p class="hub-cap">Your shops</p>
+        <ul class="hub-col hub-in">
+          <li class="node"><img class="wide" src="../partner-logos/ebay.svg" alt="eBay"></li>
+          <li class="node"><img src="../partner-logos/amazon.svg" alt="Amazon"></li>
+          <li class="node"><img src="../partner-logos/shopify.svg" alt="Shopify"></li>
+          <li class="node"><img src="../partner-logos/etsy.svg" alt="Etsy"></li>
+          <li class="node"><img src="../partner-logos/tiktok.svg" alt="TikTok Shop"></li>
+          <li class="node"><img class="wide" src="../partner-logos/woocommerce.svg" alt="WooCommerce"></li>
+          <li class="hub-more">+ 19 more, or CSV</li>
+        </ul>
+      </div>
+      <div class="hub-core">
+        <div class="core" role="group" aria-label="The Smart Send Orders list, demo data: 42 orders from six channels, 38 ready to book">
+          <div class="core-hd"><img src="../logo-dark.svg" alt="Smart Send by Parcel2Go"><span class="demo-tag on-light-tag">Demo data</span></div>
+          <div class="core-chips"><span class="fchip on">All 42</span><span class="fchip">Ready 38</span><span class="fchip">Groupable 2</span></div>
+          <ul class="core-rows">
+            <li><span class="lg w"><img src="../partner-logos/ebay.svg" alt="eBay"></span><span class="it">Wizard robe</span><span class="svc-l"><img class="clg" src="../courier-logos/evri.svg" alt="Evri" width="54" height="18">Standard</span></li>
+            <li><span class="lg"><img src="../partner-logos/etsy.svg" alt="Etsy"></span><span class="it">Ceramic mug set</span><span class="svc-l"><img class="clg" src="../courier-logos/royal-mail.svg" alt="Royal Mail" width="54" height="18">Tracked 48</span></li>
+            <li><span class="lg"><img src="../partner-logos/amazon.svg" alt="Amazon"></span><span class="it">Trainers, UK 9</span><span class="svc-l"><img class="clg" src="../courier-logos/dpd.webp" alt="DPD" width="54" height="18">Next Day</span></li>
+            <li><span class="lg"><img src="../partner-logos/tiktok.svg" alt="TikTok Shop"></span><span class="it">Phone case x 2</span><span class="svc-l"><img class="clg" src="../courier-logos/inpost.svg" alt="InPost" width="54" height="18">Locker</span></li>
+          </ul>
+          <div class="core-ft"><p><b><span class="count" data-to="38" data-dur="800">38</span> ready.</b> Get labels for the orders that are ready.</p><span class="btn btn-primary">Book</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="hub-cap">18 couriers</p>
+        <ul class="hub-col hub-out">
+          <li class="node"><img src="../courier-logos/evri.webp" alt="Evri"><span>Evri<small>Standard</small></span></li>
+          <li class="node"><img src="../courier-logos/royal-mail.webp" alt="Royal Mail"><span>Royal Mail<small>Tracked 48</small></span></li>
+          <li class="node"><img src="../courier-logos/dpd.webp" alt="DPD"><span>DPD<small>Next Day</small></span></li>
+          <li class="node"><img src="../courier-logos/inpost.webp" alt="InPost"><span>InPost<small>Locker to Locker</small></span></li>
+          <li class="node"><img src="../courier-logos/yodel.webp" alt="Yodel"><span>Yodel<small>Direct Store</small></span></li>
+          <li class="node"><img src="../courier-logos/fedex.webp" alt="FedEx"><span>FedEx<small>Next day</small></span></li>
+          <li class="hub-more">+ 12 more couriers</li>
+        </ul>
+      </div>
+    </div>
+
+    <ol class="hub-steps">
+      <li class="reveal"><span class="n">01</span><h3>Connect your shops</h3><p>Sign in to each channel from inside Smart Send. Open orders appear straight away. No developer needed.</p></li>
+      <li class="reveal reveal-d1"><span class="n">02</span><h3>Set your rules once</h3><p>Rule Manager picks the service, the extras and what to hold back, on every matching order.</p></li>
+      <li class="reveal reveal-d2"><span class="n">03</span><h3>Print and let buyers know</h3><p>Book the batch, print the labels. The tracking number goes back to the channel for you.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 4. Features: one at a time - pick a feature (or let it advance), one image with the product floating on it ===================== -->
+<section class="section on-white fx-sec" id="features">
+  <div class="fx-track" data-fx-track><div class="fx-pin">
+  <div class="section-inner">
+    <div class="lp-head">
+      <p class="t-eyebrow reveal">Built for batch days</p>
+      <h2 class="t-h2 reveal reveal-d1">Everything between the order and the label</h2>
+    </div>
+    <div class="fx reveal" data-fx>
+      <div class="fx-list" role="tablist" aria-label="Smart Send features" aria-orientation="vertical">
+        <button class="fx-tab" role="tab" id="fx-t1" aria-controls="fx-p1" aria-selected="true" tabindex="0"><span class="pb" aria-hidden="true"><i></i></span><span class="n">01</span><span class="tt">Rules do the deciding</span><span class="dd"><span><span>Rule Manager: 17 condition fields and 8 operators. Set the service, the extras and what to hold back, once.</span></span></span></button>
+        <button class="fx-tab" role="tab" id="fx-t2" aria-controls="fx-p2" aria-selected="false" tabindex="-1"><span class="pb" aria-hidden="true"><i></i></span><span class="n">02</span><span class="tt">Three orders, one parcel</span><span class="dd"><span><span>Same buyer, same address? Merge them into one label and one postage charge. Too big for one box? Split it.</span></span></span></button>
+        <button class="fx-tab" role="tab" id="fx-t3" aria-controls="fx-p3" aria-selected="false" tabindex="-1"><span class="pb" aria-hidden="true"><i></i></span><span class="n">03</span><span class="tt">18 couriers, one price panel</span><span class="dd"><span><span>Sort by price or speed, filter to shop, locker or collection, and compare three protection levels side by side.</span></span></span></button>
+        <button class="fx-tab" role="tab" id="fx-t4" aria-controls="fx-p4" aria-selected="false" tabindex="-1"><span class="pb" aria-hidden="true"><i></i></span><span class="n">04</span><span class="tt">Tracking goes back on its own</span><span class="dd"><span><span>Book the label and the tracking number is written back to the channel, so the buyer is told.</span></span></span></button>
+        <button class="fx-tab" role="tab" id="fx-t5" aria-controls="fx-p5" aria-selected="false" tabindex="-1"><span class="pb" aria-hidden="true"><i></i></span><span class="n">05</span><span class="tt">Picking lists by day</span><span class="dd"><span><span>Print the day's list, or pick from your phone on the shelves.</span></span></span></button>
+        <button class="fx-tab" role="tab" id="fx-t6" aria-controls="fx-p6" aria-selected="false" tabindex="-1"><span class="pb" aria-hidden="true"><i></i></span><span class="n">06</span><span class="tt">Sorted from the order</span><span class="dd"><span><span>Cancel and refund, rebook a collection, switch to drop-off or start a claim. Without leaving your orders.</span></span></span></button>
+      </div>
+      <div class="fx-panels">
+        <div class="fx-panel on" role="tabpanel" id="fx-p1" aria-labelledby="fx-t1">
+          <div class="fui-stage fx-stage"><img src="../imagery/kit-printer.jpg" width="960" height="1200" alt="A label printer on a navy plinth, rim-lit against a deep navy gradient" style="object-position:50% 26%"><div class="fui light fxc" style="left:5%;bottom:8%;width:25em"><div class="row"><span class="k">Rule Manager</span><span class="toggle" aria-hidden="true"></span></div><div class="ttl">1 &middot; eBay UK orders</div><div class="toks"><span class="tok kw">IF</span><span class="tok">Marketplace</span><span class="tok">Is</span><span class="tok"><img class="mk" src="../partner-logos/ebay.svg" alt="eBay"></span><span class="tok kw">AND</span><span class="tok">Recipient country</span><span class="tok">Is</span><span class="tok">United Kingdom</span></div><div class="toks"><span class="tok kw">THEN</span><span class="tok">Service</span><span class="tok"><img class="clg" src="../courier-logos/evri.svg" alt="Evri" width="42" height="14">Standard</span><span class="tok">Package: Small</span></div></div><span class="fui-demo">Demo data</span></div>
+          <div class="fx-cap"><span class="n">01 / 06</span><h3>Rules do the deciding</h3><p>Rule Manager: 17 condition fields and 8 operators. Set the service, the extras and what to hold back, once.</p></div>
+        </div>
+        <div class="fx-panel" role="tabpanel" id="fx-p2" aria-labelledby="fx-t2">
+          <div class="fui-stage fx-stage"><img src="../imagery/kit-parcels.jpg" width="1440" height="1800" alt="Three kraft parcels with blank labels on navy plinths of different heights" loading="lazy" style="object-position:50% 24%"><div class="fui light fxc" style="left:5%;bottom:8%;width:21em"><div class="row"><span style="font-weight:600">Groupable</span><span class="st wait">3 orders</span></div><div class="sub" style="margin-top:4px">One buyer, one address - merge into one parcel</div><div class="row sep"><span>1 label &middot; 1 postage charge</span><span class="book">Group</span></div></div><span class="fui-demo">Demo data</span></div>
+          <div class="fx-cap"><span class="n">02 / 06</span><h3>Three orders, one parcel</h3><p>Same buyer, same address? Merge them into one label and one postage charge. Too big for one box? Split it.</p></div>
+        </div>
+        <div class="fx-panel" role="tabpanel" id="fx-p3" aria-labelledby="fx-t3">
+          <div class="fui-stage fx-stage"><img src="../imagery/space-trolley-dusk.jpg" width="1800" height="1195" alt="A trolley stacked with parcels at an open roller door at dusk, ready for the collection" loading="lazy" style="object-position:60% 50%"><div class="fui light fxc" style="left:5%;top:8%;width:26em"><div class="row"><span class="k">Rates &middot; exc VAT</span><span class="k">Protection</span></div><table class="fxt"><thead><tr><th>Service</th><th>None</th><th>&pound;20+</th><th>&pound;50</th></tr></thead><tbody><tr><td><span class="svc-l"><img class="clg" src="../courier-logos/evri.svg" alt="Evri" width="54" height="18">Standard</span></td><td>&pound;1.99</td><td>&pound;2.49</td><td>&pound;3.19</td></tr><tr><td><span class="svc-l"><img class="clg" src="../courier-logos/inpost.svg" alt="InPost" width="54" height="18">Locker</span></td><td>&pound;2.15</td><td>&pound;2.65</td><td>&pound;3.35</td></tr><tr><td><span class="svc-l"><img class="clg" src="../courier-logos/royal-mail.svg" alt="Royal Mail" width="54" height="18">Tracked 48</span></td><td>&pound;2.32</td><td>&pound;2.82</td><td>&pound;3.52</td></tr></tbody></table></div><span class="fui-demo">Demo data</span></div>
+          <div class="fx-cap"><span class="n">03 / 06</span><h3>18 couriers, one price panel</h3><p>Sort by price or speed, filter to shop, locker or collection, and compare three protection levels side by side.</p></div>
+        </div>
+        <div class="fx-panel" role="tabpanel" id="fx-p4" aria-labelledby="fx-t4">
+          <div class="fui-stage fx-stage"><img src="../imagery/kit-scanner.jpg" width="960" height="1200" alt="A handheld scanner reading the label on a kraft parcel, on a navy plinth" loading="lazy" style="object-position:50% 50%"><div class="fui light fxc" style="left:5%;bottom:8%;width:23em"><span class="k">Orders in transit</span><div class="rw"><span class="lg w"><img src="../partner-logos/ebay.svg" alt="eBay"></span><span class="it">Wax jacket</span><span class="end"><span class="sent"><span class="tick"><svg><use href="#i-tick"/></svg></span>Sent to eBay</span></span></div><div class="rw"><span class="lg"><img src="../partner-logos/etsy.svg" alt="Etsy"></span><span class="it">Ceramic mug set</span><span class="end"><span class="sent"><span class="tick"><svg><use href="#i-tick"/></svg></span>Sent to Etsy</span></span></div><div class="rw"><span class="lg"><img src="../partner-logos/amazon.svg" alt="Amazon"></span><span class="it">Trainers, UK 9</span><span class="end"><span class="sent"><span class="tick"><svg><use href="#i-tick"/></svg></span>Sent to Amazon</span></span></div></div><span class="fui-demo">Demo data</span></div>
+          <div class="fx-cap"><span class="n">04 / 06</span><h3>Tracking goes back on its own</h3><p>Book the label and the tracking number is written back to the channel, so the buyer is told.</p></div>
+        </div>
+        <div class="fx-panel" role="tabpanel" id="fx-p5" aria-labelledby="fx-t5">
+          <div class="fui-stage fx-stage"><img src="../imagery/space-unit.jpg" width="1800" height="1195" alt="Two sellers in a small warehouse unit, one wheeling a trolley of parcels past the shelves" loading="lazy" style="object-position:30% 50%"><div class="fui light fxc" style="right:5%;top:10%;width:18em"><div class="row"><span class="k">Picking list</span><span class="k">Today &middot; 38</span></div><div class="rw"><span class="cbx on"><svg><use href="#i-tick-w"/></svg></span><span class="it">Wizard robe<span class="sku">WR-001-L</span></span><span class="end qty">x 1</span></div><div class="rw"><span class="cbx on"><svg><use href="#i-tick-w"/></svg></span><span class="it">Ceramic mug set<span class="sku">MUG-SET-4</span></span><span class="end qty">x 2</span></div><div class="rw"><span class="cbx"></span><span class="it">Phone case<span class="sku">PC-IP15-BLK</span></span><span class="end qty">x 2</span></div></div><span class="fui-demo">Demo data</span></div>
+          <div class="fx-cap"><span class="n">05 / 06</span><h3>Picking lists by day</h3><p>Print the day's list, or pick from your phone on the shelves.</p></div>
+        </div>
+        <div class="fx-panel" role="tabpanel" id="fx-p6" aria-labelledby="fx-t6">
+          <div class="fui-stage fx-stage"><img src="../imagery/space-label-detail.jpg" width="1800" height="1195" alt="Hands pressing a shipping label onto a parcel beside a label printer" loading="lazy" style="object-position:40% 50%"><div class="fui light fxc" style="right:5%;bottom:8%;width:16em"><div class="row"><span class="k">Quick actions</span></div><div style="margin-top:0.4em"><div class="mi hi"><svg><use href="#i-refund"/></svg>Cancel and refund</div><div class="mi"><svg><use href="#i-van"/></svg>Rebook a collection</div><div class="mi"><svg><use href="#i-shop"/></svg>Switch to drop-off</div><div class="mi"><svg><use href="#i-shield"/></svg>Start a claim</div></div></div><span class="fui-demo">Demo data</span></div>
+          <div class="fx-cap"><span class="n">06 / 06</span><h3>Sorted from the order</h3><p>Cancel and refund, rebook a collection, switch to drop-off or start a claim. Without leaving your orders.</p></div>
+        </div>
+      </div>
+      <div class="fx-dots" aria-label="Choose a feature"><button type="button" aria-label="Feature 1" aria-current="true"></button><button type="button" aria-label="Feature 2"></button><button type="button" aria-label="Feature 3"></button><button type="button" aria-label="Feature 4"></button><button type="button" aria-label="Feature 5"></button><button type="button" aria-label="Feature 6"></button></div>
+    </div>
+  </div>
+  </div></div>
+</section>
+
+<!-- ===================== 5. Analytics: the real screen's tiles and charts on the grid ground - opaque cards ===================== -->
+<section class="section on-grid" id="analytics" data-grid-pulse="4">
+  <div class="section-inner">
+    <div class="an-head">
+      <div class="lp-head">
+        <p class="t-eyebrow reveal">Analytics</p>
+        <h2 class="t-h2 reveal reveal-d1">Twelve months of volume and spend, in one view</h2>
+        <p class="lede reveal reveal-d2">One account, not one per channel. Your Parcel2Go history comes with you.</p>
+      </div>
+      <p class="an-note reveal reveal-d2"><span class="demo-tag">Demo data</span>Every chart exports to SVG, PNG or CSV</p>
+    </div>
+    <div class="an">
+      <div class="card-dark an-kpi reveal"><p class="kl">New orders</p><p class="kv"><span class="count" data-to="168">168</span></p><p class="ks">Last 14 days</p><span class="kk">View new orders</span></div>
+      <div class="card-dark an-kpi reveal reveal-d1"><p class="kl">Orders in transit</p><p class="kv"><span class="count" data-to="46">46</span></p><p class="ks">With the courier now</p><span class="kk">View in transit</span></div>
+      <div class="card-dark an-kpi reveal reveal-d2"><p class="kl">Order history</p><p class="kv"><span class="count" data-to="356">356</span></p><p class="ks">Last 30 days</p><span class="kk">View history</span></div>
+      <div class="card-dark an-kpi reveal reveal-d3"><p class="kl">PrePay balance</p><p class="kv">&pound;148.20</p><p class="ks">Updated 09:14</p><span class="kk">View PrePay</span></div>
+      <figure class="ssc ssc-dark span2 reveal" data-ssc="column"><figcaption class="ssc-head"><div><p class="ssc-title">Parcel volume</p><p class="ssc-sub">Parcels booked · Oct 2025 to Sep 2026</p></div><span class="exp" aria-hidden="true"><span>SVG</span><span>PNG</span><span>CSV</span></span></figcaption><script type="application/json">{"label":"Parcel volume, October 2025 to September 2026, demo data","unit":"parcels","height":220,"table":"sr","x":["Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"],"series":[{"key":"total","name":"Parcels","values":[182,395,520,240,210,232,265,290,305,322,340,356]}]}</script></figure>
+      <figure class="ssc ssc-dark span2 reveal reveal-d1" data-ssc="column"><figcaption class="ssc-head"><div><p class="ssc-title">Parcel spend</p><p class="ssc-sub">Postage spend exc VAT · Oct 2025 to Sep 2026</p></div><span class="exp" aria-hidden="true"><span>SVG</span><span>PNG</span><span>CSV</span></span></figcaption><script type="application/json">{"label":"Parcel spend exc VAT, October 2025 to September 2026, demo data","prefix":"£","unit":"","valueLabel":"Spend","height":220,"table":"sr","x":["Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"],"series":[{"key":"spend","name":"Spend","values":[571,1236,1628,752,657,726,830,908,955,1008,1064,1114]}]}</script></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. Proof: one seller's words and the result, then the verified figures ===================== -->
+<section class="section on-white" id="proof">
+  <div class="section-inner">
+    <div class="pf">
+      <figure class="reveal" style="margin:0">
+        <p class="t-eyebrow">From a Smart Send seller</p>
+        <blockquote style="margin-top:18px">&ldquo;I used to spend an hour a day on shipping. Now it's <span class="hl-box">10 minutes.</span>&rdquo;</blockquote>
+        <figcaption class="pf-by"><b>Linzi</b><span>sells on</span><span class="lgs"><span class="lg lg-md"><img src="../partner-logos/tiktok.svg" alt="TikTok Shop"></span><span class="lg lg-md w"><img src="../partner-logos/ebay.svg" alt="eBay"></span><span class="lg lg-md"><img src="../partner-logos/amazon.svg" alt="Amazon"></span></span></figcaption>
+      </figure>
+      <div class="tcard reveal reveal-d1" role="img" aria-label="Time spent on shipping each day, in Linzi's words: about 60 minutes before, 10 minutes with Smart Send">
+        <p class="k">Time on shipping, per day</p>
+        <div class="tbar"><div class="lab"><span>Before</span><b>60 min</b></div><div class="track"><div class="fill" style="--w:100%"></div></div></div>
+        <div class="tbar you"><div class="lab"><span>With Smart Send</span><b>10 min</b></div><div class="track"><div class="fill" style="--w:16.7%"></div></div></div>
+        <p class="fn">In Linzi's words - one seller's experience, not an average.</p>
+      </div>
+    </div>
+
+    <div class="figs">
+      <div class="fig reveal"><div class="v"><span class="count" data-to="25">25</span></div><p class="l">Marketplaces and shop platforms, in one order list</p>
+        <div class="stack" aria-hidden="true"><span class="lg lg-md w"><img src="../partner-logos/ebay.svg" alt=""></span><span class="lg lg-md"><img src="../partner-logos/amazon.svg" alt=""></span><span class="lg lg-md"><img src="../partner-logos/shopify.svg" alt=""></span><span class="lg lg-md"><img src="../partner-logos/etsy.svg" alt=""></span><span class="lg lg-md"><img src="../partner-logos/tiktok.svg" alt=""></span></div></div>
+      <div class="fig reveal reveal-d1"><div class="v"><span class="count" data-to="18">18</span></div><p class="l">Couriers at Parcel2Go's negotiated rates</p>
+        <div class="stack" aria-hidden="true"><img class="clg" src="../courier-logos/evri.webp" alt=""><img class="clg" src="../courier-logos/royal-mail.webp" alt=""><img class="clg" src="../courier-logos/dpd.webp" alt=""><img class="clg" src="../courier-logos/inpost.webp" alt=""></div></div>
+      <div class="fig reveal reveal-d2"><div class="v">4 min</div><p class="l">To connect your first shop</p></div>
+      <div class="fig reveal reveal-d3"><div class="v">&pound;0</div><p class="l">Free plan. No subscription needed, no per-label fee</p></div>
+    </div>
+    <p class="trust reveal"><span>Backed by Parcel2Go - <b>4.4/5</b> on Trustpilot from 200,000+ reviews.</span><span>Smart Send is a Parcel2Go product and shares its courier rates.</span></p>
+  </div>
+</section>
+
+<!-- ===================== 7. Who it's for: three sellers in three sending spaces ===================== -->
+<section class="section on-light" id="who">
+  <div class="section-inner">
+    <div class="lp-head center">
+      <p class="t-eyebrow reveal">Who it is for</p>
+      <h2 class="t-h2 reveal reveal-d1">Built for the business you're building</h2>
+      <p class="lede reveal reveal-d2">For sellers who have outgrown booking parcels one at a time, but don't want an API project or a monthly platform fee.</p>
+    </div>
+    <div class="segs">
+      <article class="sg reveal">
+        <div class="sg-img"><img src="../imagery/space-garage.jpg" width="1800" height="1195" alt="A young reseller taping a parcel on a bench in his garage" loading="lazy" style="object-position:62% 45%"></div>
+        <div class="sg-b">
+          <p class="k">Emerging seller</p>
+          <p class="vol">1-50<small>parcels a month</small></p>
+          <p>Just started, often on one channel, booking each parcel by hand.</p>
+          <div class="lgs"><span class="lg lg-md"><img src="../partner-logos/etsy.svg" alt="Etsy"></span><span class="lg lg-md"><img src="../partner-logos/tiktok.svg" alt="TikTok Shop"></span><span class="lg lg-md w"><img src="../partner-logos/ebay.svg" alt="eBay"></span></div>
+          <p class="trig"><b>When it's time:</b> the first delivery complaint.</p>
+        </div>
+      </article>
+      <article class="sg reveal reveal-d1">
+        <div class="sg-img"><img src="../imagery/space-shop.jpg" width="1800" height="1195" alt="A shop owner in a homeware backroom wrapping an order in a paper mailer" loading="lazy" style="object-position:30% 40%"></div>
+        <div class="sg-b">
+          <p class="k">Scaling seller</p>
+          <p class="vol">50-500<small>parcels a month</small></p>
+          <p>Selling on several channels. The manual process is eating the evenings.</p>
+          <div class="lgs"><span class="lg lg-md"><img src="../partner-logos/shopify.svg" alt="Shopify"></span><span class="lg lg-md w"><img src="../partner-logos/woocommerce.svg" alt="WooCommerce"></span><span class="lg lg-md"><img src="../partner-logos/amazon.svg" alt="Amazon"></span></div>
+          <p class="trig"><b>When it's time:</b> losing evenings and weekends.</p>
+        </div>
+      </article>
+      <article class="sg reveal reveal-d2">
+        <div class="sg-img"><img src="../imagery/space-warehouse.jpg" width="1800" height="1195" alt="A seller in her warehouse unit packing an order beside a label printer" loading="lazy" style="object-position:70% 40%"></div>
+        <div class="sg-b">
+          <p class="k">Established <span style="text-transform:none">mSME</span></p>
+          <p class="vol">500-1,000+<small>parcels a month</small></p>
+          <p>Several marketplaces, some international, protecting every rating.</p>
+          <div class="lgs"><span class="lg lg-md w"><img src="../partner-logos/ebay.svg" alt="eBay"></span><span class="lg lg-md"><img src="../partner-logos/amazon.svg" alt="Amazon"></span><span class="lg lg-md"><img src="../partner-logos/shopify.svg" alt="Shopify"></span><span class="lg lg-md"><img src="../partner-logos/temu.svg" alt="Temu"></span></div>
+          <p class="trig"><b>When it's time:</b> a price hike or a courier failure.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 8. FAQ ===================== -->
+<section class="section on-white" id="faq">
+  <div class="section-inner faq-w">
+    <div class="lp-head">
+      <p class="t-eyebrow reveal">Before you connect</p>
+      <h2 class="t-h2 reveal reveal-d1">The questions sellers ask first</h2>
+      <p class="help reveal reveal-d2">Something else? The <a href="#">Help centre</a> has a guide for every channel.</p>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>Is Smart Send really free?</summary><div class="a">Yes. No subscription, no per-label fee, no minimum volume. You pay for postage and nothing else. PrePay top-ups earn a bonus, but they're optional.</div></details>
+      <details><summary>Do I need a developer to connect my shops?</summary><div class="a">No. Sign in to each channel from inside Smart Send and orders start importing. Nothing to install, no API work. Most sellers are done in 4 minutes.</div></details>
+      <details><summary>I sell on more than one account on the same channel. Does that work?</summary><div class="a">Yes. Two eBay shops, three Etsy shops - all in one list, labelled by account.</div></details>
+      <details><summary>What if I sell somewhere that isn't on the list?</summary><div class="a">Import by CSV. Save your own column mapping so the same file works every time, and start from the domestic or international example. Imported orders follow your rules like any other.</div></details>
+      <details><summary>Will connecting a shop change my listings or my prices?</summary><div class="a">No. Smart Send reads your orders and writes the tracking number back. It doesn't touch your listings or your pricing, and the write-back is a toggle you control.</div></details>
+      <details><summary>Can I use my own Royal Mail account?</summary><div class="a">Yes. Link it under courier integrations and use your own rates alongside the 18 couriers already there.</div></details>
+      <details><summary>What happens to my existing Parcel2Go orders?</summary><div class="a">Nothing is lost. Smart Send is part of your Parcel2Go account, so your history, addresses and PrePay balance are already there. One-off parcels still work the normal way.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9. Final CTA: the grid ground, the offer on an opaque raised card, the seller standing on the ground ===================== -->
+<section class="section on-grid" id="get-started" data-grid-pulse="4">
+  <div class="section-inner fc">
+    <div class="fc-copy">
+      <h2 class="t-h1 reveal" style="color:var(--white)">Connect your first <span class="hl-box">shop.</span></h2>
+      <p class="hero-sub reveal reveal-d1">Free plan, no subscription needed. 4 minutes to your first automated order.</p>
+      <div class="hero-actions reveal reveal-d2">
+        <a class="btn btn-primary btn-lg" href="#">Connect your first shop</a>
+        <a class="btn btn-ghost-dark btn-lg" href="#how">See how it works</a>
+      </div>
+      <div class="card-dark offer reveal reveal-d2" id="offer">
+        <div class="offer-top"><h3>&pound;30 PrePay credit</h3><p class="t-eyebrow">Current offer</p></div>
+        <ol class="offer-steps">
+          <li><span class="n">1</span><div><h4>Sign up to Smart Send</h4><p>Free, no card required.</p></div></li>
+          <li><span class="n">2</span><div><h4>Ship your first parcel</h4><p>Book any shipment in Smart Send.</p></div></li>
+          <li><span class="n">3</span><div><h4>Get your &pound;30 credit</h4><p>In your account the next working day.</p></div></li>
+        </ol>
+        <p class="offer-tc">PrePay credit subject to terms and conditions.</p>
+      </div>
+    </div>
+    <div class="fc-cut reveal reveal-d1"><img src="../imagery/cut-seller-woman.png" width="960" height="1200" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ===================== Footer (parcel2go.com) ===================== -->
+<footer class="lp-footer">
+  <div class="section-inner">
+    <div class="cols">
+      <div><h4>Smart Send</h4><ul><li><a href="#">How it works</a></li><li><a href="#">Integrations</a></li><li><a href="#">Rule Manager</a></li><li><a href="#">Rates</a></li><li><a href="#">Rewards</a></li></ul></div>
+      <div><h4>Parcel2Go</h4><ul><li><a href="#">Get a quote</a></li><li><a href="#">Track a parcel</a></li><li><a href="#">Services</a></li><li><a href="#">Send abroad</a></li><li><a href="#">Reviews</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Help centre</a></li><li><a href="#">Contact us</a></li><li><a href="#">Claims</a></li><li><a href="#">Sign in</a></li><li><a href="#">Sign up</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms and conditions</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Cookie policy</a></li><li><a href="#">Prohibited items</a></li></ul></div>
+    </div>
+    <div class="base">Smart Send is a Parcel2Go product. Copyright &copy; 2026 Parcel2Go.com Limited · Example page for the brand guide, not a live page</div>
+  </div>
+</footer>
+
+<!-- ===================== Sticky mobile CTA ===================== -->
+<div class="sticky-cta">
+  <a class="btn btn-primary btn-sm" href="#get-started">Connect your first shop</a>
+  <small>Free plan<br>No subscription</small>
+</div>
+
+<script>
+  // Scroll reveal - the same observer as the guide pages; prefers-reduced-motion is handled in CSS
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Features: one at a time. Desktop - click a feature, arrow keys move, it advances every 7s while in view
+  // (pauses on hover or focus, stops for good once someone picks one). Phone - swipe, the dots follow.
+  document.querySelectorAll('[data-fx]').forEach(function (fx) {
+    var tabs = [].slice.call(fx.querySelectorAll('.fx-tab')), panels = [].slice.call(fx.querySelectorAll('.fx-panel'));
+    var dots = [].slice.call(fx.querySelectorAll('.fx-dots button')), wrap = fx.querySelector('.fx-panels');
+    var cur = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var phone = function () { return getComputedStyle(fx.querySelector('.fx-list')).display === 'none'; };
+    function show(i, focus) {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) { var on = k === cur; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+      panels.forEach(function (p, k) { p.classList.toggle('on', k === cur); });
+      dots.forEach(function (d, k) { if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      if (focus) tabs[cur].focus();
+    }
+    function stop() { auto = false; fx.classList.remove('playing'); }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { stop(); if (pinned()) goTo(k); else show(k); });
+      t.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+        if (e.key === 'Home') d = -cur;
+        if (e.key === 'End') d = tabs.length - 1 - cur;
+        if (d) { e.preventDefault(); stop(); var n = Math.max(0, Math.min(tabs.length - 1, cur + d)); if (pinned()) { goTo(n); tabs[n].focus(); } else show(cur + d, true); }
+      });
+      t.querySelector('.pb i').addEventListener('animationend', function () { if (auto && k === cur) show(cur + 1); });
+    });
+    fx.addEventListener('mouseenter', function () { fx.classList.add('hold'); });
+    fx.addEventListener('mouseleave', function () { fx.classList.remove('hold'); });
+    fx.addEventListener('focusin', function () { fx.classList.add('hold'); });
+    fx.addEventListener('focusout', function () { fx.classList.remove('hold'); });
+    // Desktop with room: pin the section and let the scroll step through (each feature gets half a screen of scroll)
+    var track = fx.closest('[data-fx-track]'), sec = track && track.parentElement;
+    var pinMQ = matchMedia('(min-width: 901px) and (min-height: 640px)');
+    var pinned = function () { return !!track && pinMQ.matches; };
+    var step = function () { return Math.round(window.innerHeight * 0.5); };
+    function layout() {
+      var on = pinned();
+      track.classList.toggle('pin', on); sec.classList.toggle('pinned', on);
+      track.style.height = on ? (window.innerHeight + tabs.length * step()) + 'px' : '';
+      if (on) fx.classList.remove('playing');
+      onScroll();
+    }
+    var ticking = false;
+    function onScroll() {
+      if (!pinned()) return;
+      var f = -track.getBoundingClientRect().top / step();
+      f = Math.max(0, Math.min(tabs.length - 0.001, f));
+      var i = Math.floor(f);
+      if (i !== cur) show(i);
+      tabs[cur].style.setProperty('--p', (f - i).toFixed(3));
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); } }, { passive: true });
+    window.addEventListener('resize', layout);
+    if (pinMQ.addEventListener) pinMQ.addEventListener('change', layout);
+    function goTo(k) {   // pinned: a click or arrow key scrolls to that feature
+      var y = track.getBoundingClientRect().top + window.scrollY + k * step() + 2;
+      window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    if (track) layout();
+    new IntersectionObserver(function (en) {
+      if (auto && !phone() && !pinned()) fx.classList.toggle('playing', en[0].isIntersecting);
+    }, { threshold: 0.4 }).observe(fx);
+    // phone: the dots scroll to a card; swiping updates the dots
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { wrap.scrollTo({ left: panels[k].offsetLeft - panels[0].offsetLeft, behavior: 'smooth' }); }); });
+    var so = new IntersectionObserver(function (en) {
+      if (!phone()) return;
+      en.forEach(function (e) { if (e.isIntersecting) show(panels.indexOf(e.target)); });
+    }, { root: wrap, threshold: 0.6 });
+    panels.forEach(function (p) { so.observe(p); });
+  });
+
+  // Hero: the real Orders screen, scaled to fit its frame (desktop layout, or the phone layout under 640px)
+  document.querySelectorAll('[data-shot]').forEach(function (shot) {
+    var fr = shot.querySelector('iframe');
+    function fit() {
+      var w = shot.clientWidth, phone = w < 480;
+      var iw = phone ? 390 : 1440, ih = phone ? 760 : 860, s = w / iw;
+      fr.style.width = iw + 'px'; fr.style.height = ih + 'px';
+      fr.style.transform = 'scale(' + s + ')';
+      shot.style.height = Math.round(ih * s) + 'px';
+    }
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(shot); else window.addEventListener('resize', fit);
+  });
+
+  // How it works: lines from each shop into the one screen, and out to each courier. Pulses travel them.
+  document.querySelectorAll('[data-hub]').forEach(function (hub) {
+    var svg = hub.querySelector('.hub-lines'), core = hub.querySelector('.core'), NS = 'http://www.w3.org/2000/svg';
+    function el(tag, a) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+    function link(x1, y1, x2, y2, dir, i) {
+      var mx = (x1 + x2) / 2, d = 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2;
+      el('path', { d: d, 'class': 'ln' });
+      var p = el('path', { d: d, 'class': 'pl ' + dir, pathLength: 100 });
+      p.style.animationDelay = (-(i * 0.57) % 3.4).toFixed(2) + 's';
+    }
+    function draw() {
+      svg.textContent = '';
+      if (getComputedStyle(svg).display === 'none') return;
+      var r = hub.getBoundingClientRect(), c = core.getBoundingClientRect();
+      svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+      var cy = c.top - r.top + c.height / 2;
+      var ins = hub.querySelectorAll('.hub-in .node'), outs = hub.querySelectorAll('.hub-out .node');
+      ins.forEach(function (n, i) { var b = n.getBoundingClientRect(); link(b.right - r.left, b.top - r.top + b.height / 2, c.left - r.left, cy + (i - (ins.length - 1) / 2) * 12, 'in', i); });
+      outs.forEach(function (n, i) { var b = n.getBoundingClientRect(); link(c.right - r.left, cy + (i - (outs.length - 1) / 2) * 12, b.left - r.left, b.top - r.top + b.height / 2, 'out', i + 3); });
+    }
+    draw();
+    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(hub); else window.addEventListener('resize', draw);
+    window.addEventListener('load', draw);
+  });
+</script>
+<script src="../motion.js"></script>
+<script src="../charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Box - Cargo Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Select Box</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Select Box</h1>
+            <p class="ds-page-intro">Select boxes let users choose from a set of predefined options. There are three variants - Select Boxes (radio cards), Select Payment (payment card selector), and Select Upsell (add-on options with pricing). The brand-logo channel picker used on Payment Options now lives on <a href="accordions.html" class="ds-link ds-link--body-2">Accordions</a> - it expands a panel rather than making a selection, so it belongs there.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="guidelines" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">When to Use</div>
+                <ul class="ds-do-dont__list">
+                  <li>Use Select Boxes when users must pick one option from a small set (2-6 items) and visual comparison matters.</li>
+                  <li>Use Select Payment to let users pick a saved payment card or add a new one.</li>
+                  <li>Use Select Upsell to offer optional add-ons with a price so the user can make an informed choice.</li>
+                  <li>Always pre-select the most common or recommended option where there is a clear default.</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">When not to use</div>
+                <ul class="ds-do-dont__list">
+                  <li>Don't use select boxes for more than 6 options - use a native select dropdown instead.</li>
+                  <li>Don't mix different select box variants in the same field group.</li>
+                  <li>Don't use Select Upsell for required fields - it implies the option is optional.</li>
+                  <li>Don't remove the radio input - it signals the single-select affordance to assistive technology.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- SELECT BOXES -->
+          <section class="ds-section" id="select-boxes" data-section>
+            <h2 class="ds-section__title">Select Boxes</h2>
+            <p class="ds-section__description">A bordered radio card used when users need to pick from a small set of options. Three line variants cover simple labels through richer option descriptions.</p>
+
+            <!-- One Line -->
+            <h3 class="ds-section__title" id="select-boxes-one-line" style="margin-top:var(--space-32);">One Line</h3>
+            <p class="ds-section__description">The default variant - a single label beside the radio button. Use for straightforward choices where no additional context is needed.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction: column;">
+                <div style="display:flex; flex-direction:column; gap:var(--space-8); max-width:480px; width:100%;">
+                  <label class="select-box">
+                    <input type="radio" class="ds-radio" name="demo-one-line" value="a" checked>
+                    <span class="select-box__label">Standard delivery</span>
+                  </label>
+                  <label class="select-box">
+                    <input type="radio" class="ds-radio" name="demo-one-line" value="b">
+                    <span class="select-box__label">Express delivery</span>
+                  </label>
+                  <label class="select-box select-box--disabled">
+                    <input type="radio" class="ds-radio" name="demo-one-line" value="c" disabled>
+                    <span class="select-box__label">Same-day delivery (unavailable)</span>
+                  </label>
+                </div>
+              </div>
+              <div class="ds-demo__label">One Line - selected, unselected, and disabled states</div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">html</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;label class="select-box"&gt;
+  &lt;input type="radio" name="delivery-type" value="standard"&gt;
+  &lt;span class="select-box__label"&gt;Standard delivery&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;!-- Disabled --&gt;
+&lt;label class="select-box select-box--disabled"&gt;
+  &lt;input type="radio" name="delivery-type" value="sameday" disabled&gt;
+  &lt;span class="select-box__label"&gt;Same-day delivery (unavailable)&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+            </div>
+
+            <!-- With Heading -->
+            <h3 class="ds-section__title" id="select-boxes-with-heading" style="margin-top:var(--space-32);">With Heading</h3>
+            <p class="ds-section__description">Use when the option title needs a bold heading and a secondary description row. Useful for service tiers or option categories.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction: column;">
+                <div style="display:flex; flex-direction:column; gap:var(--space-8); max-width:480px; width:100%;">
+                  <label class="select-box">
+                    <input type="radio" class="ds-radio" name="demo-heading" value="business" checked>
+                    <span class="select-box__content">
+                      <span class="select-box__heading">Business account</span>
+                      <span class="select-box__support">Includes invoicing and bulk discounts</span>
+                    </span>
+                  </label>
+                  <label class="select-box">
+                    <input type="radio" class="ds-radio" name="demo-heading" value="personal">
+                    <span class="select-box__content">
+                      <span class="select-box__heading">Personal account</span>
+                      <span class="select-box__support">For occasional senders</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+              <div class="ds-demo__label">With Heading - bold heading and secondary description</div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">html</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;label class="select-box"&gt;
+  &lt;input type="radio" name="account-type" value="business"&gt;
+  &lt;span class="select-box__content"&gt;
+    &lt;span class="select-box__heading"&gt;Business account&lt;/span&gt;
+    &lt;span class="select-box__support"&gt;Includes invoicing and bulk discounts&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/label&gt;</code></pre>
+            </div>
+
+            <!-- States -->
+            <h3 class="ds-section__title" id="select-boxes-states" style="margin-top:var(--space-32);">States</h3>
+            <p class="ds-section__description">Select boxes have six states - Default, Hover, Selected, Error, Disabled, and Focus.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction: column;">
+                <div style="display:flex; flex-direction:column; gap:var(--space-8); max-width:480px; width:100%;">
+                  <label class="select-box">
+                    <input type="radio" class="ds-radio" name="demo-states-a" value="default">
+                    <span class="select-box__label">Default</span>
+                  </label>
+                  <label class="select-box" style="background:var(--surface-brand-01);">
+                    <input type="radio" class="ds-radio" name="demo-states-b" value="hover">
+                    <span class="select-box__label">Hover</span>
+                  </label>
+                  <label class="select-box" style="border-color:var(--border-selected);box-shadow:0 0 0 1px var(--border-selected);">
+                    <input type="radio" class="ds-radio" name="demo-states-a" value="selected" checked>
+                    <span class="select-box__label" style="font-weight:var(--font-weight-bold);">Selected</span>
+                  </label>
+                  <label class="select-box select-box--error">
+                    <input type="radio" class="ds-radio" name="demo-states-c" value="error">
+                    <span class="select-box__content">
+                      <span class="select-box__label">Error</span>
+                      <span class="select-box__error">
+                        <img src="../assets/icons/WarningTriangleFill.svg" width="12" height="12" aria-hidden="true">
+                        Please select an option
+                      </span>
+                    </span>
+                  </label>
+                  <label class="select-box select-box--disabled">
+                    <input type="radio" class="ds-radio" name="demo-states-d" value="disabled" disabled>
+                    <span class="select-box__label">Disabled</span>
+                  </label>
+                  <label class="select-box" style="outline:4px solid var(--color-focus-ring);outline-offset:0;">
+                    <input type="radio" class="ds-radio" name="demo-states-e" value="focus">
+                    <span class="select-box__label">Focus</span>
+                  </label>
+                </div>
+              </div>
+              <div class="ds-demo__label">All six states - Default, Hover, Selected, Error, Disabled, Focus</div>
+            </div>
+          </section>
+
+          <!-- RADIO CARDS -->
+          <section class="ds-section" id="radio-cards" data-section>
+            <h2 class="ds-section__title">Radio Cards</h2>
+            <p class="ds-section__description">Used when there are 2–3 mutually exclusive choices that benefit from a more prominent visual treatment than standard radio buttons. Each card is a full-height bordered box with the radio input on the left. Only use when choices are short labels — if the option text wraps, use a standard radio list instead.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction: column; gap: var(--space-32);">
+
+                <div style="display:flex; flex-direction:column; gap:var(--space-12);">
+                  <p class="ds-demo__label" style="margin:0;">Radio cards — use for 2–3 short, prominent choices</p>
+                  <div style="display:flex; gap:var(--space-16);">
+                    <label class="select-box">
+                      <input type="radio" class="ds-radio" name="rc-demo" value="personal" checked>
+                      <span class="select-box__label">Personal use</span>
+                    </label>
+                    <label class="select-box">
+                      <input type="radio" class="ds-radio" name="rc-demo" value="business">
+                      <span class="select-box__label">Business use</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:var(--space-12);">
+                  <p class="ds-demo__label" style="margin:0;">Standard radio list — use when options are longer or there are more than 3</p>
+                  <div style="display:flex; flex-direction:column; gap:var(--space-8); max-width:480px; width:100%;">
+                    <label class="select-box">
+                      <input type="radio" class="ds-radio" name="rl-demo" value="standard" checked>
+                      <span class="select-box__label">Standard delivery — delivered in 2–3 working days</span>
+                    </label>
+                    <label class="select-box">
+                      <input type="radio" class="ds-radio" name="rl-demo" value="express">
+                      <span class="select-box__label">Express delivery — delivered next working day before 1pm</span>
+                    </label>
+                    <label class="select-box">
+                      <input type="radio" class="ds-radio" name="rl-demo" value="sameday">
+                      <span class="select-box__label">Same-day delivery — order before 10am for delivery today</span>
+                    </label>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- SELECT LOCATION -->
+          <section class="ds-section" id="select-location" data-section>
+            <h2 class="ds-section__title">Select Location</h2>
+            <p class="ds-section__description">A multi-column radio card for picking a drop-shop or collection point. Extends the base select-box with four data columns — name/address/PIS status, distance, opening hours, and a Show Map toggle. The map expands inline below the row.</p>
+            <p class="ds-section__description">Use inside a <code>journey-panel</code> when the customer needs to choose from a list of nearby locations. For the full Choose Drop Shop panel (headings, Change Location, Show More, None Available, and Change Location states), see <a href="choose-drop-shop.html" class="ds-link ds-link--body-2">Choose Drop Shop</a>.</p>
+
+            <div class="ds-do-dont" style="margin-top:var(--space-24);">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The user must choose a physical drop-off or collection location from a list</li>
+                  <li>Each option needs name, address, distance, hours, and a map toggle</li>
+                  <li>The list can be 1–5+ items with Show More to expand</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The choice is not a physical location — use One Line or With Heading instead</li>
+                  <li>You only need a name and address with no distance or hours data</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="ds-section__title" id="select-location-rows" style="margin-top:var(--space-32);">Location Rows</h3>
+            <p class="ds-section__description">Default and selected states. Click "Show Map" to expand the inline map. Click a row to select it.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg);padding:var(--space-24);">
+                <div style="display:flex;flex-direction:column;gap:var(--space-16);max-width:700px;width:100%;">
+
+                  <label class="select-box select-box--location">
+                    <div class="select-box__location-row">
+                      <input type="radio" class="ds-radio" name="loc-demo" value="a" checked>
+                      <div class="select-box__location-body">
+                        <div class="select-box__location-meta">
+                          <div class="select-box__location-info">
+                            <strong class="select-box__location-name">Londis</strong>
+                            <span class="select-box__location-address">71 Settle Street, Bolton BL3 3DJ</span>
+                            <span class="select-box__location-pis">Print in shop: <strong>Available</strong></span>
+                          </div>
+                          <span class="select-box__location-distance">0.6 miles</span>
+                          <span class="select-box__location-hours">Mon-Sun: 05:30-23:30</span>
+                        </div>
+                        <div class="select-box__location-action">
+                          <button class="ds-link ds-link--body-2" type="button" onclick="event.stopPropagation();toggleDropShopMap(this)">Show Map</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="select-box__location-map" hidden>
+                      <svg width="100%" height="100%" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map location preview"><rect width="600" height="200" fill="#e8ecef"/><rect x="0" y="82" width="600" height="14" fill="#ffffff"/><rect x="0" y="146" width="600" height="10" fill="#ffffff"/><rect x="138" y="0" width="14" height="200" fill="#ffffff"/><rect x="360" y="0" width="12" height="200" fill="#ffffff"/><rect x="488" y="0" width="10" height="200" fill="#ffffff"/><rect x="2" y="2" width="130" height="74" fill="#d3d8de" rx="2"/><rect x="2" y="102" width="130" height="38" fill="#d3d8de" rx="2"/><rect x="2" y="162" width="130" height="36" fill="#d3d8de" rx="2"/><rect x="158" y="2" width="196" height="74" fill="#d3d8de" rx="2"/><rect x="158" y="102" width="196" height="38" fill="#d3d8de" rx="2"/><rect x="158" y="162" width="196" height="36" fill="#d3d8de" rx="2"/><rect x="378" y="2" width="104" height="74" fill="#d3d8de" rx="2"/><rect x="378" y="102" width="104" height="38" fill="#ddeedd" rx="2"/><rect x="504" y="2" width="94" height="74" fill="#d3d8de" rx="2"/><rect x="504" y="102" width="94" height="38" fill="#d3d8de" rx="2"/><rect x="504" y="162" width="94" height="36" fill="#d3d8de" rx="2"/><path d="M210 88C210 66 230 56 230 76C230 91 210 106 210 106C210 106 190 91 190 76C190 56 210 66 210 88Z" fill="#0054a9"/><circle cx="210" cy="74" r="8" fill="#ffffff"/><rect x="472" y="182" width="126" height="16" rx="2" fill="rgba(255,255,255,0.85)"/><text x="478" y="193" font-size="9" font-family="Arial,sans-serif" fill="#555555">Map data &#169;2024</text></svg>
+                    </div>
+                  </label>
+
+                  <label class="select-box select-box--location">
+                    <div class="select-box__location-row">
+                      <input type="radio" class="ds-radio" name="loc-demo" value="b">
+                      <div class="select-box__location-body">
+                        <div class="select-box__location-meta">
+                          <div class="select-box__location-info">
+                            <strong class="select-box__location-name">Spar</strong>
+                            <span class="select-box__location-address">14 Deane Road, Bolton BL3 5AZ</span>
+                            <span class="select-box__location-pis">Print in shop: <strong>Available</strong></span>
+                          </div>
+                          <span class="select-box__location-distance">0.9 miles</span>
+                          <span class="select-box__location-hours">Mon-Sat: 07:00-22:00</span>
+                        </div>
+                        <div class="select-box__location-action">
+                          <button class="ds-link ds-link--body-2" type="button" onclick="event.stopPropagation();toggleDropShopMap(this)">Show Map</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="select-box__location-map" hidden>
+                      <svg width="100%" height="100%" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map location preview"><rect width="600" height="200" fill="#e8ecef"/><rect x="0" y="82" width="600" height="14" fill="#ffffff"/><rect x="0" y="146" width="600" height="10" fill="#ffffff"/><rect x="138" y="0" width="14" height="200" fill="#ffffff"/><rect x="360" y="0" width="12" height="200" fill="#ffffff"/><rect x="488" y="0" width="10" height="200" fill="#ffffff"/><rect x="2" y="2" width="130" height="74" fill="#d3d8de" rx="2"/><rect x="2" y="102" width="130" height="38" fill="#d3d8de" rx="2"/><rect x="2" y="162" width="130" height="36" fill="#d3d8de" rx="2"/><rect x="158" y="2" width="196" height="74" fill="#d3d8de" rx="2"/><rect x="158" y="102" width="196" height="38" fill="#d3d8de" rx="2"/><rect x="158" y="162" width="196" height="36" fill="#d3d8de" rx="2"/><rect x="378" y="2" width="104" height="74" fill="#d3d8de" rx="2"/><rect x="378" y="102" width="104" height="38" fill="#ddeedd" rx="2"/><rect x="504" y="2" width="94" height="74" fill="#d3d8de" rx="2"/><rect x="504" y="102" width="94" height="38" fill="#d3d8de" rx="2"/><rect x="504" y="162" width="94" height="36" fill="#d3d8de" rx="2"/><path d="M210 88C210 66 230 56 230 76C230 91 210 106 210 106C210 106 190 91 190 76C190 56 210 66 210 88Z" fill="#0054a9"/><circle cx="210" cy="74" r="8" fill="#ffffff"/><rect x="472" y="182" width="126" height="16" rx="2" fill="rgba(255,255,255,0.85)"/><text x="478" y="193" font-size="9" font-family="Arial,sans-serif" fill="#555555">Map data &#169;2024</text></svg>
+                    </div>
+                  </label>
+
+                  <label class="select-box select-box--location">
+                    <div class="select-box__location-row">
+                      <input type="radio" class="ds-radio" name="loc-demo" value="c">
+                      <div class="select-box__location-body">
+                        <div class="select-box__location-meta">
+                          <div class="select-box__location-info">
+                            <strong class="select-box__location-name">Co-op Food</strong>
+                            <span class="select-box__location-address">2 Chorley New Road, Bolton BL6 5AB</span>
+                            <span class="select-box__location-pis">Print in shop: <strong>Not available</strong></span>
+                          </div>
+                          <span class="select-box__location-distance">1.1 miles</span>
+                          <span class="select-box__location-hours">Mon-Sun: 07:00-23:00</span>
+                        </div>
+                        <div class="select-box__location-action">
+                          <button class="ds-link ds-link--body-2" type="button" onclick="event.stopPropagation();toggleDropShopMap(this)">Show Map</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="select-box__location-map" hidden>
+                      <svg width="100%" height="100%" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map location preview"><rect width="600" height="200" fill="#e8ecef"/><rect x="0" y="82" width="600" height="14" fill="#ffffff"/><rect x="0" y="146" width="600" height="10" fill="#ffffff"/><rect x="138" y="0" width="14" height="200" fill="#ffffff"/><rect x="360" y="0" width="12" height="200" fill="#ffffff"/><rect x="488" y="0" width="10" height="200" fill="#ffffff"/><rect x="2" y="2" width="130" height="74" fill="#d3d8de" rx="2"/><rect x="2" y="102" width="130" height="38" fill="#d3d8de" rx="2"/><rect x="2" y="162" width="130" height="36" fill="#d3d8de" rx="2"/><rect x="158" y="2" width="196" height="74" fill="#d3d8de" rx="2"/><rect x="158" y="102" width="196" height="38" fill="#d3d8de" rx="2"/><rect x="158" y="162" width="196" height="36" fill="#d3d8de" rx="2"/><rect x="378" y="2" width="104" height="74" fill="#d3d8de" rx="2"/><rect x="378" y="102" width="104" height="38" fill="#ddeedd" rx="2"/><rect x="504" y="2" width="94" height="74" fill="#d3d8de" rx="2"/><rect x="504" y="102" width="94" height="38" fill="#d3d8de" rx="2"/><rect x="504" y="162" width="94" height="36" fill="#d3d8de" rx="2"/><path d="M210 88C210 66 230 56 230 76C230 91 210 106 210 106C210 106 190 91 190 76C190 56 210 66 210 88Z" fill="#0054a9"/><circle cx="210" cy="74" r="8" fill="#ffffff"/><rect x="472" y="182" width="126" height="16" rx="2" fill="rgba(255,255,255,0.85)"/><text x="478" y="193" font-size="9" font-family="Arial,sans-serif" fill="#555555">Map data &#169;2024</text></svg>
+                    </div>
+                  </label>
+
+                </div>
+              </div>
+              <div class="ds-demo__label">Three location rows — first selected, all with Show Map toggle</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">html</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>&lt;label class="select-box select-box--location"&gt;
+  &lt;div class="select-box__location-row"&gt;
+    &lt;input type="radio" class="ds-radio" name="drop-shop" value="londis" checked&gt;
+    &lt;div class="select-box__location-body"&gt;
+      &lt;div class="select-box__location-info"&gt;
+        &lt;strong class="select-box__location-name"&gt;Londis&lt;/strong&gt;
+        &lt;span class="select-box__location-address"&gt;71 Settle Street, Bolton BL3 3DJ&lt;/span&gt;
+        &lt;span class="select-box__location-pis"&gt;Print in shop: &lt;strong&gt;Available&lt;/strong&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;span class="select-box__location-distance"&gt;0.6 miles&lt;/span&gt;
+      &lt;span class="select-box__location-hours"&gt;Mon-Sun: 05:30-23:30&lt;/span&gt;
+      &lt;div class="select-box__location-action"&gt;
+        &lt;button class="ds-link ds-link--body-2" type="button"
+                onclick="event.stopPropagation();toggleDropShopMap(this)"&gt;Show Map&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- Map expands here (hidden by default) --&gt;
+  &lt;div class="select-box__location-map" hidden&gt;
+    &lt;!-- embed a map or placeholder --&gt;
+  &lt;/div&gt;
+&lt;/label&gt;</code></pre>
+            </div>
+
+            <h3 class="ds-section__title" id="select-location-tokens" style="margin-top:var(--space-32);">Tokens</h3>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Location name</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Address, PIS status, distance, hours</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Location name colour</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Show Map / Hide Map link colour</td></tr>
+                  <tr><td><code class="ds-token-name">--border-selected</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--border-selected);"></span></td><td>Selected row border</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-md</code></td><td class="ds-token-value">2px</td><td></td><td>Selected row border weight</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Row padding, column gap, map top margin</td></tr>
+                  <tr><td><code class="ds-token-name">--space-4</code></td><td class="ds-token-value">4px</td><td></td><td>Info column row gap</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- SELECT PAYMENT -->
+          <section class="ds-section" id="select-payment" data-section>
+            <h2 class="ds-section__title">Select Payment</h2>
+            <p class="ds-section__description">Radio cards that display a saved payment card by type logo and last four digits. Two size variants - Default (full width, 40px) and Stacked (narrower, auto height). Supports Visa, Visa Debit, Mastercard, Maestro, and Add Card.</p>
+
+            <!-- Default -->
+            <h3 class="ds-section__title" id="select-payment-default">Default</h3>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction: column;">
+                <div style="display:flex; flex-direction:column; gap:var(--space-8); width:100%;">
+
+                  <label class="select-payment">
+                    <input type="radio" class="ds-radio" name="demo-payment" value="visa" checked>
+                    <span class="select-payment__body">
+                      <img src="../assets/partners/payment/Visa.svg" alt="Visa" class="select-payment__logo">
+                      <span class="select-payment__label">Visa ending 0123</span>
+                    </span>
+                    <button class="select-payment__delete" type="button" aria-label="Remove Visa card ending 0123">
+                      <img src="../assets/icons/DeleteBin.svg" width="16" height="16" aria-hidden="true">
+                    </button>
+                  </label>
+
+                  <label class="select-payment">
+                    <input type="radio" class="ds-radio" name="demo-payment" value="mastercard">
+                    <span class="select-payment__body">
+                      <img src="../assets/partners/payment/Mastercard.svg" alt="Mastercard" class="select-payment__logo">
+                      <span class="select-payment__label">Mastercard ending 0123</span>
+                    </span>
+                    <button class="select-payment__delete" type="button" aria-label="Remove Mastercard ending 0123">
+                      <img src="../assets/icons/DeleteBin.svg" width="16" height="16" aria-hidden="true">
+                    </button>
+                  </label>
+
+                  <label class="select-payment">
+                    <input type="radio" class="ds-radio" name="demo-payment" value="add-card">
+                    <span class="select-payment__body">
+                      <svg class="select-payment__logo" viewBox="0 0 47 20" aria-hidden="true">
+                        <rect width="47" height="20" rx="2" fill="#f1f6fe"/>
+                        <path d="M23.5 5v10M18.5 10h10" stroke="#0054a9" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                      <span class="select-payment__label">Add a new card</span>
+                    </span>
+                  </label>
+
+                </div>
+              </div>
+              <div class="ds-demo__label">Default size - saved cards and Add Card option</div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">html</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;!-- Saved card --&gt;
+&lt;label class="select-payment"&gt;
+  &lt;input type="radio" name="payment-method" value="visa"&gt;
+  &lt;span class="select-payment__body"&gt;
+    &lt;img class="select-payment__logo" src="visa.svg" alt=""&gt;
+    &lt;span class="select-payment__label"&gt;Visa ending 0123&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;button class="select-payment__delete" type="button"
+          aria-label="Remove Visa card ending 0123"&gt;
+    &lt;!-- delete icon --&gt;
+  &lt;/button&gt;
+&lt;/label&gt;
+
+&lt;!-- Add card --&gt;
+&lt;label class="select-payment"&gt;
+  &lt;input type="radio" name="payment-method" value="add-card"&gt;
+  &lt;span class="select-payment__body"&gt;
+    &lt;!-- card icon --&gt;
+    &lt;span class="select-payment__label"&gt;Add a new card&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/label&gt;</code></pre>
+            </div>
+
+            <!-- Stacked -->
+            <h3 class="ds-section__title" id="select-payment-stacked">Stacked</h3>
+            <p class="ds-section__description">Use in narrower contexts such as a modal or a condensed sidebar. The card logo and label stack vertically inside the card.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction: column;">
+                <div style="display:flex; flex-direction:column; gap:var(--space-8); max-width:300px; width:100%;">
+
+                  <label class="select-payment select-payment--stacked">
+                    <div style="display:flex;align-items:center;gap:var(--space-16);width:100%;">
+                      <input type="radio" class="ds-radio" name="demo-payment-stacked" value="visa" checked>
+                      <span class="select-payment__body" style="flex-direction:column;align-items:flex-start;gap:var(--space-4);">
+                        <img src="../assets/partners/payment/Visa.svg" alt="Visa" class="select-payment__logo">
+                        <span class="select-payment__label">Visa ending 0123</span>
+                      </span>
+                      <button class="select-payment__delete" type="button" aria-label="Remove Visa card ending 0123">
+                        <img src="../assets/icons/DeleteBin.svg" width="16" height="16" aria-hidden="true">
+                      </button>
+                    </div>
+                  </label>
+
+                  <label class="select-payment select-payment--stacked">
+                    <div style="display:flex;align-items:center;gap:var(--space-16);width:100%;">
+                      <input type="radio" class="ds-radio" name="demo-payment-stacked" value="mastercard">
+                      <span class="select-payment__body" style="flex-direction:column;align-items:flex-start;gap:var(--space-4);">
+                        <img src="../assets/partners/payment/Mastercard.svg" alt="Mastercard" class="select-payment__logo">
+                        <span class="select-payment__label">Mastercard ending 0123</span>
+                      </span>
+                      <button class="select-payment__delete" type="button" aria-label="Remove Mastercard ending 0123">
+                        <img src="../assets/icons/DeleteBin.svg" width="16" height="16" aria-hidden="true">
+                      </button>
+                    </div>
+                  </label>
+
+                </div>
+              </div>
+              <div class="ds-demo__label">Stacked size - logo and label stack vertically</div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">html</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;label class="select-payment select-payment--stacked"&gt;
+  &lt;div style="display:flex;align-items:center;gap:var(--space-16);width:100%"&gt;
+    &lt;input type="radio" name="payment-method" value="visa"&gt;
+    &lt;span class="select-payment__body"
+          style="flex-direction:column;align-items:flex-start;"&gt;
+      &lt;img class="select-payment__logo" src="visa.svg" alt=""&gt;
+      &lt;span class="select-payment__label"&gt;Visa ending 0123&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;button class="select-payment__delete" type="button"
+            aria-label="Remove Visa card ending 0123"&gt;
+      &lt;!-- delete icon --&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/label&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- SELECT UPSELL -->
+          <section class="ds-section" id="select-upsell" data-section>
+            <h2 class="ds-section__title">Select Upsell</h2>
+            <p class="ds-section__description">A radio card designed for optional add-ons. Shows a description on the left and a price on the right. Use when giving users the choice to add extras to their order - such as insurance, tracking upgrades, or packaging.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction: column;">
+                <div style="display:flex; flex-direction:column; gap:var(--space-8); width:100%;">
+
+                  <label class="select-upsell">
+                    <input type="radio" class="ds-radio" name="demo-upsell" value="insurance">
+                    <span class="select-upsell__inner">
+                      <span class="select-upsell__header">
+                        <span class="select-upsell__desc">Parcel protection up to £100</span>
+                        <span class="select-upsell__price">+ £<span>1.99</span><span class="select-upsell__price-vat">*</span></span>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="select-upsell">
+                    <input type="radio" class="ds-radio" name="demo-upsell" value="tracking" checked>
+                    <span class="select-upsell__inner">
+                      <span class="select-upsell__header">
+                        <span class="select-upsell__desc">Enhanced tracking with SMS notifications</span>
+                        <span class="select-upsell__price">+ £<span>0.99</span><span class="select-upsell__price-vat">*</span></span>
+                      </span>
+                    </span>
+                  </label>
+
+                  <label class="select-upsell">
+                    <input type="radio" class="ds-radio" name="demo-upsell" value="standard">
+                    <span class="select-upsell__inner">
+                      <span class="select-upsell__header">
+                        <span class="select-upsell__desc">No thanks, standard delivery only</span>
+                      </span>
+                    </span>
+                  </label>
+
+                </div>
+              </div>
+              <div class="ds-demo__label">Default, Selected, and no-price variants</div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">html</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;label class="select-upsell"&gt;
+  &lt;input type="radio" name="add-ons" value="insurance"&gt;
+  &lt;span class="select-upsell__inner"&gt;
+    &lt;span class="select-upsell__header"&gt;
+      &lt;span class="select-upsell__desc"&gt;
+        Parcel protection up to £100
+      &lt;/span&gt;
+      &lt;span class="select-upsell__price"&gt;
+        + £&lt;span&gt;1.99&lt;/span&gt;
+        &lt;span class="select-upsell__price-vat"&gt;*&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/span&gt;
+&lt;/label&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Accessibility -->
+          <section class="ds-section" id="accessibility" data-section>
+            <h2 class="ds-section__title">Accessibility</h2>
+            <div class="card card--elevated">
+              <div class="card__body">
+                <ul class="ds-best-practices">
+                  <li>All select box variants use native <code>&lt;input type="radio"&gt;</code> wrapped in a <code>&lt;label&gt;</code> - no custom ARIA required for the radio affordance.</li>
+                  <li>Group related select boxes with <code>role="radiogroup"</code> and <code>aria-labelledby</code> pointing to the group heading.</li>
+                  <li>Select Payment delete buttons must have a descriptive <code>aria-label</code> including the card type and last four digits.</li>
+                  <li>Error states must be announced - set <code>aria-invalid="true"</code> on the input and associate an error message with <code>aria-describedby</code>.</li>
+                  <li>Focus rings use the <code>var(--color-focus-ring)</code> yellow token at 4px to meet WCAG 2.1 AA 3:1 contrast on all backgrounds.</li>
+                  <li>Disabled options must not receive keyboard focus - use the <code>disabled</code> attribute on the <code>&lt;input&gt;</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <p class="ds-section__description">Design tokens used across all Select Box variants.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Default border on all variants</td></tr>
+                  <tr><td><code class="ds-token-name">--border-selected</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--border-selected);"></span></td><td>Selected / active border</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code></td><td class="ds-token-value">1px</td><td></td><td>Default border weight</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-md</code></td><td class="ds-token-value">2px</td><td></td><td>Selected / error border weight</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-lg</code></td><td class="ds-token-value">3px</td><td></td><td>Focus ring width</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring colour (WCAG AA)</td></tr>
+                  <tr><td><code class="ds-token-name">--color-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--color-error);"></span></td><td>Error state border and text</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Default background</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Hover background</td></tr>
+                  <tr><td><code class="ds-token-name">--form-disabled</code></td><td class="ds-token-value">#F4F5F7</td><td><span class="ds-token-swatch" style="background:var(--form-disabled);"></span></td><td>Disabled background</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Label and description text</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Price and open-state label colour</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Support text, radio accent, social open colour</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>All select box labels</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-caption</code></td><td class="ds-token-value">12px</td><td></td><td>Support text and error text</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-sm</code></td><td class="ds-token-value">4px</td><td></td><td>Border radius on all variants</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page navigation -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#guidelines" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#select-boxes" class="ds-on-page-nav__link">Select Boxes</a>
+          <a href="#select-boxes-one-line" class="ds-on-page-nav__link">One Line</a>
+          <a href="#select-boxes-with-heading" class="ds-on-page-nav__link">With Heading</a>
+          <a href="#select-boxes-states" class="ds-on-page-nav__link">States</a>
+          <a href="#radio-cards" class="ds-on-page-nav__link">Radio Cards</a>
+          <a href="#select-location" class="ds-on-page-nav__link">Select Location</a>
+          <a href="#select-location-rows" class="ds-on-page-nav__link">Location Rows</a>
+          <a href="#select-location-tokens" class="ds-on-page-nav__link">Tokens</a>
+          <a href="#select-payment" class="ds-on-page-nav__link">Select Payment</a>
+          <a href="#select-upsell" class="ds-on-page-nav__link">Select Upsell</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+window.toggleDropShopMap = function (btn) {
+  var row = btn.closest('.select-box--location');
+  var map = row.querySelector('.select-box__location-map');
+  var isOpen = !map.hidden;
+  map.hidden = isOpen;
+  btn.textContent = isOpen ? 'Show Map' : 'Hide Map';
+};
+</script>
+</body>
+</html>

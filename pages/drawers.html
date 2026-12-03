@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drawers - Cargo Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    /* Inline drawers for documentation illustrations - static, not fixed, not animated */
+    .demo-drawer-wrap {
+      position: relative;
+      background: var(--surface-overlay);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-end;
+      padding: var(--space-24);
+      min-height: 320px;
+      overflow: hidden;
+    }
+    .demo-drawer {
+      background: var(--surface-base);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-24);
+      gap: var(--space-16);
+    }
+  </style>
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Drawers</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Drawers</h1>
+            <p class="ds-page-intro">A drawer slides in from the right to show supplementary detail alongside the current step, without taking the customer away from what they were doing. There are 17 drawer use-cases across the purchase journey - from reference content like Prohibited Items and T&amp;Cs, to short in-place tasks like adding an IOSS number or tracking a parcel.</p>
+          </div>
+
+          <!-- Section: Variants -->
+          <section class="ds-section" id="variants" data-section="variants">
+            <h2 class="ds-section__title">Variants</h2>
+            <p class="ds-section__description">All 17 drawer use-cases currently in the purchase journey, each triggered from a different point in the flow. Click a trigger to open its drawer in place. Service Details uses a tabbed layout - a second, more visual variant for Service Details will be added at a later date.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;align-items:stretch;gap:var(--space-24);padding:var(--space-40);">
+
+                <div>
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Interactive</h3>
+                  <div style="display:flex;flex-wrap:wrap;gap:var(--space-12);">
+                    <button class="tag" onclick="openDrawer('drawer-v-parcel-dimensions')">Parcel Dimensions</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-parcel-weight')">Parcel Weight</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-parcel-length')">Parcel Length</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-edit-quote')">Edit Quote</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-quote-service-details')">Quote Service Details</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-prepay')">PrePay</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-feedback')">Feedback</button>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Information</h3>
+                  <div style="display:flex;flex-wrap:wrap;gap:var(--space-12);">
+                    <button class="tag" onclick="openDrawer('drawer-v-track-parcel')">Track a Parcel</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-prohibited-items')">Prohibited Items</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-tcs')">T&amp;Cs</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-surcharges')">UPS Surcharges</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-surcharges-parcelforce')">Parcelforce Surcharges</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-surcharges-dpd')">DPD Surcharges</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-drop-off')">Using a Drop Off</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-printing-label')">Printing your Label</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-locker')">Using a Locker</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-more-protection')">Parcel Protection</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-commodity-codes')">Commodity Codes</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-ioss')">IOSS</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-printer-options')">Printer Options</button>
+                    <button class="tag" onclick="openDrawer('drawer-v-import-fees')">Import Fees</button>
+                  </div>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Click a trigger to open its drawer</div>
+            </div>
+
+            <!-- 01. Parcel Dimensions -->
+            <div class="drawer-backdrop" id="drawer-v-parcel-dimensions" role="dialog" aria-modal="true" aria-labelledby="drawer-v-parcel-dimensions-title" onclick="handleBackdropClick(event, 'drawer-v-parcel-dimensions')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row">
+                    <button class="drawer__back" aria-label="Back" onclick="closeDrawer('drawer-v-parcel-dimensions')"><span class="icon icon--arrow-left" aria-hidden="true"></span></button>
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-parcel-dimensions')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 class="drawer__title" id="drawer-v-parcel-dimensions-title">Parcel Dimensions</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-12);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Standard parcel size limits for the couriers we compare. Used on the Home page.</p>
+                  <ul class="ds-do-dont__list" style="margin:0;">
+                    <li>Small parcel - up to 45 x 35 x 16cm</li>
+                    <li>Medium parcel - up to 61 x 46 x 46cm</li>
+                    <li>Large parcel - up to 120 x 80 x 80cm</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- 02. Parcel Weight (same as the Quote Box Weight drawer) -->
+            <div class="drawer-backdrop" id="drawer-v-parcel-weight" role="dialog" aria-modal="true" aria-labelledby="drawer-v-parcel-weight-title" data-qb-drawer>
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row">
+                    <span aria-hidden="true"></span>
+                    <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 class="drawer__title" id="drawer-v-parcel-weight-title">Enter Your Parcel Weight</h2>
+                </div>
+                <div class="drawer__body">
+                  <div class="quote-drawer">
+                    <div class="quote-drawer__weight">
+                      <div class="form-group">
+                        <label class="form-label" for="drawer-v-weight-input">Weight*</label>
+                        <div class="form-field">
+                          <input class="form-input--bare" type="number" id="drawer-v-weight-input" min="0" value="1" data-qb-weight>
+                          <span class="form-field-suffix">kg</span>
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn--secondary btn--lg" data-qb-confirm="weight">Confirm Weight</button>
+                    </div>
+                    <h3 class="quote-drawer__subtitle" id="drawer-v-weight-cats">Or Choose a Weight Category</h3>
+                    <div class="quote-drawer__options" role="radiogroup" aria-labelledby="drawer-v-weight-cats">
+                      <label class="select-box">
+                        <input type="radio" class="ds-radio" name="drawer-v-weight-cat" value="0.75" data-qb-weight-pick>
+                        <span class="select-box__content">
+                          <span class="select-box__heading">Up to 750g</span>
+                          <span class="select-box__support">e.g. Letters and small books</span>
+                        </span>
+                      </label>
+                      <label class="select-box">
+                        <input type="radio" class="ds-radio" name="drawer-v-weight-cat" value="1" data-qb-weight-pick>
+                        <span class="select-box__content">
+                          <span class="select-box__heading">Up to 1kg</span>
+                          <span class="select-box__support">e.g. Video games, books, t-shirts or hoodies</span>
+                        </span>
+                      </label>
+                      <label class="select-box">
+                        <input type="radio" class="ds-radio" name="drawer-v-weight-cat" value="2" data-qb-weight-pick>
+                        <span class="select-box__content">
+                          <span class="select-box__heading">1-2kg</span>
+                          <span class="select-box__support">e.g. Shoes, boots, children's toys or a steam iron</span>
+                        </span>
+                      </label>
+                      <label class="select-box">
+                        <input type="radio" class="ds-radio" name="drawer-v-weight-cat" value="5" data-qb-weight-pick>
+                        <span class="select-box__content">
+                          <span class="select-box__heading">2-5kg</span>
+                          <span class="select-box__support">e.g. Laptops, games consoles or small power tools</span>
+                        </span>
+                      </label>
+                    </div>
+                    <h3 class="quote-drawer__subtitle">More Than 5kg?</h3>
+                    <p class="quote-drawer__text">Enter the exact weight above. If you're unsure, try using bathroom scales to weigh your parcel.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 02b. Parcel Length (same as the Quote Box Length drawer) -->
+            <div class="drawer-backdrop" id="drawer-v-parcel-length" role="dialog" aria-modal="true" aria-labelledby="drawer-v-parcel-length-title" data-qb-drawer>
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row">
+                    <span aria-hidden="true"></span>
+                    <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 class="drawer__title" id="drawer-v-parcel-length-title">Is Your Parcel Longer Than 1 Metre?</h2>
+                </div>
+                <div class="drawer__body">
+                  <div class="quote-drawer">
+                    <div class="quote-drawer__options" role="radiogroup" aria-labelledby="drawer-v-parcel-length-title">
+                      <label class="select-box">
+                        <input type="radio" class="ds-radio" name="drawer-v-length" value="under" checked>
+                        <span class="select-box__label">Less Than 1 Metre</span>
+                      </label>
+                      <label class="select-box">
+                        <input type="radio" class="ds-radio" name="drawer-v-length" value="over">
+                        <span class="select-box__label">More Than 1 Metre</span>
+                      </label>
+                    </div>
+                    <button type="button" class="btn btn--primary btn--lg btn--full" data-qb-confirm="length">Confirm Length</button>
+                    <h3 class="quote-drawer__subtitle">I Don't Have a Tape Measure</h3>
+                    <div class="quote-drawer__help">
+                      <div class="quote-drawer__help-text">
+                        <p class="quote-drawer__text">A kitchen countertop is roughly 1 metre high from the floor.</p>
+                        <p class="quote-drawer__text">Is your parcel's longest side taller than that?</p>
+                      </div>
+                      <div class="quote-drawer__illustration"><img src="../assets/images/counter_top.png" alt="" width="142" height="146"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 03. Track a Parcel -->
+            <div class="drawer-backdrop" id="drawer-v-track-parcel" role="dialog" aria-modal="true" aria-labelledby="drawer-v-track-parcel-title" onclick="handleBackdropClick(event, 'drawer-v-track-parcel')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row">
+                    <button class="drawer__back" aria-label="Back" onclick="closeDrawer('drawer-v-track-parcel')"><span class="icon icon--arrow-left" aria-hidden="true"></span></button>
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-track-parcel')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 class="drawer__title" id="drawer-v-track-parcel-title">Track a Parcel</h2>
+                </div>
+                <div class="drawer__body">
+                  <div class="form-stack" style="margin-bottom:var(--space-24);">
+                    <div class="form-group">
+                      <label class="form-label" for="drawer-v-tracking">Reference Number<span aria-hidden="true">*</span></label>
+                      <input class="form-input" type="text" id="drawer-v-tracking" placeholder="e.g. P2G123456789">
+                    </div>
+                  </div>
+                  <button class="btn btn--primary btn--lg btn--full-mobile" style="margin-bottom:var(--space-24);" onclick="closeDrawer('drawer-v-track-parcel')">Submit</button>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-8);">I can't find my P2G reference number&hellip;</h3>
+                  <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Entering your courier specific tracking reference will also work. You can find these on your confirmation e-mail sent at the time of booking.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 04. Edit Quote -->
+            <div class="drawer-backdrop" id="drawer-v-edit-quote" role="dialog" aria-modal="true" aria-labelledby="drawer-v-edit-quote-title" onclick="handleBackdropClick(event, 'drawer-v-edit-quote')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row">
+                    <button class="drawer__back" aria-label="Back" onclick="closeDrawer('drawer-v-edit-quote')"><span class="icon icon--arrow-left" aria-hidden="true"></span></button>
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-edit-quote')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 class="drawer__title" id="drawer-v-edit-quote-title">Edit Your Quote</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Used on the Quote Results page.</p>
+                  <div class="form-stack">
+                    <div class="form-group">
+                      <label class="form-label" for="drawer-v-eq-from">Collection postcode</label>
+                      <input class="form-input" type="text" id="drawer-v-eq-from" value="M1 1AE">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="drawer-v-eq-to">Delivery postcode</label>
+                      <input class="form-input" type="text" id="drawer-v-eq-to" value="EC1A 1BB">
+                    </div>
+                  </div>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-edit-quote')">Cancel</button>
+                  <button class="btn btn--primary btn--lg" onclick="closeDrawer('drawer-v-edit-quote')">Update Quote</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 05. Quote Service Details (tabbed) -->
+            <div class="drawer-backdrop" id="drawer-v-quote-service-details" role="dialog" aria-modal="true" aria-labelledby="drawer-v-quote-service-details-title" onclick="handleBackdropClick(event, 'drawer-v-quote-service-details')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row">
+                    <button class="drawer__back" aria-label="Back" onclick="closeDrawer('drawer-v-quote-service-details')"><span class="icon icon--arrow-left" aria-hidden="true"></span></button>
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-quote-service-details')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 class="drawer__title" id="drawer-v-quote-service-details-title">Evri Parcelshop Drop Off</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-12);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Activated when the customer clicks 'More Details' on a service within the quote results page.</p>
+                  <div class="tabs">
+                    <div class="tabs__list" role="tablist" aria-label="Service detail sections">
+                      <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="dv-panel-1" id="dv-tab-1">Included</button>
+                      <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="dv-panel-2" id="dv-tab-2">Delivery Times</button>
+                      <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="dv-panel-3" id="dv-tab-3">Optional Extras</button>
+                    </div>
+                    <div class="tabs__panel" id="dv-panel-1" role="tabpanel" aria-labelledby="dv-tab-1">
+                      <p style="margin:0 0 var(--space-12);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">This service includes:</p>
+                      <ul class="ds-do-dont__list" style="margin:0;">
+                        <li>Free parcel tracking</li>
+                        <li>£20 parcel protection</li>
+                        <li>Drop off at 6,000+ locations</li>
+                      </ul>
+                    </div>
+                    <div class="tabs__panel" id="dv-panel-2" role="tabpanel" aria-labelledby="dv-tab-2" hidden>
+                      <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Drop off by 5pm for next-day collection. Most parcels are delivered within 1-2 working days from collection, Monday to Saturday.</p>
+                    </div>
+                    <div class="tabs__panel" id="dv-panel-3" role="tabpanel" aria-labelledby="dv-tab-3" hidden>
+                      <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Upgrade to full parcel protection, add a signature on delivery, or choose a specific delivery window at checkout.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 06. Prohibited Items -->
+            <div class="drawer-backdrop" id="drawer-v-prohibited-items" role="dialog" aria-modal="true" aria-labelledby="drawer-v-prohibited-items-title" onclick="handleBackdropClick(event, 'drawer-v-prohibited-items')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-prohibited-items')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 id="drawer-v-prohibited-items-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0;">All Prohibited Items</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">The following items (or any item similar in description or content) cannot be carried on any service. Any person sending such an item may be subject to their order being cancelled without notice.</p>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Prohibited &amp; Restricted Items</h3>
+                  <ul style="margin:0;padding-left:var(--space-20);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">
+                    <li>Animals or Organisms of Any Form</li>
+                    <li>Any Perishable Goods or Perishable Food</li>
+                    <li>Batteries and Items Containing Built In Batteries</li>
+                    <li>Biological Samples</li>
+                    <li>Compressed Air &amp; Empty Cylinders</li>
+                    <li>Cosmetics</li>
+                    <li>Drugs, Medication, Prescriptions, Tobacco and Tobacco Products</li>
+                    <li>Food of Any Kind</li>
+                    <li>Geochron</li>
+                    <li>Hazardous Goods Including Aerosol, Asbestos, Explosives, Fire Extinguishers, Lighters Including New, Used and Empty, Fireworks and Christmas Crackers. Items Containing Alcohol, Flammable or Explosive Substances.</li>
+                    <li>Illegal Goods - Including Any Items Considered Illegal in Either the Exporting or Importing Country.</li>
+                    <li>Large Vehicle Parts - Including Vehicle Panels, Spoilers, Doors or Engines, Any Car Parts Containing Oil or Liquids or Items Related To</li>
+                    <li>Liquids, Creams, Oils, Wax or Gels</li>
+                    <li>Medical Equipment</li>
+                    <li>Monetary/Currency Including Cash, Credit Cards, Debit Cards, Coins, Cheques, Stamps (Unless Franked) and Any Financial Documents.</li>
+                    <li>Personal Identification Documentation, Like a Passport, ID Card or Driving Licence</li>
+                    <li>Poisonous, Toxic Liquids, Solids or Gases Including Pesticides</li>
+                    <li>Radioactive Materials</li>
+                    <li>Weapons - Including Replicas or Ammunition</li>
+                    <li>White Goods Including Cooker Hoods or Hot Tubs</li>
+                    <li>Wood and Wooden Items (Items Made Out of Wood)</li>
+                  </ul>
+
+                  <hr style="border:none;border-top:var(--border-width-sm) solid var(--border-subtle);margin:var(--space-24) 0;">
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Items Not Protected</h3>
+                  <p style="margin:0 0 var(--space-12);color:var(--text-body-primary);font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-body-2);">The following items (or any item similar in description or content) can only be carried on a no-protection basis on any service. Any person sending such an item does so at their own risk:</p>
+                  <ul style="margin:0;padding-left:var(--space-20);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">
+                    <li>Ceramics / Porcelain / China / Stone / Granite / Marble</li>
+                    <li>Glass Items of Any Type - Including Glassware, Crystal, Bulbs, Screens, Fiberglass, Fish Tanks, Mirrors, Spectacles, Windows, Perspex</li>
+                    <li>Packaging - Including the Box, Media Packaging, Suitcases Used as Packaging</li>
+                    <li>Precious Metals and Stones - Including Gold, Silver, Gems, Diamond - Including in Jewellery Form</li>
+                    <li>Small Vehicle Parts Including Headlights, Taillights, Gearboxes</li>
+                    <li>Watches</li>
+                    <li>Cosmetics</li>
+                  </ul>
+
+                  <hr style="border:none;border-top:var(--border-width-sm) solid var(--border-subtle);margin:var(--space-24) 0;">
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Items Protected for Loss Only</h3>
+                  <p style="margin:0 0 var(--space-12);color:var(--text-body-primary);font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-body-2);">The services provided to us by the couriers will send the following items, however, they will not protect for any damage. If the item is lost within their network they will refund the cost of the carriage and the items value (Parcel protection must be taken out for any loss to be claimed).</p>
+                  <ul style="margin:0;padding-left:var(--space-20);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">
+                    <li>Antiques</li>
+                    <li>Any Type of Wooden Flooring Including Laminate</li>
+                    <li>Coffee Machines, Coffee Grinders, Coffee Roasters</li>
+                    <li>Cycles, Bicycles, Unicycles, Tricycles.</li>
+                    <li>Electrical Appliances - Such as Cameras, Monitors, Computers, Drones, TVs or Items Related To</li>
+                    <li>Fishing Rods</li>
+                    <li>Furniture</li>
+                    <li>Knitting Machines or Sewing Machines</li>
+                    <li>Models, Kits</li>
+                    <li>Musical Instruments Including Amplifiers, Speakers or Turntables. All Musical Instruments Must Be Sent in a Hard Case and Boxed</li>
+                    <li>Suitcase - a Suitcase Will Not Be Protected if This Is Used as Packaging for Internal Items.</li>
+                    <li>Surfboards</li>
+                    <li>Telescopes or Microscopes</li>
+                    <li>Wall Decor Items Including Canvas Prints, Clocks, Framed Pictures, Pictures, Posters, Paintings</li>
+                  </ul>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-prohibited-items')">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 07. T&Cs -->
+            <div class="drawer-backdrop" id="drawer-v-tcs" role="dialog" aria-modal="true" aria-labelledby="drawer-v-tcs-title" onclick="handleBackdropClick(event, 'drawer-v-tcs')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-tcs')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 id="drawer-v-tcs-title" style="font-size:var(--font-size-h3);font-weight:var(--font-weight-bold);line-height:var(--line-height-h3);letter-spacing:-1px;color:var(--text-heading-primary);margin:0;">Terms &amp; Conditions</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);font-weight:var(--font-weight-bold);">The registered office address of Parcel2Go.com Limited is 1A Parklands, Lostock, Bolton BL6 4SD, United Kingdom.</p>
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Please read these Terms and Conditions very carefully and particularly clauses 3.2, 6, 9, and 12 which set out the extent of our liability under these Terms and Conditions and provide for an indemnity by you in certain circumstances.</p>
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Please note that certain items are Prohibited Items and cannot be sent by any of our Services. Please check your item against the Prohibited Item list here: <a href="https://www.parcel2go.com/prohibited-items" target="_blank" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">https://www.parcel2Go.com/shipping-items.aspx#prohib</a>. We reserve the right to deal with any Prohibited Items at our sole discretion without being liable in any way to you or the recipient of the Consignment containing the Prohibited Item(s). For the avoidance of doubt, this means that if these items are carried, they are carried without Parcel Protection for damage or loss, regardless of whether Parcel Protection is taken out. We have the right to dispose of any Prohibited Items, in whole or in part, as we decide and reserve the right to charge you for any reasonable costs we incur in doing so.</p>
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Certain other items are carried without Parcel Protection for damage and at your risk, regardless of whether Parcel Protection is taken out. We do not accept any liability for damage to or made by these items caused through the use of our Service (the No Protection Items). Please check your item against the No Protection items list here: <a href="http://www.parcel2go.com/prohibited-items" target="_blank" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">http://www.parcel2Go.com/shipping-items.aspx#unins</a>. For further details, you must read clause 6.11.</p>
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Certain other items require more detail from you before they can be sent using our Service. Please check your item against the more information required list here: <a href="http://www.parcel2go.com/prohibited-items" target="_blank" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">http://www.parcel2Go.com/shipping-items.aspx#moreinf</a>.</p>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-16);">Standard Terms of Contract</h3>
+
+                  <div class="ds-accordion ds-accordion--bordered" data-single="true">
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-1" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-1">1. Definitions<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-1" role="region" aria-labelledby="tcs-trig-1">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0;">In these Terms and Conditions, where the following terms are used, they shall have the following meanings:<br>
+                          &ldquo;Agreement&rdquo; means these Terms and Conditions together with the Service Order.<br>
+                          &ldquo;Collection Point&rdquo; means the address at which a Consignment is received or collected by us.<br>
+                          &ldquo;Consignment&rdquo; means any item(s) which are, may be, or are intended to be, received by us from any sender at an address for us to carry and deliver to any recipient at any other address.<br>
+                          &ldquo;Damaged Consignment&rdquo; means a Consignment that is no longer in the condition in which it was received by us, or which is or becomes a health and safety risk.<br>
+                          &ldquo;Delivery Point&rdquo; means the address to which a Consignment is delivered by us.<br>
+                          &ldquo;Excepted Risks&rdquo; means:<br>
+                          (i) war, invasion, act of foreign enemy, hostilities (whether war be declared or not), civil war, rebellion, revolution, insurrection or military or usurped power, or loot, sack or pillage in connection;<br>
+                          (ii) ionising radiations or contamination by radioactivity from any nuclear fuel or from any nuclear waste from the combustion of nuclear fuel;<br>
+                          (iii) radioactive, toxic, explosive or other hazardous properties of any explosive nuclear assembly or nuclear component of the same;<br>
+                          (iv) pressure waves caused by aircraft and other aerial devices travelling at the speed of sound or faster; and/or<br>
+                          (v) the absence, failure or inadequacy of the packing or packaging used for a Consignment.<br>
+                          &ldquo;No Protection Item&rdquo; means a Consignment that is carried without Parcel Protection for damage or loss and at your risk.<br>
+                          &ldquo;Out of Gauge&rdquo; means a Consignment which is outside of the weight and dimension ranges that we carry on a particular Service.<br>
+                          &ldquo;Prohibited Item&rdquo; means any item which cannot be carried on any Service.<br>
+                          &ldquo;Purchase&rdquo; means when you accept the Service Order.<br>
+                          &ldquo;Returned to Sender&rdquo; a Consignment may be returned to sender (i.e. to us) if the recipient sends it back to us and:<br>
+                          (i) you do not accept receipt of that Consignment;<br>
+                          (ii) you do not pay any outstanding charges; and/or<br>
+                          (iii) if the Consignment is delivered and is Out of Gauge, for which you nor the recipient pay the underpayment.<br>
+                          &ldquo;Service&rdquo; means the service and carriage of a Consignment by us in accordance with the Service Order.<br>
+                          &ldquo;Service Order&rdquo; means the summary of the order, which is displayed during the ordering process, which is confirmed to you in the confirmation email that we send once we have accepted your order.<br>
+                          &ldquo;Us, We or Our&rdquo; means Parcel2Go.com Limited, together with its directors, employees any agents subcontractors or couriers acting on its behalf.<br>
+                          &ldquo;You&rdquo; means the customer, who is contracted with us, as set out in the Service Order.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-2" class="ds-accordion__trigger" aria-expanded="true" aria-controls="tcs-body-2">2. Our Obligations<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body is-open" id="tcs-body-2" role="region" aria-labelledby="tcs-trig-2">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">2.1 We will carry out the Service(s) for you whilst this Agreement is in force, in return for the payment by you to us of the price set out in the Service Order and in accordance with these Terms and Conditions.</p>
+                          <p style="margin:0 0 var(--space-12);">2.2 We have the right to make any changes to the Service(s) which are necessary to comply with any applicable law or safety requirement or which do not materially affect the nature or quality of the Service(s) and we shall notify you of any such changes.</p>
+                          <p style="margin:0 0 var(--space-12);">2.3 We warrant that we will provide the Service(s) using reasonable care and skill.</p>
+                          <p style="margin:0;">2.4 If we do not provide the Service(s) with reasonable care and skill, you may require us to repeat or fix the Service(s) or, if that is not possible or not done in a reasonable time, obtain a reasonable reduction in the price from us.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-3" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-3">3. Loading and Unloading<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-3" role="region" aria-labelledby="tcs-trig-3">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">3.1 If collection or delivery of a Consignment takes place at your premises, we shall not be under any obligation to provide any equipment or labour which, apart from the driver collecting the Consignment, may be required for loading or unloading of a Consignment.</p>
+                          <p style="margin:0;">3.2 Any Consignment (or part of a Consignment) requiring any special equipment for loading and unloading shall be accepted by us for transportation only on the understanding and condition that such special equipment will be made available at the Collection Point and the Delivery Point as required. Where such equipment is not available and if we agree to load or unload the Consignment (or part of the Consignment), we shall be under no liability or obligation of any kind to you for any damage caused (however it may be caused) during the loading or unloading of the Consignment. This includes any damage caused whether or not by our negligence and you shall agree to indemnify and hold us harmless against any claim or demand from any person arising out of our agreeing to load or unload the Consignment in these circumstances.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-4" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-4">4. Collection and Deliveries<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-4" role="region" aria-labelledby="tcs-trig-4">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">4.1 We will make one attempt to deliver a Consignment during normal working hours. If we cannot obtain a delivery receipt at the Delivery Point, you agree that we shall be authorised to attempt to:<br>
+                          (a) deliver the Consignment to, or obtain a delivery receipt from, an alternative address close to the Delivery Point; or<br>
+                          (b) deliver the Consignment to a safe location at the Delivery Point,<br>
+                          and (if successful) we agree that we will leave at the Delivery Point details of the address or safe location to which we have delivered the Consignment.</p>
+                          <p style="margin:0 0 var(--space-12);">4.2 If we are unable to deliver to the Delivery Point, a nearby address or a safe location, we shall return the Consignment to our premises and leave a request for the recipient of the Consignment to contact us to make alternative delivery arrangements to the Delivery Point. If the recipient does not contact us to arrange the alternative delivery within 7 days, we will return the Consignment to you at your cost (such cost to be discharged before delivery to you).</p>
+                          <p style="margin:0 0 var(--space-12);">4.3 If we consider that the Consignment has become a Damaged Consignment and cannot be delivered because it is or in our reasonable opinion is likely to be unsafe, hazardous or harmful, we reserve the right to dispose of the Damaged Consignment immediately.</p>
+                          <p style="margin:0;">4.4 Return information is captured from the collection address details listed in the service order.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-5" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-5">5. Sub-Contractors<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-5" role="region" aria-labelledby="tcs-trig-5">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0;">You agree that we may use another carrier in order to support our provision of the Services to you (this will be at our own expense) and you agree that both we and such other carrier shall be entitled to the protection of all of the terms of this Agreement which exclude or limit liability for any losses or damage.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-6" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-6">6. Our Liability<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-6" role="region" aria-labelledby="tcs-trig-6">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">YOUR ATTENTION IS DRAWN PARTICULARLY TO THIS CLAUSE AND THE LIMITS OF OUR LIABILITY WITHIN IT.</p>
+                          <p style="margin:0 0 var(--space-12);">6.1 Where you deal with us as a consumer, nothing within these Terms and Conditions shall be deemed to affect your rights under the Consumer Rights Act 2015. For the avoidance of any doubt, when you deal with us as a business, the Unfair Contract Terms Act 1977 is hereby excluded to the fullest extent legally possible and you are further referred to additional terms relating to business clients set out below.</p>
+                          <p style="margin:0 0 var(--space-12);">6.2 Nothing in this Agreement shall limit or exclude our liability for:<br>
+                          (a) death or personal injury caused by our negligence; or<br>
+                          (b) fraud or fraudulent misrepresentation.</p>
+                          <p style="margin:0 0 var(--space-12);">6.3 As a responsible business, we will perform the Service(s) in a professional manner with the appropriate level of skill and care. However, loss of or damage to a Consignment may still occur as a consequence of our handling of it and, in such circumstances, our liability shall be limited as set out in these Terms and Conditions. The reasoning behind such limitation of our liability is as follows:<br>
+                          (a) the value of a Consignment and the amount of potential loss to you that could arise if a Consignment is damaged or lost is not something which we can easily ascertain but is something which is better known to you. In many cases, it cannot be known to us at all and can only be known to you;<br>
+                          (b) the potential amount of loss that might be caused or alleged to be caused to you is likely to be disproportionate to the sum that we could reasonably be expected to charge you for providing the Service(s) under this Agreement;<br>
+                          (c) it is not possible for us to obtain protection which would give unlimited protection for our full potential liability to all of our customers and, even if it were, such protection would be much cheaper if taken out by you (rather than us taking out such protection and passing the cost on to you) and, on that basis, it is more reasonable for you to take out such protection from an independent third party. Please note that you are also able to purchase Parcel Protection from us for your Consignment during the ordering process;<br>
+                          (d) we wish to keep the costs of providing the Service(s) to you as low as possible;<br>
+                          (e) in light of the above, we wish to limit our liability for any damage or loss caused to you to a level which we consider reasonable to our low charges for providing the Services;<br>
+                          (f) in these Terms and Conditions, damage to you means any damage suffered by you (including any loss of, or damage to, a Consignment and any other loss, whether or not known to you or us or in either of our contemplation at the time of entering into this Agreement), however it arises but only so long as it is caused by our negligence, breach of duty or other wrongful act or omission (which includes any deliberately wrongful act or omission) and any breach of any terms of this Agreement, or any terms which are implied by statute (where applicable); and<br>
+                          (g) we investigate all claims received by us in a fair and speedy manner, but such investigations are more accurate and are easier to perform soon after the loss or damage is alleged to have incurred and, on that basis, the timescales set out in this Agreement are necessary to ensure that such investigations can be performed fairly.</p>
+                          <p style="margin:0 0 var(--space-8);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">The Extent of our Liability</p>
+                          <p style="margin:0 0 var(--space-12);">6.4 We shall only be liable for damage or loss caused to you if it is caused by our negligence, breach of duty or other wrongful act or omission, and only subject to the limitations set out within this clause 6 and clause 7.</p>
+                          <p style="margin:0 0 var(--space-12);">6.5 We shall not be liable to you under any circumstances for:<br>
+                          (a) any direct or indirect loss (including, but not limited to loss of profits, or loss of goodwill); or<br>
+                          (b) any other special or indirect losses, costs, damages, or claims which do not arise naturally as a result of our negligence, breach of duty, or other wrongful act or omission.</p>
+                          <p style="margin:0 0 var(--space-12);">6.6 We shall not be liable to you:<br>
+                          (a) under any circumstances where there are any material discrepancies (meaning more than 10% difference) between the declared dimensions and/or weights and the actual dimensions and/or weights;<br>
+                          (b) for any damage caused by our negligence, breach of duty, or other wrongful act or omission, which you have, or you have arranged to be, repaired, unless it is agreed by us that the repair work is to be carried out and that a repairer approved by us undertakes this work; or<br>
+                          (c) in any circumstances in respect of the items on the Prohibited Items; Damage to Items Protected for Loss Only; or for loss of or damage to the No Protection Items lists, unless otherwise stated by us; or<br>
+                          (d) for any damage incurred to the packaging used for the goods booked on the service order.</p>
+                          <p style="margin:0 0 var(--space-8);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">The Limitation on the Amount of our Liability</p>
+                          <p style="margin:0 0 var(--space-12);">6.7 If we are liable to you for any reason, we shall (subject always to clause 7) only be liable to refund to you the cost paid for the Service(s), unless you have purchased Parcel Protection for your Consignment from us.</p>
+                          <p style="margin:0 0 var(--space-12);">For the avoidance of doubt, this includes any Parcel Protection that you may require in respect of any items listed on the &ldquo;Items Protected for Loss Only&rdquo; and &ldquo;No Protection Items&rdquo; lists. No level of Parcel Protection that you purchase from us will render allowable any item which is on the &ldquo;Prohibited Items&rdquo; list.</p>
+                          <p style="margin:0 0 var(--space-12);">Where you purchase Parcel Protection for your Consignment from us, our liability to you is limited to the lesser of: (i) the value of the Parcel Protection taken out; or (ii) the actual value of the Consignment at the date of loss or damage (as applicable). Where you do not purchase Parcel Protection, you confirm that you accept the risks of not doing so.</p>
+                          <p style="margin:0 0 var(--space-12);">We offer two types of Parcel Protection for Consignments:<br>
+                          Protection for loss or damage<br>
+                          Protection for loss only<br>
+                          Please note that if you purchase Parcel Protection for loss only, you will not be protected, and we shall not be liable, for any losses that you suffer due to any damage caused to the Consignment other than for up to the cost that you have paid for the Service(s) in circumstances where such damage is caused by our negligence, breach of duty or other wrongful act or omission, and subject to the limitations set out within this clause 6 and clause 7.</p>
+                          <p style="margin:0 0 var(--space-12);">Irrespective of the type of Parcel Protection ((i) loss only; or (ii) loss or damage) that you purchase, we will not be liable to repay you the market value of the Consignment as at the time it was purchased by you. Consignments by their nature are subject to depreciation. You must take out a &ldquo;new for old&rdquo; compensation policy should you wish to be compensated in this way.</p>
+                          <p style="margin:0 0 var(--space-12);">6.8 In order to ascertain the extent of our liability above, we shall require proof of the value and weight of the entire Consignment and any constituent part or parts and you must ensure that, prior to our collection of the Consignment, you have a record of these. For the avoidance of any doubt, and without affecting clause 6.5, we shall only be liable for the replacement value of the Consignment and not for any sums that would amount to profit on the Consignment or applicable value added tax (or like tax) on such profit.</p>
+                          <p style="margin:0 0 var(--space-12);">6.9 If a claim arises as a result of damage to the whole or part of a Consignment and if we settle the claim for a sum equal to or greater than the value of the Consignment (in circumstances where you have purchased Parcel Protection for loss or damage), then we shall be entitled to claim ownership of the Consignment and deal with it as we see fit. For the avoidance of any doubt, we shall be responsible for the cost of recovery of the Consignment.</p>
+                          <p style="margin:0 0 var(--space-12);">6.10 If you wish to combine a number of discrete packages within a Consignment, you must do this within an outer box or packaging fully encompassing each discrete package. If you do not do this and any individual discrete package(s) come apart in transit resulting in one or more of them being lost, then once the remaining parcel(s) are signed for by the recipient, you accept that you cannot make a claim for loss or partial loss of the Consignment.</p>
+                          <p style="margin:0 0 var(--space-8);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">No Protection Items and Items Protected for Loss Only</p>
+                          <p style="margin:0 0 var(--space-12);">6.11 Certain items are carried without Parcel Protection for damage or loss and at your own risk regardless of whether you have purchased Parcel Protection. A list of these items can be found at: <a href="http://www.parcel2go.com/prohibited-items" target="_blank" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">http://www.parcel2Go.com/shipping-items.aspx#unins</a>.</p>
+                          <p style="margin:0 0 var(--space-12);">We do not accept any liability for damage to or damage caused by any of the items on these lists, whatsoever and howsoever damage is caused, whether in contract, breach of statutory duty, tort (including negligence) or otherwise.</p>
+                          <p style="margin:0 0 var(--space-12);">For the avoidance of doubt, if you purchase Parcel Protection for the items on the &ldquo;Items Protected for Loss Only&rdquo; list, they will be carried with Parcel Protection only in the event they are lost by us.</p>
+                          <p style="margin:0 0 var(--space-8);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Special Provisions</p>
+                          <p style="margin:0 0 var(--space-12);">6.12 We shall not, in any circumstances, be liable to you for any damage caused arising directly or indirectly as a result of any of the Excepted Risks.</p>
+                          <p style="margin:0 0 var(--space-12);">6.13 If at any time we are prevented or delayed from starting, carrying out or completing any of the Services because of a strike, lock out, labour dispute, weather conditions, traffic congestion, mechanical breakdown or obstruction of any public or private road or highway or any other cause beyond our control, you shall have no claim for damages against us for any loss that you may suffer as a result provided that, where the delay is caused by the mechanical breakdown of one of our vehicles, we shall use all commercially reasonable endeavours to provide a replacement vehicle with the minimum delay practicable.</p>
+                          <p style="margin:0 0 var(--space-12);">6.14 We shall not in any circumstances be liable for any late delivery or missed delivery or failure to deliver caused by or contributed to by any deficient or ambiguous labelling of a Consignment and you agree to be responsible for ensuring that such labelling is clear and unambiguous.</p>
+                          <p style="margin:0 0 var(--space-8);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Packaging, Labelling and Receipt of goods</p>
+                          <p style="margin:0 0 var(--space-12);">6.15 You must properly and sufficiently pack and label all goods for the intended Service and destination, failure to do so, would be seen as an Expected risk and could affect any liability for damage, as per 6.12:<br>
+                          (a) You must pack the goods so that the Consignment or the contents of the Consignment or any other goods being Transported by us will not be lost or damaged whilst being Transported, and will not cause injury or damage to any person, any property or other goods.<br>
+                          (b) If the Consignment has been pre-packed, for example new goods in a display box, the requirement to properly pack the goods set out in Condition 6.15 (a) must include packing the Consignment so that the packaging will not be damaged whilst being Transported.<br>
+                          (c) You must ensure that the labelling has the full address and postcodes of both the person or company sending the package and the person or company receiving it.</p>
+                          <p style="margin:0 0 var(--space-8);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Your Default</p>
+                          <p style="margin:0;">6.15 If our performance of any of our obligations under this Agreement is prevented or delayed by any act or omission by you or failure by you to perform any relevant obligation (&ldquo;Your Default&rdquo;):<br>
+                          (a) we shall (without limiting our other rights or remedies) have the right to suspend performance of the Service(s) until you remedy Your Default and, and we shall have the right to rely on Your Default if Your Default prevents or delays our performance of any of our obligations;<br>
+                          (b) we shall not be liable for any costs or losses that you may suffer that arise directly or indirectly from our failure or delay to perform any of our obligations; and<br>
+                          (c) you shall reimburse us on written demand for any costs or losses sustained or incurred by us arising directly or indirectly from Your Default.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-7" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-7">7. International Carriage<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-7" role="region" aria-labelledby="tcs-trig-7">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">7.1 If we are requested to collect from, or deliver a Consignment to, a country outside of the United Kingdom, our terms of liability (subject to clause 7.2 below) shall be governed by the relevant provisions of the Convention on the Contract for International Carriage of Goods by Road, as set out in the Schedule to the Carriage of Goods by Road Act 1965 (as amended) (&ldquo;the CMR Regulations&rdquo;) and, in particular, articles 17 onwards and those provisions shall be deemed to be incorporated into this Agreement and will apply in place of any inconsistent terms within these Terms and Conditions. We can provide a copy of these provisions if requested, but even if these are not requested, you will be deemed to have read, understood and agreed to them and their incorporation into this Agreement.</p>
+                          <p style="margin:0 0 var(--space-12);">7.2 If the carriage of any Consignment occurs by air travel and involves stopping in a country other than the country of departure, then the Montreal Convention, as amended, shall be generally applicable to such part of the carriage as occurs by air and, in particular, our maximum liability in respect of loss of or damage to any such Consignment during air travel shall be limited to the amount set out in the Montreal Convention (namely &pound;1,870 per ton of the gross weight (i.e. including any and all packaging) of the Consignment).</p>
+                          <p style="margin:0 0 var(--space-12);">7.3 We shall not be responsible for any local customs charges, import taxes duties, return to sender charges or anything similar which are incurred through our carriage and/or delivery of any Consignment and you must satisfy yourself as to whether any of these charges will become due, and if so in what amounts, before completing an order with us. If any such charges become due as a result of our carriage and/or delivery of a Consignment on your behalf and are charged to us by any competent authority, you agree to reimburse us fully in respect of the same within 7 days of our demand.</p>
+                          <p style="margin:0 0 var(--space-12);">7.4 You acknowledge and agree that all Consignments which are to be delivered to the European Union or Northern Ireland may require a commodity code to be declared within the booking process (see <a href="https://www.gov.uk/trade-tariff" target="_blank" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">https://www.gov.uk/trade-tariff</a>). The commodity code classifies goods for import and export and will enable customs authorities to determine if any taxes and/or duties are payable. If the local customs authority determines that any additional taxes or duties are payable because you have provided us with an incorrect commodity code for your Consignment, you acknowledge and agree that the customs authority will impose such taxes or duties, which the recipient of the goods will be required to pay. It is, therefore, your responsibility to ensure that when you place a Service Order for any Consignment which is to be delivered to the European Union or Northern Ireland, you select the correct commodity code and that is it accurate to the best of your knowledge. We accept no responsibility or liability if such additional taxes or duties are payable in such circumstances.</p>
+                          <p style="margin:0;">7.5 The provisions at clause 8.6 shall apply to this clause 7.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-8" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-8">8. Claims and Refunds<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-8" role="region" aria-labelledby="tcs-trig-8">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">8.1 We shall not be liable to you under any circumstances for any loss or damage unless you notify us either via our website or by written notice to 1A Parklands, Lostock, Bolton BL6 4SD within:<br>
+                          (a) 14 days of delivery of the Consignment in the case of damage to all or part of a Consignment or loss of part of a Consignment; and<br>
+                          (b) in all other cases (including, but not limited to, loss of the whole of a Consignment) within 28 days from when the Consignment was collected or received by us.</p>
+                          <p style="margin:0 0 var(--space-8);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Making a Claim</p>
+                          <p style="margin:0 0 var(--space-12);">8.2 The procedure for applying for a claim for loss, damage or part damage (a &ldquo;Claim&rdquo;) is as follows:<br>
+                          (a) log into the &ldquo;My Account&rdquo; section on our Website;<br>
+                          (b) in the &ldquo;Submit a New Claim&rdquo; section, please click &ldquo;Create Claim&rdquo;;<br>
+                          (c) fill in the details as indicated; and<br>
+                          (d) click &ldquo;Submit&rdquo;.</p>
+                          <p style="margin:0 0 var(--space-12);">8.3 Once your Claim has been submitted to us, we will review it before deciding whether we are able to make an offer to settle your Claim.</p>
+                          <p style="margin:0 0 var(--space-12);">8.4 You will be notified of our decision of whether we are able to settle your Claim or what offer we are prepared to make (&ldquo;Our Offer&rdquo;) in the &ldquo;Your Claims&rdquo; section on the &ldquo;My Orders&rdquo; page of &ldquo;My Account&rdquo;.</p>
+                          <p style="margin:0 0 var(--space-8);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Accepting Our Offer for your Claim</p>
+                          <p style="margin:0 0 var(--space-12);">8.5 The procedure for accepting Our Offer is as follows:<br>
+                          (a) log into &ldquo;My Account&rdquo;;<br>
+                          (b) click &ldquo;Accept Offer&rdquo;;<br>
+                          (c) choose one of the 2 payment options; and<br>
+                          (d) insert the account details for the account you wish Our Offer to be paid into. It is your responsibility to provide the correct account details into the boxes provided. Please note that we will not be liable for any incorrect details which are provided by you. For the avoidance of doubt, we will not be obliged to make any further payments to you in the event that you have provided incorrect account details. Furthermore, we are not obliged to reverse any payments we may make to incorrect accounts as a result of you providing incorrect details.</p>
+                          <p style="margin:0 0 var(--space-8);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Requesting a Refund</p>
+                          <p style="margin:0 0 var(--space-12);">8.6 The procedure for requesting a refund is as follows:<br>
+                          (i) on our website, go to the Our Live Help Desk section;<br>
+                          (ii) enter your Parcel2Go reference number;<br>
+                          (iii) if your claim is in connection with a Service failure, please provide your parcel tracking number; and<br>
+                          (iv) alternatively, you can submit your request for a refund in writing to us.</p>
+                          <p style="margin:0 0 var(--space-12);">8.7 Refunds may be given at our discretion and in accordance with the Service definitions made available to you at the time of payment.</p>
+                          <p style="margin:0 0 var(--space-12);">8.8 Should a refund be appropriate, it shall be made back to the payment method originally used to book the transaction or into a prepay account with us.</p>
+                          <p style="margin:0 0 var(--space-12);">8.9 Refunds can only be processed to the contracted party who booked the order.</p>
+                          <p style="margin:0 0 var(--space-12);">8.10 Refunds will not be offered for consequential loss.</p>
+                          <p style="margin:0 0 var(--space-12);">8.11 Refunds must be requested within 28 days from the date the order was placed.</p>
+                          <p style="margin:0 0 var(--space-12);">8.12 We will not provide any refund or reduction of charges if we receive less than the number of parcels for which you have contracted.</p>
+                          <p style="margin:0 0 var(--space-12);">8.13 If the parcel has been collected or if the service has been carried out then we will not be liable for any reason to refund any additional add-ons, including Parcel Protection, Delivery Guarantee premium, Signature and Text Message Notification.</p>
+                          <p style="margin:0 0 var(--space-8);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Consignments Returned to Sender</p>
+                          <p style="margin:0;">8.13 If a Consignment is Returned to Sender, we shall not be liable to you under any circumstances for any loss caused by us.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-9" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-9">9. Your Indemnity<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-9" role="region" aria-labelledby="tcs-trig-9">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">9.1 We shall assume, for the purposes of this Agreement, that you are the sole owner of every item dispatched in the Consignment but, if any other person makes a claim against us for loss of or damage to any such items beyond our liability to you, then you agree that you shall indemnify us against any losses or liabilities that we suffer through that claim (including all legal costs and expenses) and you agree that we shall have no liability to you in these circumstances, regardless of whether such claims exceed any limitations of liability set out in this Agreement.</p>
+                          <p style="margin:0 0 var(--space-12);">9.2 You agree to indemnify us against any losses or liabilities that we may suffer through the loss of, or inability to deliver, a Consignment caused by deficient or ambiguous labelling of such Consignment.</p>
+                          <p style="margin:0;">9.3 You agree to indemnify us against any losses or liabilities that we may suffer through a breach by you of any of your obligations set out in clause 11.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-10" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-10">10. Payment<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-10" role="region" aria-labelledby="tcs-trig-10">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">10.1 If you are a business customer with Parcel2go.com business account then:<br>
+                          (a) you shall make payment to us within 7 days of the relevant invoice/charges being issued to you, such invoice to be issued monthly in arrears;<br>
+                          (b) without limiting any other right or remedy of ours, if you (as a business customer only) fail to make any payment due to us by the due date for payment, we shall have the right to charge interest on the overdue amount at the rate of 8% per annum above the then current Bank of England&rsquo;s base lending rate accruing on a daily basis from the due date until the date of actual payment of the overdue amount, whether before or after judgment, and compounding quarterly; and<br>
+                          (c) you shall pay all amounts due under this Agreement in full without any deduction or withholding except as required by law and you shall not be entitled to assert any credit, set-off or counterclaim against us in order to justify withholding payment of any such amount in whole or in part. We may, without liming our other rights or remedies, set off any amount owing to us by you against any amount payable by us to you.</p>
+                          <p style="margin:0 0 var(--space-12);">10.2 If you are not a business customer with Parcel2go.com business account, you shall pay all charges applicable in respect of the Service(s) provided by us in accordance with the payment terms set out in the Service Order.</p>
+                          <p style="margin:0 0 var(--space-12);">10.3 We charge for our Service(s) based on the dimensions and weight of each Consignment. We may check the dimensions and/or weight of each Consignment. In the event we find that the dimensions and/or weight of a Consignment have been under-declared by you, you agree:<br>
+                          (a) that the dimensions and/or weight that we reasonably determine may be used for the purpose of the calculation of our charges;<br>
+                          (b) we may charge any price difference to you in accordance with our current rates and may also charge an administration fee for correcting such underpayment/additional charge (together, &ldquo;Correction Charges&rdquo;);<br>
+                          (c) if you are a business customer with a Parcel2go.com business account, to pay the Correction Charges in accordance with clause 10.1;<br>
+                          (d) if you are not a business customer with a Parcel2go.com business account, to authorise us to debit the Correction Charges directly from the debit/credit card, Prepay or PayPal account that you used to make the original payment. If the Correction Charges (whether whole or part) cannot be paid by this means, the balance is due within 7 days of a relevant charges being issued to you; and<br>
+                          (e) we may suspend performance of the Service(s) until the Correction Charges are received by us. If we exercise this right, we shall not be liable to you in any circumstances for any costs or losses arising directly or indirectly that you may suffer as a result and clauses 6.13 and 8.12 shall apply.</p>
+                          <p style="margin:0 0 var(--space-12);">10.4 If you do not agree with any additional charges, we do offer a surcharge dispute process, to dispute any charges created, you must provide the necessary proof deemed acceptable by us which constitutes a photograph of the package, with a visually clear tape measure showing the dimensions and the original clearly identifiable label on the package. All information regarding surcharge can be found on our website: <a href="https://www.parcel2go.com/content/surcharge-info" target="_blank" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">https://www.parcel2go.com/content/surcharge-info</a></p>
+                          <p style="margin:0 0 var(--space-12);">10.5 Surcharge disputes must be made within 28 days from the date the surcharge was received by you.</p>
+                          <p style="margin:0 0 var(--space-12);">10.6 Should the provision of any Service(s) mean that we have to deliver a Consignment on a bank or other public holiday, we shall be entitled to make a reasonable extra charge for any additional costs incurred by us as a result.</p>
+                          <p style="margin:0 0 var(--space-12);">10.7 All charges stated, whether by invoice or in the Service Order, shall be exclusive of any applicable value added tax, which shall be added to the total sum payable to be repaid by you.</p>
+                          <p style="margin:0 0 var(--space-12);">10.8 From time to time, we may provide you with a discount code to be used with your order. You may only use a discount code once with one order.</p>
+                          <p style="margin:0 0 var(--space-12);">10.9 In the event that you fail to pay the surcharge(s) and/or use the same discount code with more than one order, we may, at our absolute discretion:<br>
+                          (a) cease trading with you and/or your business;<br>
+                          (b) remove your ability to place orders with us; and/or<br>
+                          (c) intercept your Consignment(s) and re-direct it to our depot in Bolton. An administration charge of &pound;15.00 per Consignment is applicable, should you wish for the Consignment(s) to be re-shipped and/or collected.</p>
+                          <p style="margin:0;">10.10 We shall be entitled to exercise any possessory rights, or rights of lien (&ldquo;Lien&rdquo;) (including the rights to disposal of the Consignment), available to us over any Consignment in our possession against you. We have the right to enforce the above Lien notwithstanding the title of the Consignment.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-11" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-11">11. Prepay<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-11" role="region" aria-labelledby="tcs-trig-11">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">11.1 At any time where we offer customers a system of payment on account with bonus credit being applied to such accounts, we shall refer to such system as &ldquo;Prepay&rdquo; and the additional provisions of this clause 11 shall apply.</p>
+                          <p style="margin:0 0 var(--space-12);">11.2 Your current Prepay credit and any applicable bonus credit shall be separately recorded and the total balance of these credits shall be shown in your account through our website.</p>
+                          <p style="margin:0 0 var(--space-12);">11.3 When you accept the Service Order, our system will check your Prepay credit and bonus credit balance. The price set out in the Service Order shall be deducted from the balance. If such deduction would result in a negative balance, then you shall pay the difference in accordance with the provisions of clause 10 (Payment). We may set a minimum Prepay limit from time to time on any credit payments made to your Prepay account and these will be notified to you through our website (currently &pound;20).</p>
+                          <p style="margin:0 0 var(--space-12);">11.4 Any payment made on account under the Prepay system shall be deemed as a payment for Services to be ordered from us. After the initial refund period described below, our liability to you will be to provide Services to the value of the account balance. Cash balances will not be returned except in cases where you received a defective Service and requested a refund of the unused Prepay cash balance held on the account. Any such refund shall be provided subject always to the provisions of clause 6 and you complying at all times with your obligations under clause 12.</p>
+                          <p style="margin:0 0 var(--space-12);">11.5 If you do not place any orders for a 6 month period, we will send an email to the address in your Account Details to remind you of your balance. This will be repeated at 12 months and 18 months. When a period of 24 months has passed with no orders placed, we will assume that your account is no longer active, the Prepay balance will expire and you shall have no further claim to such balance (including in order to pay for Services).</p>
+                          <p style="margin:0;">11.6 If you change your mind after making a payment on account, you may request a refund. The procedure for requesting a refund from your Prepay balance or otherwise is set out in clause 8 above. In such cases, the amount refunded will be the sum of the original payment less the value of any Services ordered on account.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-12" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-12">12. Your Obligations<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-12" role="region" aria-labelledby="tcs-trig-12">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">12.1 You agree to:<br>
+                          (a) ensure that the information you supply in the Service Order is complete and accurate;<br>
+                          (b) co-operate with us in all matters relating to our provision of the Service(s);<br>
+                          (c) provide us with access to your premises, office accommodation and other facilities as reasonably required by us if any of these are to be the Collection Point or Delivery Point and be responsible for ensuring that the premises are free of hazardous materials and do not pose a health and safety risk to us; and<br>
+                          (d) provide us with such information and materials as we may reasonably require in order to supply the Service(s) and ensure that such information is accurate in all material respects.</p>
+                          <p style="margin:0 0 var(--space-12);">12.2 You agree that we shall not be required, and that you shall not cause us, to carry anything if it would be illegal or unlawful for us to do so (either in the UK or any country to which a Consignment is to be delivered). You agree that should you do this, you will indemnify us against any losses and/or damage that we may suffer as a consequence.</p>
+                          <p style="margin:0 0 var(--space-12);">12.3 We will not, without specific separate written agreement, carry: livestock; liquids; perishable goods; gases; pyrotechnics; arms; ammunition; corrosive; toxic; flammable; explosive; oxidising or radioactive materials. In addition, we will not carry any items which are on our Prohibited Item list.</p>
+                          <p style="margin:0 0 var(--space-12);">12.4 We reserve the right to refuse to carry any parcels which are neither the property of, nor sent on behalf of, you.</p>
+                          <p style="margin:0;">12.5 You understand that:<br>
+                          (a) all Consignments shall be accepted at the Delivery Point and that the recipient shall give our driver an appropriate receipt and you agree that this receipt shall be conclusive evidence of delivery of the Consignment by us. This clause 12.5(a) shall not apply where such receipt is obtained as a result of fraud, collusion or dishonesty on the part of our driver; and<br>
+                          (b) if there is a strike by any employees of yours, or the employees of any person receiving delivery, then you agree that our representative shall not be asked to perform any additional duties or any duties of a strike-breaking nature.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-13" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-13">13. Right to Cancel<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-13" role="region" aria-labelledby="tcs-trig-13">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">13.1 Subject to clauses 13.2 to 13.5, if you are a consumer, you have a statutory right to cancel the Service(s) within 14 days and receive a full refund.</p>
+                          <p style="margin:0 0 var(--space-12);">13.2 Once we have completed the Service(s), you have lost your statutory right to cancel the Service(s) and receive a refund, even if the 14 day period is still running.</p>
+                          <p style="margin:0 0 var(--space-12);">13.3 If you cancel the Service(s) after we have started performing them, you must pay us for the Service(s) provided up until the time that you tell us you have changed your mind.</p>
+                          <p style="margin:0 0 var(--space-12);">13.4 If you want to cancel the Service(s) in accordance with this clause 13, please let us know by doing one of the following:<br>
+                          (a) contact us via our Live Chat services on <a href="https://www.parcel2go.com/help-centre" target="_blank" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">https://www.parcel2Go.com/help-centre</a>. Please provide your name, address, order details, phone number and email address; or<br>
+                          (b) by completing the form at: <a href="https://www.parcel2go.com/help-centre" target="_blank" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">https://www.parcel2Go.com/help-centre/parcels/question/collection/how-do-i-cancel-my-order-and-apply-for-a-refund</a>.</p>
+                          <p style="margin:0 0 var(--space-12);">13.5 If you cancel the Service(s) in accordance with this clause 13, you will be responsible for collecting the Consignment from us or paying our reasonable costs of returning it to you.</p>
+                          <p style="margin:0;">13.6 If you cancel the Service(s) after printing any postage/courier label that we may supply to you, you shall not use that label for any purpose other than secure disposal. In the event that the postage/courier label is used in respect of any Consignment, you agree to us automatically deducting any sums owed for the delivery of our Service(s) from you via your payment method.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-14" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-14">14. Nature of Agreement<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-14" role="region" aria-labelledby="tcs-trig-14">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0;">This Agreement, the CMR Regulations and the Montreal Convention (so far as they are applicable) shall constitute the entire contract between us and you and the contract shall not incorporate, or be deemed to incorporate any provisions of any other documents. In addition, this contract and the documents referred to above shall supersede any previous contract, warranty or representation made or given by us relating to the Service(s) set out in the Service Order.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-15" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-15">15. Variation<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-15" role="region" aria-labelledby="tcs-trig-15">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0;">No variation, amendment or cancellation of this Agreement (other than the Service Order) shall be binding upon us unless and until it is confirmed in writing by a director of us and, for the avoidance of any doubt, it is declared that no person other than a director has authority to negotiate or enter into any commitment on behalf of us which would or might (but for this clause) involve us in any legal liability whatsoever.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-16" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-16">16. Termination<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-16" role="region" aria-labelledby="tcs-trig-16">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">16.1 This Agreement may be terminated by either party giving to the other no less than one month&rsquo;s written notice of its desire to terminate this Agreement.</p>
+                          <p style="margin:0 0 var(--space-12);">16.2 This Agreement may also be terminated immediately if the other party breaches any of its obligations under this Agreement or (in the case of an individual) becomes bankrupt or (in the case of a company) goes into liquidation other than for the purposes of reconstruction or amalgamation, or has an administrator or receiver appointed over any of its or his property or income or make any deed or arrangements with or for the benefit of his or its creditors.</p>
+                          <p style="margin:0;">16.3 On termination of this Agreement for any reason:<br>
+                          (a) you shall immediately pay to us all of our outstanding unpaid invoices and interest and, in respect of Service(s) supplied where the Consignment has been delivered but for which no invoice has been submitted, we shall submit an invoice, which shall be payable by you immediately on receipt;<br>
+                          (b) in respect of a Consignment which has already been paid for and which has been received but not yet delivered, then we shall deliver such Consignment in accordance with these Terms and Conditions;<br>
+                          (c) in respect of a Consignment which has not been paid for but which we have received but not delivered, we shall return the Consignment to you;<br>
+                          (d) the accrued rights, remedies, obligations and liabilities of the parties as at expiry or termination shall not be affected, including the right to claim damages in respect of any breach of this Agreement which existed at or before the date of termination or expiry; and<br>
+                          (e) clauses which expressly or by implication have effect after termination or expiry shall continue in full force and effect.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-17" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-17">17. Applicable Law<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-17" role="region" aria-labelledby="tcs-trig-17">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">17.1 This Agreement and any dispute arising out of or in connection with it or its subject matter or formation (including non-contractual disputes or claims) shall be governed by and construed in accordance with the laws of England.</p>
+                          <p style="margin:0;">17.2 You irrevocably agree, for our sole benefit that, subject as provided below, the courts of England shall have exclusive jurisdiction over any dispute or claim arising out of or in connection with this Agreement or its subject matter or formation (including non-contractual claims). Nothing in this clause shall limit our right to take proceedings against you in any other court of competent jurisdiction, nor shall the taking of proceedings in any one or more jurisdictions prevent us from taking proceedings in any other jurisdictions, whether at the same time or not, to the extent permitted by the law of that other jurisdiction.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-18" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-18">18. Pallets<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-18" role="region" aria-labelledby="tcs-trig-18">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">18.1 Parcel2Go has the right to charge its customers a &pound;20 fee for the cancellation of their Pallet collection.</p>
+                          <p style="margin:0;">18.2 This charge will only be applied if the booking has already been processed with the chosen Pallet provider.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-19" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-19">19. Royal Mail Services<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-19" role="region" aria-labelledby="tcs-trig-19">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">19.1 When purchasing any Royal Mail International product via Parcel2Go, as well as the Parcel2Go Terms &amp; Conditions, users will also be accepting the Royal Mail Overseas Post Scheme (<a href="https://www.royalmail.com/sites/royalmail.com/files/2021-03/Overseas_Post_Scheme_1_July_2020.pdf" target="_blank" style="color:var(--color-secondary);font-weight:var(--font-weight-bold);">royalmail.com/Overseas_Post_Scheme</a>)</p>
+                          <p style="margin:0 0 var(--space-12);">19.2 Any claim being made as a result of a parcel being lost or damaged will be handled by Royal Mail only.</p>
+                          <p style="margin:0;">19.3 Any parcel that has been under-declared on a Royal Mail service may receive additional surcharges &amp; may be returned. This will be handled by Royal Mail only.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ds-accordion__item">
+                      <button id="tcs-trig-20" class="ds-accordion__trigger" aria-expanded="false" aria-controls="tcs-body-20">20. Whistl Services<span class="ds-accordion__icon icon icon--chevron-lg-down"></span></button>
+                      <div class="ds-accordion__body" id="tcs-body-20" role="region" aria-labelledby="tcs-trig-20">
+                        <div class="ds-accordion__content">
+                          <p style="margin:0 0 var(--space-12);">20.1 Letters and Small Parcels is a &lsquo;part-tracked&rsquo; service, meaning that you can electronically track your box of letters and small parcels up until the point of handover at the Royal Mail depot.</p>
+                          <p style="margin:0 0 var(--space-12);">20.2 If one of the items you send using the Letters and Small Parcels service can&rsquo;t be delivered, it will return to a local Royal Mail branch and a calling card will be left at the recipient&rsquo;s address prompting them to collect it. If an item can&rsquo;t be delivered due to illegibility, the item will instead be returned to the sender, return information is captured from the collection address details listed in the service order.</p>
+                          <p style="margin:0;">20.3 We do not offer protection on our Letter sending service.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-tcs')">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- UPS Surcharges -->
+            <div class="drawer-backdrop" id="drawer-v-surcharges" role="dialog" aria-modal="true" aria-labelledby="drawer-v-surcharges-title" onclick="handleBackdropClick(event, 'drawer-v-surcharges')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-surcharges')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 id="drawer-v-surcharges-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0;">UPS Surcharges</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">With UPS additional handling costs are incurred when the courier has to handle an item manually, either due to its size or its packaging. Additional handling charges can be issued for the following reasons:</p>
+
+                  <div class="table-wrapper">
+                    <table class="table">
+                      <thead>
+                        <tr><th>Reason Provided</th><th>Description</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Not encased in cardboard</td>
+                          <td>
+                            <ul style="margin:0;padding-left:var(--space-16);">
+                              <li>Parcel is packaged in metal or wood (rather than the advised cardboard) OR;</li>
+                              <li>Any cylindrical item not packaged in a cardboard box (a tyre or a barrel, for example)</li>
+                            </ul>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Length</td>
+                          <td>
+                            <ul style="margin:0;padding-left:var(--space-16);">
+                              <li>Any parcel with the longest side exceeding 100cm</li>
+                            </ul>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Second side</td>
+                          <td>
+                            <ul style="margin:0;padding-left:var(--space-16);">
+                              <li>Any parcel with the second-longest side exceeding 76cm</li>
+                            </ul>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Weight</td>
+                          <td>
+                            <ul style="margin:0;padding-left:var(--space-16);">
+                              <li>Any parcel exceeding 32kg in weight</li>
+                            </ul>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Large Packet Surcharge</h3>
+                  <p style="margin:0 0 var(--space-12);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">UPS also produce large packet surcharges on items that exceed a certain measurement threshold. Here are details on circumstances when a parcel would qualify for a large packet surcharge for each courier:</p>
+                  <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-body-2);">Length + girth exceeds 300cm but does NOT exceed 419cm.<br>Parcels exceeding 419cm will be issued an over-max charge.</p>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-surcharges')">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Parcelforce Surcharges -->
+            <div class="drawer-backdrop" id="drawer-v-surcharges-parcelforce" role="dialog" aria-modal="true" aria-labelledby="drawer-v-surcharges-parcelforce-title" onclick="handleBackdropClick(event, 'drawer-v-surcharges-parcelforce')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-surcharges-parcelforce')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 id="drawer-v-surcharges-parcelforce-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0;">Parcelforce Surcharges</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">With Parcelforce additional handling costs are incurred when the courier has to handle an item manually, either due to its size or its packaging. Additional handling charges can be issued for the following reasons:</p>
+
+                  <div class="table-wrapper">
+                    <table class="table">
+                      <thead>
+                        <tr><th>Reason Provided</th><th>Description</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Length</td>
+                          <td>
+                            <ul style="margin:0;padding-left:var(--space-16);">
+                              <li>Any parcel with the longest side exceeding 1.10m</li>
+                            </ul>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Second side</td>
+                          <td>
+                            <ul style="margin:0;padding-left:var(--space-16);">
+                              <li>Any parcel with the second-longest side over and including 70cm</li>
+                            </ul>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Large Packet Surcharge</h3>
+                  <p style="margin:0 0 var(--space-12);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Parcelforce also produce large packet surcharges on items that exceed a certain measurement threshold. Here are details on circumstances when a parcel would qualify for a large packet surcharge for each courier:</p>
+                  <ul style="margin:0;padding-left:var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-body-2);">
+                    <li>Length exceeds 150cm.</li>
+                    <li>Weight exceeds 25kg.</li>
+                    <li>Length + girth exceeds 250cm.</li>
+                  </ul>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-surcharges-parcelforce')">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- DPD Surcharges -->
+            <div class="drawer-backdrop" id="drawer-v-surcharges-dpd" role="dialog" aria-modal="true" aria-labelledby="drawer-v-surcharges-dpd-title" onclick="handleBackdropClick(event, 'drawer-v-surcharges-dpd')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-surcharges-dpd')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 id="drawer-v-surcharges-dpd-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0;">DPD Surcharges</h2>
+                </div>
+                <div class="drawer__body">
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Large Packet Surcharge</h3>
+                  <p style="margin:0 0 var(--space-12);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">DPD also produce large packet surcharges on items that exceed a certain measurement threshold. Here are details on circumstances when a parcel would qualify for a large packet surcharge:</p>
+                  <ul style="margin:0;padding-left:var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-body-2);">
+                    <li>Length exceeds 175cm.</li>
+                    <li>Weight exceeds 30kg.</li>
+                    <li>Girth exceeds 300cm.</li>
+                  </ul>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-surcharges-dpd')">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Using a Drop Off -->
+            <div class="drawer-backdrop" id="drawer-v-drop-off" role="dialog" aria-modal="true" aria-labelledby="drawer-v-drop-off-title" onclick="handleBackdropClick(event, 'drawer-v-drop-off')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-drop-off')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 id="drawer-v-drop-off-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0;">Using a Drop Off Point</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">There are two ways for you to obtain your label. The most popular way is for you to print the label yourself. Alternatively, there are some drop-off points that will print it for you.</p>
+
+                  <hr style="border:none;border-top:var(--border-width-sm) solid var(--border-subtle);margin:var(--space-24) 0;">
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Taking your parcel to a drop-off point</h3>
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">When booking your parcel, you'll choose a drop-off point for the courier. While we recommend selecting one, it's optional; you can use any drop-off point for that courier.</p>
+                  <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">When you arrive at your selected location, hand your parcel to the shop assistant for processing. You may be asked for your mobile number or email to receive a receipt if available.</p>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-drop-off')">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Printing your Label -->
+            <div class="drawer-backdrop" id="drawer-v-printing-label" role="dialog" aria-modal="true" aria-labelledby="drawer-v-printing-label-title" onclick="handleBackdropClick(event, 'drawer-v-printing-label')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-printing-label')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 id="drawer-v-printing-label-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0;">Printing your Label</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">There are two ways for you to obtain your label. The most popular way is for you to print the label yourself. Alternatively, there are some drop-off points that will print it for you.</p>
+
+                  <hr style="border:none;border-top:var(--border-width-sm) solid var(--border-subtle);margin:var(--space-24) 0;">
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-12);">Taking your parcel to a drop-off point</h3>
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">When booking your parcel, you'll choose a drop-off point for the courier. While we recommend selecting one, it's optional; you can use any drop-off point for that courier.</p>
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Each shop will list whether they have a printer available:</p>
+
+                  <div style="display:flex;gap:var(--space-12);margin-bottom:var(--space-24);">
+                    <span class="icon icon--printer" style="width:24px;height:24px;flex-shrink:0;color:var(--text-heading-primary);" aria-hidden="true"></span>
+                    <div>
+                      <p style="margin:0 0 var(--space-8);color:var(--text-heading-primary);font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);">Printer Available</p>
+                      <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">When a drop-off point has a printer available you will need to provide a QR code to either the shop assistant or use the in-shop printer to obtain your label. Attach this to your parcel and hand it over to the shop assistant. Wait for a receipt.</p>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;gap:var(--space-12);">
+                    <span class="icon icon--printer-no-printer" style="width:24px;height:24px;flex-shrink:0;color:var(--color-error);" aria-hidden="true"></span>
+                    <div>
+                      <p style="margin:0 0 var(--space-8);color:var(--text-heading-primary);font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);">Printer Unavailable</p>
+                      <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">When a printer is not available you will need to print the label yourself. Attach this to your parcel and hand it to the shop assistant at your chosen drop-off point. Wait for a receipt.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-printing-label')">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Using a Locker -->
+            <div class="drawer-backdrop" id="drawer-v-locker" role="dialog" aria-modal="true" aria-labelledby="drawer-v-locker-title" onclick="handleBackdropClick(event, 'drawer-v-locker')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-locker')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 id="drawer-v-locker-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0;">Using an InPost Locker Service</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">For the InPost locker service you will need to print your label off at home and attach this to your parcel.</p>
+
+                  <hr style="border:none;border-top:var(--border-width-sm) solid var(--border-subtle);margin:var(--space-24) 0;">
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-12);">When you arrive at the service point</h3>
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">When booking your parcel, you'll choose a drop-off point. While we recommend selecting one, it's optional; you can use any drop-off point for that courier.</p>
+                  <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Once you've arrived at the lockers, use the device's scanner to scan the barcode on the label. One of the lockers will open automatically. Place the parcel in the locker, close it and you're done. If available you can print a receipt off for your records.</p>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-locker')">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 09. Parcel Protection -->
+            <div class="drawer-backdrop" id="drawer-v-more-protection" role="dialog" aria-modal="true" aria-labelledby="drawer-v-more-protection-title" onclick="handleBackdropClick(event, 'drawer-v-more-protection')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-more-protection')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                </div>
+                <div class="drawer__body">
+                  <img src="../assets/images/Protection-IMG.png" alt="" width="145" height="123" style="display:block;margin:0 auto var(--space-24);">
+
+                  <h2 id="drawer-v-more-protection-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0 0 var(--space-16);">Protect your parcel to its full value</h2>
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Most of our services include some parcel protection, but we recommend buying additional protection to ensure the full contents of your parcel are covered. We handle all parcels with care but on the rare occasion that something goes wrong, having full parcel protection means you can easily make a claim.</p>
+
+                  <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-12);">
+                    <li style="display:flex;align-items:flex-start;gap:var(--space-12);">
+                      <span class="icon icon--confirm-circle" style="color:var(--color-success);width:20px;height:20px;flex-shrink:0;margin-top:2px;" aria-hidden="true"></span>
+                      <span style="color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Protects the value of your parcel up to {DYNAMIC VALUE}</span>
+                    </li>
+                    <li style="display:flex;align-items:flex-start;gap:var(--space-12);">
+                      <span class="icon icon--confirm-circle" style="color:var(--color-success);width:20px;height:20px;flex-shrink:0;margin-top:2px;" aria-hidden="true"></span>
+                      <span style="color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Means you'll receive a full refund on the rare occasion something goes wrong</span>
+                    </li>
+                    <li style="display:flex;align-items:flex-start;gap:var(--space-12);">
+                      <span class="icon icon--confirm-circle" style="color:var(--color-success);width:20px;height:20px;flex-shrink:0;margin-top:2px;" aria-hidden="true"></span>
+                      <span style="color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Gives you access to 24/7 support from our dedicated claims team</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-more-protection')">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10. Commodity Codes -->
+            <div class="drawer-backdrop" id="drawer-v-commodity-codes" role="dialog" aria-modal="true" aria-labelledby="drawer-v-commodity-codes-title" onclick="handleBackdropClick(event, 'drawer-v-commodity-codes')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-commodity-codes')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                </div>
+                <div class="drawer__body">
+                  <img src="../assets/images/Commodity-IMG.png" alt="" width="112" height="108" style="display:block;margin:0 auto var(--space-24);">
+
+                  <h2 id="drawer-v-commodity-codes-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0 0 var(--space-16);">What are Commodity Codes?</h2>
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Commodity codes can also be called tariff or HS codes. They are used for describing different kinds of commodity. These codes are a universal way to declare to customs around the world what items are in your package as it crosses international borders.</p>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-8);">Why are they needed?</h3>
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">This customs system helps prevent delays by having a universal numbering system that is quickly identified in all countries. Customs workers can sort parcels quickly and more efficiently by using commodity codes.</p>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-8);">What do they look like?</h3>
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Tariff codes can be anything from a six to a twelve digit number.</p>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-8);">How do you find your code?</h3>
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">It is your responsibility to make sure your items have the correct code. For example, if you are sending a book you will need to find the best description for it.</p>
+                  <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">You can use our tariff code finder to look up a code if you don't know it. Depending on your description, we will suggest the closest matches allowing you to choose the code quickly and easily. You can still browse by clicking on 'Search Database'.</p>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-commodity-codes')">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 11. IOSS -->
+            <div class="drawer-backdrop" id="drawer-v-ioss" role="dialog" aria-modal="true" aria-labelledby="drawer-v-ioss-title" onclick="handleBackdropClick(event, 'drawer-v-ioss')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-ioss')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                </div>
+                <div class="drawer__body">
+                  <img src="../assets/images/Tax-Duties-IMG.png" alt="" width="165" height="110" style="display:block;margin:0 auto var(--space-24);">
+
+                  <h2 id="drawer-v-ioss-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0 0 var(--space-16);">IOSS (Import One-Stop Shop)</h2>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-8);">What is it?</h3>
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">IOSS (Import One-Stop Shop) is an online VAT registration scheme that UK businesses can use to comply with the EU's VAT requirements on goods sold to EU customers and valued up to £135/€150.</p>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-8);">Why Should I Use it?</h3>
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">IOSS will save your business and its EU customers time and effort by meeting VAT requirements at the point of sale, rather than the point of import / prior to delivery.</p>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-16);">Who Should Use IOSS?</h3>
+
+                  <h4 style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-body-2);color:var(--text-body-primary);margin:0 0 var(--space-8);">UK Businesses</h4>
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">If your business sells goods to EU customers worth less than £135/€150, IOSS is a great option. With VAT requirements taken care of at the point of sale, all your customers have to do is wait for their parcel to be delivered!</p>
+
+                  <h4 style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-body-2);color:var(--text-body-primary);margin:0 0 var(--space-8);">Marketplace Sellers</h4>
+                  <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">If your business only sells on a marketplace (think Ebay or Amazon), you don't need to use IOSS directly. The marketplace is responsible for collecting and paying EU VAT charges, not you!</p>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-ioss')">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 12. PrePay -->
+            <div class="drawer-backdrop" id="drawer-v-prepay" role="dialog" aria-modal="true" aria-labelledby="drawer-v-prepay-title" onclick="handleBackdropClick(event, 'drawer-v-prepay')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row">
+                    <button class="drawer__back" aria-label="Back" onclick="closeDrawer('drawer-v-prepay')"><span class="icon icon--arrow-left" aria-hidden="true"></span></button>
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-prepay')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 class="drawer__title" id="drawer-v-prepay-title">PrePay Account</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Activated when the customer clicks 'Click here to find out more about PrePay' on the address details page.</p>
+                  <div style="padding:var(--space-16);background:var(--surface-bg);border-radius:var(--radius-md);">
+                    <p style="margin:0 0 var(--space-4);font-size:var(--font-size-caption);color:var(--text-body-disabled);">Current balance</p>
+                    <p style="margin:0;font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);color:var(--text-body-primary);">&pound;33.91</p>
+                  </div>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-prepay')">Cancel</button>
+                  <button class="btn btn--primary btn--lg" onclick="closeDrawer('drawer-v-prepay')">Top Up PrePay</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 13. Feedback -->
+            <div class="drawer-backdrop" id="drawer-v-feedback" role="dialog" aria-modal="true" aria-labelledby="drawer-v-feedback-title" onclick="handleBackdropClick(event, 'drawer-v-feedback')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row">
+                    <button class="drawer__back" aria-label="Back" onclick="closeDrawer('drawer-v-feedback')"><span class="icon icon--arrow-left" aria-hidden="true"></span></button>
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-feedback')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 class="drawer__title" id="drawer-v-feedback-title">Send Feedback</h2>
+                </div>
+                <div class="drawer__body">
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Activated when the customer clicks on 'Encountering an Issue' on the MVP Purchase Journey.</p>
+                  <div class="form-stack">
+                    <div class="form-group">
+                      <label class="form-label" for="drawer-v-fb">What went wrong?</label>
+                      <textarea class="form-input" id="drawer-v-fb" rows="4" style="resize:none;" placeholder="Tell us what happened..."></textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--primary btn--lg" onclick="closeDrawer('drawer-v-feedback')">Send Feedback</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 14. Printer Options -->
+            <div class="drawer-backdrop" id="drawer-v-printer-options" role="dialog" aria-modal="true" aria-labelledby="drawer-v-printer-options-title" onclick="handleBackdropClick(event, 'drawer-v-printer-options')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-printer-options')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                </div>
+                <div class="drawer__body">
+                  <h2 id="drawer-v-printer-options-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0 0 var(--space-24);">Select a Printer Size</h2>
+
+                  <div style="display:flex;flex-direction:column;gap:var(--space-8);" role="radiogroup" aria-label="Printer size">
+                    <label class="select-box">
+                      <input type="radio" class="ds-radio" name="printer-size" value="a4-single" checked>
+                      <span class="select-box__label">A4 Printer (1 label) (Default)</span>
+                    </label>
+                    <label class="select-box">
+                      <input type="radio" class="ds-radio" name="printer-size" value="a4-quad">
+                      <span class="select-box__label">A4 Printer (4 labels per page)</span>
+                    </label>
+                    <label class="select-box">
+                      <input type="radio" class="ds-radio" name="printer-size" value="label-4x6">
+                      <span class="select-box__label">Label Printer - 4&times;6</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--primary btn--lg btn--full-mobile" onclick="closeDrawer('drawer-v-printer-options')">Submit</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 15. Import Fees -->
+            <div class="drawer-backdrop" id="drawer-v-import-fees" role="dialog" aria-modal="true" aria-labelledby="drawer-v-import-fees-title" onclick="handleBackdropClick(event, 'drawer-v-import-fees')">
+              <div class="drawer" role="document">
+                <div class="drawer__header">
+                  <div class="drawer__header-row" style="justify-content:flex-end;">
+                    <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('drawer-v-import-fees')"><span class="icon icon--close" aria-hidden="true"></span></button>
+                  </div>
+                  <h2 id="drawer-v-import-fees-title" style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);color:var(--text-heading-primary);margin:0;">Payment of Import Fees</h2>
+                </div>
+                <div class="drawer__body">
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-8);">What You Need to Know</h3>
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">If your business is using IOSS, you don't need to worry about paying other import fees to EU countries.</p>
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">However, if you're selling goods to customers outside the UK or EU and your parcel is valued over &pound;135/&euro;155 or you've chosen not to use IOSS, you have to pay VAT in a different way.</p>
+
+                  <h3 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-2);color:var(--text-heading-primary);margin:0 0 var(--space-8);">You have chosen {DYNAMIC: DDU or DDP}:</h3>
+                  <p style="margin:0 0 var(--space-16);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">{DYNAMIC CONTENT} DDU is where your recipient pays all customs, duties and fees after their goods have arrived in the destination country.</p>
+                  <p style="margin:0 0 var(--space-24);color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">In this scenario, local customs contact your customer, who must pay any outstanding charges before their goods are released for final delivery.</p>
+
+                  <div class="alert alert--info" role="note">
+                    <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+                    <div class="alert__content">
+                      <p class="alert__title">Please Note</p>
+                      <p class="alert__body">Parcels will be held by customs until payments are made. Any payments not received may result in parcels being returned, delayed or in some cases destroyed.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="drawer__footer">
+                  <button class="btn btn--secondary btn--lg" onclick="closeDrawer('drawer-v-import-fees')">Close</button>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- Section: Anatomy -->
+          <section class="ds-section" id="anatomy" data-section="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">A drawer has the same three regions as a modal. The header carries a Back arrow (left) and Close button (right) on one row, with the title sitting underneath. The footer is optional - omit it when no explicit action is required (e.g. T&amp;Cs, or a tabbed reference panel). On mobile (&le;480px) the drawer slides up from the bottom instead of in from the right, and the top corners take the same 16px radius the left corners use at desktop.</p>
+
+            <div class="ds-demo">
+              <div class="demo-drawer-wrap">
+                <div class="demo-drawer" style="pointer-events:none;">
+                  <div class="drawer__header">
+                    <div class="drawer__header-row">
+                      <button class="drawer__back" style="pointer-events:none;" aria-label="Back">
+                        <span class="icon icon--arrow-left" aria-hidden="true"></span>
+                      </button>
+                      <button class="drawer__close" style="pointer-events:none;" aria-label="Close">
+                        <span class="icon icon--close" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                    <h2 class="drawer__title">Drawer Title</h2>
+                  </div>
+                  <div class="drawer__body">
+                    <p style="margin:0;color:var(--text-body-primary);font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);">Body content goes here. This area scrolls independently and can contain text, tables, tabs, or a form.</p>
+                  </div>
+                  <div class="drawer__footer">
+                    <button class="btn btn--secondary btn--lg" style="pointer-events:none;">Cancel</button>
+                    <button class="btn btn--primary btn--lg" style="pointer-events:none;">Confirm</button>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-demo__label">Drawer anatomy - header, body, and optional footer</div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Background</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-modal</code></td><td class="ds-token-value">0 8px 32px 0 rgba(0, 32, 96, 0.16)</td><td></td><td>Shadow</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-overlay</code></td><td class="ds-token-value">color-mix(in srgb, var(--tint-neutral-800) 50%, transparent)</td><td><span class="ds-token-swatch" style="background:var(--surface-overlay);"></span></td><td>Backdrop colour</td></tr>
+                  <tr><td><code class="ds-token-name">--content-width-xs</code></td><td class="ds-token-value">560px</td><td></td><td>Panel width</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-lg</code></td><td class="ds-token-value">16px</td><td></td><td>Corner radius (top-left + bottom-left at desktop; both top corners on mobile)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Panel padding - top, right, left (on <code>.drawer</code> itself)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-32</code></td><td class="ds-token-value">32px</td><td></td><td>Panel padding - bottom only. Extra room vs. the other sides, since the drawer is full-height and the footer's outer edge is the physical bottom of the screen, not a card edge</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Gap between header/body/footer</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Gap between the header row (Back/Close) and the title underneath</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-1</code></td><td class="ds-token-value">20px</td><td></td><td>Title font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Title font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Body content font size</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code></td><td class="ds-token-value">12px</td><td></td><td>Footer gap (buttons)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Content Patterns -->
+          <section class="ds-section" id="content-patterns" data-section="content-patterns">
+            <h2 class="ds-section__title">Content Patterns</h2>
+            <p class="ds-section__description">There is only one drawer size and entry direction. What changes is the content inside <code>.drawer__body</code> - reuse an existing component rather than inventing a new layout.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Pattern</th><th>Reuses</th><th>Used by</th></tr></thead>
+                <tbody>
+                  <tr><td>Simple text / list</td><td><code>ds-do-dont__list</code> or plain <code>&lt;p&gt;</code></td><td>Parcel Dimensions, T&amp;Cs, DPD Surcharges</td></tr>
+                  <tr><td>Tabbed content</td><td><code>tabs</code> / <code>tabs__list</code> / <code>tabs__panel</code></td><td>Quote Service Details</td></tr>
+                  <tr><td>Illustrated info screen</td><td>Centred image + heading + body copy, close-only header (no back arrow or title bar)</td><td>Parcel Protection, Commodity Codes, IOSS</td></tr>
+                  <tr><td>Info screen with alert</td><td>Heading + subheadings + body copy, ending in an <code>alert alert--info</code> callout, close-only header</td><td>Import Fees</td></tr>
+                  <tr><td>Sectioned reference list</td><td>Heading + multiple <code>&lt;h3&gt;</code> subsections, each a plain <code>&lt;ul&gt;</code>, separated by an <code>&lt;hr&gt;</code> divider, close-only header</td><td>Prohibited Items, Using a Drop Off, Printing your Label, Using a Locker</td></tr>
+                  <tr><td>Option choices</td><td><a href="select-box.html" class="ds-link ds-link--body-2">Select Box</a> (One Line for Length, With Heading for weight categories) in <code>quote-drawer__options</code></td><td>Parcel Weight, Parcel Length</td></tr>
+                  <tr><td>Data table</td><td><code>table-wrapper</code> / <code>table</code>, cells can contain a plain bulleted list, close-only header</td><td>UPS Surcharges, Parcelforce Surcharges</td></tr>
+                  <tr><td>Radio select</td><td><code>select-box</code> (One Line variant) - see <a href="select-box.html" class="ds-link ds-link--body-2">Select Box</a></td><td>Printer Options</td></tr>
+                  <tr><td>Form</td><td><code>form-stack</code> / <code>form-group</code> / <code>form-input</code></td><td>Track a Parcel, Edit Quote, PrePay, Feedback</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Header Button States -->
+          <section class="ds-section" id="states" data-section="states">
+            <h2 class="ds-section__title">Header Button States</h2>
+            <p class="ds-section__description">The Back and Close buttons sit on the same row at the top of the header - Back on the left, Close on the right - and share the same default, hover, and focus styling.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="padding:var(--space-32);gap:var(--space-24);flex-wrap:wrap;">
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <button class="drawer__back" style="pointer-events:none;position:static;" aria-label="Back">
+                    <span class="icon icon--arrow-left" aria-hidden="true"></span>
+                  </button>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);">Back - Default</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <button class="drawer__back" style="pointer-events:none;position:static;background:var(--surface-bg);color:var(--text-body-primary);" aria-label="Back">
+                    <span class="icon icon--arrow-left" aria-hidden="true"></span>
+                  </button>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);">Back - Hover</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <button class="drawer__back" style="pointer-events:none;position:static;outline:var(--border-width-lg) solid var(--color-focus-ring);outline-offset:var(--space-2);" aria-label="Back">
+                    <span class="icon icon--arrow-left" aria-hidden="true"></span>
+                  </button>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);">Back - Focus</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <button class="drawer__close" style="pointer-events:none;position:static;" aria-label="Close">
+                    <span class="icon icon--close" aria-hidden="true"></span>
+                  </button>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);">Close - Default</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <button class="drawer__close" style="pointer-events:none;position:static;background:var(--surface-bg);color:var(--text-body-primary);" aria-label="Close">
+                    <span class="icon icon--close" aria-hidden="true"></span>
+                  </button>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);">Close - Hover</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-8);">
+                  <button class="drawer__close" style="pointer-events:none;position:static;outline:var(--border-width-lg) solid var(--color-focus-ring);outline-offset:var(--space-2);" aria-label="Close">
+                    <span class="icon icon--close" aria-hidden="true"></span>
+                  </button>
+                  <span style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);">Close - Focus</span>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Header Button States</div>
+            </div>
+          </section>
+
+          <!-- Section: Tokens -->
+          <section class="ds-section" id="tokens" data-section="tokens">
+            <h2 class="ds-section__title">Tokens</h2>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-overlay</code></td><td class="ds-token-value">color-mix(in srgb, var(--tint-neutral-800) 50%, transparent)</td><td><span class="ds-token-swatch" style="background:var(--surface-overlay);"></span></td><td>Backdrop overlay: the darkest neutral at 50%, the same in every theme</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Drawer panel background</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-modal</code></td><td class="ds-token-value">0 8px 32px 0 rgba(0, 32, 96, 0.16)</td><td></td><td>Elevation shadow on the drawer panel</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Drawer title colour</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-1</code></td><td class="ds-token-value">20px</td><td></td><td>Drawer title font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Body content font size</td></tr>
+                  <tr><td><code class="ds-token-name">--content-width-xs</code></td><td class="ds-token-value">560px</td><td></td><td>Panel width, all breakpoints above 480px</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-lg</code></td><td class="ds-token-value">16px</td><td></td><td>Corner radius - top-left and bottom-left at desktop (right-anchored panel), both top corners on mobile (bottom-anchored panel)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Padding - top, right, left (owned by <code>.drawer</code>, not the individual sections)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-32</code></td><td class="ds-token-value">32px</td><td></td><td>Padding - bottom only, since the drawer is full-height and the footer sits at the physical edge of the screen rather than a card edge with margin around it</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Gap between header, body, and footer</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code></td><td class="ds-token-value">12px</td><td></td><td>Footer gap (buttons)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Code -->
+          <section class="ds-section" id="code" data-section="code">
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">The backdrop stays in the DOM and is toggled with an <code>is-open</code> class rather than <code>display:none</code>, so the slide-in transform can animate. Use <code>aria-modal="true"</code> and <code>aria-labelledby</code> to identify the title.</p>
+
+            <div class="ds-card">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span>HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;!-- Trigger --&gt;
+&lt;button class="btn btn--secondary" onclick="openDrawer('my-drawer')"&gt;
+  Open drawer
+&lt;/button&gt;
+
+&lt;!-- Drawer --&gt;
+&lt;div class="drawer-backdrop"
+     id="my-drawer"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="my-drawer-title"
+     onclick="handleBackdropClick(event, 'my-drawer')"&gt;
+  &lt;div class="drawer" role="document"&gt;
+
+    &lt;div class="drawer__header"&gt;
+      &lt;div class="drawer__header-row"&gt;
+        &lt;button class="drawer__back"
+                aria-label="Back"
+                onclick="closeDrawer('my-drawer')"&gt;
+          &lt;span class="icon icon--arrow-left" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button class="drawer__close"
+                aria-label="Close drawer"
+                onclick="closeDrawer('my-drawer')"&gt;
+          &lt;span class="icon icon--close" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;h2 class="drawer__title" id="my-drawer-title"&gt;Drawer Title&lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;div class="drawer__body"&gt;
+      &lt;p&gt;Body content here.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Optional footer --&gt;
+    &lt;div class="drawer__footer"&gt;
+      &lt;button class="btn btn--secondary btn--lg"
+              onclick="closeDrawer('my-drawer')"&gt;Cancel&lt;/button&gt;
+      &lt;button class="btn btn--primary btn--lg"
+              onclick="closeDrawer('my-drawer')"&gt;Confirm&lt;/button&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="ds-card" style="margin-top:var(--space-16);">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span>JavaScript</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>function openDrawer(id) {
+  const backdrop = document.getElementById(id);
+  backdrop.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  const panel = backdrop.querySelector('[role="document"]');
+  panel.setAttribute('tabindex', '-1');
+  panel.focus();
+}
+
+function closeDrawer(id) {
+  const backdrop = document.getElementById(id);
+  backdrop.classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+
+function handleBackdropClick(e, id) {
+  // Close only if the click landed on the backdrop, not the panel
+  if (e.target === e.currentTarget) closeDrawer(id);
+}
+
+// Close on Escape key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.drawer-backdrop.is-open').forEach(el => {
+      closeDrawer(el.id);
+    });
+  }
+});</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: Accessibility -->
+          <section class="ds-section" id="accessibility" data-section="accessibility">
+            <h2 class="ds-section__title">Accessibility</h2>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Dialog role</td>
+                    <td>Apply <code>role="dialog"</code> and <code>aria-modal="true"</code> to the backdrop element so screen readers announce it as a dialog and suppress the background content</td>
+                  </tr>
+                  <tr>
+                    <td>Title association</td>
+                    <td>Link the drawer title with <code>aria-labelledby</code> on the backdrop pointing to the <code>id</code> of the <code>.drawer__title</code> element</td>
+                  </tr>
+                  <tr>
+                    <td>Focus management</td>
+                    <td>On open, move focus into the drawer panel. On close, return focus to the element that triggered it</td>
+                  </tr>
+                  <tr>
+                    <td>Focus trap</td>
+                    <td>Tab and Shift+Tab must cycle focus only within the open drawer. Implement a focus trap to prevent keyboard users from reaching the background page</td>
+                  </tr>
+                  <tr>
+                    <td>Escape key</td>
+                    <td>Pressing Escape must close the drawer - do not disable this behaviour</td>
+                  </tr>
+                  <tr>
+                    <td>Backdrop click</td>
+                    <td>Clicking outside the drawer panel should close it, unless the content includes an unsaved form - consider a confirm step in that case</td>
+                  </tr>
+                  <tr>
+                    <td>Scroll lock</td>
+                    <td>Set <code>overflow: hidden</code> on <code>body</code> when the drawer is open to prevent background scroll</td>
+                  </tr>
+                  <tr>
+                    <td>Reduced motion</td>
+                    <td>Wrap the slide-in <code>transform</code> transition in <code>@media (prefers-reduced-motion: no-preference)</code> so it can be disabled for users who have that OS setting on</td>
+                  </tr>
+                  <tr>
+                    <td>Back and Close button labels</td>
+                    <td>The back button must have <code>aria-label="Back"</code> and the close button <code>aria-label="Close drawer"</code> - the icon alone is not sufficient for screen readers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Guidelines -->
+          <section class="ds-section" id="guidelines" data-section="guidelines">
+            <h2 class="ds-section__title">When to Use</h2>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use a drawer when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The customer needs reference detail alongside the current step (Service Details, Courier Surcharges, T&amp;Cs)</li>
+                  <li>The content is long enough to need its own scroll area, separate from the page behind it</li>
+                  <li>A short task can be completed without leaving the current step (adding an IOSS number, topping up PrePay)</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use a drawer when</div>
+                <ul class="ds-do-dont__list">
+                  <li>You need explicit confirmation before a destructive or irreversible action - use a <a href="modals.html" class="ds-link ds-link--body-2">Modal</a> instead</li>
+                  <li>The content is a single short message - use an inline <a href="alerts.html" class="ds-link ds-link--body-2">Alert</a> instead</li>
+                  <li>The task is complex enough to need its own page - use a full page instead</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#content-patterns" class="ds-on-page-nav__link">Content Patterns</a>
+          <a href="#states" class="ds-on-page-nav__link">Header Button States</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#guidelines" class="ds-on-page-nav__link">When to Use</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  function openDrawer(id) {
+    const backdrop = document.getElementById(id);
+    backdrop.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    const panel = backdrop.querySelector('[role="document"]');
+    panel.setAttribute('tabindex', '-1');
+    panel.focus();
+  }
+
+  function closeDrawer(id) {
+    const backdrop = document.getElementById(id);
+    backdrop.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  function handleBackdropClick(e, id) {
+    if (e.target === e.currentTarget) closeDrawer(id);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.drawer-backdrop.is-open').forEach(el => {
+        closeDrawer(el.id);
+      });
+    }
+  });
+
+  function copyCode(btn) {
+    const code = btn.closest('.ds-code-block').querySelector('code');
+    navigator.clipboard.writeText(code.textContent).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+  }
+</script>
+</body>
+</html>

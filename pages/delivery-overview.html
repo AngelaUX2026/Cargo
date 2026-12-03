@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Overview - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="order-summary-page.html">Order Summary Page</a>
+        <span class="sep">/</span>
+        <span class="current">Delivery Overview</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Delivery Overview</h1>
+            <p class="ds-page-intro">A stack of labelled rows summarising how the parcel will travel — where it is collected or dropped off, where it is going, and when it should arrive. Each row carries its own edit link so the customer can correct a single detail without returning to the start of the journey.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Summarising a confirmed booking inside a <a href="summary-accordion.html" class="ds-link ds-link--body-2">Summary Accordion</a></li>
+                  <li>The customer needs to verify addresses and dates before paying</li>
+                  <li>Individual details need their own edit route back into the journey</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Capturing the details in the first place — use the address panels on <a href="address-details.html" class="ds-link ds-link--body-2">Address Details</a></li>
+                  <li>Only one detail needs showing — a single labelled line is enough</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+            <p class="ds-section__description">Which rows appear depends on how the parcel enters the network — dropped at a shop, collected from an address, or sent as a return. Rows are always ordered origin first, destination second, estimated delivery last.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Delivery Overview variants">
+                  <button class="tag tag--active" data-variant="drop-off">Drop Off</button>
+                  <button class="tag" data-variant="print-unavailable">Print in Shop Unavailable</button>
+                  <button class="tag" data-variant="collection">Collection</button>
+                  <button class="tag" data-variant="collection-label">Collection With Label</button>
+                  <button class="tag" data-variant="my-details">My Details</button>
+                </div>
+                <p id="do-variant-description" class="ds-variant-description"></p>
+                <div id="do-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="do-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Wrapper</td>
+                    <td><code>delivery-overview</code></td>
+                    <td>Vertical stack with a <code class="ds-token-name">--space-16</code> gap between rows</td>
+                  </tr>
+                  <tr>
+                    <td>Row</td>
+                    <td><code>delivery-overview__row</code></td>
+                    <td>Icon and content side by side, aligned to the top</td>
+                  </tr>
+                  <tr>
+                    <td>Icon</td>
+                    <td><code>delivery-overview__icon</code></td>
+                    <td>20px. Marked <code>aria-hidden</code> — the label carries the meaning</td>
+                  </tr>
+                  <tr>
+                    <td>Content</td>
+                    <td><code>delivery-overview__content</code></td>
+                    <td>Stacks label, value, and edit link with a tight <code class="ds-token-name">--space-2</code> gap</td>
+                  </tr>
+                  <tr>
+                    <td>Label</td>
+                    <td><code>delivery-overview__label</code></td>
+                    <td>Bold, heading colour. Always ends with a colon, except the drop shop row which carries the postcode</td>
+                  </tr>
+                  <tr>
+                    <td>Value</td>
+                    <td><code>delivery-overview__value</code></td>
+                    <td>Body 2. The address or date itself</td>
+                  </tr>
+                  <tr>
+                    <td>Edit link</td>
+                    <td><code>ds-link ds-link--body-2</code></td>
+                    <td>Returns to the relevant journey step. Estimated Delivery has no edit link</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Icon colours -->
+          <section class="ds-section" id="icon-colours" data-section>
+            <h2 class="ds-section__title">Icon Colours</h2>
+            <p class="ds-section__description">Icon colour is meaningful. It separates the direction of travel from confirmed and blocked states, so the row can be read at a glance without parsing the label.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--icon-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--icon-secondary);"></span></td><td><em>none</em> - Neutral rows — drop shop, collection date, print in shop</td></tr>
+                  <tr><td><code class="ds-token-name">--color-warning</code></td><td class="ds-token-value">#FF6F00</td><td><span class="ds-token-swatch" style="background:var(--color-warning);"></span></td><td><code class="ds-token-name">--return</code> - Return details — the address the parcel comes back to</td></tr>
+                  <tr><td><code class="ds-token-name">--color-warning</code></td><td class="ds-token-value">#FF6F00</td><td><span class="ds-token-swatch" style="background:var(--color-warning);"></span></td><td><code class="ds-token-name">--send</code> - Delivery details — where the parcel is going</td></tr>
+                  <tr><td><code class="ds-token-name">--color-success</code></td><td class="ds-token-value">#197A3A</td><td><span class="ds-token-swatch" style="background:var(--color-success);"></span></td><td><code class="ds-token-name">--success</code> - Estimated delivery, and any confirmed state</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--icon-error);"></span></td><td><code class="ds-token-name">--error</code> - Print in shop unavailable, or any blocked state</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Content rules -->
+          <section class="ds-section" id="content-rules" data-section>
+            <h2 class="ds-section__title">Content Rules</h2>
+            <ul class="ds-best-practices">
+              <li>Addresses render on one line, comma separated, ending with the country zone — for example <em>UK - Mainland</em>.</li>
+              <li>The drop shop row shows the shop postcode in the label and the full address plus distance in the value.</li>
+              <li>Estimated delivery shows a range when the courier gives one, and a single date when it does not.</li>
+              <li>Every row that can be changed gets an edit link. Estimated Delivery never does — it is derived, not entered.</li>
+              <li>Link wording matches the action: <em>Edit Details</em> for addresses, <em>Change Location</em> for the drop shop, <em>Change Date</em> for collection.</li>
+            </ul>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Row gap</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code></td><td class="ds-token-value">12px</td><td></td><td>Icon / content gap</td></tr>
+                  <tr><td><code class="ds-token-name">--space-2</code></td><td class="ds-token-value">2px</td><td></td><td>Label / value gap</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-size-md</code></td><td class="ds-token-value">20px</td><td></td><td>Icon size</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Label colour</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Value colour</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Text size</td></tr>
+                  <tr><td><code class="ds-token-name">--line-height-body-2</code></td><td class="ds-token-value">20px</td><td></td><td>Line height</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#icon-colours" class="ds-on-page-nav__link">Icon Colours</a>
+          <a href="#content-rules" class="ds-on-page-nav__link">Content Rules</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+
+  // Real icons from the Icons page, rendered via the .icon mask utility
+  // so they can still be tinted per row (return/send/success/error).
+  var ICON_CLASS = {
+    back:    'icon--arrow-left',
+    forward: 'icon--arrow-right',
+    pin:     'icon--map-marker',
+    tick:    'icon--confirm-circle',
+    print:   'icon--printer',
+    diary:   'icon--calendar-full',
+    van:     'icon--van'
+  };
+
+  // "My Details" has no matching icon on the Icons page — kept as a
+  // hand-drawn line icon.
+  var PERSON_SVG = '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>';
+
+  function iconEl(icon, toneClass) {
+    if (icon === 'person') {
+      return '<svg class="delivery-overview__icon' + toneClass + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' + PERSON_SVG + '</svg>';
+    }
+    return '<span class="delivery-overview__icon' + toneClass + ' icon ' + ICON_CLASS[icon] + '" aria-hidden="true"></span>';
+  }
+
+  function row(icon, tone, label, value, link) {
+    var toneClass = tone ? ' delivery-overview__icon--' + tone : '';
+    var linkHtml = link ? '\n      <a href="#" class="ds-link ds-link--body-2">' + link + '</a>' : '';
+    var valueHtml = value ? '\n      <span class="delivery-overview__value">' + value + '</span>' : '';
+    return '\n  <div class="delivery-overview__row">\n' +
+'    ' + iconEl(icon, toneClass) + '\n' +
+'    <div class="delivery-overview__content">\n' +
+'      <span class="delivery-overview__label">' + label + '</span>' + valueHtml + linkHtml + '\n' +
+'    </div>\n' +
+'  </div>';
+  }
+
+  function inlineRow(icon, tone, html) {
+    var toneClass = tone ? ' delivery-overview__icon--' + tone : '';
+    return '\n  <div class="delivery-overview__row">\n' +
+'    ' + iconEl(icon, toneClass) + '\n' +
+'    <span class="delivery-overview__inline">' + html + '</span>\n' +
+'  </div>';
+  }
+
+  var RETURN_ROW = row('back', 'return', 'Return Details:', 'Angela Welsby, The Cube Parcel2Go, Bolton, BL3 6BU, UK - Mainland', 'Edit Details');
+  var DELIVERY_ROW = row('forward', 'send', 'Delivery Details:', 'Amy White, 414 Sheffield Street, Sheffield, Yorkshire, S1 1DA, UK - Mainland', 'Edit Details');
+  var DROP_ROW = row('pin', null, 'Chosen Drop Off Shop: BL2 6HP', 'Nisa Bury, Bury Road, Breightmet, BL2 6HP - Distance: 0.5 miles', 'Change Location');
+  var ETA_ROW = row('tick', 'success', 'Estimated Delivery:', 'Mon, 27th - Wed, 29th June', null);
+
+  var PRINT_OK = inlineRow('print', null, 'Print in Shop - Available. <a href="#" class="ds-link ds-link--body-2">Click Here for More Information.</a>');
+  var PRINT_NO = inlineRow('print', 'error', 'Print in Shop - Unavailable. <a href="#" class="ds-link ds-link--body-2">Click Here for More Information.</a>');
+
+  var COLLECTION_ADDRESS = row('back', 'return', 'Collection Address:', 'Angela Welsby, The Cube Parcel2Go, Bolton, BL3 6BU, UK - Mainland', 'Edit Details');
+  var COLLECTION_DATE = row('diary', null, 'Collection Date:', 'Mon, 27th June between 9am - 9pm', 'Change Date');
+  var COURIER_LABEL = inlineRow('van', null, 'The courier will bring your label(s). <a href="#" class="ds-link ds-link--body-2">Click Here for More Information.</a>');
+  var MY_DETAILS = row('person', 'return', 'My Details:', 'Angela Welsby, The Cube Parcel2Go, Bolton, BL3 6BU, UK - Mainland', 'Edit Details');
+
+  function wrap(rows) {
+    return '<div class="delivery-overview">' + rows + '\n</div>';
+  }
+
+  var VARIANTS = {
+    'drop-off': {
+      description: 'The default for drop off services. The customer takes the parcel to a chosen shop, and printing a label there is available.',
+      html: wrap(RETURN_ROW + DELIVERY_ROW + DROP_ROW + PRINT_OK + ETA_ROW)
+    },
+    'print-unavailable': {
+      description: 'The chosen shop cannot print labels, so the customer must print at home before dropping off. The print row turns red to flag the constraint early.',
+      html: wrap(RETURN_ROW + DELIVERY_ROW + DROP_ROW + PRINT_NO + ETA_ROW)
+    },
+    'collection': {
+      description: 'The courier collects from an address instead of the customer dropping off. The drop shop row is replaced by a collection address and a collection date.',
+      html: wrap(COLLECTION_ADDRESS + COLLECTION_DATE + DELIVERY_ROW + ETA_ROW)
+    },
+    'collection-label': {
+      description: 'A collection where the courier brings the label. No printing is required, so the print row is replaced with a reassurance line.',
+      html: wrap(COLLECTION_ADDRESS + COLLECTION_DATE + COURIER_LABEL + DELIVERY_ROW + ETA_ROW)
+    },
+    'my-details': {
+      description: 'Used for the Letters service. The customer labels and addresses their own letters, so there is no separate return or delivery address to show - only the customer\'s own details for the parcel or box holding them. We collect and deliver that parcel to the sorting centre; we do not handle delivery of the letters themselves.',
+      html: wrap(MY_DETAILS + DROP_ROW + PRINT_OK + ETA_ROW)
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('do-variant-description').textContent = v.description;
+    document.getElementById('do-demo-canvas').innerHTML = v.html;
+    document.getElementById('do-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('drop-off');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

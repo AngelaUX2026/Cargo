@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand guide - Parcel2Go 2026</title>
+<meta name="description" content="The rules: logo, colour, typography, photography, voice and tone for the Parcel2Go brand.">
+<link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="brand.css">
+<style>
+  /* Jump bar */
+  #jump-bar {
+    position: sticky; top: var(--nav-h); z-index: 90;
+    background: rgba(0,32,96,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-on-navy);
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  #jump-bar::-webkit-scrollbar { display: none; }
+  /* On narrow screens the fade says there is more to scroll */
+  @media (max-width: 860px) { #jump-bar { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); } .jump-inner { padding: 0 12px; } }
+  .jump-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; display: flex; gap: 2px; }
+  .jump-link {
+    padding: 12px 14px; font-size: 13px; font-weight: 600;
+    color: var(--on-navy-muted); white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .jump-link:hover { color: var(--white); }
+
+  /* Swatches */
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+  .swatch {
+    border-radius: var(--r-md); padding: 20px 18px; min-height: 130px;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 2px;
+    cursor: pointer; position: relative;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 160ms ease;
+  }
+  .swatch:hover { transform: translateY(-3px); }
+  .swatch-name { font-size: 13px; font-weight: 700; }
+  .swatch-hex { font-size: 12px; font-family: ui-monospace, monospace; opacity: 0.85; }
+  .swatch-role { font-size: 11px; opacity: 0.7; margin-top: 4px; line-height: 1.4; }
+  .swatch-copy-hint { position: absolute; top: 14px; right: 16px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0; transition: opacity 140ms ease; }
+  .swatch:hover .swatch-copy-hint { opacity: 0.8; }
+  .swatch.light-text { color: var(--white); }
+  .swatch.dark-text { color: var(--navy); }
+
+  /* Ratio bar */
+  .ratio-bar { display: flex; height: 56px; border-radius: var(--r-md); overflow: hidden; }
+  .ratio-seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+  .ratio-legend { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 14px; font-size: 13px; }
+  .ratio-legend .rl { display: flex; align-items: center; gap: 8px; }
+  .ratio-legend .rl i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  /* Contrast table */
+  .contrast-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .contrast-table th { text-align: left; padding: 12px 14px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-disabled); border-bottom: 2px solid var(--border-grey); }
+  .contrast-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-grey); }
+  .pair-chip { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: var(--r-sm); font-weight: 700; font-size: 13px; }
+  .pass { color: var(--navy); font-weight: 700; }
+
+  /* Type specimens */
+  .type-specimen { padding: 28px 0; border-bottom: 1px solid var(--border-grey); }
+  .type-specimen:last-child { border-bottom: none; }
+  .type-label { font-size: 12px; font-family: ui-monospace, monospace; color: var(--text-disabled); display: block; margin-bottom: 10px; }
+  .type-specimen p { color: var(--navy); }
+
+  /* Voice */
+  .pillar-card h3 { font-size: 20px; color: var(--white); }
+  .pillar-card .not { color: var(--on-navy-faint); font-weight: 400; }
+  .pillar-card p { font-size: 14px; line-height: 1.6; color: var(--on-navy-muted); margin-top: 10px; }
+  .voice-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .voice-table th { text-align: left; padding: 12px 14px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-disabled); border-bottom: 2px solid var(--border-grey); }
+  .voice-table td { padding: 14px; border-bottom: 1px solid var(--border-grey); vertical-align: top; line-height: 1.5; }
+  .voice-table td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .voice-table .ex { color: var(--text-body); font-style: normal; background: var(--surface-light); border-radius: var(--r-sm); padding: 10px 14px; display: block; }
+  .table-scroll { overflow-x: auto; }
+
+  /* Photography */
+  .photo-card { border-radius: var(--r-md); overflow: hidden; border: 1px solid transparent; background: var(--white); box-shadow: var(--elev-1); transition: box-shadow 300ms var(--ease-lift), transform 300ms var(--ease-lift); }
+  .photo-card.breathe-target:hover { box-shadow: var(--elev-2); transform: translateY(-2px); }
+  .swatch.dark-text { border-color: transparent; box-shadow: var(--elev-1); }  /* light swatches on the pale grey */
+  .contrast-table, .voice-table { border-collapse: separate; border-spacing: 0; border-radius: var(--r-md); overflow: hidden; box-shadow: var(--elev-1); }
+  .photo-scene {
+    min-height: 200px; padding: 24px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    color: var(--white); position: relative;
+  }
+  .photo-scene .scene-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+  .photo-scene .scene-desc { font-size: 16px; font-weight: 700; line-height: 1.4; margin-top: 6px; max-width: 30ch; }
+  .photo-note { padding: 14px 16px; font-size: 13px; line-height: 1.5; color: var(--text-body); }
+
+  /* Sven */
+  .sven-option { position: relative; }
+  .sven-option .opt-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--r-full); margin-bottom: 12px; }
+  .sven-rec { border: 2px solid var(--white); }
+  .sven-rec .opt-tag { background: var(--white); color: var(--navy); }
+  .sven-pass .opt-tag { background: rgba(255,255,255,0.1); color: var(--on-navy-muted); }
+  .sven-option h3 { color: var(--white); font-size: 19px; }
+  .sven-option p { font-size: 14px; line-height: 1.6; color: var(--on-navy-muted); margin-top: 8px; }
+  .sven-where { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  @media (max-width: 640px) { .sven-where { grid-template-columns: 1fr; } }
+  .sven-where ul { list-style: none; }
+  .sven-where li { padding: 10px 0 10px 28px; position: relative; font-size: 14px; color: var(--text-body); border-bottom: 1px solid var(--border-grey); }
+  .sven-where li:last-child { border-bottom: none; }
+  .sven-where .yes li::before { content: "✓"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+  .sven-where .no li::before { content: "✕"; position: absolute; left: 0; color: var(--error); font-weight: 700; }
+
+  /* Motion */
+  .motion-demo { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .motion-chip {
+    padding: 10px 18px; border-radius: var(--r-full);
+    background: var(--surface-light); color: var(--navy);
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: transform 180ms cubic-bezier(0.22,1,0.36,1), background 180ms ease;
+  }
+  .motion-chip:hover { transform: translateY(-3px); background: var(--navy); color: var(--white); }
+
+  .rule-list { list-style: none; }
+  .rule-list li { padding: 12px 0 12px 30px; position: relative; line-height: 1.55; border-bottom: 1px solid var(--border-grey); font-size: 15px; }
+  .rule-list li:last-child { border-bottom: none; }
+  .rule-list li::before { content: "-"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+
+  /* Hero and display ads */
+  .ground-demo { position: relative; min-height: 300px; border-radius: var(--r-lg); border: 1px solid var(--line-on-hero); overflow: hidden; padding: clamp(22px,4vw,40px); display: flex; flex-direction: column; justify-content: center; }
+  .ground-demo .gd-h { font-size: clamp(24px,3vw,32px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--navy); max-width: 13ch; position: relative; z-index: 1; }
+  .ground-demo .gd-p { font-size: 14px; line-height: 1.55; margin-top: 10px; max-width: 30ch; position: relative; z-index: 1; }
+  .gd-subject { position: absolute; right: 6%; top: 8%; width: 36%; aspect-ratio: 1 / 1; border: 1.5px dashed rgba(0,32,96,0.28); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-hero-muted); }
+  @media (max-width: 520px) { .gd-subject { width: 42%; right: 4%; top: 6%; } .ground-demo .gd-h { max-width: 9ch; } }
+  .tok-block { font-family: ui-monospace, 'SF Mono', monospace; font-size: 12.5px; line-height: 1.65; background: rgba(0,32,96,0.05); color: var(--navy); border-radius: var(--r-md); padding: 18px 20px; overflow-x: auto; white-space: pre; margin: 0; }
+
+  .anat { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); gap: var(--s-6); align-items: start; }
+  @media (max-width: 960px) { .anat { grid-template-columns: 1fr; } }
+  .hero-page { position: relative; background: var(--white); border-radius: var(--r-lg); box-shadow: var(--elev-1); padding-bottom: 10px; }
+  .hm-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(22px,3vw,32px) 14px clamp(46px,5vw,56px); border-bottom: 1px solid var(--border-grey); }
+  .hero-mock { position: relative; margin: 10px 10px 0; border-radius: 22px; border: 1px solid rgba(0,32,96,0.09); padding: clamp(24px,3vw,34px) clamp(22px,3vw,34px) clamp(30px,4vw,40px) clamp(40px,4.5vw,50px); }
+  .hm-logo { width: 116px; height: auto; }
+  .hm-links { display: flex; gap: 18px; font-size: 12.5px; font-weight: 600; color: var(--on-hero-muted); }
+  .hm-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,0.9fr); gap: 16px; align-items: center; }
+  .hm-h { font-size: clamp(30px,3.6vw,44px); line-height: 1.08; letter-spacing: -0.02em; color: var(--navy); font-weight: 700; }
+  .hm-sub { font-size: 15px; line-height: 1.5; margin-top: 12px; color: var(--text-body); max-width: 34ch; }
+  .hm-proof { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; font-size: 13px; color: var(--on-hero-muted); }
+  .hm-proof b { color: var(--navy); }
+  .hm-proof .stars { font-size: 15px; }
+  .hm-art .parcel-cutout { max-width: 320px; margin-left: auto; }
+  @media (max-width: 560px) { .hm-grid { grid-template-columns: 1fr; } .hm-art .parcel-cutout { max-width: 220px; margin: 0 auto; } .hm-links { display: none; } .hero-mock { margin: 8px 8px 0; border-radius: 18px; } }
+  .has-pin { position: relative; }
+  .pin { position: absolute; top: 2px; left: -31px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--white); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px var(--white); }
+  .anat-list { list-style: none; }
+  .anat-list li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--border-grey); font-size: 14px; line-height: 1.55; }
+  .anat-list li:last-child { border-bottom: none; }
+  .anat-list .pin { position: static; box-shadow: none; }
+  .anat-list b { color: var(--navy); }
+
+  .parcel-tile { padding: 20px 20px 4px; background: var(--white); }
+  .mini-hero { width: 100%; max-width: 220px; aspect-ratio: 16 / 10; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: left; overflow: hidden; position: relative; }
+  .mini-hero .mh-h { font-size: 15px; font-weight: 700; line-height: 1.15; color: var(--white); max-width: 11ch; }
+  .mini-hero .mh-btn { align-self: flex-start; font-size: 9px; font-weight: 700; padding: 5px 10px; border-radius: var(--r-full); background: var(--cta); color: var(--white); }
+  .mini-grid { background-color: var(--navy); background-image: linear-gradient(rgba(255,255,255,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.09) 1px, transparent 1px); background-size: 16px 16px; }
+  .mini-dash { position: absolute; right: 10px; top: 12px; bottom: 12px; width: 44%; background: var(--white); border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .mini-dash i { display: block; height: 6px; border-radius: 3px; background: var(--surface-mid); }
+  .mini-dash i.b { background: var(--blue); width: 60%; }
+  .dad-row-wrap { display: flex; flex-direction: column; gap: 22px; }
+</style>
+</head>
+<body>
+
+  <!-- Site header: js/site-header.js (shared with the design system) -->
+
+<div id="jump-bar" aria-label="Sections">
+  <div class="jump-inner">
+    <a class="jump-link" href="#logo">Logo</a>
+    <a class="jump-link" href="#colour">Colour</a>
+    <a class="jump-link" href="#type">Typography</a>
+    <a class="jump-link" href="#voice">Voice &amp; tone</a>
+    <a class="jump-link" href="#photo">Photography</a>
+    <a class="jump-link" href="#hero">Hero &amp; ads</a>
+    <a class="jump-link" href="#icons">Iconography</a>
+    <a class="jump-link" href="#trust">Trust &amp; scale</a>
+    <a class="jump-link" href="#sven">Sven</a>
+    <a class="jump-link" href="#motion">Motion</a>
+  </div>
+</div>
+
+<!-- ============ Intro ============ -->
+<header class="section on-hero" style="padding-top:clamp(64px,8vw,100px)">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">02 - Brand guide</p>
+    <h1 class="t-h1 reveal reveal-d1" style="color:var(--navy);margin-top:16px;max-width:20ch">The rules that keep us recognisable.</h1>
+    <p class="lede reveal reveal-d2" style="margin-top:20px">Everything here exists to do one job: make Parcel2Go look and sound like a platform millions of senders can trust. Follow the rules and the brand holds together - on a hero banner or a tracking email.</p>
+  </div>
+</header>
+
+<!-- ============ Logo ============ -->
+<section id="logo" class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Logo &amp; wordmark</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">One wordmark. One device. No exceptions.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">The Parcel2Go wordmark is unchanged - established equity stays. What we make more of is the infinity device in the "go": a symbol of partnership, reliability and a promise without an end date.</p>
+
+    <div class="grid-2 mt-7">
+      <div class="card-dark reveal center" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;gap:22px">
+        <img src="logo-white.svg" alt="Parcel2Go logo on navy" style="width:min(70%,240px)">
+        <img src="go-mark-green.svg" alt="Go infinity mark" class="infinity-float" style="width:64px">
+        <span class="t-caption" style="color:var(--on-navy-muted)">Secondary lockup + Go mark - on navy</span>
+      </div>
+      <div class="card reveal reveal-d1 center" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;gap:22px">
+        <img src="logo-default.svg" alt="Parcel2Go logo on white" style="width:min(70%,240px)">
+        <img src="go-mark-navy.svg" alt="Go infinity mark navy" class="infinity-float" style="width:64px">
+        <span class="t-caption" style="color:var(--text-disabled)">Default lockup + Go mark - on white</span>
+      </div>
+    </div>
+
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">The variants</h3>
+    <p class="t-body mt-2 reveal" style="max-width:620px;line-height:1.6">Three lockups plus the standalone Go mark. Pick by background, never by preference.</p>
+    <div class="grid-4 mt-5">
+      <div class="card reveal center" style="padding:0;overflow:hidden">
+        <div style="background:#fff;padding:32px 20px;display:flex;align-items:center;justify-content:center;min-height:110px"><img src="logo-default.svg" alt="Default" style="width:80%"></div>
+        <div class="dd-caption" style="border-top:1px solid var(--border-grey)"><span style="font-weight:700;color:var(--navy)">Default</span>&nbsp;- navy + green, light backgrounds</div>
+      </div>
+      <div class="card reveal reveal-d1 center" style="padding:0;overflow:hidden">
+        <div style="background:var(--navy-gradient);padding:32px 20px;display:flex;align-items:center;justify-content:center;min-height:110px"><img src="logo-white.svg" alt="Secondary" style="width:80%"></div>
+        <div class="dd-caption" style="border-top:1px solid var(--border-grey)"><span style="font-weight:700;color:var(--navy)">Secondary</span>&nbsp;- white + green, navy backgrounds</div>
+      </div>
+      <div class="card reveal reveal-d2 center" style="padding:0;overflow:hidden">
+        <div style="background:var(--navy2-gradient);padding:32px 20px;display:flex;align-items:center;justify-content:center;min-height:110px"><img src="logo-mono.svg" alt="Tertiary" style="width:80%"></div>
+        <div class="dd-caption" style="border-top:1px solid var(--border-grey)"><span style="font-weight:700;color:var(--navy)">Tertiary</span>&nbsp;- all white, photography &amp; busy backgrounds</div>
+      </div>
+      <div class="card reveal reveal-d3 center" style="padding:0;overflow:hidden">
+        <div style="background:var(--navy-gradient);padding:24px 20px;display:flex;align-items:center;justify-content:center;min-height:110px"><img src="go-mark-green.svg" alt="Go mark" style="width:60px"></div>
+        <div class="dd-caption" style="border-top:1px solid var(--border-grey)"><span style="font-weight:700;color:var(--navy)">Go mark</span>&nbsp;- app icons, favicons, small sizes</div>
+      </div>
+    </div>
+
+    <div class="grid-3 mt-6">
+      <div class="card tinted reveal">
+        <h3 class="t-sub2" style="color:var(--navy)">Clear space</h3>
+        <p class="t-body2 mt-2" style="line-height:1.55">Keep clear space equal to the height of the "g" on all sides. Nothing enters that zone - not straplines, not Sven, not carrier logos.</p>
+      </div>
+      <div class="card tinted reveal reveal-d1">
+        <h3 class="t-sub2" style="color:var(--navy)">Minimum size</h3>
+        <p class="t-body2 mt-2" style="line-height:1.55">Never smaller than 96px wide on screen or 25mm in print. Below that, use the infinity device alone.</p>
+      </div>
+      <div class="card tinted reveal reveal-d2">
+        <h3 class="t-sub2" style="color:var(--navy)">The promise that doesn't break</h3>
+        <p class="t-body2 mt-2" style="line-height:1.55">The go loop is our promise made visible - a line with no end. Use it as a standalone mark, a low-opacity motif, or an animated stroke that draws in transit and closes on delivery. The only decorative use of logo green permitted - everything else in logo green is off-brand.</p>
+      </div>
+    </div>
+
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">Do and don't</h3>
+    <div class="grid-4 mt-5">
+      <div class="dd-item do reveal">
+        <div class="dd-visual" style="background:var(--navy-gradient)">
+          <img src="logo-white.svg" alt="Correct: on navy" style="width:150px">
+        </div>
+        <div class="dd-caption"><span class="dd-mark">✓</span>White and green on navy - the primary expression.</div>
+      </div>
+      <div class="dd-item do reveal reveal-d1">
+        <div class="dd-visual" style="background:#fff">
+          <img src="logo-default.svg" alt="Correct: on white" style="width:150px">
+        </div>
+        <div class="dd-caption"><span class="dd-mark">✓</span>Navy and green on white or light surfaces.</div>
+      </div>
+      <div class="dd-item dont reveal reveal-d2">
+        <div class="dd-visual" style="background:#27ce5a">
+          <img src="logo-default.svg" alt="Incorrect: on green" style="width:150px">
+        </div>
+        <div class="dd-caption"><span class="dd-mark">✕</span>Never place the wordmark on green. Green is not a surface.</div>
+      </div>
+      <div class="dd-item dont reveal reveal-d3">
+        <div class="dd-visual" style="background:#fff">
+          <img src="logo-default.svg" alt="Incorrect: distorted" style="width:150px;transform:scaleX(1.4);filter:drop-shadow(3px 3px 2px rgba(0,0,0,0.4))">
+        </div>
+        <div class="dd-caption"><span class="dd-mark">✕</span>No stretching, shadows, outlines or effects. Ever.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Colour ============ -->
+<section id="colour" class="section on-light">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Colour</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Same palette. New balance.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">The palette is unchanged - the shift is in how it works. Navy carries the brand's authority: the ink on light grounds, and the background for feature blocks below the hero - never behind the hero itself. Green steps back to a single job: action. Click any swatch to copy its hex.</p>
+
+    <h3 class="t-sub1 mt-7 reveal" style="color:var(--navy)">Core brand</h3>
+    <div class="swatch-grid mt-4">
+      <div class="swatch light-text reveal" style="background:var(--navy)" data-token="--navy" data-hex="#002060" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Primary navy</span>
+        <span class="swatch-hex">#002060</span>
+        <span class="swatch-role">Headings, feature and trust backgrounds, key UI. The brand's anchor - use generously below the hero.</span>
+      </div>
+      <div class="swatch light-text reveal" style="background:var(--navy-2)" data-token="--navy-2" data-hex="#16325c" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Dark navy</span>
+        <span class="swatch-hex">#16325c</span>
+        <span class="swatch-role">Panels and cards on navy, secondary dark surfaces.</span>
+      </div>
+      <div class="swatch light-text reveal" style="background:var(--blue)" data-token="--blue" data-hex="#0054a9" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Blue</span>
+        <span class="swatch-hex">#0054a9</span>
+        <span class="swatch-role">Secondary actions, links, labels, focus borders.</span>
+      </div>
+      <div class="swatch light-text reveal" style="background:var(--cta)" data-token="--cta" data-hex="#038e00" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">CTA green</span>
+        <span class="swatch-hex">#038e00</span>
+        <span class="swatch-role">Primary CTA buttons and the single most important highlight per view. Nothing else.</span>
+      </div>
+      <div class="swatch dark-text reveal" style="background:var(--logo-green)" data-token="--logo-green" data-hex="#27ce5a" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Logo green</span>
+        <span class="swatch-hex">#27ce5a</span>
+        <span class="swatch-role">The wordmark and infinity device only. Not a general accent.</span>
+      </div>
+    </div>
+
+    <h3 class="t-sub1 mt-7 reveal" style="color:var(--navy)">Surfaces &amp; text</h3>
+    <div class="swatch-grid mt-4">
+      <div class="swatch dark-text reveal" style="background:var(--white)" data-token="--white" data-hex="#ffffff" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">White</span>
+        <span class="swatch-hex">#ffffff</span>
+        <span class="swatch-role">Content backgrounds, text on navy.</span>
+      </div>
+      <div class="swatch dark-text reveal" style="background:var(--surface-light)" data-token="--surface-light" data-hex="#f1f6fe" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Brand light</span>
+        <span class="swatch-hex">#f1f6fe</span>
+        <span class="swatch-role">Card backgrounds, hover states.</span>
+      </div>
+      <div class="swatch dark-text reveal" style="background:var(--surface-bg)" data-token="--surface-bg" data-hex="#f4f5f7" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Page background</span>
+        <span class="swatch-hex">#f4f5f7</span>
+        <span class="swatch-role">Default page background, alternating sections.</span>
+      </div>
+      <div class="swatch dark-text reveal" style="background:var(--surface-mid)" data-token="--surface-mid" data-hex="#e5ebf0" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Brand mid</span>
+        <span class="swatch-hex">#e5ebf0</span>
+        <span class="swatch-role">Dividers, subtle contrast blocks.</span>
+      </div>
+      <div class="swatch light-text reveal" style="background:var(--text-body)" data-token="--text-body" data-hex="#1c2936" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Body text</span>
+        <span class="swatch-hex">#1c2936</span>
+        <span class="swatch-role">Paragraphs and body copy on light surfaces.</span>
+      </div>
+      <div class="swatch light-text reveal" style="background:var(--footer)" data-token="--footer" data-hex="#323c46" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Footer</span>
+        <span class="swatch-hex">#323c46</span>
+        <span class="swatch-role">Footer background only.</span>
+      </div>
+      <div class="swatch dark-text reveal" style="background:var(--border)" data-token="--border" data-hex="#afc2d3" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Default border</span>
+        <span class="swatch-hex">#afc2d3</span>
+        <span class="swatch-role">Form fields and card borders. Grey border <code class="tok">#edeef0</code> for subtle dividers; blue <code class="tok">#0054a9</code> for selected and focus.</span>
+      </div>
+      <div class="swatch light-text reveal" style="background:var(--text-disabled)" data-token="--text-disabled" data-hex="#464646" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Disabled text</span>
+        <span class="swatch-hex">#464646</span>
+        <span class="swatch-role">Disabled and supporting text. Disabled fills and borders use <code class="tok">#a5a5a5</code>.</span>
+      </div>
+    </div>
+
+    <h3 class="t-sub1 mt-7 reveal" style="color:var(--navy)">Status &amp; feedback</h3>
+    <div class="swatch-grid mt-4">
+      <div class="swatch dark-text reveal" style="background:var(--gold)" data-token="--gold" data-hex="#ffc700" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Rating gold</span>
+        <span class="swatch-hex">#ffc700</span>
+        <span class="swatch-role">Trustpilot stars and ratings only.</span>
+      </div>
+      <div class="swatch light-text reveal" style="background:var(--orange)" data-token="--orange" data-hex="#ff6f00" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Warning</span>
+        <span class="swatch-hex">#ff6f00</span>
+        <span class="swatch-role">Warnings and attention states.</span>
+      </div>
+      <div class="swatch light-text reveal" style="background:var(--error)" data-token="--error" data-hex="#b01515" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Error</span>
+        <span class="swatch-hex">#b01515</span>
+        <span class="swatch-role">Error text, borders and alerts.</span>
+      </div>
+      <div class="swatch dark-text reveal" style="background:var(--focus)" data-token="--focus" data-hex="#ffd801" onclick="copySwatch(this)">
+        <span class="swatch-copy-hint">Click to copy</span>
+        <span class="swatch-name">Focus</span>
+        <span class="swatch-hex">#ffd801</span>
+        <span class="swatch-role">Keyboard focus rings only.</span>
+      </div>
+    </div>
+
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">How much of each</h3>
+    <p class="t-body mt-2 reveal" style="max-width:620px;line-height:1.6">A typical view opens light - the white hero - and is anchored by navy further down: navy headings, and navy feature blocks where the page needs weight. Green appears exactly once - on the action we most want taken.</p>
+    <div class="mt-5 reveal">
+      <div class="ratio-bar">
+        <div class="ratio-seg" style="flex:38;background:#ffffff;color:#1c2936;border:1px solid #edeef0;border-right:none">White 38%</div>
+        <div class="ratio-seg" style="flex:22;background:#f4f5f7;color:#1c2936">Light 22%</div>
+        <div class="ratio-seg" style="flex:30;background:#002060;color:#fff">Navy 30%</div>
+        <div class="ratio-seg" style="flex:7;background:#0054a9;color:#fff">7%</div>
+        <div class="ratio-seg" style="flex:3;background:#038e00;color:#fff" title="CTA green 3%">3%</div>
+      </div>
+      <div class="ratio-legend">
+        <span class="rl"><i style="background:#fff;border:1px solid #ccc"></i>White - content</span>
+        <span class="rl"><i style="background:#f4f5f7;border:1px solid #ddd"></i>Light greys - rhythm</span>
+        <span class="rl"><i style="background:#002060"></i>Navy - ink and feature blocks</span>
+        <span class="rl"><i style="background:#0054a9"></i>Blue - secondary action</span>
+        <span class="rl"><i style="background:#038e00"></i>Green - the one CTA</span>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-7">
+      <div class="card reveal">
+        <h3 class="t-sub2" style="color:var(--navy)">The green rule</h3>
+        <p class="t-body2 mt-2" style="line-height:1.6">Green was overused. From 2026 it has one job: <strong>action</strong>.</p>
+        <ul class="rule-list mt-3" style="font-size:14px">
+          <li><b style="color:var(--navy)">The CTA.</b> The primary button, and the single most important highlight on a view.</li>
+          <li><b style="color:var(--navy)">Once per view.</b> If everything is green, nothing is.</li>
+          <li><b style="color:var(--navy)">Never structure.</b> No dividers, no default icon colour, no structural fills, no decoration.</li>
+          <li><b style="color:var(--navy)">The logo keeps its go.</b> Logo green #27ce5a lives in the mark only - never as an accent.</li>
+        </ul>
+      </div>
+      <div class="card reveal reveal-d1">
+        <h3 class="t-sub2" style="color:var(--navy)">The navy rule</h3>
+        <p class="t-body2 mt-2" style="line-height:1.6">Navy is still our authority colour - but it no longer leads the hero. <strong>A navy hero is now Smart Send's</strong>: its heroes sit on navy with the grid. Parcel2Go heroes and display ads sit on white with a soft blue-grey gradient.</p>
+        <ul class="rule-list mt-3" style="font-size:14px">
+          <li><b style="color:var(--navy)">Never in the hero.</b> No navy hero background, and no navy behind a display ad or a campaign ad.</li>
+          <li><b style="color:var(--navy)">Yes in the page.</b> Feature blocks, trust modules and key panels below the hero can sit on navy - the moments that need weight.</li>
+          <li><b style="color:var(--navy)">Lit, never gridded.</b> Our navy carries a soft blue light from the top (top left on dark navy panels). The grid belongs to Smart Send.</li>
+          <li><b style="color:var(--navy)">Always as ink.</b> Headlines, links and key text stay navy on light grounds.</li>
+        </ul>
+        <p class="t-body2 mt-2" style="line-height:1.6">See <a href="#hero">hero and display ads</a>.</p>
+      </div>
+    </div>
+
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">Accessible pairings</h3>
+    <div class="table-scroll mt-5 reveal">
+      <table class="contrast-table stack-table" style="background:#fff;border-radius:var(--r-md)">
+        <thead>
+          <tr><th>Pairing</th><th>Example</th><th>Contrast</th><th>Use for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Pairing">White on navy</td>
+            <td data-label="Example"><span class="pair-chip" style="background:#002060;color:#fff">Ship like it matters</span></td>
+            <td data-label="Contrast"><span class="pass">15.3:1 - AAA</span></td>
+            <td data-label="Use for">All text on navy surfaces</td>
+          </tr>
+          <tr>
+            <td data-label="Pairing">Navy on white</td>
+            <td data-label="Example"><span class="pair-chip" style="background:#fff;color:#002060;border:1px solid #edeef0">Ship like it matters</span></td>
+            <td data-label="Contrast"><span class="pass">15.3:1 - AAA</span></td>
+            <td data-label="Use for">Headings on light surfaces</td>
+          </tr>
+          <tr>
+            <td data-label="Pairing">Body on white</td>
+            <td data-label="Example"><span class="pair-chip" style="background:#fff;color:#1c2936;border:1px solid #edeef0;font-weight:400">Compare 20+ couriers</span></td>
+            <td data-label="Contrast"><span class="pass">14.8:1 - AAA</span></td>
+            <td data-label="Use for">Body copy</td>
+          </tr>
+          <tr>
+            <td data-label="Pairing">Blue on white</td>
+            <td data-label="Example"><span class="pair-chip" style="background:#fff;color:#0054a9;border:1px solid #edeef0">Track my parcel</span></td>
+            <td data-label="Contrast"><span class="pass">7.4:1 - AAA</span></td>
+            <td data-label="Use for">Links, secondary labels</td>
+          </tr>
+          <tr>
+            <td data-label="Pairing">White on CTA green</td>
+            <td data-label="Example"><span class="pair-chip" style="background:#038e00;color:#fff">Get a quote</span></td>
+            <td data-label="Contrast"><span class="pass">4.3:1 - AA (large / UI)</span></td>
+            <td data-label="Use for">CTA buttons at 16px bold and above</td>
+          </tr>
+          <tr>
+            <td data-label="Pairing">Logo green on navy</td>
+            <td data-label="Example"><span class="pair-chip" style="background:#002060;color:#27ce5a">go</span></td>
+            <td data-label="Contrast"><span class="pass">7.3:1 - AAA</span></td>
+            <td data-label="Use for">Wordmark and infinity device only</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Surfaces and depth -->
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">Surfaces and depth</h3>
+    <p class="t-body mt-2 reveal" style="max-width:680px;line-height:1.6">How a card sits on its ground, benchmarked against Apple. Tone does the work first, shadows stay soft, and an edge is never doubled. Solid-fill cards with a faint grey line are what made the old cards look unfinished.</p>
+    <div class="grid-2 mt-5">
+      <div class="reveal" style="background:var(--surface-bg);border-radius:var(--r-lg);padding:28px">
+        <div class="card" style="padding:24px">
+          <p class="t-eyebrow" style="color:var(--blue)">On light</p>
+          <h4 class="t-sub1" style="color:var(--navy);margin-top:8px">Tone first, then a soft lift</h4>
+          <ul class="rule-list mt-3" style="font-size:14px">
+            <li>A white card sits on the pale grey. It never sits on white without an edge.</li>
+            <li>One soft, navy-tinted shadow carries the edge (<code class="tok">--elev-1</code>). A 1px ring is built in, so there's no separate border.</li>
+            <li>Never a border and a shadow together.</li>
+            <li>Tinted cards (brand light) on white need neither: the tint is the step.</li>
+            <li>Interactive cards deepen to <code class="tok">--elev-2</code> and lift 2px on hover.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ground-navy reveal reveal-d1" style="background:var(--navy-gradient);border-radius:var(--r-lg);padding:28px">
+        <div class="card-dark" style="padding:24px">
+          <p class="t-eyebrow" style="color:var(--on-navy-muted)">On navy</p>
+          <h4 class="t-sub1" style="color:var(--white);margin-top:8px">Elevation means brighter</h4>
+          <ul class="rule-list mt-3" style="font-size:14px;color:var(--on-navy-muted)">
+            <li>A card must be lighter than the navy under it (Apple's base and elevated rule). A solid navy-2 card can go darker than a lit ground and read as a hole.</li>
+            <li>Use a translucent white fill (<code class="tok">--elev-dark-fill</code>), lighter at the top, so it lifts wherever the light falls.</li>
+            <li>A 1px white 10% edge, a top highlight (light from above) and a soft seat shadow (<code class="tok">--elev-dark-shadow</code>).</li>
+            <li>Anchor each card with an icon tile or an image.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Typography ============ -->
+<section id="type" class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Typography</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">One typeface, working harder.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">Plus Jakarta Sans carries everything - geometric, friendly, legible at every size. The 2026 refresh strengthens the hierarchy: headlines and CTAs are set generously, so the brand speaks with more confidence. No second typeface, no exceptions.</p>
+    <p class="t-body2 reveal" style="margin-top:12px;max-width:640px;color:var(--text-disabled)">The definitive headline and body type system is a Phase 1 deliverable and still to be confirmed. Keep Plus Jakarta Sans and the scale below until it is signed off.</p>
+
+    <div class="mt-7 reveal" style="background:var(--surface-bg);border-radius:var(--r-lg);padding:clamp(24px,4vw,48px)">
+      <div class="type-specimen">
+        <span class="type-label">H1 oversized · 700 · 90px / 100 / -2</span>
+        <p class="t-oversized">Your parcel, sorted.</p>
+      </div>
+      <div class="type-specimen">
+        <span class="type-label">H1 · 700 · 48px / 60 / -2</span>
+        <p class="t-h1">Compare 20+ couriers in one place.</p>
+      </div>
+      <div class="type-specimen">
+        <span class="type-label">H2 · 700 · 36px / 48</span>
+        <p class="t-h2">Lowest price guaranteed, every time.</p>
+      </div>
+      <div class="type-specimen">
+        <span class="type-label">H3 · 700 · 28px / 36</span>
+        <p class="t-h3">We sort it when things go wrong.</p>
+      </div>
+      <div class="type-specimen">
+        <span class="type-label">Subtitle 1 · 700 · 20px / 26</span>
+        <p class="t-sub1" style="color:var(--navy)">Trusted by millions of UK senders.</p>
+      </div>
+      <div class="type-specimen">
+        <span class="type-label">Subtitle 2 · 700 · 18px / 24</span>
+        <p class="t-sub2" style="color:var(--navy)">Book in 2 minutes.</p>
+      </div>
+      <div class="type-specimen">
+        <span class="type-label">Body 1 · 400 · 16px / 22</span>
+        <p class="t-body" style="color:var(--text-body);max-width:60ch">Drop your parcel at one of 250,000 drop-off points, or we'll collect it from your door. Either way, you'll know where it is the whole way there.</p>
+      </div>
+      <div class="type-specimen">
+        <span class="type-label">Body 2 · 400 · 14px / 20</span>
+        <p class="t-body2" style="color:var(--text-body);max-width:64ch">Prices shown include tracking as standard. Protection can be added at checkout.</p>
+      </div>
+      <div class="type-specimen">
+        <span class="type-label">Button LG · 700 · 18px / 24</span>
+        <p><a class="btn btn-primary btn-lg" href="#type" onclick="return false">Get a quote</a></p>
+      </div>
+      <div class="type-specimen">
+        <span class="type-label">Caption · 400 · 12px / 16</span>
+        <p class="t-caption" style="color:var(--text-disabled)">*Prices exc VAT. Lowest Price Guarantee terms apply.</p>
+      </div>
+    </div>
+
+    <div class="grid-3 mt-6">
+      <div class="card tinted reveal">
+        <h3 class="t-sub2" style="color:var(--navy)">Sentence case, always</h3>
+        <p class="t-body2 mt-2" style="line-height:1.55">Headings, buttons, labels, navigation - all sentence case. Never Title Case, never ALL CAPS (except DPD, ETA and friends).</p>
+      </div>
+      <div class="card tinted reveal reveal-d1">
+        <h3 class="t-sub2" style="color:var(--navy)">Weight makes hierarchy</h3>
+        <p class="t-body2 mt-2" style="line-height:1.55">700 for headings, subtitles and buttons, 400 for body. One family, size and weight doing the work.</p>
+      </div>
+      <div class="card tinted reveal reveal-d2">
+        <h3 class="t-sub2" style="color:var(--navy)">Floor of 14px</h3>
+        <p class="t-body2 mt-2" style="line-height:1.55">Body text never drops below 14px. One H1 per page. Pair H2 with Body 1 for standard sections.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Voice & tone ============ -->
+<section id="voice" class="section on-navy">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Voice &amp; tone</p>
+    <h2 class="t-h2 reveal reveal-d1" style="color:var(--white);margin-top:14px">A knowledgeable friend who knows shipping inside-out.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">The brand idea is <strong style="color:var(--white)">Ship like it matters</strong>. We are the UK's most trusted shipping platform, for senders who need it done right - price is the floor, not the ceiling. Inclusive at every volume, authoritative without arrogance.</p>
+
+    <div class="grid-4 mt-7">
+      <div class="card-dark pillar-card reveal">
+        <h3>Authoritative, <span class="not">not arrogant</span></h3>
+        <p>We know parcels - millions of them. We prove it, we don't claim it. "200,000 customers trust us", never "we're the best".</p>
+      </div>
+      <div class="card-dark pillar-card reveal reveal-d1">
+        <h3>Warm, <span class="not">not soft</span></h3>
+        <p>On the customer's side, not hiding behind small print. "If it goes wrong, we'll sort it" - not "claims subject to T&amp;Cs".</p>
+      </div>
+      <div class="card-dark pillar-card reveal reveal-d2">
+        <h3>Smart, <span class="not">not jargon</span></h3>
+        <p>Plain-spoken and direct. Customers don't care about our operational model - they care about their parcel.</p>
+      </div>
+      <div class="card-dark pillar-card reveal reveal-d3">
+        <h3>Scaled, <span class="not">not distant</span></h3>
+        <p>250k drop-off points, 20+ couriers - but customers are never shipment numbers. Scale stated humanly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section on-white" style="padding-top:var(--s-8)">
+  <div class="section-inner">
+    <h3 class="t-h3 reveal" style="color:var(--navy)">Tone by context</h3>
+    <div class="table-scroll mt-5 reveal">
+      <table class="voice-table stack-table">
+        <thead><tr><th>Context</th><th>Tone</th><th>Sounds like</th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-label="Context">Homepage / hero</td>
+            <td data-label="Tone">Trust-led, proof-forward, human. Price implied, not shouted.</td>
+            <td data-label="Sounds like"><em class="ex">"Your parcel, sorted. Compare 20+ couriers, book in 2 minutes. 4.4/5 from 200,000 who did the same."</em></td>
+          </tr>
+          <tr>
+            <td data-label="Context">Transactional email</td>
+            <td data-label="Tone">Personal, specific, action-led. No brand fanfare.</td>
+            <td data-label="Sounds like"><em class="ex">"Your DPD parcel to Bristol is on its way - track it here."</em></td>
+          </tr>
+          <tr>
+            <td data-label="Context">Problem moments</td>
+            <td data-label="Tone">Direct ownership. No legalese, no passive blame.</td>
+            <td data-label="Sounds like"><em class="ex">"Something went wrong. We're on it. Here's what happens next."</em></td>
+          </tr>
+          <tr>
+            <td data-label="Context">Trust moments</td>
+            <td data-label="Tone">Specific proof, not vague reassurance.</td>
+            <td data-label="Sounds like"><em class="ex">"4.4/5 from over 200,000 customers. Not a claim - a record."</em></td>
+          </tr>
+          <tr>
+            <td data-label="Context">Social proof</td>
+            <td data-label="Tone">Real voice, specific outcomes.</td>
+            <td data-label="Sounds like"><em class="ex">"I used to spend an hour a day on shipping. Now it's 10 minutes." - Linzi, seller</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2 mt-7">
+      <div class="reveal">
+        <h3 class="t-sub1" style="color:var(--navy)">Always</h3>
+        <ul class="rule-list mt-4">
+          <li>Speak to the customer as "you"; the brand is "we".</li>
+          <li>Lead with the outcome, not the mechanism - "save up to 70%", not how the algorithm works.</li>
+          <li>CTAs are verb-led and specific: get a quote, compare prices, track my parcel.</li>
+          <li>Microcopy is warm and human: "No printer? No problem."</li>
+          <li>UK spelling. Prices written clearly: from £2.99, with "*exc VAT" in small print.</li>
+          <li>Sentence case everywhere - headings, buttons, labels, navigation.</li>
+        </ul>
+      </div>
+      <div class="reveal reveal-d1">
+        <h3 class="t-sub1" style="color:var(--navy)">Never</h3>
+        <ul class="rule-list mt-4">
+          <li>Never "cheap" or discount-led framing - price leadership is a smart platform feature.</li>
+          <li>Never passive blame: "something went wrong", not "you entered an invalid address".</li>
+          <li>Never emoji in product UI or formal marketing.</li>
+          <li>Never em dashes - use a hyphen or restructure.</li>
+          <li>Never Submit, Click here, or Continue without context.</li>
+          <li>Never "cheapest" as the lead message - that is Parcel Monkey's position. The Lowest Price Guarantee is a proof point, not the headline.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Photography ============ -->
+<section id="photo" class="section on-light">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Photography &amp; imagery</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Real people. Real moments. Real reasons to send.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">Every image answers one question: who is this parcel for? Warm, authentic, natural light, honest homes and workplaces. The parcel is in the scene, but the person and the reason lead.</p>
+
+    <figure class="reveal mt-7" style="margin:0;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--elev-1);background:var(--surface-light)">
+      <img src="imagery/photography-showcase.gif" alt="Parcel2Go photography and moments showcase" style="width:100%;height:auto;display:block">
+    </figure>
+
+    <h3 class="t-h3 mt-7 reveal" style="color:var(--navy)">Real people, real reasons to send</h3>
+    <p class="t-body mt-2 reveal" style="max-width:620px;line-height:1.6">The heart of the library. The person and the reason lead; the parcel is a supporting character. Warm, candid, natural light.</p>
+    <div class="grid-4 mt-5">
+      <div class="photo-card reveal">
+        <img src="imagery/photo-care-package.jpg" alt="A woman packing a jumper into a care package at the kitchen table" loading="lazy" style="width:100%;height:220px;object-fit:cover;display:block">
+        <div class="photo-note">A parent packing a care package. Kitchen table, natural light, the note going in last - the emotion is the subject.</div>
+      </div>
+      <div class="photo-card reveal reveal-d1">
+        <img src="imagery/photo-family-gift.jpg" alt="A family wrapping a gift to send abroad" loading="lazy" style="width:100%;height:220px;object-fit:cover;display:block">
+        <div class="photo-note">A family wrapping a gift to send abroad. Multiple generations, a bit of happy chaos - distance made small.</div>
+      </div>
+      <div class="photo-card reveal reveal-d2">
+        <img src="imagery/photo-side-hustler.jpg" alt="A side hustler boxing this week's orders at home" loading="lazy" style="width:100%;height:220px;object-fit:cover;display:block">
+        <div class="photo-note">A side hustler boxing this week's orders. Real workspace, not a warehouse - pride in the work, not logistics theatre.</div>
+      </div>
+      <div class="photo-card reveal reveal-d3">
+        <img src="imagery/photo-office-sender.jpg" alt="Someone in an office sending a parcel for work" style="width:100%;height:220px;object-fit:cover;display:block" loading="lazy">
+        <div class="photo-note">Incidental business sending - quick, easy, done. Reliability without the overhead.</div>
+      </div>
+    </div>
+
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">Photography that breathes</h3>
+    <p class="t-body mt-2 reveal" style="max-width:640px;line-height:1.6">Where a page or a feed can carry motion, the same photographs move - just a little. A note is read before it goes in, paper is smoothed flat, someone leans in and smiles. Life, not a film.</p>
+    <ul class="rule-list mt-5 reveal" style="max-width:820px">
+      <li>A locked-off camera. The frame never moves, zooms or cuts - only the people in it do.</li>
+      <li>Small, real movements from the moment in the photo - a note tucked in, tape pressed down. About 5-6 seconds, looping while it plays. Keep the prompt short and loose; over-directing light or background movement is what causes odd shadows and morphing.</li>
+      <li>One clip plays at a time. On desktop, hover a card (or focus it) to play it. On phones, the set plays one after the other and cycles round; tap to jump to one. Silent, with the still as the poster. Anyone who has reduced motion switched on sees the still.</li>
+      <li>Made from an approved photograph, never a new scene. The grade, the people and every detail stay exactly as shot.</li>
+      <li>Use it for heroes, social and landing pages. Keep serious subjects - claims, delays, lost parcels - still.</li>
+    </ul>
+
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">On your side, in the frame</h3>
+    <p class="t-body mt-2 reveal" style="max-width:640px;line-height:1.6">The imagery no competitor has - the human who sorts it out. Real support people, named and present, wherever a platform can feel coldest. Shoot these as a priority; they make the advocacy true, not claimed.</p>
+    <div class="grid-2 mt-5">
+      <div class="photo-card reveal">
+        <img id="support-photo" src="imagery/photo-support.jpg" alt="A friendly Parcel2Go support person on a headset" style="width:100%;height:300px;object-fit:cover;object-position:center top;display:block" loading="lazy">
+        <div class="photo-note">"Dana's on it." Warm, genuinely listening - the face behind the promise. This is the resolution the category never photographs.</div>
+      </div>
+      <div class="reveal reveal-d1" style="display:flex;flex-direction:column;justify-content:center;gap:14px">
+        <p class="t-sub1" style="color:var(--navy)">Show the fix, not just the send</p>
+        <p class="t-body2" style="line-height:1.6">Most shipping imagery stops at the hand-off. Ours goes further - the reassuring update, the claim handled, the redelivery received. Pair every "sending" moment with a "we sorted it" moment so the brand's promise is visible, not just written.</p>
+      </div>
+    </div>
+
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">Tell one story</h3>
+    <p class="t-body mt-2 reveal" style="max-width:640px;line-height:1.6">When a campaign or a page runs across several shots, follow one person through them. A sequence with one character feels like a story; a set of unrelated moments feels like stock.</p>
+    <div class="grid-4 mt-5">
+      <div class="photo-card reveal">
+        <img src="imagery/story-mo-1.jpg" alt="Mo in his kitchen, smiling at a sheet of good luck stickers he has just found in a drawer" loading="lazy" style="width:100%;height:190px;object-fit:cover;object-position:center 30%;display:block">
+        <div class="photo-note"><b style="color:var(--navy)">Frame 1.</b> Mo finds the good luck stickers in the kitchen drawer</div>
+      </div>
+      <div class="photo-card reveal reveal-d1">
+        <img src="imagery/story-mo-2.jpg" alt="Mo tucking a folded handwritten note into the decorated box at his kitchen table" loading="lazy" style="width:100%;height:190px;object-fit:cover;object-position:center 30%;display:block">
+        <div class="photo-note"><b style="color:var(--navy)">Frame 2.</b> The note goes in last, under the lid</div>
+      </div>
+      <div class="photo-card reveal reveal-d2">
+        <img src="imagery/story-mo-3.jpg" alt="Mo handing the decorated parcel over the counter of a local shop on his way to work" loading="lazy" style="width:100%;height:190px;object-fit:cover;object-position:center 30%;display:block">
+        <div class="photo-note"><b style="color:var(--navy)">Frame 3.</b> Dropped off on the way to work</div>
+      </div>
+      <div class="photo-card reveal reveal-d3">
+        <img src="imagery/story-mo-4.jpg" alt="His daughter in her halls bedroom, the open box on her lap, moved as she reads his note" loading="lazy" style="width:100%;height:190px;object-fit:cover;object-position:center 30%;display:block">
+        <div class="photo-note"><b style="color:var(--navy)">Frame 4.</b> His daughter opens it. The feeling lands on her face</div>
+      </div>
+    </div>
+    <div class="grid-2 mt-5">
+      <div class="card reveal">
+        <ul class="rule-list">
+          <li>One character, carried across the sequence of shots.</li>
+          <li>A specific world, an ordinary person - their kitchen, their street, their reason to send.</li>
+          <li>One thread runs through every frame - the parcel, the note, the occasion.</li>
+          <li>The last frame carries the feeling: the recipient's face.</li>
+          <li>Vividness comes from what is in the room, never from the grade.</li>
+          <li>Dial the character back on serious subjects - lost parcels, claims, delays. Calm and clear first.</li>
+        </ul>
+      </div>
+      <div class="card tinted reveal reveal-d1">
+        <h3 class="t-sub2" style="color:var(--navy)">The grade stays warm and true-to-life</h3>
+        <p class="t-body2 mt-2" style="line-height:1.6">Natural light and honest colour, as in every shot on this page. Never a navy tint, never cold, never a heavy filter. The story does the work, not the colour correction.</p>
+      </div>
+    </div>
+
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">Environments: Britain, sent across</h3>
+    <p class="t-body mt-2 reveal" style="max-width:640px;line-height:1.6">Real UK places - the valleys, lanes and streets a parcel travels to. Use these as supporting imagery and section backgrounds to ground the brand in the country it serves. Natural light, wide and unhurried, never stocky.</p>
+    <div class="grid-3 mt-5">
+      <div class="photo-card reveal"><img src="imagery/env-valley-road.jpg" alt="Van on a road through a green valley" style="width:100%;height:200px;object-fit:cover;display:block"><div class="photo-note">Delivery across the country - the journey, not just the box.</div></div>
+      <div class="photo-card reveal reveal-d1"><img src="imagery/env-country-lane.jpg" alt="Winding country lane between stone walls" style="width:100%;height:200px;object-fit:cover;display:block"><div class="photo-note">Every address reached, however remote.</div></div>
+      <div class="photo-card reveal reveal-d2"><img src="imagery/env-river.jpg" alt="River winding through countryside from above" style="width:100%;height:200px;object-fit:cover;display:block"><div class="photo-note">Aerial scale - the reach of the network.</div></div>
+      <div class="photo-card reveal"><img src="imagery/env-cotswold.jpg" alt="Row of Cotswold stone houses" style="width:100%;height:200px;object-fit:cover;display:block"><div class="photo-note">Real homes at the doorstep, not warehouses.</div></div>
+      <div class="photo-card reveal reveal-d1"><img src="imagery/env-terraced-street.jpg" alt="Terraced UK street" style="width:100%;height:200px;object-fit:cover;display:block"><div class="photo-note">Everyday Britain - where most parcels start and end.</div></div>
+      <div class="photo-card reveal reveal-d2"><img src="imagery/env-village.jpg" alt="Village on a green hillside" style="width:100%;height:200px;object-fit:cover;display:block"><div class="photo-note">Town and country - the full spread of senders.</div></div>
+    </div>
+
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">Materials: the craft of packing</h3>
+    <p class="t-body mt-2 reveal" style="max-width:640px;line-height:1.6">Kraft, honeycomb and tissue - honest packing materials, shot close and tactile. Use as texture accents, dividers and detail crops. They add warmth and craft without competing with the message.</p>
+    <div class="grid-4 mt-5">
+      <div class="photo-card reveal"><img src="imagery/mat-kraft.jpg" alt="Crumpled kraft paper" style="width:100%;height:150px;object-fit:cover;display:block"><div class="photo-note">Kraft paper - the workhorse texture.</div></div>
+      <div class="photo-card reveal reveal-d1"><img src="imagery/mat-torn-kraft.jpg" alt="Torn kraft paper edge" style="width:100%;height:150px;object-fit:cover;display:block"><div class="photo-note">Torn edge - honest, tactile detail.</div></div>
+      <div class="photo-card reveal reveal-d2"><img src="imagery/mat-honeycomb.jpg" alt="Honeycomb packing paper" style="width:100%;height:150px;object-fit:cover;display:block"><div class="photo-note">Honeycomb wrap - protective, modern, sustainable.</div></div>
+      <div class="photo-card reveal reveal-d3"><img src="imagery/mat-tissue.jpg" alt="Pink tissue paper" style="width:100%;height:150px;object-fit:cover;display:block"><div class="photo-note">A pop of colour - for gifting and occasion moments.</div></div>
+    </div>
+
+    <div class="grid-2 mt-8">
+      <div class="card reveal">
+        <h3 class="t-sub2" style="color:var(--navy)">✓ Always</h3>
+        <ul class="rule-list mt-4">
+          <li>Real people with visible faces and genuine expressions.</li>
+          <li>Natural, warm light. Honest, lived-in settings.</li>
+          <li>The full breadth of senders - individuals first, sellers included.</li>
+          <li>The reason for sending visible in the frame.</li>
+        </ul>
+      </div>
+      <div class="card reveal reveal-d1">
+        <h3 class="t-sub2" style="color:var(--error)">✕ Never</h3>
+        <ul class="rule-list mt-4">
+          <li>Stock photography of parcel boxes or faceless hands.</li>
+          <li>Warehouse-only or seller-only contexts.</li>
+          <li>Dated illustration carrying weight photography should carry.</li>
+          <li>Staged corporate scenes, forced smiles, sterile studios.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Hero and display ads ============ -->
+<section id="hero" class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Hero and display ads</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Light, warm, personal.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">A Parcel2Go hero is white with a soft gradient. White is simplicity - nothing between the sender and what they came to do. The soft gradient is the warmth - a gentle shift of light instead of a flat, clinical single tone - because we care. The palette doesn't change; this is where the rule matters most - every hero, and every display ad.</p>
+
+    <!-- b. The ground -->
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">The ground</h3>
+    <p class="t-body mt-2 reveal" style="max-width:640px;line-height:1.6">One token, used as it is. Built only from colours already in the palette, at low opacity, over white.</p>
+    <div class="grid-2 mt-5">
+      <div class="ground-demo on-hero reveal">
+        <span class="gd-subject">The parcel or person sits here</span>
+        <p class="gd-h">Text sits on the whitest area.</p>
+        <p class="gd-p">The light gathers behind the subject, usually top right. Most of the surface stays white.</p>
+      </div>
+      <div class="reveal reveal-d1">
+        <pre class="tok-block">--hero-glow-blue: rgba(0,84,169,0.11);  /* blue #0054a9 */
+--hero-glow-grey: #e5ebf0;              /* brand mid */
+--hero-gradient:
+  radial-gradient(70% 90% at 95% 0%,
+    var(--hero-glow-blue) 0%, rgba(0,84,169,0) 65%),
+  radial-gradient(60% 80% at 0% 100%,
+    var(--hero-glow-grey) 0%, rgba(229,235,240,0) 70%),
+  linear-gradient(180deg, #ffffff 0%, #f4f5f7 100%);</pre>
+        <p class="t-body2 mt-4" style="line-height:1.6">In code: <code class="tok">.on-hero</code> on the hero section, or <code class="tok">background: var(--hero-gradient)</code>. Text on it uses navy headings, <code class="tok">#1c2936</code> body and navy at 70% for notes.</p>
+      </div>
+    </div>
+    <ul class="rule-list mt-6 reveal" style="max-width:820px">
+      <li>It is light, not a fill. The hero must still read as white - most of the surface stays white.</li>
+      <li>The light gathers behind the subject - the parcel or the person - usually top right. Text sits on the whitest area.</li>
+      <li>Only palette colours at low opacity: blue #0054a9 at 11%, brand mid #e5ebf0 and page grey #f4f5f7. Never navy, green, gold or orange in the gradient. Never dark or saturated, never a two-colour "tech" gradient, never mesh blobs.</li>
+      <li>One gradient per view - the hero. Sections below go back to white, light or navy, as they are now.</li>
+      <li>The hero always has a clear edge: it sits in a rounded panel inset from the page edges, with a hairline navy edge (12px margin and 28px radius on desktop, 24px radius on tablet, 8px and 20px on phones). The gradient never fades into the page.</li>
+      <li>Contrast is unaffected. Navy on the deepest point of the gradient is 12.7:1 (AAA); body text 12.3:1 (AAA); navy at 70% for notes 5.5:1 (AA).</li>
+    </ul>
+
+    <!-- c. Anatomy -->
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">Anatomy of a Parcel2Go hero</h3>
+    <p class="t-body mt-2 reveal" style="max-width:640px;line-height:1.6">Eight parts, from the page edge in. Built live in HTML and CSS - the same header, panel, ground, logo, type and button as the product.</p>
+    <div class="anat mt-5">
+      <div class="hero-page reveal">
+        <div class="hm-bar">
+          <span class="has-pin"><span class="pin">1</span><img class="hm-logo" src="logo-default.svg" alt="Parcel2Go default logo, navy and green"></span>
+          <span class="hm-links"><span>Track a parcel</span><span>Help</span><span>Sign in</span></span>
+        </div>
+        <div class="hero-mock on-hero">
+          <span class="pin" style="top:-12px;left:-12px">2</span>
+          <span class="pin" style="top:auto;left:12px;bottom:12px">3</span>
+          <div class="hm-grid">
+            <div>
+              <p class="hm-h has-pin"><span class="pin">4</span>Good luck, from&nbsp;home.</p>
+              <p class="hm-sub has-pin"><span class="pin">5</span>Send their first-term care package. Compare 20+ couriers and book in 2 minutes.</p>
+              <div class="has-pin" style="display:inline-block;margin-top:22px"><span class="pin">6</span><span class="btn btn-primary btn-sm">Get a quote</span></div>
+              <div class="hm-proof has-pin"><span class="pin">7</span><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> from 200,000+ reviews on Trustpilot</div>
+            </div>
+            <div class="hm-art has-pin"><span class="pin" style="left:auto;right:6px;top:4px">8</span><img class="parcel-cutout" src="imagery/parcel-uni-welcome.png" width="1200" height="1200" alt="Uni welcome pack with a You've got this sticker and a Good luck tag" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+      <ol class="anat-list reveal reveal-d1">
+        <li><span class="pin">1</span><span><b>Default logo, in a white header.</b> Navy and green, top left, with full clear space. The header sits on the white page, above the hero - never inside it.</span></li>
+        <li><span class="pin">2</span><span><b>The inset panel.</b> The hero sits in a rounded panel inset from the page edges, with a hairline navy edge, so it never fades into the page. 12px and 28px on desktop, 24px radius on tablet, 8px and 20px on phones.</span></li>
+        <li><span class="pin">3</span><span><b>The ground.</b> White with a soft blue-grey gradient, lightest where the text sits.</span></li>
+        <li><span class="pin">4</span><span><b>Navy headline.</b> The brand line or an occasion line - one idea, sentence case.</span></li>
+        <li><span class="pin">5</span><span><b>One-line sub.</b> The outcome, in body colour.</span></li>
+        <li><span class="pin">6</span><span><b>One green CTA.</b> "Get a quote" - the only green on the view. On the live homepage it sits in the quick-quote box, which stays exactly as it works today.</span></li>
+        <li><span class="pin">7</span><span><b>Trust proof, small.</b> Stars, score, count, source - never stars alone.</span></li>
+        <li><span class="pin">8</span><span><b>The custom parcel.</b> Made personal for the occasion, top right where the light gathers, floating on the white with a soft shadow.</span></li>
+      </ol>
+    </div>
+
+    <!-- d. Lead with a feeling -->
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">Lead with a feeling</h3>
+    <p class="t-body mt-2 reveal" style="max-width:660px;line-height:1.6">Parcel2Go leads with feelings and a personal touch - usually a custom parcel. A custom parcel is one the sender has made personal for an occasion: a uni welcome pack with good luck stickers, a birthday box with ribbon, a care package with a handwritten note, a gift going abroad. It tells you who the parcel is for before a word is read.</p>
+    <div class="grid-4 mt-5">
+      <div class="photo-card reveal">
+        <div class="parcel-tile"><img class="parcel-cutout" src="imagery/parcel-uni-welcome.png" width="1200" height="1200" alt="Uni welcome pack with good luck stickers" loading="lazy"></div>
+        <div class="photo-note">Uni welcome pack. "You've got this" and a good luck tag - the lead hero image.</div>
+      </div>
+      <div class="photo-card reveal reveal-d1">
+        <div class="parcel-tile"><img class="parcel-cutout" src="imagery/parcel-birthday.png" width="1200" height="1200" alt="Birthday box with a yellow ribbon, a tag for Nan and a child's crayon drawings" loading="lazy"></div>
+        <div class="photo-note">Birthday box, made with a grandchild. Crayon drawings on the front, a ribbon and a tag: "Happy birthday, Nan".</div>
+      </div>
+      <div class="photo-card reveal reveal-d2">
+        <div class="parcel-tile"><img class="parcel-cutout" src="imagery/parcel-care-package.png" width="1200" height="1200" alt="Open care package with a scarf, lavender and a Thinking of you note" loading="lazy"></div>
+        <div class="photo-note">Care package. Lid open, a scarf, lavender and a handwritten "Thinking of you".</div>
+      </div>
+      <div class="photo-card reveal reveal-d3">
+        <div class="parcel-tile"><img class="parcel-cutout" src="imagery/parcel-gift-abroad.png" width="1200" height="1200" alt="Wrapped gift tied with string, tagged All the way to Lisbon" loading="lazy"></div>
+        <div class="photo-note">A gift going abroad. Wrapped at home, tagged "All the way to Lisbon".</div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-6">
+      <div class="card reveal">
+        <h3 class="t-sub2" style="color:var(--navy)">✓ Always</h3>
+        <ul class="rule-list mt-4">
+          <li>Made personal by the sender's occasion - stickers, handwriting, ribbon, tissue.</li>
+          <li>Honest kraft and real materials, in correct proportions.</li>
+          <li>Warm light and a real label shape - never garbled text.</li>
+          <li>A soft shadow on the white ground, so the parcel floats.</li>
+        </ul>
+      </div>
+      <div class="card reveal reveal-d1">
+        <h3 class="t-sub2" style="color:var(--error)">✕ Never</h3>
+        <ul class="rule-list mt-4">
+          <li>A plain brown box on white with no story.</li>
+          <li>A stack of anonymous boxes.</li>
+          <li>A dashboard or UI screen as the hero - that is Smart Send.</li>
+          <li>The grid, a navy hero or a saturated blue hero.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-4 mt-6">
+      <div class="dd-item dont reveal">
+        <div class="dd-visual" style="background:var(--white)">
+          <svg viewBox="0 0 120 90" width="150" aria-hidden="true" fill="#e5ebf0" stroke="#afc2d3" stroke-width="1.5" stroke-linejoin="round"><rect x="14" y="52" width="44" height="30" rx="2"/><rect x="62" y="52" width="44" height="30" rx="2"/><rect x="38" y="20" width="44" height="30" rx="2"/><path d="M14 62h44M62 62h44M38 30h44" fill="none"/></svg>
+        </div>
+        <div class="dd-caption"><span class="dd-mark">✕</span>A stack of anonymous boxes. No person, no occasion, no story.</div>
+      </div>
+      <div class="dd-item dont reveal reveal-d1">
+        <div class="dd-visual" style="background:var(--white)">
+          <div class="mini-hero" style="background:var(--navy)"><span class="mh-h">Ship like it matters.</span><span class="mh-btn">Get a quote</span></div>
+        </div>
+        <div class="dd-caption"><span class="dd-mark">✕</span>A navy hero. Navy does its work below the hero, not in it.</div>
+      </div>
+      <div class="dd-item dont reveal reveal-d2">
+        <div class="dd-visual" style="background:var(--white)">
+          <div class="mini-hero" style="background:var(--blue)"><span class="mh-h">Ship like it matters.</span><span class="mh-btn">Get a quote</span></div>
+        </div>
+        <div class="dd-caption"><span class="dd-mark">✕</span>A saturated blue hero. Blue is a working colour, never a ground.</div>
+      </div>
+      <div class="dd-item dont reveal reveal-d3">
+        <div class="dd-visual" style="background:var(--white)">
+          <div class="mini-hero mini-grid"><span class="mh-h" style="max-width:7ch">Ship like it matters.</span><span class="mini-dash"><i class="b"></i><i></i><i></i><i></i><i class="b" style="width:40%"></i><i></i></span></div>
+        </div>
+        <div class="dd-caption"><span class="dd-mark">✕</span>A dashboard on navy and a grid. That is Smart Send's lever, not ours.</div>
+      </div>
+    </div>
+
+    <h3 class="t-sub1 mt-7 reveal" style="color:var(--navy)">Other shapes of a personal touch</h3>
+    <p class="t-body2 mt-2 reveal" style="max-width:620px;line-height:1.6">The custom parcel is the usual lead, not the only one. The same feeling can come from a person and their reason to send.</p>
+    <div class="grid-3 mt-5">
+      <div class="photo-card reveal">
+        <img src="imagery/persona-priya.jpg" alt="A woman packing an order at her desk" style="width:100%;height:240px;object-fit:cover;object-position:center 18%;display:block" loading="lazy">
+        <div class="photo-note">A person with their parcel - proud of what is going out the door.</div>
+      </div>
+      <div class="photo-card reveal reveal-d1">
+        <img src="imagery/photo-care-package.jpg" alt="A woman packing a jumper into a care package" loading="lazy" style="width:100%;height:240px;object-fit:cover;display:block">
+        <div class="photo-note">A handwritten note, going in last. The detail that says who it is for.</div>
+      </div>
+      <div class="photo-card reveal reveal-d2">
+        <img src="imagery/photo-family-gift.jpg" alt="A family wrapping a gift at the kitchen table" loading="lazy" style="width:100%;height:240px;object-fit:cover;display:block">
+        <div class="photo-note">A gift being wrapped at the kitchen table - the moment before it is sent.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section on-light" style="padding-top:var(--s-8)">
+  <div class="section-inner">
+    <!-- e. Display ads -->
+    <div class="grid-2">
+      <div class="reveal">
+        <h3 class="t-h3" style="color:var(--navy)">Display ads</h3>
+        <p class="t-body mt-2" style="line-height:1.6">A display ad is a hero at a smaller size. Same ground, same order, less of everything.</p>
+        <ul class="rule-list mt-4">
+          <li>The same white and soft-gradient ground as the hero.</li>
+          <li>A custom parcel or a person is the hero, sat where the light gathers.</li>
+          <li>A navy headline that leads with the occasion or the feeling. Match the line to the parcel.</li>
+          <li>One green CTA - "Get a quote" or "Compare prices".</li>
+          <li>Trustpilot proof, small: 4.4/5 from 200,000+ reviews.</li>
+          <li>The Lowest Price Guarantee is a proof point, never the headline.</li>
+          <li>The default logo lockup. Sentence case, no em dashes.</li>
+        </ul>
+        <a class="btn btn-ghost btn-sm mt-6" href="ad-examples.html#display">See every size →</a>
+      </div>
+      <div class="dad-row-wrap reveal reveal-d1">
+        <div>
+          <p class="dad-meta">MPU · 300 x 250</p>
+          <div class="dad-fit" style="max-width:300px">
+            <div class="dad dad-mpu on-hero" data-w="300" data-h="250">
+              <img class="dad-logo" src="logo-default.svg" alt="Parcel2Go">
+              <p class="dad-h">Good luck, from home.</p>
+              <img class="dad-parcel" src="imagery/parcel-uni-welcome.png" alt="Uni welcome pack" loading="lazy">
+              <span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> · 200,000+ reviews</span>
+              <span class="dad-cta">Get a quote</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="dad-meta">Mobile banner · 320 x 100</p>
+          <div class="dad-fit" style="max-width:320px">
+            <div class="dad dad-mobile on-hero" data-w="320" data-h="100">
+              <div class="dad-copy">
+                <img class="dad-logo" src="logo-default.svg" alt="Parcel2Go">
+                <p class="dad-h">Ship like it matters.</p>
+                <div class="dad-row"><span class="dad-cta">Get a quote</span><span class="dad-proof"><b>4.4/5</b> · 200,000+ reviews</span></div>
+              </div>
+              <img class="dad-parcel" src="imagery/parcel-birthday.png" alt="Birthday box with a yellow ribbon and a child's crayon drawings" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-6 reveal">
+      <p class="dad-meta">Leaderboard · 728 x 90</p>
+      <div class="dad-fit" style="max-width:728px">
+        <div class="dad dad-leader on-hero" data-w="728" data-h="90">
+          <img class="dad-logo" src="logo-default.svg" alt="Parcel2Go">
+          <div class="dad-copy">
+            <p class="dad-h">Sending love to Lisbon?<br>Book in 2 minutes.</p>
+            <span class="dad-proof"><span class="stars">★★★★<span style="opacity:0.45">★</span></span><b>4.4/5</b> from 200,000+ reviews on Trustpilot</span>
+          </div>
+          <img class="dad-parcel" src="imagery/parcel-gift-abroad.png" alt="Gift tagged All the way to Lisbon" loading="lazy">
+          <span class="dad-cta">Compare prices</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- f. Side by side -->
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--navy)">Parcel2Go and Smart Send, side by side</h3>
+    <p class="t-body mt-2 reveal" style="max-width:640px;line-height:1.6">Smart Send is its own brand, with its own guide. Same trust, different job - so the two never borrow from each other.</p>
+    <div class="table-scroll mt-5 reveal">
+      <table class="voice-table stack-table" style="background:#fff;border-radius:var(--r-md)">
+        <thead><tr><th></th><th>Parcel2Go</th><th>Smart Send</th></tr></thead>
+        <tbody>
+          <tr><td data-label="">Who it talks to</td><td data-label="Parcel2Go">People sending parcels - over 70% are individuals</td><td data-label="Smart Send">Growing marketplace sellers and mSMEs</td></tr>
+          <tr><td data-label="">The hero ground</td><td data-label="Parcel2Go">White with a soft blue-grey gradient - never navy</td><td data-label="Smart Send">Navy with a grid and a slight navy gradient - navy leads</td></tr>
+          <tr><td data-label="">Navy in the page</td><td data-label="Parcel2Go">Feature blocks below the hero only, lit with a soft blue light from the top - no grid</td><td data-label="Smart Send">Leads the hero and the page, with the grid darkening towards the base</td></tr>
+          <tr><td data-label="">What leads</td><td data-label="Parcel2Go">A feeling - custom parcels and people</td><td data-label="Smart Send">The product - dashboards and tech features</td></tr>
+          <tr><td data-label="">The feeling</td><td data-label="Parcel2Go">Simple and warm - we care</td><td data-label="Smart Send">Technically advanced, feature rich, built for more advanced sending</td></tr>
+          <tr><td data-label="">Voice</td><td data-label="Parcel2Go">Warm, human, trust-first</td><td data-label="Smart Send">Direct, businesslike, outcome-specific</td></tr>
+          <tr><td data-label="">Photography</td><td data-label="Parcel2Go">Warm, true-to-life - people and their reasons to send</td><td data-label="Smart Send">Supports the UI - clean and neutral: benches, offices and units</td></tr>
+          <tr><td data-label="">CTA</td><td data-label="Parcel2Go">Green - "Get a quote"</td><td data-label="Smart Send">Green accent - for example "Connect your store"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- g. Callout -->
+    <div class="card-dark reveal mt-7" style="border:2px solid rgba(255,255,255,0.4);display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex-shrink:0;width:52px;height:52px;border-radius:var(--r-md);background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8l-3 4 3 4M19 8l3 4-3 4"/></svg>
+      </div>
+      <div style="flex:1;min-width:260px">
+        <p class="t-eyebrow" style="color:var(--on-navy-muted)">Keep the tools apart</p>
+        <p style="font-size:20px;font-weight:700;color:var(--white);line-height:1.4;margin-top:10px;max-width:48ch">Borrowing the other brand's lever makes both less distinct.</p>
+        <p class="t-body2 mt-4" style="color:var(--on-navy-muted);line-height:1.6">Parcel2Go's levers are white with a soft gradient, navy with a soft light (never a grid), custom parcels and people, the go mark, generous type and the trust block. Smart Send's are navy with the grid, dashboards, product imagery, UI chrome and data density. Keep each brand's tools in its own hands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Iconography ============ -->
+<section id="icons" class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Iconography</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Functional, rounded, never decorative.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">Icons exist to speed people up, not to decorate. One consistent rounded stroke style, sized to the type they sit beside, navy or blue by default. Green icons only inside a green CTA context.</p>
+    <div class="grid-4 mt-7">
+      <div class="card tinted center reveal" style="padding:32px 20px">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#002060" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 12px"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 8.3L12 13l8.7-4.7M12 13v9"/></svg>
+        <p class="t-body2" style="font-weight:700;color:var(--navy)">Parcel</p>
+      </div>
+      <div class="card tinted center reveal reveal-d1" style="padding:32px 20px">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#002060" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 12px"><rect x="1" y="6" width="14" height="11" rx="2"/><path d="M15 10h4l3 3v4h-7z"/><circle cx="6" cy="19.5" r="1.8"/><circle cx="18" cy="19.5" r="1.8"/></svg>
+        <p class="t-body2" style="font-weight:700;color:var(--navy)">Delivery</p>
+      </div>
+      <div class="card tinted center reveal reveal-d2" style="padding:32px 20px">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#002060" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 12px"><circle cx="12" cy="10" r="7"/><path d="M12 6.5V10l2.5 2M12 17v5M8 22h8"/></svg>
+        <p class="t-body2" style="font-weight:700;color:var(--navy)">Tracking</p>
+      </div>
+      <div class="card tinted center reveal reveal-d3" style="padding:32px 20px">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#002060" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 12px"><path d="M12 21s-7-4.5-9-9.5C1.5 7 4.5 4 8 5.5c2 0.9 3 2.5 4 4 1-1.5 2-3.1 4-4 3.5-1.5 6.5 1.5 5 6-2 5-9 9.5-9 9.5z"/></svg>
+        <p class="t-body2" style="font-weight:700;color:var(--navy)">Care</p>
+      </div>
+    </div>
+    <div class="grid-3 mt-6">
+      <div class="card reveal"><h3 class="t-sub2" style="color:var(--navy)">Stroke, not fill</h3><p class="t-body2 mt-2" style="line-height:1.55">Consistent 1.5-2px rounded strokes. Filled icons only for tiny sizes where strokes break down.</p></div>
+      <div class="card reveal reveal-d1"><h3 class="t-sub2" style="color:var(--navy)">Sized to type</h3><p class="t-body2 mt-2" style="line-height:1.55">Icons match the cap height of adjacent text - 20px beside Body 1, 24px beside Subtitle 1.</p></div>
+      <div class="card reveal reveal-d2"><h3 class="t-sub2" style="color:var(--navy)">Navy by default</h3><p class="t-body2 mt-2" style="line-height:1.55">Navy on light, white on navy. Never green as a default icon colour - green means action.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Trust & scale ============ -->
+<section id="trust" class="section on-navy">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Trust &amp; scale</p>
+    <h2 class="t-h2 reveal reveal-d1" style="color:var(--white);margin-top:14px">Built into the system, not bolted on.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">Trust is not a homepage banner. It is a set of reusable modules that appear at the moments doubt creeps in - landing, comparing, paying, waiting, and in email. Navy surfaces and clear hierarchy carry them; green never does. The lead module is allegiance: we are on the sender's side, whoever carries the parcel.</p>
+
+    <div class="card-dark reveal mt-7" style="border:2px solid rgba(255,255,255,0.4);display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex-shrink:0;width:52px;height:52px;border-radius:var(--r-md);background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div style="flex:1;min-width:260px">
+        <p class="t-eyebrow" style="color:var(--on-navy-muted)">Module 01 - the promise that doesn't break</p>
+        <p style="font-size:20px;font-weight:700;color:var(--white);line-height:1.4;margin-top:10px;max-width:44ch">"If anything goes wrong with this parcel, you deal with us - never the courier. That's the deal."</p>
+        <p class="t-body2 mt-4" style="color:var(--on-navy-muted);line-height:1.6">The brand's signature commitment, stated plainly. Appears on confirmation, tracking, help and claims - anywhere the sender might feel powerless. It costs nothing to build and it is the one thing no courier can say. Back it with a service level before it goes on a poster.</p>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-6">
+      <div class="card-dark reveal">
+        <p class="t-eyebrow" style="color:var(--on-navy-faint)">Module 02 - the rating lockup</p>
+        <div class="mt-4" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span class="stars" style="font-size:22px">★★★★<span style="opacity:0.45">★</span></span>
+          <span style="font-size:22px;font-weight:700;color:var(--white)">4.4/5</span>
+          <span style="color:var(--on-navy-muted);font-size:14px">Excellent · 200,000+ reviews on Trustpilot</span>
+        </div>
+        <p class="t-body2 mt-4" style="color:var(--on-navy-muted);line-height:1.55">Always the full lockup: stars, score, count, source. Never stars alone - specificity is what makes it believable.</p>
+      </div>
+      <div class="card-dark reveal reveal-d1">
+        <p class="t-eyebrow" style="color:var(--on-navy-faint)">Module 03 - the carrier block</p>
+        <div class="courier-wall mt-4">
+          <img class="courier-logo-chip sm" src="courier-logos/evri.webp" alt="Evri"><img class="courier-logo-chip sm" src="courier-logos/dpd.webp" alt="DPD"><img class="courier-logo-chip sm" src="courier-logos/dhl.webp" alt="DHL"><img class="courier-logo-chip sm" src="courier-logos/royal-mail.webp" alt="Royal Mail"><img class="courier-logo-chip sm" src="courier-logos/yodel.webp" alt="Yodel"><img class="courier-logo-chip sm" src="courier-logos/ups.webp" alt="UPS">
+        </div>
+        <p class="t-body2 mt-4" style="color:var(--on-navy-muted);line-height:1.55">Carrier logos are a tier-one trust signal - visible above the fold, never a footer afterthought. Equal sizing, equal spacing, no favourites.</p>
+      </div>
+      <div class="card-dark reveal">
+        <p class="t-eyebrow" style="color:var(--on-navy-faint)">Module 04 - the price promise</p>
+        <div class="mt-4" style="display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid var(--line-on-navy);border-radius:var(--r-full)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span style="font-weight:700;color:var(--white)">Lowest price guaranteed</span>
+        </div>
+        <p class="t-body2 mt-4" style="color:var(--on-navy-muted);line-height:1.55">The commercial anchor. Stated with confidence as a platform feature - present on every quote journey, never designed away.</p>
+      </div>
+      <div class="card-dark reveal reveal-d1">
+        <p class="t-eyebrow" style="color:var(--on-navy-faint)">Module 05 - scale as design</p>
+        <div class="mt-4" style="display:flex;gap:28px;flex-wrap:wrap">
+          <div><div style="font-size:28px;font-weight:700;color:var(--white)">Millions</div><div class="t-caption" style="color:var(--on-navy-muted)">of parcels sent</div></div>
+          <div><div style="font-size:28px;font-weight:700;color:var(--white)">250k</div><div class="t-caption" style="color:var(--on-navy-muted)">drop-off points</div></div>
+          <div><div style="font-size:28px;font-weight:700;color:var(--white)">20+</div><div class="t-caption" style="color:var(--on-navy-muted)">couriers compared</div></div>
+        </div>
+        <p class="t-body2 mt-4" style="color:var(--on-navy-muted);line-height:1.55">Numbers as typographic design elements - oversized bold figures, quiet labels. Round and human, never distant. Scale you can feel at a glance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Sven ============ -->
+<section id="sven" class="section on-navy2">
+  <div class="section-inner">
+    <style>
+      .sven-intro{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:center}
+      @media(max-width:760px){.sven-intro{grid-template-columns:1fr;gap:20px}}
+      .sven-hero-shot{margin:0;display:flex;justify-content:center}
+      .sven-hero-shot img{max-height:456px;width:auto;-webkit-mask-image:linear-gradient(to bottom,#000 68%,transparent 100%);mask-image:linear-gradient(to bottom,#000 68%,transparent 100%)}
+      @media(max-width:760px){.sven-hero-shot img{max-height:360px}}
+    </style>
+    <div class="sven-intro">
+      <div class="reveal">
+        <p class="t-eyebrow">The Sven question - decision pending</p>
+        <h2 class="t-h2" style="color:var(--white);margin-top:14px">Our recommendation: Sven as the messenger, not the hero.</h2>
+        <p class="lede" style="margin-top:16px">The mascot's role is still under decision (Options A, B and C below) and is not resolved. Our recommendation is Option A. Sven has heritage and warmth, but as the lead visual asset he was decoration without meaning. Repositioned as a messenger, he adds genuine value exactly where a platform can feel coldest - the waiting, the confirming, the going-wrong.</p>
+      </div>
+      <figure class="sven-hero-shot reveal reveal-d1">
+        <img src="sven/sven-hero.png" alt="Sven, the Parcel2Go messenger" loading="lazy">
+      </figure>
+    </div>
+
+    <div class="grid-3 mt-7">
+      <div class="card-dark sven-option sven-rec reveal">
+        <span class="opt-tag">Recommended</span>
+        <h3>A - Retain as messenger</h3>
+        <p>Sven steps back from hero creative and shows up in comms moments: tracking updates, order confirmations, empty states, error pages, loyalty. Illustration style refreshed to feel contemporary. Warmth, deployed with purpose.</p>
+      </div>
+      <div class="card-dark sven-option sven-pass reveal reveal-d1">
+        <span class="opt-tag">Considered</span>
+        <h3>B - Retire Sven</h3>
+        <p>Cleaner and more platform-like, but it throws away real warmth and heritage - and warmth is a brief requirement, not a nice-to-have. Photography alone carries it, at a cost.</p>
+      </div>
+      <div class="card-dark sven-option sven-pass reveal reveal-d2">
+        <span class="opt-tag">Considered</span>
+        <h3>C - Full evolution</h3>
+        <p>A substantial character refresh with expanded use. Higher effort, and it risks pulling Sven back towards hero status - the exact problem we are correcting.</p>
+      </div>
+    </div>
+
+    <div class="card mt-6 reveal" style="background:var(--white)">
+      <h3 class="t-sub1" style="color:var(--navy)">Where Sven appears - and where he doesn't</h3>
+      <div class="sven-where mt-4">
+        <div class="yes">
+          <p class="t-eyebrow" style="color:var(--navy);margin-bottom:8px">✓ Sven's territory</p>
+          <ul>
+            <li>Tracking notifications and delivery updates</li>
+            <li>Order confirmations and thank-you states</li>
+            <li>Empty states and error pages</li>
+            <li>Loyalty and rewards moments</li>
+          </ul>
+        </div>
+        <div class="no">
+          <p class="t-eyebrow" style="color:var(--error);margin-bottom:8px">✕ Off limits</p>
+          <ul>
+            <li>Homepage hero and campaign creative</li>
+            <li>The logo clear-space zone</li>
+            <li>Price comparison and checkout UI</li>
+            <li>Anywhere he competes with the CTA</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .sven-card{background:var(--elev-dark-fill);border:1px solid var(--elev-dark-edge);box-shadow:var(--elev-dark-shadow);border-radius:var(--r-md);padding:16px 16px 20px;text-align:center}
+      .sven-pose{height:190px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:14px}
+      .sven-pose img{max-height:190px;max-width:88%;width:auto;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,0.35))}
+      .sven-ctx{display:block;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--on-navy-muted)}
+      .sven-note{display:block;font-size:13px;color:var(--on-navy-muted);margin-top:6px;line-height:1.45}
+    </style>
+    <h3 class="t-h3 mt-8 reveal" style="color:var(--white)">Sven as messenger - the pose library</h3>
+    <p class="lede reveal" style="margin-top:12px">One pose per comms moment - warmth deployed with purpose. Sven shows up where a platform can feel coldest, and nowhere else.</p>
+    <div class="grid-3 mt-5">
+      <div class="sven-card reveal">
+        <div class="sven-pose"><img src="sven/sven-delivered.png" alt="Sven holding a parcel" loading="lazy"></div>
+        <span class="sven-ctx">Confirmation</span>
+        <span class="sven-note">Holding a parcel - a reassuring hand-over</span>
+      </div>
+      <div class="sven-card reveal reveal-d1">
+        <div class="sven-pose"><img src="sven/sven-gotit.png" alt="Sven holding a stack of parcels" loading="lazy"></div>
+        <span class="sven-ctx">We've got it</span>
+        <span class="sven-note">A stack of parcels - "we're on it"</span>
+      </div>
+      <div class="sven-card reveal reveal-d2">
+        <div class="sven-pose"><img src="sven/sven-onitsway.png" alt="Sven at Easter" loading="lazy"></div>
+        <span class="sven-ctx">Seasonal</span>
+        <span class="sven-note">Sven at Easter - for seasonal moments</span>
+      </div>
+    </div>
+    <p class="t-caption reveal" style="color:var(--on-navy-faint);margin-top:16px">Style: contemporary 3D character on flat brand backdrops, warmth from posture and expression. Supporting role only - never the hero of a campaign, never in the clear-space of the logo. Applies if Option A is signed off; photography stays the primary visual language either way.</p>
+  </div>
+</section>
+
+<!-- ============ Motion ============ -->
+<section id="motion" class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Motion</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Quick, purposeful, easy to switch off.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">Motion at Parcel2Go reassures - it confirms an action landed, guides the eye, and makes waiting feel shorter. It never shows off.</p>
+    <div class="grid-3 mt-7">
+      <div class="card tinted reveal">
+        <h3 class="t-sub2" style="color:var(--navy)">Timing</h3>
+        <p class="t-body2 mt-2" style="line-height:1.6">Micro-interactions 120-200ms. Reveals and transitions 400-600ms. Nothing over 800ms except the infinity draw.</p>
+      </div>
+      <div class="card tinted reveal reveal-d1">
+        <h3 class="t-sub2" style="color:var(--navy)">Easing</h3>
+        <p class="t-body2 mt-2" style="line-height:1.6">Ease-out curves - <code class="tok">cubic-bezier(0.22, 1, 0.36, 1)</code>. Elements arrive with confidence and settle gently. No bounces, no elastic.</p>
+      </div>
+      <div class="card tinted reveal reveal-d2">
+        <h3 class="t-sub2" style="color:var(--navy)">Respect the switch</h3>
+        <p class="t-body2 mt-2" style="line-height:1.6">Every animation honours <code class="tok">prefers-reduced-motion</code>. Content is never gated behind motion.</p>
+      </div>
+    </div>
+    <div class="mt-6 reveal">
+      <p class="t-body2 mb-4" style="color:var(--text-disabled)">Feel it - hover these:</p>
+      <div class="motion-demo">
+        <span class="motion-chip">Confirms</span>
+        <span class="motion-chip">Guides</span>
+        <span class="motion-chip">Reassures</span>
+        <span class="motion-chip">Never decorates</span>
+      </div>
+    </div>
+    <div class="mt-7 reveal">
+      <a class="btn btn-secondary btn-sm" href="../../design-system/index.html">Next: the design system →</a>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer">
+  <div class="footer-inner">
+    <img src="logo-white.svg" alt="Parcel2Go" style="height:22px;width:auto">
+    <span>Brand guide 2026 - internal reference. Ship like it matters.</span>
+    <span><a href="index.html">Brand identity</a> · <a href="../../design-system/index.html">Design system</a></span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Display ads are built at real pixel sizes; scale each one down to fit its column
+  function fitAds() {
+    document.querySelectorAll('.dad-fit').forEach(function (w) {
+      var ad = w.querySelector('.dad'); if (!ad) return;
+      var W = +ad.dataset.w, H = +ad.dataset.h, k = Math.min(1, w.clientWidth / W);
+      ad.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+      w.style.height = Math.ceil(H * k) + 'px';
+    });
+  }
+  fitAds();
+  window.addEventListener('resize', fitAds);
+
+  function copySwatch(el) {
+    navigator.clipboard.writeText(el.dataset.hex).then(() => {
+      const hint = el.querySelector('.swatch-copy-hint');
+      const prev = hint.textContent;
+      hint.textContent = 'Copied!';
+      hint.style.opacity = '1';
+      setTimeout(() => { hint.textContent = prev; hint.style.opacity = ''; }, 1400);
+    });
+  }
+</script>
+
+<script src="breathe.js"></script>
+<script src="../token-sync.js"></script>
+<script src="../../js/site-header.js"></script>
+</body>
+</html>

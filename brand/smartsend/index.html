@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-brand="smartsend">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Send brand guide 2026 - Ship like it's your business</title>
+<meta name="description" content="The Smart Send by Parcel2Go 2026 brand guide. Identity, voice and design system for the growing UK marketplace seller.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="charts.css">
+<style>
+  /* ---------- Hero: headline left; one sending-space photo right with the product small and floating ---------- */
+  #hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(56px, 8vw, 104px) 24px clamp(64px, 8vw, 104px);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--s-5);
+    align-items: center;
+  }
+  .hero-copy { grid-column: span 5; }
+  .hero-art  { grid-column: 6 / span 7; }
+  .hero-kicker { color: var(--on-navy-faint); }
+  .hero-sub { max-width: 500px; margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--on-hero-body); }
+  .hero-note {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 32px; padding: 9px 14px;
+    border: 1px solid var(--line-on-navy); border-radius: var(--r-sm);
+    font-size: 13px; color: var(--on-navy-muted);
+    background: var(--navy);
+  }
+  .hero-note .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--white); flex-shrink: 0; }
+  #hero h1 .hl-box { --hl-delay: 1.45s; }
+  @media (max-width: 1020px) {
+    .hero-copy, .hero-art { grid-column: span 12; }
+    .hero-art { margin-top: var(--s-6); }
+  }
+
+  /* The stage: a rounded photo, the compact Orders card hanging off its lower-left edge, one chip */
+  .hx { position: relative; padding: 0 0 64px 48px; }
+  .hx-photo {
+    position: relative; overflow: hidden; aspect-ratio: 1800 / 1195;
+    border-radius: var(--r-md); background: var(--navy-2);
+    border: 1px solid rgba(255,255,255,0.14); box-shadow: var(--shadow-win);
+  }
+  .hx-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
+  .hx-photo .fui-demo { left: auto; right: 14px; bottom: 12px; }
+  .hx-chip { position: absolute; right: 18px; top: 18px; font-size: 13px; z-index: 3; }
+  .hx-card {
+    position: absolute; left: 0; bottom: 0; z-index: 4; width: min(304px, 54%);
+    background: var(--white); color: var(--grey-700); font-size: 12px;
+    border-radius: var(--r-md); overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.16);
+    box-shadow: 0 26px 60px rgba(0,10,40,0.5), 0 4px 14px rgba(0,0,0,0.24);
+  }
+  .hx-bar { height: 34px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--navy); }
+  .hx-bar b { font-size: 13px; font-weight: 600; color: var(--white); }
+  .hx-rows { list-style: none; }
+  .hx-rows li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--grey-100); }
+  .hx-rows li:nth-child(even) { background: var(--grey-50); }
+  .hx-rows .it { color: var(--navy); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hx-rows .svc-l { color: var(--navy); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hx-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; }
+  .hx-foot p { font-size: 11.5px; line-height: 1.35; color: var(--grey-700); }
+  .hx-foot b { color: var(--navy); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hx-foot .btn { font-size: 13px; padding: 8px 16px; flex-shrink: 0; }
+  .hero-caption { margin-top: 18px; padding-left: 48px; font-size: 12px; color: var(--on-navy-faint); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  /* Entrance: the photo lands, then the card rises, then the chip; Book pulses once */
+  .hx-photo img { animation: hxImg 900ms cubic-bezier(0.2,0,0,1) 150ms both; }
+  .hx-card { animation: hxUp 700ms cubic-bezier(0.34,1.3,0.64,1) 650ms both; }
+  .hx-chip { animation: hxUp 600ms cubic-bezier(0.34,1.3,0.64,1) 1000ms both; }
+  .hx-foot .btn { animation: hxPulse 900ms cubic-bezier(0.2,0,0,1) 2100ms 1; }
+  @keyframes hxImg { from { opacity: 0; scale: 1.04; } to { opacity: 1; scale: 1; } }
+  @keyframes hxUp { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes hxPulse { 0% { box-shadow: 0 0 0 0 rgba(39,206,90,0.55); } 100% { box-shadow: 0 0 0 12px rgba(39,206,90,0); } }
+  @media (prefers-reduced-motion: reduce) { .hx-photo img, .hx-card, .hx-chip, .hx-foot .btn { animation: none; } }
+  @media (max-width: 560px) {
+    .hx { padding: 0; }
+    .hx-chip { right: auto; left: 10px; top: 10px; font-size: 11px; }
+    .hx-card { position: relative; width: auto; margin: -32px 12px 0; }
+    .hero-caption { padding-left: 0; }
+  }
+  @media (max-width: 380px) { .hx-rows .svc-l .p { display: none; } }
+
+  /* ---------- Trust strip ---------- */
+  #trust-strip { border-top: 1px solid var(--line-on-navy); }
+  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-6); }
+  @media (max-width: 960px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .trust-grid { grid-template-columns: 1fr 1fr; gap: var(--s-5); } }
+  .trust-note { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line-on-navy); font-size: 13px; color: var(--on-navy-muted); }
+  .trust-note b { color: var(--white); font-weight: 600; }
+  .trust-mq { margin-top: var(--s-6); }
+  .trust-mq-label { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--on-navy-faint); margin-bottom: 14px; }
+
+  /* ---------- The house imagery, straight after the hero: a slow strip, one card per image ---------- */
+  #spaces { padding-top: var(--s-8); padding-bottom: var(--s-7); overflow: hidden; }
+  .strip-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
+  .strip-head .lede { margin-top: 12px; max-width: 58ch; font-size: 16px; }
+  .strip-acts { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+  .strip-acts a { font-size: 14px; font-weight: 600; color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+  .strip-pause {
+    font: inherit; font-size: 12px; font-weight: 600; color: var(--white); background: transparent;
+    border: 1px solid rgba(255,255,255,0.3); border-radius: var(--r-sm); padding: 6px 12px; cursor: pointer;
+  }
+  .strip-pause:hover { border-color: var(--white); }
+  .strip { --st-h: 280px; margin-top: var(--s-6); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .strip-track { display: flex; width: max-content; animation: stripScroll 80s linear infinite; }
+  .strip:hover .strip-track, .strip:focus-within .strip-track, .strip.is-paused .strip-track { animation-play-state: paused; }
+  .strip-set { display: flex; gap: 16px; padding-right: 16px; }
+  @keyframes stripScroll { to { transform: translateX(-50%); } }
+  .st { margin: 0; flex-shrink: 0; }
+  .st .fui-stage { height: var(--st-h); border: 1px solid rgba(255,255,255,0.12); }
+  .st.sp .fui-stage { width: calc(var(--st-h) * 1.506); }
+  .st.kit .fui-stage { width: calc(var(--st-h) * 0.8); }
+  .st.cut .fui-stage { width: var(--st-h); }
+  .st .fui { font-size: 11px; animation: none; }
+  .st .cut-img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 94%; width: auto; filter: drop-shadow(0 18px 24px rgba(0,8,32,0.45)); }
+  .st figcaption { margin-top: 10px; font-size: 12px; color: var(--on-navy-faint); }
+  .st figcaption b { color: var(--white); font-weight: 600; }
+  @media (max-width: 560px) { .strip { --st-h: 210px; } .st .fui { font-size: 9px; } }   /* cards shrink with the tile, so they stay off faces */
+  @media (prefers-reduced-motion: reduce) {
+    .strip { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .strip-track { animation: none; }
+    .strip-set[aria-hidden="true"] { display: none; }
+    .strip-pause { display: none; }
+  }
+
+  /* ---------- Inside this guide: a bento of four chapters, each with a visual preview ---------- */
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5); }
+  .bc {
+    position: relative; grid-column: span 5; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--navy-2); border: 1px solid var(--line-on-navy); border-radius: var(--r-md);
+    transition: transform 220ms cubic-bezier(0.2,0,0,1), border-color 220ms ease, box-shadow 220ms ease;
+  }
+  .bc.wide { grid-column: span 7; }
+  .bc:hover, .bc:focus-within { transform: translateY(-4px); border-color: rgba(255,255,255,0.36); box-shadow: 0 24px 56px rgba(0,10,40,0.45); }
+  .bc-link { position: absolute; inset: 0; z-index: 5; border-radius: inherit; }
+  .bc-prev { position: relative; height: 232px; overflow: hidden; border-bottom: 1px solid var(--line-on-navy); }
+  .bc-in { position: absolute; inset: 0; transition: transform 420ms cubic-bezier(0.2,0,0,1); }
+  .bc:hover .bc-in, .bc:focus-within .bc-in { transform: scale(1.03); }
+  .bc-body { padding: var(--s-5) var(--s-6) var(--s-6); display: flex; flex-direction: column; flex: 1; }
+  .toc-num { font-size: 12px; font-weight: 600; color: var(--on-navy-faint); letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+  .toc-title { font-size: 22px; font-weight: 700; margin-top: 8px; color: var(--white); letter-spacing: -0.015em; }
+  .toc-desc { font-size: 14px; line-height: 1.6; color: var(--on-navy-muted); margin-top: 8px; }
+  .toc-go { margin-top: auto; padding-top: 20px; font-size: 14px; font-weight: 600; color: var(--white); display: inline-flex; align-items: center; gap: 6px; }
+  .toc-go .arr { display: inline-block; transition: transform 220ms cubic-bezier(0.2,0,0,1); }
+  .bc:hover .toc-go .arr, .bc:focus-within .toc-go .arr { transform: translateX(4px); }
+  .bc:hover .toc-go, .bc:focus-within .toc-go { text-decoration: underline; text-underline-offset: 4px; }
+  /* 01 - story: the garage, one floating card */
+  .bc-story { background: var(--navy); container-type: inline-size; }
+  .bc-story img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 35%; display: block; }
+  .bc-story .fui { left: 6%; bottom: 12%; font-size: 12px; animation: none; }
+  /* 02 - brand guide: a type and colour specimen */
+  .bc-spec { background: var(--white); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 24px; padding: 24px 28px; }
+  .bc-spec .aa { font-size: 88px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--navy); }
+  .bc-spec .w8 { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--grey-600); }
+  .bc-spec .ln { font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; margin-top: 6px; line-height: 1.2; }
+  .bc-spec .chips { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+  .bc-spec .chips i { width: 28px; height: 28px; border-radius: var(--r-sm); display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); }
+  /* 03 - design system: real components on a dotted grid */
+  .bc-dots { background: var(--grey-50); }   /* plain light panel - the grid on white only runs full width */
+  .bc-dots .cmp { position: absolute; }
+  .bc-dots .cmp.card { background: var(--white); border: 1px solid var(--grey-200); border-radius: var(--r-md); box-shadow: var(--shadow); padding: 10px 12px; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; color: var(--navy); white-space: nowrap; }
+  /* 04 - hero and display: a mini grid-ground hero with a tiny framed Orders window */
+  .bc-hero { padding: 26px 28px; }
+  .bc-hero .mh { font-size: 22px; font-weight: 700; color: var(--white); letter-spacing: -0.02em; line-height: 1.15; max-width: 9ch; position: relative; }
+  .bc-hero .mp { font-size: 11px; color: var(--on-hero-body); margin-top: 8px; max-width: 20ch; line-height: 1.45; position: relative; }
+  .bc-hero .mwin { position: absolute; right: 7%; top: 16%; width: 52%; }
+  .bc-hero .app-bar { height: 20px; padding: 0 8px; }
+  .bc-hero .app-sub { height: 16px; padding: 0 8px; }
+  .bc-hero .app-tab { font-size: 7px; padding: 1px 5px; }
+  .bc-hero .app-logo { height: 10px; }
+  .bc-hero .app-canvas { padding: 8px 10px; }
+  .bc-hero .mrow { display: grid; grid-template-columns: 16px 1fr auto; gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--grey-100); font-size: 9px; color: var(--navy); font-weight: 600; }
+  .bc-hero .mrow .lg { height: 14px; min-width: 16px; padding: 0 3px; } .bc-hero .mrow .lg img { height: 8px; } .bc-hero .mrow .lg.w img { height: 6px; }
+  .bc-hero .mfoot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 9px; font-weight: 700; color: var(--navy); }
+  .bc-hero .mfoot span { background: var(--green); color: var(--navy); border-radius: 3px; padding: 3px 8px; }
+  @media (max-width: 960px) { .bc, .bc.wide { grid-column: span 12; } }
+  @media (max-width: 520px) {
+    .bc-prev { height: 200px; }
+    .bc-body { padding: var(--s-5); }
+    .bc-spec { padding: 20px; gap: 16px; } .bc-spec .aa { font-size: 64px; } .bc-spec .ln { font-size: 18px; }
+    .bc-hero { padding: 20px; }
+    .bc-hero .mh { font-size: 17px; max-width: 7ch; }
+    .bc-hero .mp { display: none; }
+    .bc-hero .mwin { width: 54%; right: 4%; top: 18%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bc, .bc-in, .toc-go .arr { transition: none; } .bc:hover, .bc:focus-within { transform: none; } }
+
+  /* ---------- Expression strip ---------- */
+  .expr-item { border-left: 2px solid var(--navy); padding-left: 20px; }
+  .expr-item h3 { color: var(--navy); font-size: 20px; }
+  .expr-item p { font-size: 14px; line-height: 1.6; margin-top: 8px; color: var(--text-body); }
+  .expr-item .eg { display: block; margin-top: 12px; font-size: 13px; color: var(--navy); font-weight: 500; }
+
+  /* ---------- Logo wall ---------- */
+  .logo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .logo-tile {
+    height: 84px; display: grid; place-items: center; padding: 14px;
+    background: var(--grey-50); border: 1px solid var(--grey-200); border-radius: var(--r-md);
+  }
+  .on-gridlight .logo-tile { background: var(--white); }   /* white tiles straight on the full-width grid on white */
+  .logo-tile img { height: 36px; width: 100%; object-fit: contain; }
+  .logo-tile img.wide { height: 26px; }
+  .logo-tile .word { font-size: 15px; font-weight: 600; color: var(--navy); text-align: center; line-height: 1.25; letter-spacing: -0.01em; }
+  .courier-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .courier-grid img { width: 100%; height: auto; aspect-ratio: 3 / 1; border-radius: var(--r-md); border: 1px solid var(--grey-200); }
+  .courier-more {
+    display: grid; place-items: center; aspect-ratio: 3 / 1; border-radius: var(--r-md);
+    border: 1px dashed var(--grey-300); font-size: 13px; font-weight: 600; color: var(--navy); text-align: center; line-height: 1.3;
+  }
+  .wall-note { margin-top: var(--s-5); font-size: 14px; color: var(--grey-700); }
+  .wall-note b { color: var(--navy); }
+  @media (max-width: 900px) { .logo-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } .courier-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+  @media (max-width: 560px) {
+    .logo-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+    .logo-tile { height: 66px; padding: 10px; }
+    .logo-tile img { height: 28px; } .logo-tile img.wide { height: 19px; }
+    .logo-tile .word { font-size: 13px; }
+    .courier-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  }
+
+  /* ---------- Dark on dark: the bento cards are brighter than the navy under them (tokens in brand.css) ---------- */
+  .bc { background: var(--elev-dark-fill); border-color: var(--elev-dark-edge); box-shadow: var(--elev-dark-shadow); -webkit-backdrop-filter: var(--elev-dark-blur); backdrop-filter: var(--elev-dark-blur); }
+  .bc:hover, .bc:focus-within { background: var(--elev-dark-fill-2); border-color: var(--elev-dark-edge-2); box-shadow: var(--elev-dark-shadow-2); }
+  .bc-prev { border-bottom-color: rgba(255,255,255,0.08); }
+
+
+  /* The PDF download in the hero: a white outline button - the green stays the product's */
+  .hero-dl { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .hero-dl .btn { display: inline-flex; align-items: center; gap: 10px; }
+  .hero-dl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-dl span { font-size: 13px; color: var(--on-navy-faint); }
+</style>
+</head>
+<body>
+
+  <!-- Site header: js/site-header.js (shared with the design system) -->
+
+<!-- ============ Hero ============ -->
+<header id="hero" class="section on-grid" data-grid-pulse="6">
+  <div class="section-inner hero-grid">
+    <div class="hero-copy">
+      <p class="t-eyebrow hero-kicker reveal">Smart Send brand guide - 2026</p>
+      <h1 class="t-oversized wr" style="margin-top:18px;max-width:12ch"><span class="w" style="--i:0">Ship</span> <span class="w" style="--i:1">like</span> <span class="w" style="--i:2">it's</span> <span class="w" style="--i:3">your</span> <span class="w w-last"><span class="hl-box wipe">business.</span></span></h1>
+      <p class="hero-sub reveal reveal-d2">Smart Send by Parcel2Go is the shipping software for the growing UK marketplace seller. Orders from every shop land in one list, your rules pick the service, and the labels print in one go. This guide sets out how it looks, sounds and behaves.</p>
+      <div class="hero-note reveal reveal-d3">
+        <span class="dot"></span>
+        Built for the business you're building.
+      </div>
+      <p class="hero-dl reveal reveal-d3"><a class="btn btn-ghost-inverse btn-sm" href="downloads/Smart-Send-Brand-Guidelines-2026.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Download the guidelines</a><span>PDF &middot; 21 pages &middot; 4.8 MB</span></p>
+    </div>
+
+    <div class="hero-art">
+      <!-- One strong sending-space photo, the product small and floating over it: a compact slice of the real
+           Orders screen (rows, the ready count and Book) hanging off the photo's lower-left edge, and one chip. -->
+      <div class="hx">
+        <div class="hx-photo">
+          <img src="imagery/space-warehouse.jpg" width="1800" height="1195" alt="A seller in her warehouse unit packing an order beside a label printer, the roller door open behind her">
+        </div>
+        <div class="hx-chip fui light"><span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#002060" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9"/></svg></span>Tracking sent to eBay</span></div>
+        <div class="hx-card" role="group" aria-label="The Smart Send Orders screen, demo data: three ready orders from eBay, Etsy and Shopify with their courier services, and 38 ready to book">
+          <div class="hx-bar"><b>Orders</b><span class="demo-tag">Demo data</span></div>
+          <ul class="hx-rows">
+            <li><span class="lg w"><img src="partner-logos/ebay.svg" alt="eBay"></span><span class="it">Wizard robe</span><span class="svc-l"><img class="clg" src="courier-logos/evri.svg" alt="Evri" width="54" height="18">48 <span class="p">&middot; &pound;2.89</span></span></li>
+            <li><span class="lg"><img src="partner-logos/etsy.svg" alt="Etsy"></span><span class="it">Wizard hat</span><span class="svc-l"><img class="clg" src="courier-logos/royal-mail.svg" alt="Royal Mail" width="54" height="18">48 <span class="p">&middot; &pound;3.19</span></span></li>
+            <li><span class="lg"><img src="partner-logos/shopify.svg" alt="Shopify"></span><span class="it">2x Dress</span><span class="svc-l"><img class="clg" src="courier-logos/dpd.webp" alt="DPD" width="54" height="18">Next Day <span class="p">&middot; &pound;6.49</span></span></li>
+          </ul>
+          <div class="hx-foot"><p><b><span class="count" data-to="38" data-dur="800">38</span> ready.</b> Get labels for the orders that are ready.</p><span class="btn btn-primary">Book</span></div>
+        </div>
+      </div>
+      <p class="hero-caption"><span class="demo-tag">Demo data</span> A sending space, with a slice of the real Orders screen floating in it. <a href="brand-guide.html#interface" style="color:var(--white);text-decoration:underline;text-underline-offset:3px">See the full screen</a></p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ The house imagery, straight after the hero ============ -->
+<section id="spaces" class="section on-navy">
+  <div class="section-inner strip-head">
+    <div>
+      <p class="t-eyebrow reveal">Imagery</p>
+      <h2 class="t-h2 reveal reveal-d1" style="margin-top:12px;color:var(--white)">Built for where you send.</h2>
+      <p class="lede reveal reveal-d2">The seller's own sending space, the kit of the trade and cutouts on the grid - each with one card from the real product floating in the clear third. Coded, never baked in. Never an office.</p>
+    </div>
+    <div class="strip-acts reveal reveal-d2">
+      <button type="button" class="strip-pause" aria-pressed="false">Pause</button>
+      <a href="brand-guide.html#photo">See the imagery rules &rarr;</a>
+    </div>
+  </div>
+  <div class="strip reveal" role="region" aria-label="The house imagery: sending spaces, kit and a cutout, each with one floating card. Demo data.">
+    <div class="strip-track">
+      <div class="strip-set">
+        <figure class="st sp">
+          <div class="fui-stage"><img src="imagery/space-shop.jpg" width="1800" height="1195" alt="A shop owner in a homeware backroom wrapping an order in a paper mailer" loading="lazy">
+            <div class="fui light" style="right:5%;top:12%;width:18em">
+              <div class="row"><span style="font-weight:700">Ceramic mug, sage</span><span class="lg"><img src="partner-logos/etsy.svg" alt="Etsy"></span></div>
+              <div class="row sub" style="margin-top:0.3em"><span>750g - 20 x 15 x 12cm</span><span>&pound;24.00</span></div>
+              <div class="row sep"><span class="svc-l"><img class="clg" src="courier-logos/evri.svg" alt="Evri" width="54" height="18"><b>48</b> - &pound;2.89</span><span class="book">Book</span></div>
+            </div>
+            <span class="fui-demo">Demo data</span>
+          </div>
+          <figcaption><b>Shop backroom.</b> An order row.</figcaption>
+        </figure>
+        <figure class="st kit">
+          <div class="fui-stage"><img src="imagery/kit-printer.jpg" width="960" height="1200" alt="A thermal label printer on a navy plinth" loading="lazy">
+            <div class="fui dark" style="left:7%;right:7%;bottom:7%"><div class="row"><span style="font-weight:600">Printing labels</span><span>24 of 38</span></div><div class="prog"><i style="width:63%"></i></div></div>
+          </div>
+          <figcaption><b>The kit.</b> A bulk print.</figcaption>
+        </figure>
+        <figure class="st sp">
+          <div class="fui-stage"><img src="imagery/space-garage.jpg" width="1800" height="1195" alt="A young trainer reseller taping a parcel on a bench in his garage, shelves of boxes behind" loading="lazy">
+            <div class="fui dark" style="left:5%;top:10%;width:19em">
+              <div class="k">Rule Manager - active</div>
+              <div class="rl" style="margin-top:0.7em">Look for when <span class="t">Marketplace</span> <span class="t">Is</span> <span class="lg w"><img src="partner-logos/ebay.svg" alt="eBay"></span></div>
+              <div class="rl">Change <span class="t">Service</span> to <span class="t svc-l"><img class="clg" src="courier-logos/evri.svg" alt="Evri" width="48" height="16">48</span></div>
+            </div>
+            <span class="fui-demo">Demo data</span>
+          </div>
+          <figcaption><b>Garage.</b> A real Rule Manager rule.</figcaption>
+        </figure>
+        <figure class="st cut">
+          <div class="fui-stage on-grid"><img class="cut-img" style="left:60%;height:80%" src="imagery/cut-seller-man.png" width="960" height="1200" alt="A seller carrying three parcels, cut out on the grid ground" loading="lazy">
+            <div class="fui light" style="left:5%;top:4%"><span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#002060" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9"/></svg></span>Tracking sent to Etsy</span></div>
+          </div>
+          <figcaption><b>Cutout on the grid.</b> One chip.</figcaption>
+        </figure>
+        <figure class="st sp">
+          <div class="fui-stage"><img src="imagery/space-unit.jpg" width="1800" height="1195" alt="Two people in hi-vis loading a trolley with parcels in a small unit, one holding a scanner" loading="lazy">
+            <div class="fui dark" style="right:5%;top:9%;width:15em"><div class="k">Orders in transit</div><div class="big">214</div><div class="ssc-mini" data-values="30,42,38,55,61,58,72,80,100" aria-hidden="true"></div></div>
+            <span class="fui-demo">Demo data</span>
+          </div>
+          <figcaption><b>Small unit.</b> An Analytics tile.</figcaption>
+        </figure>
+        <figure class="st kit">
+          <div class="fui-stage"><img src="imagery/kit-parcels.jpg" width="960" height="1200" alt="Three parcels on rising navy plinths" loading="lazy">
+            <div class="fui dark" style="left:7%;right:7%;bottom:7%"><div class="k">Parcel volume - 12 months</div><div class="ssc-mini" data-values="182,395,520,240,210,232,265,290,305,322,340,356" aria-hidden="true"></div></div>
+          </div>
+          <figcaption><b>The kit.</b> Parcel volume, charted.</figcaption>
+        </figure>
+      </div>
+      <div class="strip-set" aria-hidden="true">
+        <figure class="st sp">
+          <div class="fui-stage"><img src="imagery/space-shop.jpg" width="1800" height="1195" alt="" loading="lazy">
+            <div class="fui light" style="right:5%;top:12%;width:18em">
+              <div class="row"><span style="font-weight:700">Ceramic mug, sage</span><span class="lg"><img src="partner-logos/etsy.svg" alt=""></span></div>
+              <div class="row sub" style="margin-top:0.3em"><span>750g - 20 x 15 x 12cm</span><span>&pound;24.00</span></div>
+              <div class="row sep"><span class="svc-l"><img class="clg" src="courier-logos/evri.svg" alt="" width="54" height="18"><b>48</b> - &pound;2.89</span><span class="book">Book</span></div>
+            </div>
+            <span class="fui-demo">Demo data</span>
+          </div>
+          <figcaption><b>Shop backroom.</b> An order row.</figcaption>
+        </figure>
+        <figure class="st kit">
+          <div class="fui-stage"><img src="imagery/kit-printer.jpg" width="960" height="1200" alt="" loading="lazy">
+            <div class="fui dark" style="left:7%;right:7%;bottom:7%"><div class="row"><span style="font-weight:600">Printing labels</span><span>24 of 38</span></div><div class="prog"><i style="width:63%"></i></div></div>
+          </div>
+          <figcaption><b>The kit.</b> A bulk print.</figcaption>
+        </figure>
+        <figure class="st sp">
+          <div class="fui-stage"><img src="imagery/space-garage.jpg" width="1800" height="1195" alt="" loading="lazy">
+            <div class="fui dark" style="left:5%;top:10%;width:19em">
+              <div class="k">Rule Manager - active</div>
+              <div class="rl" style="margin-top:0.7em">Look for when <span class="t">Marketplace</span> <span class="t">Is</span> <span class="lg w"><img src="partner-logos/ebay.svg" alt=""></span></div>
+              <div class="rl">Change <span class="t">Service</span> to <span class="t svc-l"><img class="clg" src="courier-logos/evri.svg" alt="" width="48" height="16">48</span></div>
+            </div>
+            <span class="fui-demo">Demo data</span>
+          </div>
+          <figcaption><b>Garage.</b> A real Rule Manager rule.</figcaption>
+        </figure>
+        <figure class="st cut">
+          <div class="fui-stage on-grid"><img class="cut-img" style="left:60%;height:80%" src="imagery/cut-seller-man.png" width="960" height="1200" alt="" loading="lazy">
+            <div class="fui light" style="left:5%;top:4%"><span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#002060" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9"/></svg></span>Tracking sent to Etsy</span></div>
+          </div>
+          <figcaption><b>Cutout on the grid.</b> One chip.</figcaption>
+        </figure>
+        <figure class="st sp">
+          <div class="fui-stage"><img src="imagery/space-unit.jpg" width="1800" height="1195" alt="" loading="lazy">
+            <div class="fui dark" style="right:5%;top:9%;width:15em"><div class="k">Orders in transit</div><div class="big">214</div><div class="ssc-mini" data-values="30,42,38,55,61,58,72,80,100" aria-hidden="true"></div></div>
+            <span class="fui-demo">Demo data</span>
+          </div>
+          <figcaption><b>Small unit.</b> An Analytics tile.</figcaption>
+        </figure>
+        <figure class="st kit">
+          <div class="fui-stage"><img src="imagery/kit-parcels.jpg" width="960" height="1200" alt="" loading="lazy">
+            <div class="fui dark" style="left:7%;right:7%;bottom:7%"><div class="k">Parcel volume - 12 months</div><div class="ssc-mini" data-values="182,395,520,240,210,232,265,290,305,322,340,356" aria-hidden="true"></div></div>
+          </div>
+          <figcaption><b>The kit.</b> Parcel volume, charted.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Trust strip ============ -->
+<section id="trust-strip" class="section on-navy" style="padding-top:var(--s-7);padding-bottom:var(--s-7)">
+  <div class="section-inner">
+    <div class="trust-grid">
+      <div class="stat-block reveal">
+        <div class="stat-num"><span class="count" data-to="25">25</span></div>
+        <div class="stat-label">Marketplaces and shop platforms, connected to one order list</div>
+      </div>
+      <div class="stat-block reveal reveal-d1">
+        <div class="stat-num"><span class="count" data-to="18">18</span></div>
+        <div class="stat-label">Couriers at Parcel2Go's negotiated rates</div>
+      </div>
+      <div class="stat-block reveal reveal-d2">
+        <div class="stat-num">OBA</div>
+        <div class="stat-label">Royal Mail OBA rates for eBay sellers</div>
+      </div>
+      <div class="stat-block reveal reveal-d3">
+        <div class="stat-num">&pound;0</div>
+        <div class="stat-label">Free plan. No subscription needed.</div>
+      </div>
+    </div>
+    <div class="trust-mq reveal">
+      <p class="trust-mq-label">Connected channels</p>
+      <div class="mq" role="region" aria-label="The 25 marketplaces and shop platforms Smart Send connects to">
+        <div class="mq-track">
+          <div class="mq-set">
+          <span class="mq-tile"><img class="wide" src="partner-logos/ebay.svg" alt="eBay" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/amazon.svg" alt="Amazon" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/shopify.svg" alt="Shopify" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/etsy.svg" alt="Etsy" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/tiktok.svg" alt="TikTok Shop" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/woocommerce.svg" alt="WooCommerce" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/wix.svg" alt="Wix" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/squarespace.svg" alt="Squarespace" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/magento.svg" alt="Magento" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/prestashop.svg" alt="PrestaShop" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/bigcommerce.svg" alt="BigCommerce" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/tesco.svg" alt="Tesco" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/temu.svg" alt="Temu" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/onbuy.svg" alt="OnBuy" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/notonthehighstreet.svg" alt="Not On The High Street" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/ekm.svg" alt="EKM" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/shopwired.svg" alt="ShopWired" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/bluepark.svg" alt="Bluepark" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/bandq.svg" alt="B&amp;Q" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/debenhams.svg" alt="Debenhams" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/decathlon.svg" alt="Decathlon" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/superdrug.svg" alt="Superdrug" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/the-range.webp" alt="The Range" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/mountain-warehouse.svg" alt="Mountain Warehouse" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/freemans.svg" alt="Freemans" loading="lazy"></span>
+          </div>
+          <div class="mq-set" aria-hidden="true">
+          <span class="mq-tile"><img class="wide" src="partner-logos/ebay.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/amazon.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/shopify.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/etsy.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/tiktok.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/woocommerce.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/wix.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/squarespace.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/magento.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/prestashop.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/bigcommerce.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/tesco.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/temu.svg" alt="Temu" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/onbuy.svg" alt="OnBuy" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/notonthehighstreet.svg" alt="Not On The High Street" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/ekm.svg" alt="EKM" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/shopwired.svg" alt="ShopWired" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/bluepark.svg" alt="Bluepark" loading="lazy"></span>
+          <span class="mq-tile"><img src="partner-logos/bandq.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/debenhams.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/decathlon.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/superdrug.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/the-range.webp" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/mountain-warehouse.svg" alt="" loading="lazy"></span>
+          <span class="mq-tile"><img class="wide" src="partner-logos/freemans.svg" alt="" loading="lazy"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="trust-note reveal">Backed by Parcel2Go - <b>4.4/5 on Trustpilot</b> from 200,000+ reviews.</p>
+  </div>
+</section>
+
+<!-- ============ Positioning statement ============ -->
+<section class="section on-white">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">The shift</p>
+    <h2 class="t-h1 reveal reveal-d1" style="max-width:22ch;margin-top:16px;color:var(--navy)">From sending parcels to running a business on them.</h2>
+    <div class="grid-2 mt-7">
+      <p class="lede reveal">Smart Send is where Parcel2Go's relationship with a customer becomes a business relationship. Not a loyalty scheme. Not a tab on the Parcel2Go site. Not a product tier. Sellers move across as their volume grows, and the identity carries that step: unmistakably part of the Parcel2Go family, with its own voice, for the growing UK marketplace seller.</p>
+      <p class="lede reveal reveal-d1">So it looks and behaves like software, not logistics. Clean, systemised, dashboard-native - the company Shopify, Klaviyo and Xero keep - but well short of cold enterprise software. The seller's need is confidence, not price: in control of fulfilment without it eating their evenings. Every page, screen and ad should show that happening, not claim it.</p>
+    </div>
+    <!-- The brand film: 23s, made from the guide (brag-output/ in the Smart Send folder holds the source and the full-quality master) -->
+    <figure class="film reveal" id="film">
+      <div class="film-frame">
+        <video muted playsinline loop preload="metadata" poster="imagery/brand-film-poster.jpg" aria-label="The Smart Send brand film: order cards from every marketplace snap into one Orders list, rules pick the couriers, the batch prints and the tracking goes back to each channel, ending on 25 marketplaces, 18 couriers and the free plan">
+          <source src="imagery/brand-film.mp4" type="video/mp4">
+        </video>
+        <button class="film-play" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M1 1.2v11.6L11 7z" fill="#002060"/></svg></span><span class="lbl">Watch with sound</span><small>0:23</small></button>
+      </div>
+      <figcaption>The Smart Send brand film. Product scenes use demo data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Section cards: a bento, each chapter with a visual preview ============ -->
+<section class="section on-navy">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Inside this guide</p>
+    <h2 class="t-h2 reveal reveal-d1" style="color:var(--white);margin-top:14px">Four <span class="hl-box">chapters</span>. One brand.</h2>
+    <div class="bento mt-7">
+
+      <div class="bc wide reveal">
+        <div class="bc-prev"><div class="bc-in bc-story">
+          <img src="imagery/space-garage.jpg" width="1800" height="1195" alt="" loading="lazy">
+          <div class="fui dark" style="width:15em"><div class="k">Orders</div><div class="row" style="margin-top:0.4em"><span class="big">38 <small>ready</small></span><span class="book">Book</span></div></div>
+        </div></div>
+        <div class="bc-body">
+          <span class="toc-num">01</span>
+          <h3 class="toc-title">Our story</h3>
+          <p class="toc-desc">Why Smart Send exists, the three seller segments it serves, and the reasons to believe it - backed by Parcel2Go.</p>
+          <span class="toc-go">Read the story <span class="arr" aria-hidden="true">&rarr;</span></span>
+        </div>
+        <a class="bc-link" href="story.html" aria-label="01 Our story"></a>
+      </div>
+
+      <div class="bc reveal reveal-d1">
+        <div class="bc-prev"><div class="bc-in bc-spec" aria-hidden="true">
+          <span class="aa">Aa</span>
+          <div>
+            <span class="w8">Inter 400 - 700</span>
+            <p class="ln">Select all. <span class="hl-box">Print once.</span></p>
+            <div class="chips"><i style="background:#002060"></i><i style="background:#16325C"></i><i style="background:#27CE5A"></i><i style="background:#FFFFFF"></i><i style="background:#F7F7F7"></i><i style="background:#444444"></i></div>
+          </div>
+        </div></div>
+        <div class="bc-body">
+          <span class="toc-num">02</span>
+          <h3 class="toc-title">Brand guide</h3>
+          <p class="toc-desc">The rules. Logo and endorsement, colour, type, voice, interface, data and charts, the imagery system, proof and the plans launching autumn 2026.</p>
+          <span class="toc-go">See the rules <span class="arr" aria-hidden="true">&rarr;</span></span>
+        </div>
+        <a class="bc-link" href="brand-guide.html" aria-label="02 Brand guide"></a>
+      </div>
+
+      <div class="bc reveal reveal-d2">
+        <div class="bc-prev"><div class="bc-in bc-dots" aria-hidden="true">
+          <span class="cmp btn btn-primary btn-sm" style="left:12%;top:20%">Book</span>
+          <span class="cmp status is-transit" style="left:44%;top:25%">In transit</span>
+          <span class="cmp card" style="left:70%;top:17%"><span class="status is-delivered sm">Delivered</span></span>
+          <span class="cmp card" style="left:16%;top:56%"><span class="tier-mark"><span class="marks"><i></i><i></i><i class="accent"></i></span>Pro</span></span>
+          <span class="cmp card" style="left:48%;top:60%"><span class="lg w"><img src="partner-logos/ebay.svg" alt=""></span><span class="lg"><img src="partner-logos/etsy.svg" alt=""></span><span class="lg"><img src="partner-logos/shopify.svg" alt=""></span></span>
+        </div></div>
+        <div class="bc-body">
+          <span class="toc-num">03</span>
+          <h3 class="toc-title">Design system</h3>
+          <p class="toc-desc">Every component on both surfaces - buttons, inputs, status and tier badges, KPI tiles, charts, alerts and navigation.</p>
+          <span class="toc-go">Open the system <span class="arr" aria-hidden="true">&rarr;</span></span>
+        </div>
+        <a class="bc-link" href="../../design-system/index.html" aria-label="03 Design system"></a>
+      </div>
+
+      <div class="bc wide reveal reveal-d3">
+        <div class="bc-prev"><div class="bc-in bc-hero on-grid" data-grid-pulse="3" aria-hidden="true">
+          <p class="mh">Ship like it's your business.</p>
+          <p class="mp">Navy that darkens, the grid constant on top.</p>
+          <div class="app-win mwin">
+            <div class="app-bar"><img class="app-logo" src="p2g-logo.svg" alt=""></div><div class="app-sub"><span class="app-tab is-active">Orders</span></div>
+            <div class="app-canvas">
+              <div class="mrow"><span class="lg w"><img src="partner-logos/ebay.svg" alt=""></span><span>Wizard robe</span><span>&pound;2.89</span></div>
+              <div class="mrow"><span class="lg"><img src="partner-logos/etsy.svg" alt=""></span><span>Wizard hat</span><span>&pound;3.19</span></div>
+              <div class="mrow"><span class="lg"><img src="partner-logos/shopify.svg" alt=""></span><span>2x Dress</span><span>&pound;6.49</span></div>
+              <div class="mfoot">38 ready<span>Book</span></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="bc-body">
+          <span class="toc-num">04</span>
+          <h3 class="toc-title">Hero and display</h3>
+          <p class="toc-desc">Navy that darkens with the grid constant on top, the product in a frame - or a sending space with the product floating in it. How Smart Send leads every hero, cover and ad.</p>
+          <span class="toc-go">See the ground <span class="arr" aria-hidden="true">&rarr;</span></span>
+        </div>
+        <a class="bc-link" href="brand-guide.html#hero" aria-label="04 Hero and display"></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ Brand expression ============ -->
+<section class="section on-light">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">How the brand behaves</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px">Confident. Clear. Efficient. Direct.</h2>
+    <div class="grid-4 mt-7">
+      <div class="expr-item reveal">
+        <h3>Confident</h3>
+        <p>We know what we're doing. Short sentences, active voice, no hedging. The product proves the claim.</p>
+        <span class="eg">"Ship 50 eBay orders in the time it used to take to ship 5."</span>
+      </div>
+      <div class="expr-item reveal reveal-d1">
+        <h3>Clear</h3>
+        <p>One idea per sentence. Everyday words with a professional register. Precise, never jargon.</p>
+        <span class="eg">"Connect your eBay store. We'll import your orders."</span>
+      </div>
+      <div class="expr-item reveal reveal-d2">
+        <h3>Efficient</h3>
+        <p>The seller's time is the product. Every word, screen and step has to earn its place.</p>
+        <span class="eg">"Select all, print once."</span>
+      </div>
+      <div class="expr-item reveal reveal-d3">
+        <h3>Direct</h3>
+        <p>Say what needs saying. Lead with the outcome, then the how. Never bury the benefit in the process.</p>
+        <span class="eg">"Free plan. No subscription needed."</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Logo wall: the grid on white, edge to edge ============ -->
+<section class="section on-gridlight">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Where sellers already sell</p>
+    <h2 class="t-h2 reveal reveal-d1" style="margin-top:14px;max-width:26ch">25 marketplaces and shop platforms. One order list.</h2>
+    <p class="lede reveal reveal-d2" style="margin-top:16px">Smart Send sits alongside the tools sellers already trust. Their logos appear in their own colours, on a light tile, at one optical size. Never recoloured to navy, never redrawn.</p>
+    <div class="logo-grid mt-6 reveal">
+      <div class="logo-tile"><img class="wide" src="partner-logos/ebay.svg" alt="eBay"></div>
+      <div class="logo-tile"><img src="partner-logos/amazon.svg" alt="Amazon"></div>
+      <div class="logo-tile"><img src="partner-logos/shopify.svg" alt="Shopify"></div>
+      <div class="logo-tile"><img src="partner-logos/etsy.svg" alt="Etsy"></div>
+      <div class="logo-tile"><img src="partner-logos/tiktok.svg" alt="TikTok Shop"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/woocommerce.svg" alt="WooCommerce"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/wix.svg" alt="Wix"></div>
+      <div class="logo-tile"><img src="partner-logos/squarespace.svg" alt="Squarespace"></div>
+      <div class="logo-tile"><img src="partner-logos/magento.svg" alt="Magento"></div>
+      <div class="logo-tile"><img src="partner-logos/prestashop.svg" alt="PrestaShop"></div>
+      <div class="logo-tile"><img src="partner-logos/bigcommerce.svg" alt="BigCommerce"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/tesco.svg" alt="Tesco"></div>
+      <div class="logo-tile"><img src="partner-logos/temu.svg" alt="Temu"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/onbuy.svg" alt="OnBuy"></div>
+      <div class="logo-tile"><img src="partner-logos/notonthehighstreet.svg" alt="Not On The High Street"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/ekm.svg" alt="EKM"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/shopwired.svg" alt="ShopWired"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/bluepark.svg" alt="Bluepark"></div>
+      <div class="logo-tile"><img src="partner-logos/bandq.svg" alt="B&amp;Q"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/debenhams.svg" alt="Debenhams"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/decathlon.svg" alt="Decathlon"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/superdrug.svg" alt="Superdrug"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/the-range.webp" alt="The Range"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/mountain-warehouse.svg" alt="Mountain Warehouse"></div>
+      <div class="logo-tile"><img class="wide" src="partner-logos/freemans.svg" alt="Freemans"></div>
+    </div>
+    <p class="wall-note reveal">Not on the list? <b>Import by CSV</b> with a saved mapping. Channels without a usable mark are set in Inter 600 at the same optical weight, so the wall reads as one system.</p>
+
+    <h3 class="t-h3 reveal" style="margin-top:var(--s-8)">18 couriers, one price panel</h3>
+    <div class="courier-grid mt-5 reveal">
+      <img src="courier-logos/royal-mail.svg" alt="Royal Mail">
+      <img src="courier-logos/evri.svg" alt="Evri">
+      <img src="courier-logos/inpost.svg" alt="InPost">
+      <img src="courier-logos/yodel.svg" alt="Yodel">
+      <img src="courier-logos/fedex.svg" alt="FedEx">
+      <span class="courier-more">+ 13 more</span>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer">
+  <div class="footer-inner">
+    <img src="logo-white.svg" alt="Smart Send by Parcel2Go" style="height:26px;width:auto">
+    <span>Brand guide 2026 - internal reference. Ship like it's your business.</span>
+    <span><a href="../../design-system/index.html">Design system</a> &middot; <a href="brand-guide.html">Brand guide</a></span>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+<script src="charts.js"></script>
+<script src="film.js"></script>
+<script>
+  // Scroll reveal - respects prefers-reduced-motion via CSS
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const reduce = window.SSMotion ? window.SSMotion.reduce : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // The imagery strip: slow, pauses on hover or focus, and has a real pause button (reduced motion: static, scrolls by hand)
+  (function () {
+    const strip = document.querySelector('#spaces .strip'), btn = document.querySelector('#spaces .strip-pause');
+    if (!strip || !btn) return;
+    btn.addEventListener('click', () => {
+      const on = strip.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.textContent = on ? 'Play' : 'Pause';
+    });
+  })();
+</script>
+
+<script src="../../js/site-header.js"></script>
+</body>
+</html>

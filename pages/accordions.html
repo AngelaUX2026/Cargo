@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accordions - Cargo Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Accordions</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Accordions</h1>
+            <p class="ds-page-intro">Accordions let users show and hide sections of related content on a page. They reduce cognitive load by keeping pages focused while making additional detail available on demand.</p>
+          </div>
+
+          <!-- Section: Demo -->
+          <section class="ds-section" id="demo" data-section="demo">
+            <h2 class="ds-section__title">Demo</h2>
+            <p class="ds-section__description">Click any item to expand or collapse it - only one is open at a time. Switch the tag to see the same content in each of the three visual variants.</p>
+
+            <div class="tag-row" style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-16);" role="toolbar" aria-label="Accordion variant">
+              <button class="tag tag--active" data-accordion-variant="default">Default</button>
+              <button class="tag" data-accordion-variant="bordered">Bordered</button>
+              <button class="tag" data-accordion-variant="flush">Flush</button>
+            </div>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;padding:var(--space-32);">
+                <div id="variant-demo-canvas" style="max-width:640px;width:100%;"></div>
+              </div>
+              <div class="ds-demo__label" id="variant-demo-label"></div>
+            </div>
+          </section>
+
+          <script>
+          (function () {
+            function chevron() {
+              return '<span class="ds-accordion__icon icon icon--chevron-lg-down"></span>';
+            }
+            function item(idPrefix, i, title, content, open) {
+              var trigId = 'trig-' + idPrefix + '-' + i;
+              var bodyId = idPrefix + '-' + i;
+              return '<div class="ds-accordion__item">' +
+                '<button id="' + trigId + '" class="ds-accordion__trigger" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + bodyId + '">' +
+                  title + chevron() +
+                '</button>' +
+                '<div class="ds-accordion__body' + (open ? ' is-open' : '') + '" id="' + bodyId + '" role="region" aria-labelledby="' + trigId + '">' +
+                  '<div class="ds-accordion__content">' + content + '</div>' +
+                '</div>' +
+              '</div>';
+            }
+
+            var FAQS = [
+              ['What couriers do you work with?', 'We work with the UK\'s most trusted couriers including Evri, DPD, DHL, Parcelforce, UPS, Yodel, and more. You can compare prices and services from all of them in one place to find the best option for your parcel.'],
+              ['How do I track my parcel?', 'Once your parcel has been collected, you\'ll receive a tracking number by email. You can use this to follow your parcel\'s progress on the courier\'s website, or track it directly from your Parcel2Go account.'],
+              ['Can I send fragile items?', 'Yes, you can send fragile items, but you\'ll need to package them securely. Use plenty of bubble wrap, fill any empty space in the box, and mark the outside clearly as fragile. Some couriers offer specialist fragile item services - you\'ll see these during the booking process.'],
+              ['What happens if my parcel is delayed?', 'If your parcel is delayed beyond the estimated delivery date, check the tracking first as it may show a reason. If the delay continues, contact our customer support team and we\'ll chase it with the courier on your behalf.'],
+              ['How do I get a refund?', 'If your parcel is lost or damaged, you may be eligible for a refund or compensation. Log into your account, find the relevant booking, and raise a claim. Our team will review it and get back to you within 5 working days.']
+            ];
+
+            function faqItems(idPrefix) {
+              return FAQS.map(function (f, i) { return item(idPrefix, i + 1, f[0], f[1], i === 0); }).join('');
+            }
+
+            var VARIANTS = {
+              default: {
+                label: 'Default - one outer border around the group, horizontal dividers between items.',
+                html: '<div class="ds-accordion" data-single="true" style="width:100%;">' + faqItems('acc-default') + '</div>'
+              },
+              bordered: {
+                label: 'Bordered - each item is a separate card with its own border, no outer border around the group.',
+                html: '<div class="ds-accordion ds-accordion--bordered" data-single="true" style="width:100%;">' + faqItems('acc-bordered') + '</div>'
+              },
+              flush: {
+                label: 'Flush - no horizontal padding. Use inside existing card containers.',
+                html: '<div class="ds-accordion ds-accordion--flush" data-single="true" style="width:100%;">' + faqItems('acc-flush') + '</div>'
+              }
+            };
+
+            var canvas = document.getElementById('variant-demo-canvas');
+            var label = document.getElementById('variant-demo-label');
+
+            function render(key) {
+              var v = VARIANTS[key];
+              canvas.innerHTML = v.html;
+              label.textContent = v.label;
+              document.querySelectorAll('[data-accordion-variant]').forEach(function (t) {
+                t.classList.toggle('tag--active', t.getAttribute('data-accordion-variant') === key);
+              });
+              if (typeof initAccordions === 'function') initAccordions();
+            }
+
+            document.querySelectorAll('[data-accordion-variant]').forEach(function (t) {
+              t.addEventListener('click', function () { render(t.getAttribute('data-accordion-variant')); });
+            });
+            render('default');
+          })();
+          </script>
+
+          <!-- Section: Anatomy -->
+          <section class="ds-section" id="anatomy" data-section="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">Token values that make up accordion trigger and panel components.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Trigger font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Trigger font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code> <code class="ds-token-name">--space-20</code></td><td class="ds-token-value">16px 20px</td><td></td><td>Trigger padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Trigger gap (icon)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-20</code> <code class="ds-token-name">--space-16</code></td><td class="ds-token-value">20px 16px</td><td></td><td>Content padding</td></tr>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Default variant outer border and Bordered variant item borders - matches form field borders</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Divider between items</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Outer border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-sm</code></td><td class="ds-token-value">4px</td><td></td><td>Bordered variant item radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td></td><td>Bordered variant gap and padding</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: States -->
+          <section class="ds-section" id="states" data-section="states">
+            <h2 class="ds-section__title">States</h2>
+            <p class="ds-section__description">The accordion trigger button has four states.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;padding:0;gap:0;overflow-x:auto;">
+              <div style="width:100%;min-width:420px;">
+
+                <!-- Header row -->
+                <div style="display:grid;grid-template-columns:120px 1fr;width:100%;box-sizing:border-box;border-bottom:var(--border-width-sm) solid var(--border-subtle);background:var(--surface-bg);">
+                  <div style="padding:var(--space-12) var(--space-16);font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--text-body-primary);">State</div>
+                  <div style="padding:var(--space-12) var(--space-16);font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--text-body-primary);">Preview</div>
+                </div>
+
+                <!-- Default closed -->
+                <div style="display:grid;grid-template-columns:120px 1fr;width:100%;box-sizing:border-box;align-items:center;border-bottom:var(--border-width-sm) solid var(--border-subtle);">
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Default</div>
+                  <div style="padding:var(--space-8) var(--space-16);">
+                    <div style="border-top:var(--border-width-sm) solid var(--border-subtle);">
+                      <button class="ds-accordion__trigger" style="pointer-events:none;" aria-expanded="false">
+                        Accordion item title
+                        <span class="ds-accordion__icon icon icon--chevron-lg-down"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Hover -->
+                <div style="display:grid;grid-template-columns:120px 1fr;width:100%;box-sizing:border-box;align-items:center;border-bottom:var(--border-width-sm) solid var(--border-subtle);">
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Hover</div>
+                  <div style="padding:var(--space-8) var(--space-16);">
+                    <div style="border-top:var(--border-width-sm) solid var(--border-subtle);">
+                      <button class="ds-accordion__trigger" style="pointer-events:none;background:var(--surface-brand-01);color:var(--color-secondary);" aria-expanded="false">
+                        Accordion item title
+                        <span class="ds-accordion__icon icon icon--chevron-lg-down" style="color:var(--color-secondary);"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Open -->
+                <div style="display:grid;grid-template-columns:120px 1fr;width:100%;box-sizing:border-box;align-items:center;border-bottom:var(--border-width-sm) solid var(--border-subtle);">
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Open</div>
+                  <div style="padding:var(--space-8) var(--space-16);">
+                    <div style="border-top:var(--border-width-sm) solid var(--border-subtle);">
+                      <button class="ds-accordion__trigger" style="pointer-events:none;color:var(--color-secondary);" aria-expanded="true">
+                        Accordion item title
+                        <span class="ds-accordion__icon icon icon--chevron-lg-down" style="color:var(--color-secondary);transform:rotate(180deg);"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Focus -->
+                <div style="display:grid;grid-template-columns:120px 1fr;width:100%;box-sizing:border-box;align-items:center;border-bottom:var(--border-width-sm) solid var(--border-subtle);">
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Focus</div>
+                  <div style="padding:var(--space-8) var(--space-16);">
+                    <div style="border-top:var(--border-width-sm) solid var(--border-subtle);">
+                      <button class="ds-accordion__trigger" style="pointer-events:none;outline:var(--border-width-lg) solid var(--color-focus-ring);outline-offset:-3px;border-radius:2px;" aria-expanded="false">
+                        Accordion item title
+                        <span class="ds-accordion__icon icon icon--chevron-lg-down"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Disabled -->
+                <div style="display:grid;grid-template-columns:120px 1fr;width:100%;box-sizing:border-box;align-items:center;">
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Disabled</div>
+                  <div style="padding:var(--space-8) var(--space-16);">
+                    <div style="border-top:var(--border-width-sm) solid var(--border-subtle);">
+                      <button class="ds-accordion__trigger" style="pointer-events:none;color:var(--text-body-disabled);" disabled aria-expanded="false">
+                        Accordion item title
+                        <span class="ds-accordion__icon icon icon--chevron-lg-down" style="color:var(--text-body-disabled);"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              </div>
+              <div class="ds-demo__label">Trigger states</div>
+            </div>
+
+          </section>
+
+          <!-- Section: Payment method row -->
+          <section class="ds-section" id="payment-method-row" data-section="payment-method-row">
+            <h2 class="ds-section__title">Payment Method Row</h2>
+            <p class="ds-section__description">An accordion trigger styled for choosing a payment method or channel by its brand logo, used on <a href="payment-options.html" class="ds-link ds-link--body-2">Payment Options</a>. Moved here from Select Box - it expands a panel in place rather than making a selection, so it's an accordion, not a select control. Supports Default, Loading, and Open states.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction: column;">
+                <div style="display:flex; flex-direction:column; gap:var(--space-16); max-width:320px; width:100%;">
+
+                  <div>
+                    <p style="font-size:var(--font-size-caption);color:var(--text-body-secondary);margin:0 0 var(--space-4);">Default</p>
+                    <button class="select-social" type="button" aria-expanded="false">
+                      <img src="../assets/partners/payment/GooglePay.svg" alt="Google" class="select-social__logo">
+                      <span class="select-social__label">Pay with Google</span>
+                      <img src="../assets/icons/ChevronSMDown.svg" class="select-social__chevron" aria-hidden="true">
+                    </button>
+                  </div>
+
+                  <div>
+                    <p style="font-size:var(--font-size-caption);color:var(--text-body-secondary);margin:0 0 var(--space-4);">Loading</p>
+                    <button class="select-social" type="button" disabled aria-busy="true">
+                      <img src="../assets/partners/payment/GooglePay.svg" alt="Google" class="select-social__logo">
+                      <span class="select-social__label">Pay with Google</span>
+                      <span class="select-social__spinner" aria-hidden="true"></span>
+                    </button>
+                  </div>
+
+                  <div>
+                    <p style="font-size:var(--font-size-caption);color:var(--text-body-secondary);margin:0 0 var(--space-4);">Open</p>
+                    <div class="select-social-item select-social-item--open">
+                      <button id="trig-social-demo" class="select-social select-social--open" type="button" aria-expanded="true" aria-controls="social-demo-panel">
+                        <img src="../assets/partners/payment/GooglePay.svg" alt="Google" class="select-social__logo">
+                        <span class="select-social__label">Pay with Google</span>
+                        <img src="../assets/icons/ChevronSMDown.svg" class="select-social__chevron" aria-hidden="true">
+                      </button>
+                      <div class="select-social__panel" id="social-demo-panel" role="region" aria-labelledby="trig-social-demo">
+                        <button class="btn btn--secondary btn--lg" style="width:100%;">
+                          <img src="../assets/partners/payment/GooglePay Full.svg" alt="Google Pay" style="height:32px;width:auto;">
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="ds-demo__label">Default, Loading, and Open states</div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">html</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>&lt;!-- Default --&gt;
+&lt;button class="select-social" type="button" aria-expanded="false"&gt;
+  &lt;img class="select-social__logo" src="google.svg" alt="Google"&gt;
+  &lt;span class="select-social__label"&gt;Pay with Google&lt;/span&gt;
+  &lt;!-- chevron svg --&gt;
+&lt;/button&gt;
+
+&lt;!-- Loading --&gt;
+&lt;button class="select-social" type="button" disabled aria-busy="true"&gt;
+  ...
+  &lt;span class="select-social__spinner" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- Open: same trigger/panel/aria-controls pattern as every other
+     accordion on this page - wrap in .select-social-item so the group
+     owns one continuous border instead of the trigger and panel each
+     drawing their own. Panel content matches Payment Options - a
+     full-width secondary button with the brand's logo. --&gt;
+&lt;div class="select-social-item select-social-item--open"&gt;
+  &lt;button id="trig-x" class="select-social select-social--open" type="button"
+          aria-expanded="true" aria-controls="panel-x"&gt;...&lt;/button&gt;
+  &lt;div class="select-social__panel" id="panel-x" role="region" aria-labelledby="trig-x"&gt;
+    &lt;button class="btn btn--secondary btn--lg" style="width:100%;"&gt;
+      &lt;img src="google-pay-full.svg" alt="Google Pay" style="height:32px;width:auto;"&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Section: Multi-open -->
+          <section class="ds-section" id="multi" data-section="multi">
+            <h2 class="ds-section__title">Multi-Open Mode</h2>
+            <p class="ds-section__description">By default, all items can be open simultaneously. This is useful for FAQs or reference content where users may want to compare multiple answers.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;padding:var(--space-32);">
+                <div class="ds-accordion" style="max-width:640px;width:100%;">
+
+                  <div class="ds-accordion__item">
+                    <button id="trig-acc-multi-1" class="ds-accordion__trigger" aria-expanded="true" aria-controls="acc-multi-1">
+                      Standard delivery - how long does it take?
+                      <span class="ds-accordion__icon icon icon--chevron-lg-down"></span>
+                    </button>
+                    <div class="ds-accordion__body is-open" id="acc-multi-1" role="region" aria-labelledby="trig-acc-multi-1">
+                      <div class="ds-accordion__content">Standard delivery typically takes 2-3 working days. Exact times vary by courier and destination - you'll see an estimated delivery date when you get your quote.</div>
+                    </div>
+                  </div>
+
+                  <div class="ds-accordion__item">
+                    <button id="trig-acc-multi-2" class="ds-accordion__trigger" aria-expanded="true" aria-controls="acc-multi-2">
+                      Next day delivery - how does it work?
+                      <span class="ds-accordion__icon icon icon--chevron-lg-down"></span>
+                    </button>
+                    <div class="ds-accordion__body is-open" id="acc-multi-2" role="region" aria-labelledby="trig-acc-multi-2">
+                      <div class="ds-accordion__content">Book and drop off your parcel before the courier's cut-off time and it will be delivered the next working day. Cut-off times vary by courier - usually between 3pm and 5pm.</div>
+                    </div>
+                  </div>
+
+                  <div class="ds-accordion__item">
+                    <button id="trig-acc-multi-3" class="ds-accordion__trigger" aria-expanded="false" aria-controls="acc-multi-3">
+                      Do you offer same-day delivery?
+                      <span class="ds-accordion__icon icon icon--chevron-lg-down"></span>
+                    </button>
+                    <div class="ds-accordion__body" id="acc-multi-3" role="region" aria-labelledby="trig-acc-multi-3">
+                      <div class="ds-accordion__content">Same-day delivery is available in selected areas through certain couriers. Enter your postcode when getting a quote to see if same-day options are available for your location.</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="ds-demo__label">Multi-Open Mode - multiple items can be expanded simultaneously</div>
+            </div>
+          </section>
+
+          <!-- Section: Tokens -->
+          <section class="ds-section" id="tokens" data-section="tokens">
+            <h2 class="ds-section__title">Tokens</h2>
+            <p class="ds-section__description">Design tokens used across the accordion component.</p>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Trigger label colour (default and closed state)</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Trigger label and icon colour on hover and when open</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Trigger background on hover</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Body content text colour</td></tr>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Default variant outer border and Bordered variant item borders - matches form field borders</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Dividers between items</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Outer border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-disabled</code></td><td class="ds-token-value">#595959</td><td><span class="ds-token-swatch" style="background:var(--text-body-disabled);"></span></td><td>Disabled trigger text and icon - matches disabled form field text</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Keyboard focus outline (inset, outline-offset: -3px)</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td></td><td>Trigger label and body content font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Trigger label font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code> <code class="ds-token-name">--space-20</code></td><td class="ds-token-value">16px 20px</td><td></td><td>Trigger padding - Vertical and horizontal padding on the trigger button</td></tr>
+                  <tr><td><code class="ds-token-name">--space-20</code> <code class="ds-token-name">--space-16</code></td><td class="ds-token-value">20px 16px</td><td></td><td>Content padding - Padding on the expanded content area</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-sm</code></td><td class="ds-token-value">4px</td><td></td><td>Border radius on bordered variant items</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Code -->
+          <section class="ds-section" id="code" data-section="code">
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">Add <code>data-single="true"</code> to the container to limit to one open item at a time. Omit it for multi-open behaviour. Add <code>ds-accordion--divided</code> to draw a border between each trigger and its content - it's off by default.</p>
+
+            <div class="ds-card">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span>HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;!-- Default accordion (multi-open) --&gt;
+&lt;div class="ds-accordion"&gt;
+  &lt;div class="ds-accordion__item"&gt;
+    &lt;button class="ds-accordion__trigger"
+            aria-expanded="false"
+            aria-controls="item-1"&gt;
+      Item title
+      &lt;span class="ds-accordion__icon icon icon--chevron-lg-down"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="ds-accordion__body" id="item-1" role="region"&gt;
+      &lt;div class="ds-accordion__content"&gt;
+        Content goes here.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Bordered, single-open --&gt;
+&lt;div class="ds-accordion ds-accordion--bordered" data-single="true"&gt;
+  ...
+&lt;/div&gt;
+
+&lt;!-- Flush (no horizontal padding) --&gt;
+&lt;div class="ds-accordion ds-accordion--flush"&gt;
+  ...
+&lt;/div&gt;
+
+&lt;!-- Add a divider between the trigger and its content - off by default --&gt;
+&lt;div class="ds-accordion ds-accordion--divided"&gt;
+  ...
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: Accessibility -->
+          <section class="ds-section" id="accessibility" data-section="accessibility">
+            <h2 class="ds-section__title">Accessibility</h2>
+            <p class="ds-section__description">Accordions must be fully keyboard navigable and communicate expand/collapse state to assistive technology.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Semantic trigger</td>
+                    <td>Use a native <code>&lt;button&gt;</code> element - never a div or span</td>
+                  </tr>
+                  <tr>
+                    <td>Expanded state</td>
+                    <td>Toggle <code>aria-expanded="true"</code> / <code>"false"</code> on the trigger button to communicate state to screen readers</td>
+                  </tr>
+                  <tr>
+                    <td>Content region</td>
+                    <td>Add <code>role="region"</code> to the body panel; link it to the trigger via <code>aria-controls</code> (trigger) and matching <code>id</code> (panel)</td>
+                  </tr>
+                  <tr>
+                    <td>Hidden content</td>
+                    <td>Use CSS <code>max-height: 0; overflow: hidden</code> to hide collapsed panels - not <code>display:none</code>, so the transition works and focus is still managed correctly</td>
+                  </tr>
+                  <tr>
+                    <td>Keyboard navigation</td>
+                    <td>Tab moves focus to each trigger; Enter or Space toggles the item. Do not trap focus inside the panel.</td>
+                  </tr>
+                  <tr>
+                    <td>Focus visibility</td>
+                    <td><code class="ds-token-name">--color-focus-ring</code> outline applied inset on <code>:focus-visible</code></td>
+                  </tr>
+                  <tr>
+                    <td>Disabled items</td>
+                    <td>Use the native <code>disabled</code> attribute on the button so it is skipped by Tab and announced as unavailable</td>
+                  </tr>
+                  <tr>
+                    <td>Icon</td>
+                    <td>The chevron icon is decorative - wrap in <code>&lt;span aria-hidden="true"&gt;</code> or use <code>aria-hidden</code> on the SVG</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Guidelines -->
+          <section class="ds-section" id="guidelines" data-section="guidelines">
+            <h2 class="ds-section__title">When to Use</h2>
+            <p class="ds-section__description">Accordions help manage information density without hiding content permanently.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use accordions when</div>
+                <ul class="ds-do-dont__list">
+                  <li>A page contains several sections and most users only need to read a few of them</li>
+                  <li>Content is too long to display all at once without overwhelming the user</li>
+                  <li>Sections are independent of each other and can be understood in isolation</li>
+                  <li>Showing an FAQ, help content, or settings groups</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use accordions when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Most users will need to see all the content - show it directly instead</li>
+                  <li>The content is a sequential step-by-step process - use a stepper instead</li>
+                  <li>There is only one item - just show the content without the wrapper</li>
+                  <li>The hidden content is critical to a task - don't make users discover it</li>
+                </ul>
+              </div>
+            </div>
+
+          </section>
+
+          <section class="ds-section" id="best-practices" data-section="best-practices">
+            <h2 class="ds-section__title">Best Practices</h2>
+            <div class="card card--elevated">
+              <div class="card__body">
+                <ul class="ds-best-practices">
+              <li>Keep trigger labels short and scannable - users read them to decide whether to expand</li>
+              <li>Use sentence case for all trigger labels</li>
+              <li>Avoid nesting accordions inside accordions</li>
+              <li>Use single-open mode when items are mutually exclusive; multi-open when users may need to compare</li>
+              <li>Do not use accordions purely to shorten a page - consider whether the content belongs on a separate page instead</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page navigation -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#demo" class="ds-on-page-nav__link">Demo</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#states" class="ds-on-page-nav__link">States</a>
+          <a href="#payment-method-row" class="ds-on-page-nav__link">Payment Method Row</a>
+          <a href="#multi" class="ds-on-page-nav__link">Multi-Open Mode</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#guidelines" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#best-practices" class="ds-on-page-nav__link">Best Practices</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  function initAccordions() {
+    document.querySelectorAll('.ds-accordion__trigger').forEach(trigger => {
+      // Skip triggers already wired (variants section static items)
+      if (trigger._wired) return;
+      trigger._wired = true;
+
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.ds-accordion__item');
+        if (item.classList.contains('ds-accordion__item--disabled')) return;
+
+        const accordion = item.closest('.ds-accordion');
+        const isSingle = accordion.dataset.single === 'true';
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        const body = item.querySelector('.ds-accordion__body');
+
+        // In single mode, close all other items first
+        if (isSingle && !isOpen) {
+          accordion.querySelectorAll('.ds-accordion__item').forEach(otherItem => {
+            if (otherItem === item) return;
+            const otherTrigger = otherItem.querySelector('.ds-accordion__trigger');
+            const otherBody = otherItem.querySelector('.ds-accordion__body');
+            otherTrigger.setAttribute('aria-expanded', 'false');
+            otherBody.classList.remove('is-open');
+          });
+        }
+
+        // Toggle this item
+        trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        body.classList.toggle('is-open', !isOpen);
+      });
+    });
+  }
+
+  function copyCode(btn) {
+    const code = btn.closest('.ds-code-block').querySelector('code');
+    navigator.clipboard.writeText(code.textContent).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+  }
+
+  initAccordions();
+</script>
+</body>
+</html>

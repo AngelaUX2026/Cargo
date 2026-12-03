@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Additional Order Options - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="order-summary-page.html">Order Summary Page</a>
+        <span class="sep">/</span>
+        <span class="current">Additional Order Options</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Additional Order Options</h1>
+            <p class="ds-page-intro">Two optional actions that can reduce what the customer pays — entering a discount code, and claiming a referral. Both are collapsed to a single quiet row by default so they never compete with the order total, and both expand in place when the customer chooses to use them.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Sitting between the price rows and the order total inside <a href="pricing-breakdown.html" class="ds-link ds-link--body-2">Pricing Breakdown</a></li>
+                  <li>An optional action could lower the price but most customers will skip it</li>
+                  <li>The action needs confirming in place without leaving the page</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The action is required to continue — required fields belong in a journey panel</li>
+                  <li>Selling an extra rather than reducing the price — use <a href="upsells.html" class="ds-link ds-link--body-2">Upsells</a></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Discount Codes -->
+          <section class="ds-section" id="discount-codes" data-section>
+            <h2 class="ds-section__title">Discount Codes</h2>
+            <p class="ds-section__description">Four states in one row. It starts as a prompt, expands to an input, then resolves to either applied or invalid. The row never changes height class or moves position, so the customer's eye stays where it was.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Discount code states">
+                  <button class="tag tag--active" data-variant="prompt">Prompt</button>
+                  <button class="tag" data-variant="entry">Entry</button>
+                  <button class="tag" data-variant="applied">Applied</button>
+                  <button class="tag" data-variant="invalid">Invalid</button>
+                </div>
+                <p id="dc-variant-description" class="ds-variant-description"></p>
+                <div id="dc-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="dc-demo-code"></code></pre>
+            </div>
+
+            <div class="table-wrapper" style="margin-top:var(--space-24);">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>State</th>
+                    <th>Class</th>
+                    <th>Icon</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Prompt</td>
+                    <td><code>option-row</code></td>
+                    <td>Star, heading colour</td>
+                    <td>Click Here opens the input</td>
+                  </tr>
+                  <tr>
+                    <td>Entry</td>
+                    <td><code>option-row</code> + <code>option-row__form</code></td>
+                    <td>Star, heading colour</td>
+                    <td>Apply submits the code</td>
+                  </tr>
+                  <tr>
+                    <td>Applied</td>
+                    <td><code>option-row option-row--applied</code></td>
+                    <td>Tick</td>
+                    <td>Remove clears the code</td>
+                  </tr>
+                  <tr>
+                    <td>Invalid</td>
+                    <td><code>option-row option-row--invalid</code></td>
+                    <td>Cross</td>
+                    <td>Try Another Code reopens the input</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Refer a Friend -->
+          <section class="ds-section" id="refer-a-friend" data-section>
+            <h2 class="ds-section__title">Refer a Friend</h2>
+            <p class="ds-section__description">The same row component with a single state. It asks one question and links out to the referral flow — there is nothing to validate in place, so it has no applied or invalid state.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background:var(--surface-bg); padding:var(--space-32);">
+                <div class="option-row" style="width:100%;">
+                  <span class="option-row__icon icon icon--refer-friend" aria-hidden="true"></span>
+                  <span class="option-row__body"><a href="#" class="ds-link ds-link--body-2">Been Referred by a Friend?</a></span>
+                </div>
+              </div>
+              <div class="ds-demo__label">Refer a Friend row</div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>&lt;div class="option-row"&gt;
+  &lt;span class="option-row__icon icon icon--refer-friend" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="option-row__body"&gt;
+    &lt;a href="#" class="ds-link ds-link--body-2"&gt;Been Referred by a Friend?&lt;/a&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Group wrapper</td>
+                    <td><code>order-options</code></td>
+                    <td>Stacks the rows with a <code class="ds-token-name">--space-12</code> gap</td>
+                  </tr>
+                  <tr>
+                    <td>Row</td>
+                    <td><code>option-row</code></td>
+                    <td>Card with border and radius. Always full width of its container</td>
+                  </tr>
+                  <tr>
+                    <td>Icon</td>
+                    <td><code>option-row__icon</code></td>
+                    <td>Filled 20px glyph. Takes <code class="ds-token-name">--success</code> or <code class="ds-token-name">--error</code> in resolved states</td>
+                  </tr>
+                  <tr>
+                    <td>Body</td>
+                    <td><code>option-row__body</code></td>
+                    <td>Flexes to fill. Holds the prompt, the message, or the input form</td>
+                  </tr>
+                  <tr>
+                    <td>Action</td>
+                    <td><code>option-row__action</code></td>
+                    <td>Right-aligned link. Remove, or Try Another Code</td>
+                  </tr>
+                  <tr>
+                    <td>Entry form</td>
+                    <td><code>option-row__form</code></td>
+                    <td>Input and Apply button on one line. Wraps below 640px</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Behaviour -->
+          <section class="ds-section" id="behaviour" data-section>
+            <h2 class="ds-section__title">Behaviour</h2>
+            <ul class="ds-best-practices">
+              <li>The row expands and resolves in place — it never opens a modal or navigates away.</li>
+              <li>Applying a valid code adds a discount line to the price rows above and updates the total.</li>
+              <li>Removing a code returns the row to the prompt state and reverts the total.</li>
+              <li>Only one discount code applies per order. Applying a second replaces the first.</li>
+              <li>Invalid keeps the row in place rather than clearing it, so the customer can see what failed.</li>
+              <li>Both rows are optional and can be skipped entirely — neither blocks Accept Terms and Continue.</li>
+            </ul>
+          </section>
+
+          <!-- Accessibility -->
+          <section class="ds-section" id="accessibility" data-section>
+            <h2 class="ds-section__title">Accessibility</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>State changes</td>
+                    <td>The applied and invalid rows carry <code>role="status"</code> and <code>role="alert"</code> so the outcome is announced</td>
+                  </tr>
+                  <tr>
+                    <td>Input labelling</td>
+                    <td>The entry input has a real <code>form-label</code>. Placeholder text is never the only label</td>
+                  </tr>
+                  <tr>
+                    <td>Error association</td>
+                    <td>Invalid state links the message to the input with <code>aria-describedby</code></td>
+                  </tr>
+                  <tr>
+                    <td>Colour independence</td>
+                    <td>Tick and cross icons carry the meaning alongside colour, so red and green are never the only signal</td>
+                  </tr>
+                  <tr>
+                    <td>Focus</td>
+                    <td>Focus moves to the input when the row expands, and back to the row when it resolves</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Row background</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Row border</td></tr>
+                  <tr><td><code class="ds-token-name">--border-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--border-error);"></span></td><td>Invalid border</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Row radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code> / <code class="ds-token-name">--space-20</code></td><td class="ds-token-value">16px / 20px</td><td></td><td>Row padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code></td><td class="ds-token-value">12px</td><td></td><td>Group gap</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-size-md</code></td><td class="ds-token-value">20px</td><td></td><td>Icon size</td></tr>
+                  <tr><td><code class="ds-token-name">--color-success</code></td><td class="ds-token-value">#197A3A</td><td><span class="ds-token-swatch" style="background:var(--color-success);"></span></td><td>Applied icon</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--icon-error);"></span></td><td>Invalid icon</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--text-heading-secondary);"></span></td><td>Applied text</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--text-body-error);"></span></td><td>Invalid text</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#discount-codes" class="ds-on-page-nav__link">Discount Codes</a>
+          <a href="#refer-a-friend" class="ds-on-page-nav__link">Refer a Friend</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#behaviour" class="ds-on-page-nav__link">Behaviour</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+
+  var STAR = '<span class="option-row__icon icon icon--star-full" aria-hidden="true"></span>';
+  var TICK = '<span class="option-row__icon option-row__icon--success icon icon--confirm-circle-fill" aria-hidden="true"></span>';
+  var CROSS = '<svg class="option-row__icon option-row__icon--error" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4 12.59L14.59 16 12 13.41 9.41 16 8 14.59 10.59 12 8 9.41 9.41 8 12 10.59 14.59 8 16 9.41 13.41 12 16 14.59Z"></path></svg>';
+
+  var VARIANTS = {
+    'prompt': {
+      description: 'The resting state. A quiet single row that invites the customer to enter a code without drawing attention away from the total.',
+      html: '<div class="option-row">\n' +
+'  ' + STAR + '\n' +
+'  <span class="option-row__body"><a href="#" class="ds-link ds-link--body-2">Click Here</a> to enter a discount code</span>\n' +
+'</div>'
+    },
+    'entry': {
+      description: 'The row expands in place to reveal the input. Focus moves to the field so the customer can type immediately.',
+      html: '<div class="option-row">\n' +
+'  ' + STAR + '\n' +
+'  <span class="option-row__body">\n' +
+'    <span class="option-row__form">\n' +
+'      <span class="form-group">\n' +
+'        <label class="form-label" for="discount-code">Discount Code</label>\n' +
+'        <input class="form-input" type="text" id="discount-code" autocomplete="off">\n' +
+'      </span>\n' +
+'      <button class="btn btn--secondary btn--sm">Apply</button>\n' +
+'    </span>\n' +
+'  </span>\n' +
+'</div>'
+    },
+    'applied': {
+      description: 'The code is valid. A discount line is added to the price rows above and the total updates. Remove reverts both.',
+      html: '<div class="option-row option-row--applied" role="status">\n' +
+'  ' + TICK + '\n' +
+'  <span class="option-row__body">Discount code SSTEST applied</span>\n' +
+'  <span class="option-row__action"><a href="#" class="ds-link ds-link--body-2">Remove</a></span>\n' +
+'</div>'
+    },
+    'invalid': {
+      description: 'The code was rejected. The row stays in place with a red border so the customer can see what failed and try again.',
+      html: '<div class="option-row option-row--invalid" role="alert">\n' +
+'  ' + CROSS + '\n' +
+'  <span class="option-row__body">Invalid discount code</span>\n' +
+'  <span class="option-row__action"><a href="#" class="ds-link ds-link--body-2">Try Another Code</a></span>\n' +
+'</div>'
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('dc-variant-description').textContent = v.description;
+    document.getElementById('dc-demo-canvas').innerHTML = v.html;
+    document.getElementById('dc-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('prompt');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

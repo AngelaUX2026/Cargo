@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcel Details - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+  <div class="ds-layout">
+
+    <nav class="ds-sidebar" id="sidebar"></nav>
+    <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="ds-main">
+      <div class="ds-topbar">
+        <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+        <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+          <a href="../design-system/index.html">Home</a>
+          <span class="sep">/</span>
+          <span class="current">Parcel Details</span>
+        </nav>
+        <span class="ds-topbar__version">v1.0.0</span>
+      </div>
+
+      <main class="ds-content">
+        <div class="ds-page-header">
+          <h1>Parcel Details</h1>
+          <p class="ds-page-intro">Panels used to capture parcel contents, dimensions, weight, protection, and customs information. Shown as the second step of the purchase journey.</p>
+          <a href="example-pages/purchase-journey-parcel-details.html" target="_blank" class="btn btn--primary btn--lg" style="margin-top:var(--space-16);align-self:flex-start;">View Live Page</a>
+        </div>
+
+        <div class="ds-quick-links">
+
+          <a href="reason-for-sending.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">📋</span>
+            <span class="ds-quick-link__title">Reason for Sending</span>
+            <span class="ds-quick-link__desc">A single dropdown that captures the export reason for the parcel. Required for international customs declarations.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="whats-in-the-parcel.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">📦</span>
+            <span class="ds-quick-link__title">What's in the Parcel?</span>
+            <span class="ds-quick-link__desc">An informational banner explaining why commodity codes or item descriptions are required. Two variants — international and Northern Ireland.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="parcel-item-entry.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">✏️</span>
+            <span class="ds-quick-link__title">Item Entry</span>
+            <span class="ds-quick-link__desc">The core data entry panel for parcel dimensions, weight, commodity codes, description, quantity, and declared value. Supports multiple parcels.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="parcel-protection.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">🛡️</span>
+            <span class="ds-quick-link__title">Parcel Protection</span>
+            <span class="ds-quick-link__desc">An upsell panel presenting protection options. Adapts based on the courier's included cover — from no protection, to a fixed amount, up to full choice.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="import-tax-duties.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">🌍</span>
+            <span class="ds-quick-link__title">Import Tax &amp; Duties</span>
+            <span class="ds-quick-link__desc">Lets the customer choose who pays import taxes and duties. Includes a "Why pay before you send?" info panel for international shipments.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+          <a href="terms-checkboxes.html" class="ds-quick-link">
+            <span class="ds-quick-link__icon">✅</span>
+            <span class="ds-quick-link__title">T&amp;Cs Checkboxes</span>
+            <span class="ds-quick-link__desc">A confirmation panel where the customer agrees to the prohibited &amp; restricted items list before proceeding. Adapts for domestic, international, and protection-added journeys.</span>
+            <span class="ds-quick-link__arrow">→</span>
+          </a>
+
+        </div>
+
+      <div id="ds-page-nav-auto"></div>
+      </main>
+    </div>
+
+  </div>
+  <script src="../js/nav.js"></script>
+  <script src="../js/site-header.js"></script>
+  <script src="../js/docs.js"></script>
+</body>
+</html>

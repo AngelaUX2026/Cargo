@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Netlify build output (made by scripts/build.py)
+dist/
+
+# Personal Claude settings (each person's own)
+.claude/settings.local.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Offline site export (large, kept locally only)
+reports/*.zip

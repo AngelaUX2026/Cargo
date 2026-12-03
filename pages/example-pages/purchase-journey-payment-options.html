@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-theme-title>Payment Options - Parcel2Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-family); font-size: var(--font-size-body-1); color: var(--text-body-primary); background: var(--surface-bg); }
+    .journey-toolbar { background: var(--surface-brand-06); border-bottom: var(--border-width-sm) solid var(--border-subtle); padding: var(--space-12) var(--layout-gutter); }
+    .journey-toolbar__inner { max-width: var(--layout-max-width); margin: 0 auto; display: flex; align-items: center; gap: var(--space-12); flex-wrap: wrap; }
+    .journey-toolbar__label { font-size: var(--font-size-caption); font-weight: var(--font-weight-semibold); color: var(--surface-base); white-space: nowrap; text-transform: uppercase; letter-spacing: 0.4px; }
+    .journey-toolbar__spacer { flex: 1; }
+    .journey-toolbar .toggle span { color: var(--surface-base); font-size: var(--font-size-caption); font-weight: var(--font-weight-semibold); }
+    .journey-logic { background: var(--surface-brand-03); border-bottom: var(--border-width-md) solid #c5d8f5; padding: var(--space-16) var(--layout-gutter); }
+    .journey-logic__inner { max-width: var(--layout-max-width); margin: 0 auto; display: flex; gap: var(--space-16); align-items: flex-start; }
+    .journey-logic__content { font-size: var(--font-size-body-2); line-height: var(--line-height-body-2); color: var(--text-body-primary); }
+  </style>
+</head>
+<body>
+
+  <!-- Variant toolbar -->
+  <div class="journey-toolbar">
+    <div class="journey-toolbar__inner">
+      <span class="journey-toolbar__label">Variant</span>
+      <button class="btn btn--secondary-inverse btn--secondary-inverse--active btn--sm" data-journey="default-signed-out">Default - Signed Out</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="default-signed-in">Default - Signed In</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="prepay-has-credit">PrePay Has Credit</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="prepay-no-credit">PrePay No Credit</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="card-payment">Card Payment</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="saved-card">Saved Card</button>
+      <span class="journey-toolbar__spacer"></span>
+      <label class="toggle" id="logic-toggle">
+        <input type="checkbox" id="logic-toggle-input" aria-controls="journey-logic">
+        <div class="toggle__track"><div class="toggle__thumb"></div></div>
+        <span>Show logic</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Logic box (hidden by default) -->
+  <div class="journey-logic" id="journey-logic" hidden>
+    <div class="journey-logic__inner">
+      <div class="journey-logic__content" id="journey-logic-content"></div>
+    </div>
+  </div>
+
+  <div id="site-header"></div>
+
+  <!-- Stepper -->
+  <div style="background: var(--surface-bg); padding: var(--space-32) var(--layout-gutter) 0;">
+    <div style="max-width: var(--layout-max-width); margin: 0 auto;">
+      <div class="stepper" role="list" aria-label="Checkout progress">
+        <div class="stepper__step stepper__step--complete" role="listitem">
+          <span class="stepper__label">Address Details</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+        <div class="stepper__step stepper__step--complete" role="listitem">
+          <span class="stepper__label">Parcel Details</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+        <div class="stepper__step stepper__step--complete" role="listitem">
+          <span class="stepper__label">Order Summary</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+        <div class="stepper__step stepper__step--active" role="listitem" aria-current="step">
+          <span class="stepper__label">Payment Options</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Journey layout -->
+  <div class="journey-layout">
+    <div class="journey-shell">
+
+      <main class="journey-main" id="journey-main">
+        <!-- populated by JS -->
+      </main>
+
+      <!-- Payment Due sidebar -->
+      <aside class="journey-sidebar" aria-label="Payment due">
+        <div class="order-summary">
+          <div class="order-summary__section" style="border-bottom: var(--border-width-sm) solid var(--border-subtle);">
+            <h3 style="font-size:var(--font-size-subtitle-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0;">Payment Due:</h3>
+          </div>
+          <div class="order-summary__section">
+            <h4 class="order-summary__section-title">Order Breakdown</h4>
+            <ul class="order-summary__breakdown">
+              <li class="order-summary__price-row"><span>Base Price</span><span class="order-summary__price-row-value">£31.18</span></li>
+              <li class="order-summary__price-row"><span>Full Parcel Protection</span><span class="order-summary__price-row-value">£0.00</span></li>
+              <li class="order-summary__price-row"><span>Delivery Guarantee</span><span class="order-summary__price-row-value">£0.00</span></li>
+              <li class="order-summary__price-row"><span>SMS</span><span class="order-summary__price-row-value">£0.50</span></li>
+              <li class="order-summary__price-row"><span>VAT</span><span class="order-summary__price-row-value">£1.08</span></li>
+            </ul>
+          </div>
+          <div class="order-summary__total" aria-live="polite" aria-atomic="true">
+            <span class="order-summary__total-label">Total:</span>
+            <span class="order-summary__total-price">£36.76 inc VAT</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+<script src="../../js/nav.js"></script>
+<script>
+(function () {
+
+  var CHEVRON = '<img src="../../assets/icons/ChevronSMDown.svg" class="select-social__chevron" aria-hidden="true">';
+  var DELETE_ICON = '<img src="../../assets/icons/DeleteBin.svg" width="16" height="16" aria-hidden="true">';
+  var INFO_ICON = '<svg class="alert__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="8.5" width="2" height="7" rx="1"/><circle cx="10" cy="6" r="1.2"/></svg>';
+  function brandLogo(src, alt) {
+    return '<img src="' + src + '" alt="' + alt + '" class="select-social__logo">';
+  }
+  var PREPAY_ICON = brandLogo('../../assets/icons/PrePayLogo.svg', 'PrePay');
+  var GOOGLE_ICON = brandLogo('../../assets/partners/payment/GooglePay.svg', 'Google Pay');
+  var APPLE_ICON = brandLogo('../../assets/partners/payment/ApplePay.svg', 'Apple Pay');
+  var PAYPAL_ICON = brandLogo('../../assets/partners/payment/PayPal.svg', 'PayPal');
+  var CARD_ICON = '<img src="../../assets/icons/CardPayment.svg" class="select-social__logo" style="width:24px;height:24px;" aria-hidden="true">';
+
+  function trigger(rowKey, logoHtml, label) {
+    return '<div class="select-social-item">' +
+      '<button id="trig-' + rowKey + '" class="select-social" type="button" data-row-trigger="' + rowKey + '" aria-expanded="false" aria-controls="panel-' + rowKey + '">' +
+        logoHtml + '<span class="select-social__label">' + label + '</span>' + CHEVRON +
+      '</button>' +
+      '<div class="select-social__panel" id="panel-' + rowKey + '" role="region" aria-labelledby="trig-' + rowKey + '" data-row-panel="' + rowKey + '" style="display:none;"></div>' +
+    '</div>';
+  }
+
+  function bonusAlert() {
+    return '<div class="alert alert--info" role="note">' + INFO_ICON +
+      '<div class="alert__content"><p class="alert__body">Bonus credits will be used as part of this transaction that are outside the scope of VAT. Your invoice will reflect this.</p></div>' +
+    '</div>';
+  }
+
+  var VISA_CHIP = '<img src="../../assets/partners/payment/Visa.svg" alt="Visa" class="select-payment__logo">';
+  var MASTERCARD_CHIP = '<img src="../../assets/partners/payment/Mastercard.svg" alt="Mastercard" class="select-payment__logo">';
+  var MAESTRO_CHIP = '<img src="../../assets/partners/payment/Maestro.svg" alt="Maestro" class="select-payment__logo">';
+  var CARD_ICONS_ROW = '<div class="payment-card-icons">' + VISA_CHIP + MASTERCARD_CHIP + MAESTRO_CHIP + '</div>';
+
+  function cardNumberField(value) {
+    return '<div class="form-group">' +
+      '<label class="form-label" for="pj-number">Card Number<span aria-hidden="true">*</span></label>' +
+      '<input class="form-input" type="text" id="pj-number" data-card-field inputmode="numeric" placeholder="1234 1234 1234 1234" value="' + (value || '') + '">' +
+    '</div>';
+  }
+
+  function expiryCvvFields(expiry, cvv) {
+    return '<div class="form-stack form-stack--row">' +
+      '<div class="form-group" style="flex:1;">' +
+        '<label class="form-label" for="pj-expiry">Expiry Date<span aria-hidden="true">*</span></label>' +
+        '<input class="form-input" type="text" id="pj-expiry" data-card-field placeholder="MM/YYYY" value="' + (expiry || '') + '">' +
+        '<span class="form-hint">Format MM/YYYY</span>' +
+      '</div>' +
+      '<div class="form-group" style="flex:1;">' +
+        '<label class="form-label" for="pj-cvv">CVV Number<span aria-hidden="true">*</span></label>' +
+        '<input class="form-input" type="text" id="pj-cvv" data-card-field inputmode="numeric" value="' + (cvv || '') + '">' +
+        '<span class="form-hint"><a href="#" class="ds-link ds-link--body-2">What is this?</a></span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function newCardForm(opts) {
+    opts = opts || {};
+    return '<div class="form-stack" style="gap:var(--space-16);" data-new-card-form>' +
+      CARD_ICONS_ROW +
+      cardNumberField(opts.number) +
+      expiryCvvFields(opts.expiry, opts.cvv) +
+    '</div>' +
+    '<div class="form-stack" style="gap:var(--space-16);margin-top:var(--space-16);">' +
+      '<div class="form-check">' +
+        '<input class="form-check-input" type="checkbox" id="pj-save-card">' +
+        '<label class="form-check-label" for="pj-save-card">Save my card for a faster checkout next time</label>' +
+      '</div>' +
+      '<button class="btn btn--primary btn--lg" data-pay-button' + (opts.disabled ? ' disabled' : '') + '>Pay with Card</button>' +
+    '</div>';
+  }
+
+  function savedCardOptions(addSelected) {
+    return '<div class="form-stack" style="gap:var(--space-8);">' +
+      '<label class="select-payment">' +
+        '<input type="radio" class="ds-radio" name="pj-saved-card" data-saved-card-radio' + (addSelected ? '' : ' checked') + '>' +
+        '<span class="select-payment__body">' + VISA_CHIP + '<span class="select-payment__label">Visa Ending 0123</span></span>' +
+        '<button class="select-payment__delete" type="button" aria-label="Remove Visa card ending 0123">' + DELETE_ICON + '</button>' +
+      '</label>' +
+      '<label class="select-payment">' +
+        '<input type="radio" class="ds-radio" name="pj-saved-card" data-add-card-radio' + (addSelected ? ' checked' : '') + '>' +
+        '<span class="select-payment__body"><img src="../../assets/icons/CardPayment.svg" class="select-payment__logo" style="width:24px;" aria-hidden="true"><span class="select-payment__label">Add a new card</span></span>' +
+      '</label>' +
+    '</div>';
+  }
+
+  function prepayGroup(inner) {
+    return '<h2 class="journey-panel__heading">PrePay Account</h2>' + inner;
+  }
+
+  var PREPAY_LABEL_DEFAULT = 'Speed up payments &amp; save money with PrePay';
+  var PREPAY_LABEL_HAS_CREDIT = 'PrePay Balance: &pound;33.91';
+
+  function cardGroup() {
+    return '<h2 class="journey-panel__heading" style="margin-top:var(--space-32);">Card Payments</h2>' +
+      trigger('card', CARD_ICON, 'Pay by credit or debit card') +
+      trigger('google', GOOGLE_ICON, 'Pay with Google') +
+      trigger('apple', APPLE_ICON, 'Pay with Apple') +
+      trigger('paypal', PAYPAL_ICON, 'Pay with PayPal');
+  }
+
+  function panelWrap(inner) {
+    return '<div class="journey-panel">' + inner +
+      '<div class="journey-cta">' +
+        '<a href="purchase-journey-order-summary.html" class="btn btn--tertiary btn--sm">Go Back</a>' +
+        '<a href="purchase-journey-order-complete.html" class="btn btn--primary btn--sm">Continue</a>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function brandButton(logoSrc, brandName) {
+    return '<button class="btn btn--secondary btn--lg" style="width:100%;"><img src="' + logoSrc + '" alt="' + brandName + '" style="height:32px;width:auto;"></button>';
+  }
+
+  // The Card row's starting content differs by scenario: a customer with a
+  // saved card sees the saved-card list (Saved Card variant); a customer with
+  // none goes straight to the new-card form, shown here already filled in
+  // and ready to pay (Card Complete variant).
+  var CARD_PANEL_SAVED = savedCardOptions(false) +
+    '<div data-new-card-slot style="margin-top:var(--space-16);"><button class="btn btn--primary btn--lg" data-pay-button>Pay with Card</button></div>';
+  var CARD_PANEL_COMPLETE = '<div data-new-card-slot>' + newCardForm({ number: '1234 1234 1234 1234', expiry: '01/28', cvv: '999' }) + '</div>';
+
+  var PREPAY_CONTENT_HAS_CREDIT = '<div style="display:flex;gap:var(--space-16);">' +
+      '<button class="btn btn--secondary btn--lg">Top Up PrePay</button>' +
+      '<button class="btn btn--primary btn--lg">Pay with PrePay</button>' +
+    '</div>' + bonusAlert();
+  var PREPAY_CONTENT_NO_CREDIT = '<div style="display:flex;gap:var(--space-16);">' +
+      '<button class="btn btn--secondary btn--lg">Add PrePay</button>' +
+      '<button class="btn btn--primary btn--lg">Pay with PrePay</button>' +
+    '</div>';
+
+  var PANEL_CONTENT = {
+    card: CARD_PANEL_SAVED,
+    google: brandButton('../../assets/partners/payment/GooglePay%20Full.svg', 'Google Pay'),
+    apple: brandButton('../../assets/partners/payment/ApplePay%20Full.svg', 'Apple Pay'),
+    paypal: brandButton('../../assets/partners/payment/PayPal%20Full.svg', 'PayPal'),
+    prepay: PREPAY_CONTENT_HAS_CREDIT
+  };
+
+  function attachAccordion(root) {
+    var triggers = root.querySelectorAll('[data-row-trigger]');
+
+    function closeAll() {
+      triggers.forEach(function (t) {
+        t.classList.remove('select-social--open');
+        t.setAttribute('aria-expanded', 'false');
+        if (t.parentElement) t.parentElement.classList.remove('select-social-item--open');
+        var p = root.querySelector('[data-row-panel="' + t.dataset.rowTrigger + '"]');
+        if (p) p.style.display = 'none';
+      });
+    }
+
+    triggers.forEach(function (t) {
+      var key = t.dataset.rowTrigger;
+      var panel = root.querySelector('[data-row-panel="' + key + '"]');
+      if (panel && !panel.dataset.filled) {
+        panel.innerHTML = PANEL_CONTENT[key];
+        panel.dataset.filled = 'true';
+      }
+      t.addEventListener('click', function () {
+        var wasOpen = t.classList.contains('select-social--open');
+        closeAll();
+        if (!wasOpen) {
+          t.classList.add('select-social--open');
+          t.setAttribute('aria-expanded', 'true');
+          if (t.parentElement) t.parentElement.classList.add('select-social-item--open');
+          if (panel) panel.style.display = 'flex';
+        }
+      });
+    });
+
+    attachCardLogic(root);
+  }
+
+  function attachCardLogic(root) {
+    var addRadio = root.querySelector('[data-add-card-radio]');
+    var savedRadio = root.querySelector('[data-saved-card-radio]');
+    var newCardSlot = root.querySelector('[data-new-card-slot]');
+
+    function updatePayButton() {
+      var payButton = root.querySelector('[data-pay-button]');
+      if (!payButton) return;
+      if (newCardSlot && newCardSlot.querySelector('[data-new-card-form]')) {
+        var fields = root.querySelectorAll('[data-card-field]');
+        var allFilled = Array.prototype.every.call(fields, function (f) { return f.value.trim() !== ''; });
+        payButton.disabled = !allFilled;
+      } else {
+        payButton.disabled = false;
+      }
+    }
+
+    function bindFieldListeners() {
+      root.querySelectorAll('[data-card-field]').forEach(function (field) {
+        field.addEventListener('input', updatePayButton);
+      });
+    }
+
+    if (addRadio) {
+      addRadio.addEventListener('change', function () {
+        if (this.checked && newCardSlot) {
+          newCardSlot.innerHTML = newCardForm({ disabled: true });
+          bindFieldListeners();
+          updatePayButton();
+        }
+      });
+    }
+    if (savedRadio) {
+      savedRadio.addEventListener('change', function () {
+        if (this.checked && newCardSlot) {
+          newCardSlot.innerHTML = '<button class="btn btn--primary btn--lg" data-pay-button>Pay with Card</button>';
+          updatePayButton();
+        }
+      });
+    }
+
+    bindFieldListeners();
+    updatePayButton();
+  }
+
+  function openInitialRow(root, key) {
+    var t = root.querySelector('[data-row-trigger="' + key + '"]');
+    if (t) t.click();
+  }
+
+  var JOURNEYS = {
+    // Nothing open, customer not signed in to PrePay - matches the "Default" reference state.
+    'default-signed-out': {
+      logic: 'The customer isn\'t signed in to a PrePay account, so the row invites them to speed up payments. Nothing is open by default.',
+      render: function (root) {
+        PANEL_CONTENT.card = CARD_PANEL_SAVED;
+        PANEL_CONTENT.prepay = PREPAY_CONTENT_HAS_CREDIT;
+        root.innerHTML = panelWrap(prepayGroup(trigger('prepay', PREPAY_ICON, PREPAY_LABEL_DEFAULT)) + cardGroup());
+        attachAccordion(root);
+      }
+    },
+    // Nothing open, but the row label reflects a signed-in balance - collapsed
+    // version of "PrePay Has Credit".
+    'default-signed-in': {
+      logic: 'The customer is signed in to a PrePay account with a balance, but hasn\'t opened the row yet - the collapsed label already shows their balance instead of the "speed up payments" prompt.',
+      render: function (root) {
+        PANEL_CONTENT.card = CARD_PANEL_SAVED;
+        PANEL_CONTENT.prepay = PREPAY_CONTENT_HAS_CREDIT;
+        root.innerHTML = panelWrap(prepayGroup(trigger('prepay', PREPAY_ICON, PREPAY_LABEL_HAS_CREDIT)) + cardGroup());
+        attachAccordion(root);
+      }
+    },
+    // PrePay row open showing a balance - matches "PrePay Signed In - Has Credit".
+    'prepay-has-credit': {
+      logic: 'The customer is signed in to a PrePay account with a balance available. The row opens to show the balance, plus Top Up and Pay actions. The bonus credits alert only appears in this state.',
+      render: function (root) {
+        PANEL_CONTENT.card = CARD_PANEL_SAVED;
+        PANEL_CONTENT.prepay = PREPAY_CONTENT_HAS_CREDIT;
+        root.innerHTML = panelWrap(prepayGroup(trigger('prepay', PREPAY_ICON, PREPAY_LABEL_HAS_CREDIT)) + cardGroup());
+        attachAccordion(root);
+        openInitialRow(root, 'prepay');
+      }
+    },
+    // PrePay row open with no balance - matches "PrePay Signed In - No Credit".
+    'prepay-no-credit': {
+      logic: 'The customer is signed in to a PrePay account with no balance available. The row opens to show Add and Pay actions instead of a balance, and no bonus credits alert.',
+      render: function (root) {
+        PANEL_CONTENT.card = CARD_PANEL_SAVED;
+        PANEL_CONTENT.prepay = PREPAY_CONTENT_NO_CREDIT;
+        root.innerHTML = panelWrap(prepayGroup(trigger('prepay', PREPAY_ICON, PREPAY_LABEL_DEFAULT)) + cardGroup());
+        attachAccordion(root);
+        openInitialRow(root, 'prepay');
+      }
+    },
+    // Card row open with no saved card on file, fields already filled in -
+    // matches "Card Complete".
+    'card-payment': {
+      logic: 'The customer has no saved card, so opening Card goes straight to the new-card form, already filled in and ready to pay.',
+      render: function (root) {
+        PANEL_CONTENT.card = CARD_PANEL_COMPLETE;
+        PANEL_CONTENT.prepay = PREPAY_CONTENT_HAS_CREDIT;
+        root.innerHTML = panelWrap(prepayGroup(trigger('prepay', PREPAY_ICON, PREPAY_LABEL_DEFAULT)) + cardGroup());
+        attachAccordion(root);
+        openInitialRow(root, 'card');
+      }
+    },
+    // Card row open with a saved card selected - matches "Saved Card".
+    'saved-card': {
+      logic: 'The customer already has a saved card. Selecting it enables Pay with Card immediately, without showing the new-card form.',
+      render: function (root) {
+        PANEL_CONTENT.card = CARD_PANEL_SAVED;
+        PANEL_CONTENT.prepay = PREPAY_CONTENT_HAS_CREDIT;
+        root.innerHTML = panelWrap(prepayGroup(trigger('prepay', PREPAY_ICON, PREPAY_LABEL_DEFAULT)) + cardGroup());
+        attachAccordion(root);
+        openInitialRow(root, 'card');
+      }
+    }
+  };
+
+  function renderJourney(key) {
+    var root = document.getElementById('journey-main');
+    var v = JOURNEYS[key];
+    document.getElementById('journey-logic-content').innerHTML = v.logic;
+    v.render(root);
+  }
+
+  document.querySelectorAll('[data-journey]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('[data-journey]').forEach(function (b) {
+        b.classList.remove('btn--secondary-inverse--active');
+      });
+      this.classList.add('btn--secondary-inverse--active');
+      renderJourney(this.dataset.journey);
+    });
+  });
+
+  var logicInput = document.getElementById('logic-toggle-input');
+  var logicBox = document.getElementById('journey-logic');
+  logicInput.addEventListener('change', function () {
+    if (logicInput.checked) {
+      logicBox.removeAttribute('hidden');
+    } else {
+      logicBox.setAttribute('hidden', '');
+    }
+  });
+
+  renderJourney('default-signed-out');
+})();
+</script>
+</body>
+</html>

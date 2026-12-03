@@ -1,0 +1,598 @@
+/* ============================================================
+   Parcel2Go brand guide 2026 - shared tokens & layout
+   Ship like it matters.
+   Aligned to p2g-core-ui-2026 (2026 brand refresh) on 2026-09-30.
+   ============================================================ */
+
+/* Cargo tokens - the design system is the source of truth for colour and type
+   (CONTRIBUTING.md, the one-way rule). Guide tokens with a Cargo equivalent point at it
+   with var(), so a change merged into css/tokens.css shows up here with no extra step.
+   Each page links css/tokens.css before this file.
+   The old guide value is kept in a comment. Literal values are guide-only. */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Brand core */
+  --navy: var(--color-secondary-strong); /* Cargo, was #002060 */  /* primary navy - headings, primary dark surface */
+  --navy-2:        #16325c;  /* dark navy panel */
+  --blue: var(--color-secondary); /* Cargo, was #0054a9 */  /* secondary actions, links */
+  --cta: var(--color-primary); /* Cargo, was #038e00 */  /* CTA green - CTAs and single key highlight ONLY */
+  --cta-hover: var(--color-primary-hover); /* Cargo, was #346917 */
+  --cta-press: var(--color-primary-press); /* Cargo, was #244a0f */
+  --logo-green: var(--color-brand-logo); /* Cargo, was #27ce5a */  /* logo / infinity device only */
+
+  /* Text */
+  --text-heading: var(--text-heading-primary); /* Cargo, was #002060 */
+  --text-body: var(--text-body-primary); /* Cargo, was #1c2936 */
+  --text-disabled: var(--text-body-disabled); /* Cargo, was #464646 */
+  --text-link: var(--text-hyperlink-primary); /* Cargo, was #0054a9 */
+
+  /* Surfaces */
+  --white: var(--color-white); /* Cargo, was #ffffff */
+  --surface-light: var(--surface-brand-01); /* Cargo, was #f1f6fe */  /* card backgrounds */
+  /* --surface-bg comes from Cargo (same name), was #f4f5f7 */  /* page background */
+  --surface-mid:   #e5ebf0;
+  --footer: var(--surface-footer); /* Cargo, was #323c46 */
+
+  /* On-navy text */
+  --on-navy: var(--text-body-inverse); /* Cargo, was #ffffff */
+  --on-navy-muted: rgba(255,255,255,0.68);
+  --on-navy-faint: rgba(255,255,255,0.42);
+  --line-on-navy:  rgba(255,255,255,0.12);
+
+  /* Status */
+  --gold: var(--color-vip); /* Cargo, was #ffc700 */
+  --orange: var(--color-warning); /* Cargo, was #ff6f00 */
+  --error: var(--color-error); /* Cargo, was #b01515 */
+  --focus: var(--color-focus-ring); /* Cargo, was #ffd801 */
+  --disabled: var(--surface-disabled); /* Cargo, was #a5a5a5 */
+
+  /* Borders */
+  --border: var(--border-primary); /* Cargo, was #afc2d3 */
+  --border-grey: var(--border-subtle); /* Cargo, was #edeef0 */
+  --border-active: var(--border-selected); /* Cargo, was #0054a9 */
+  /* --border-error comes from Cargo (same name), was #b01515 */
+
+  /* Hero ground (2026-09-30, revised) - heroes and display ads sit on white with a soft gradient.
+     White = simplicity. The gradient itself is the warmth: a gentle shift of light instead of a
+     flat, clinical single tone (and never Smart Send's grid). Palette colours only, low opacity:
+     blue #0054a9 at 11%, brand mid #e5ebf0, page grey #f4f5f7.
+     Never navy, green, gold or orange in the gradient. It is light, not a fill. */
+  --hero-glow-blue: rgba(0,84,169,0.11);
+  --hero-glow-grey: #e5ebf0;
+  --hero-gradient:
+    radial-gradient(70% 90% at 95% 0%, var(--hero-glow-blue) 0%, rgba(0,84,169,0) 65%),
+    radial-gradient(60% 80% at 0% 100%, var(--hero-glow-grey) 0%, rgba(229,235,240,0) 70%),
+    linear-gradient(180deg, #ffffff 0%, #f4f5f7 100%);
+  /* Navy sections (2026-09-30) - Parcel2Go's navy carries a soft light, never a grid.
+     The grid (and a gradient that darkens) is Smart Send's. Ours lightens: blue #0054a9 glowing in
+     from the top right on navy (top left on navy-2, so neighbouring dark sections still separate),
+     easing into navy-2. Fixed-size ellipses so tall and short sections look the same. */
+  --navy-gradient:
+    radial-gradient(1100px 720px at 100% 0%, rgba(0,84,169,0.50) 0%, rgba(0,84,169,0) 65%),
+    radial-gradient(900px 600px at 0% 100%, rgba(22,50,92,0.85) 0%, rgba(22,50,92,0) 70%),
+    #002060;
+  --navy2-gradient:
+    radial-gradient(1100px 720px at 0% 0%, rgba(0,84,169,0.42) 0%, rgba(0,84,169,0) 65%),
+    #16325c;
+  /* Surfaces (2026-09-30) - Apple benchmark, shared with Smart Send.
+     Light: tone first (a white card sits on the pale grey, never on white without an edge); one soft
+     navy-tinted shadow carries the edge, with a 1px ring built in - never a border AND a shadow.
+     Dark: elevation means BRIGHTER (Apple HIG base vs elevated) - a translucent white fill that is
+     always lighter than the navy under it, a top highlight (light from above) and a seat shadow. */
+  --elev-1: 0 0 0 1px rgba(0,32,96,.06), 0 1px 2px rgba(0,32,96,.04), 0 4px 12px rgba(0,32,96,.05);
+  --elev-2: 0 0 0 1px rgba(0,32,96,.05), 0 2px 6px rgba(0,32,96,.06), 0 12px 28px rgba(0,32,96,.10);
+  --elev-dark-fill:        linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.035));
+  --elev-dark-fill-hover:  linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.05));
+  --elev-dark-edge:        rgba(255,255,255,.10);
+  --elev-dark-shadow:       inset 0 1px 0 rgba(255,255,255,.10), 0 1px 2px rgba(0,10,40,.30), 0 18px 40px -18px rgba(0,10,40,.55);
+  --elev-dark-shadow-hover: inset 0 1px 0 rgba(255,255,255,.16), 0 2px 4px rgba(0,10,40,.30), 0 28px 56px -20px rgba(0,10,40,.60);
+  --ease-lift: cubic-bezier(0,0,.5,1);
+  /* On-hero text */
+  --on-hero:        #002060;               /* headings */
+  --on-hero-body:   #1c2936;               /* body */
+  --on-hero-muted:  rgba(0,32,96,0.70);    /* notes, labels - 5.5:1 on the deepest point of the gradient */
+  --line-on-hero:   rgba(0,32,96,0.12);    /* hairlines, pill borders */
+  --shadow-parcel:  drop-shadow(0 18px 24px rgba(0,32,96,0.08)); /* very light - the cutouts carry their own contact shadow */
+
+  /* Type */
+  --font: var(--font-family); /* Cargo, was 'Plus Jakarta Sans', -apple-system, sans-serif */
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-full: 9999px;
+
+  /* Spacing scale */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --s-9: 96px; --s-10: 128px;
+
+  /* Layout */
+  --max-w: 1200px;
+  --nav-h: 60px;
+}
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text-body);
+  background: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { max-width: 100%; display: block; }
+a { color: var(--blue); text-decoration: none; }
+button { font-family: var(--font); cursor: pointer; }
+
+::selection { background: var(--focus); color: var(--navy); }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- Type scale ---------- */
+h1, h2, h3, h4 { color: inherit; font-weight: 700; }
+.t-oversized { font-size: clamp(44px, 8.5vw, 90px); font-weight: 700; line-height: 1.11; letter-spacing: -0.022em; } /* 90/100/-2 */
+.t-h1        { font-size: clamp(34px, 5vw, 48px);  font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }  /* 48/60/-2 */
+.t-h2        { font-size: clamp(28px, 4vw, 36px);  font-weight: 700; line-height: 1.33; letter-spacing: 0; }        /* 36/48/0 */
+.t-h3        { font-size: clamp(22px, 3vw, 28px);  font-weight: 700; line-height: 1.29; letter-spacing: -0.01em; }  /* 28/36/-1 */
+.t-h4        { font-size: 24px; font-weight: 700; line-height: 1.33; }
+.t-sub1      { font-size: 20px; font-weight: 700; line-height: 1.3; }
+.t-sub2      { font-size: 18px; font-weight: 700; line-height: 1.33; }
+.t-body      { font-size: 16px; font-weight: 400; line-height: 1.375; } /* 16/22 */
+.t-body2     { font-size: 14px; font-weight: 400; line-height: 1.43; }  /* 14/20 */
+.t-caption   { font-size: 12px; font-weight: 400; line-height: 1.33; }  /* 12/16 */
+
+.t-eyebrow {
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+/* ---------- Top navigation ---------- */
+#top-nav {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--nav-h);
+  background: var(--navy);
+  border-bottom: 1px solid var(--line-on-navy);
+}
+.top-nav-inner {
+  max-width: var(--max-w); height: 100%;
+  margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-logo img { height: 24px; width: auto; display: block; }
+.nav-tag { font-size: 11px; font-weight: 600; color: var(--on-navy-faint); letter-spacing: 0.08em; text-transform: uppercase; padding-left: 12px; border-left: 1px solid var(--line-on-navy); }
+.nav-links { display: flex; gap: 2px; }
+.nav-link {
+  padding: 7px 12px;
+  font-size: 13.5px; font-weight: 600;
+  color: var(--on-navy-muted);
+  border-radius: var(--r-full);
+  transition: color 140ms ease, background 140ms ease;
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--on-navy); background: rgba(255,255,255,0.07); }
+.nav-link.active { color: var(--navy); background: var(--white); }
+
+.nav-menu-btn { display: none; width: 42px; height: 42px; border-radius: 12px; border: 0; background: rgba(255,255,255,0.08); color: var(--white); align-items: center; justify-content: center; flex-shrink: 0; }
+.nav-menu-btn svg { width: 22px; height: 22px; }
+.nav-menu-btn .x { display: none; }
+#top-nav.open .nav-menu-btn .bars { display: none; }
+#top-nav.open .nav-menu-btn .x { display: block; }
+
+/* Phones and small tablets: the six links fold into a menu, so every page is one tap away */
+@media (max-width: 860px) {
+  .top-nav-inner { padding: 0 16px; position: relative; }
+  .nav-menu-btn { display: inline-flex; }
+  .nav-links {
+    display: none; position: absolute; left: 0; right: 0; top: var(--nav-h);
+    flex-direction: column; gap: 4px; padding: 10px 16px 18px;
+    background: var(--navy); border-bottom: 1px solid var(--line-on-navy);
+    box-shadow: 0 24px 48px -20px rgba(0,10,40,0.6);
+  }
+  #top-nav.open .nav-links { display: flex; }
+  .nav-link { font-size: 16px; padding: 13px 16px; border-radius: 12px; }
+}
+
+/* ---------- Wordmark lockup ---------- */
+.wordmark { display: inline-flex; align-items: baseline; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.wordmark .wm-parcel2 { color: var(--white); }
+.wordmark .wm-go { color: var(--logo-green); position: relative; }
+.wordmark.on-light .wm-parcel2 { color: var(--navy); }
+
+/* ---------- Sections & layout ---------- */
+.section { padding: var(--s-9) 24px; }
+.section-inner { max-width: var(--max-w); margin: 0 auto; }
+.section.on-navy  { background: var(--navy-gradient);  color: var(--on-navy); }
+.section.on-navy2 { background: var(--navy2-gradient); color: var(--on-navy); }
+.section.on-white { background: var(--white); color: var(--text-body); }
+.section.on-light { background: var(--surface-bg); color: var(--text-body); }
+.section.on-white .t-eyebrow, .section.on-light .t-eyebrow { color: var(--blue); }
+.section.on-navy .t-eyebrow, .section.on-navy2 .t-eyebrow { color: var(--on-navy-muted); }  /* 5.6:1 even where the light is brightest */
+.section.on-white h2, .section.on-light h2,
+.section.on-white h3, .section.on-light h3 { color: var(--navy); }
+
+.lede { font-size: 18px; line-height: 1.6; max-width: 640px; }
+.section.on-navy .lede, .section.on-navy2 .lede { color: var(--on-navy-muted); }
+.section.on-white .lede, .section.on-light .lede { color: var(--text-body); }
+
+@media (max-width: 720px) {
+  .section { padding: var(--s-8) 16px; }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: none; border-radius: var(--r-full);
+  font-weight: 700; text-decoration: none;
+  transition: background 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-lg { font-size: 18px; padding: 14px 28px; }
+.btn-sm { font-size: 16px; padding: 10px 20px; }
+.btn-primary { background: var(--cta); color: var(--white); }
+.btn-primary:hover { background: var(--cta-hover); }
+.btn-primary:active { background: var(--cta-press); }
+.btn-secondary { background: var(--blue); color: var(--white); }
+.btn-secondary:hover { background: var(--navy); }
+.btn-ghost { background: transparent; color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); }
+.btn-ghost:hover { background: rgba(0,84,169,0.06); }
+.btn-ghost-inverse { background: transparent; color: var(--white); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.4); }
+.btn-ghost-inverse:hover { box-shadow: inset 0 0 0 2px var(--white); }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid transparent;           /* the edge is in --elev-1, never doubled */
+  border-radius: var(--r-md);
+  padding: var(--s-6);
+  box-shadow: var(--elev-1);
+  transition: box-shadow 300ms var(--ease-lift), transform 300ms var(--ease-lift);
+}
+.card:has(> .card-link):hover { box-shadow: var(--elev-2); transform: translateY(-2px); }
+.card.tinted { background: var(--surface-light); border-color: transparent; box-shadow: none; }  /* the tint is the step */
+.card-dark {
+  /* On a light page a dark card is a solid navy panel with a soft lift ... */
+  background: var(--navy-gradient);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  padding: var(--s-6);
+  color: var(--on-navy);
+  box-shadow: var(--elev-2);
+}
+/* ... on a navy ground it becomes elevated: brighter than the navy under it (translucent white) */
+.section.on-navy .card-dark, .section.on-navy2 .card-dark, .ground-navy .card-dark {
+  background: var(--elev-dark-fill);
+  border-color: var(--elev-dark-edge);
+  box-shadow: var(--elev-dark-shadow);
+}
+
+/* ---------- Trust chips / stat blocks ---------- */
+.stat-block .stat-num {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700; letter-spacing: -0.02em; line-height: 1.05;
+}
+.stat-block .stat-label { font-size: 14px; margin-top: 6px; }
+.section.on-navy .stat-label, .section.on-navy2 .stat-label { color: var(--on-navy-muted); }
+
+.carrier-chip {
+  display: inline-flex; align-items: center;
+  padding: 10px 20px;
+  border-radius: var(--r-full);
+  font-weight: 700; font-size: 14px; letter-spacing: 0.02em;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--line-on-navy);
+  color: var(--on-navy-muted);
+  white-space: nowrap;
+}
+.carrier-chip.on-light-chip {
+  background: var(--white); border-color: var(--border-grey); color: var(--navy);
+}
+
+.stars { color: var(--gold); letter-spacing: 2px; font-size: 18px; }
+
+/* Real courier logo chips */
+.courier-wall { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.courier-logo-chip { height: 40px; width: auto; border-radius: 8px; display: block; }
+.courier-logo-chip.sm { height: 32px; }
+@media (max-width: 520px) { .courier-logo-chip { height: 34px; } }
+
+/* ---------- 12-column grid ----------
+   Everything lays out on a shared 12-col grid inside the --max-w container.
+   .grid-2/3/4 are convenience spans (6 / 4 / 3 columns each); use .grid-12
+   with .col-N for bespoke layouts. Collapses 12 -> 6 -> 12 for tablet/mobile. */
+.grid-12, .grid-2, .grid-3, .grid-4 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--s-5);
+}
+.grid-2 > * { grid-column: span 6; }
+.grid-3 > * { grid-column: span 4; }
+.grid-4 > * { grid-column: span 3; }
+.col-3 { grid-column: span 3; } .col-4 { grid-column: span 4; } .col-5 { grid-column: span 5; }
+.col-6 { grid-column: span 6; } .col-7 { grid-column: span 7; } .col-8 { grid-column: span 8; }
+.col-9 { grid-column: span 9; } .col-12 { grid-column: span 12; }
+@media (max-width: 960px) {
+  .grid-4 > * { grid-column: span 6; }
+  .grid-3 > * { grid-column: span 6; }
+  .col-3, .col-4, .col-5 { grid-column: span 6; }
+  .col-7, .col-8, .col-9 { grid-column: span 12; }
+}
+@media (max-width: 640px) {
+  .grid-2 > *, .grid-3 > *, .grid-4 > *,
+  .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-9 { grid-column: span 12; }
+}
+
+/* ---------- Do / don't ---------- */
+.dd-item { border-radius: var(--r-md); overflow: hidden; border: 1px solid transparent; background: var(--white); box-shadow: var(--elev-1); }
+.dd-visual { padding: var(--s-6); min-height: 150px; display: flex; align-items: center; justify-content: center; }
+.dd-caption { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; font-size: 14px; border-top: 1px solid var(--border-grey); }
+.dd-caption .dd-mark { font-weight: 800; flex-shrink: 0; }
+.dd-item.do .dd-mark { color: var(--blue); } /* green is CTA-only - ticks use blue */
+.dd-item.dont .dd-mark { color: var(--error); }
+
+/* ---------- Footer ---------- */
+#site-footer {
+  background: var(--footer); color: rgba(255,255,255,0.75);
+  padding: var(--s-7) 24px;
+}
+.footer-inner {
+  max-width: var(--max-w); margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: 24px;
+  align-items: center; justify-content: space-between;
+  font-size: 13px;
+}
+.footer-inner a { color: rgba(255,255,255,0.75); }
+.footer-inner a:hover { color: var(--white); }
+
+/* ---------- Reveal motion ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 600ms cubic-bezier(0.22,1,0.36,1), transform 600ms cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 80ms; }
+.reveal-d2 { transition-delay: 160ms; }
+.reveal-d3 { transition-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+}
+
+/* ---------- Go mark float ---------- */
+.infinity-float { animation: infFloat 4s ease-in-out infinite; }
+@keyframes infFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .infinity-float { animation: none; } }
+
+/* ---------- Infinity motif ---------- */
+.infinity-stroke path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: infinity-draw 2.4s cubic-bezier(0.4,0,0.2,1) forwards 300ms;
+}
+@keyframes infinity-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .infinity-stroke path { stroke-dashoffset: 0; animation: none; }
+}
+
+/* ---------- Placeholder frames (labelled, awaiting final assets) ---------- */
+.ph-frame {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(0,32,96,0.9), rgba(22,50,92,0.9)),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 12px, transparent 12px 24px);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  color: #fff; min-height: 200px; padding: 22px;
+}
+.ph-frame.light {
+  background:
+    repeating-linear-gradient(45deg, rgba(0,32,96,0.05) 0 12px, transparent 12px 24px), var(--surface-light);
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+.ph-chip {
+  position: absolute; top: 14px; left: 14px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: var(--r-full);
+  background: rgba(255,255,255,0.14); color: #fff; backdrop-filter: blur(4px);
+}
+.ph-frame.light .ph-chip { background: rgba(0,32,96,0.08); color: var(--navy); }
+.ph-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-60%); opacity: 0.5; }
+.ph-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; position: relative; }
+.ph-desc { font-size: 15px; font-weight: 700; line-height: 1.4; margin-top: 6px; max-width: 30ch; position: relative; }
+
+/* ---------- Utility ---------- */
+.mt-2 { margin-top: var(--s-2); } .mt-4 { margin-top: var(--s-4); }
+.mt-5 { margin-top: var(--s-5); } .mt-6 { margin-top: var(--s-6); }
+.mt-7 { margin-top: var(--s-7); } .mt-8 { margin-top: var(--s-8); }
+.mb-4 { margin-bottom: var(--s-4); } .mb-5 { margin-bottom: var(--s-5); }
+.mb-6 { margin-bottom: var(--s-6); }
+.muted { color: var(--on-navy-muted); }
+.center { text-align: center; }
+code.tok {
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 0.85em;
+  background: rgba(0,32,96,0.07);
+  padding: 2px 7px; border-radius: 6px;
+  color: var(--navy);
+}
+.on-navy code.tok, .on-navy2 code.tok { background: rgba(255,255,255,0.1); color: var(--white); }
+
+/* ---------- Hero ground: white + soft gradient (2026-09-30) ----------
+   Use .on-hero on a page header (.section.on-hero), a hero mock or a display ad.
+   One gradient per view - the hero. Sections below go back to white, light or navy.
+   Contrast: navy on the deepest point of the gradient is 12.7:1 (AAA); body text 12.3:1. */
+.on-hero { background: var(--hero-gradient); color: var(--on-hero-body); }
+.on-hero h1, .on-hero h2, .on-hero h3 { color: var(--on-hero); }
+.on-hero .t-eyebrow { color: var(--blue); }
+.on-hero .lede { color: var(--on-hero-body); }
+.on-hero .muted, .on-hero .stat-label, .on-hero .hero-muted { color: var(--on-hero-muted); }
+.on-hero code.tok { background: rgba(0,32,96,0.07); color: var(--navy); }
+/* Inset hero (2026-09-30): the hero sits in a rounded panel inset from the page edges, with a
+   hairline navy edge, so the soft ground has a clear boundary on all four sides at every size.
+   The page ground around it is white. Tested at 1440, 768 and 375. */
+body { background: var(--white); }
+:root { --inset: 12px; --inset-r: 28px; }
+header.on-hero {
+  margin: var(--inset);
+  border-radius: var(--inset-r);
+  border: 1px solid rgba(0,32,96,0.09);
+  overflow: hidden;
+}
+@media (max-width: 900px) { :root { --inset-r: 24px; } }
+@media (max-width: 600px) { :root { --inset: 8px; --inset-r: 20px; } }
+
+/* Custom parcel cutout - square, transparent PNG, floats on the white ground with a soft shadow.
+   Width/height or aspect-ratio are always set so the layout holds before the image loads. */
+.parcel-cutout { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; filter: var(--shadow-parcel); }
+
+/* ---------- Display ads (shared by brand-guide.html and ad-examples.html) ----------
+   Built at real pixel sizes inside .dad-fit, which scales them down to fit (see fitAds() on each page). */
+.dad-fit { position: relative; width: 100%; overflow: hidden; }
+.dad {
+  position: relative; overflow: hidden; transform-origin: top left;
+  font-family: var(--font); color: var(--on-hero-body);
+  border: 1px solid transparent; box-shadow: var(--elev-1);   /* light panel: the lift carries the edge */
+}
+.dad .dad-logo { display: block; height: auto; }
+.dad .dad-h { color: var(--on-hero); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.dad .dad-sub { color: var(--on-hero-body); line-height: 1.35; }
+.dad .dad-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--cta); color: var(--white); font-weight: 700;
+  border-radius: var(--r-full); white-space: nowrap;
+}
+.dad .dad-proof { display: flex; align-items: center; gap: 6px; color: var(--on-hero-muted); white-space: nowrap; }
+.dad .dad-proof b { color: var(--on-hero); font-weight: 700; }
+.dad .dad-proof .stars { font-size: 1em; letter-spacing: 1px; }
+.dad .dad-parcel { position: absolute; object-fit: contain; aspect-ratio: 1 / 1; filter: var(--shadow-parcel); }
+.dad-meta { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; color: var(--text-disabled); }
+
+/* MPU 300 x 250 - copy left, parcel right where the light gathers */
+.dad-mpu { width: 300px; height: 250px; }
+.dad-mpu .dad-logo { position: absolute; left: 16px; top: 16px; width: 86px; }
+.dad-mpu .dad-h { position: absolute; left: 16px; top: 50px; width: 132px; font-size: 23px; }
+.dad-mpu .dad-proof { position: absolute; left: 16px; bottom: 60px; font-size: 10px; }
+.dad-mpu .dad-cta { position: absolute; left: 16px; bottom: 16px; font-size: 13px; padding: 9px 18px; }
+.dad-mpu .dad-parcel { right: 2px; top: 38px; width: 150px; }
+
+/* Leaderboard 728 x 90 */
+.dad-leader { width: 728px; height: 90px; display: flex; align-items: center; gap: 18px; padding: 0 18px; }
+.dad-leader .dad-logo { width: 96px; flex-shrink: 0; }
+.dad-leader .dad-copy { flex: 1; min-width: 0; padding-left: 18px; border-left: 1px solid var(--line-on-hero); }
+.dad-leader .dad-h { font-size: 19px; }
+.dad-leader .dad-proof { font-size: 10.5px; margin-top: 5px; }
+.dad-leader .dad-parcel { position: relative; width: 82px; flex-shrink: 0; }
+.dad-leader .dad-cta { font-size: 14px; padding: 10px 18px; flex-shrink: 0; }
+
+/* Half page 300 x 600 - parcel up top in the light, copy below on the whitest area */
+.dad-half { width: 300px; height: 600px; padding: 22px; display: flex; flex-direction: column; }
+.dad-half .dad-logo { width: 100px; }
+.dad-half .dad-parcel { position: relative; width: 236px; align-self: flex-end; margin-top: 10px; }
+.dad-half .dad-h { font-size: 30px; margin-top: 14px; }
+.dad-half .dad-sub { font-size: 14px; margin-top: 10px; }
+.dad-half .dad-proof { font-size: 11px; margin-top: auto; }
+.dad-half .dad-cta { font-size: 16px; padding: 13px 0; margin-top: 12px; width: 100%; }
+
+/* Mobile banner 320 x 100 */
+.dad-mobile { width: 320px; height: 100px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 12px; }
+.dad-mobile .dad-copy { flex: 1; min-width: 0; }
+.dad-mobile .dad-logo { width: 62px; }
+.dad-mobile .dad-h { font-size: 15px; margin-top: 7px; white-space: nowrap; }
+.dad-mobile .dad-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.dad-mobile .dad-cta { font-size: 11px; padding: 6px 12px; }
+.dad-mobile .dad-proof { font-size: 9px; gap: 4px; }
+.dad-mobile .dad-parcel { position: relative; width: 84px; flex-shrink: 0; }
+
+/* 1:1 social - built at 540 x 540 (half of 1080) - a person leads */
+.dad-square { width: 540px; height: 540px; padding: 32px; display: flex; flex-direction: column; }
+.dad-square .dad-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.dad-square .dad-logo { width: 128px; margin-top: 4px; }
+.dad-square .dad-photo { width: 290px; height: 232px; object-fit: cover; border-radius: 18px; box-shadow: 0 16px 32px rgba(0,32,96,0.12); }
+.dad-square .dad-h { font-size: 44px; margin-top: 26px; max-width: 12ch; }
+.dad-square .dad-sub { font-size: 16px; margin-top: 10px; max-width: 36ch; }
+.dad-square .dad-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; }
+.dad-square .dad-proof { font-size: 13px; }
+.dad-square .dad-cta { font-size: 17px; padding: 13px 26px; }
+
+/* ---------- Event grounds - a colour for the day ----------
+   Special moments (Black Friday, Valentine's, a courier price drop, Christmas...) borrow ONE colour.
+   The ground stays light: the colour arrives as a tint of the white hero ground, lightest where the
+   text sits, and appears at full strength once only (.ev-badge, a ribbon or a tag in the art).
+   Set --ev (r,g,b), --ev-solid, --ev-ink (text on the solid) and --ev-wash (the pale floor). */
+.on-event {
+  --ev: 0,84,169; --ev-a: 0.20; --ev-solid: var(--blue); --ev-ink: var(--white); --ev-wash: #f4f5f7;
+  background:
+    radial-gradient(75% 90% at 95% 0%, rgba(var(--ev), var(--ev-a)) 0%, rgba(var(--ev), 0) 68%),
+    radial-gradient(60% 80% at 0% 100%, rgba(var(--ev), calc(var(--ev-a) / 2)) 0%, rgba(var(--ev), 0) 70%),
+    linear-gradient(180deg, #ffffff 0%, var(--ev-wash) 100%);
+  color: var(--on-hero-body);
+}
+.ev-blackfriday { --ev: 17,17,17;    --ev-a: 0.09; --ev-solid: #111111; --ev-wash: #f2f2f3; }
+.ev-valentines  { --ev: 196,48,107;  --ev-solid: #c4306b; --ev-wash: #fdf0f5; }
+.ev-evri        { --ev: 0,123,196;   --ev-solid: #007bc4; --ev-wash: #eef6fc; }   /* the partner's own blue */
+.ev-christmas   { --ev: 200,16,46;   --ev-a: 0.16; --ev-solid: #c8102e; --ev-wash: #fcf3f3; }
+.ev-mothersday  { --ev: 113,83,181;  --ev-solid: #7153b5; --ev-wash: #f5f2fb; }
+.ev-diwali      { --ev: 242,159,5;   --ev-a: 0.24; --ev-solid: #f29f05; --ev-ink: var(--navy); --ev-wash: #fff7e8; }
+.ev-badge {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  background: var(--ev-solid); color: var(--ev-ink); font-weight: 700; border-radius: var(--r-full);
+}
+
+/* ---------- Photography that breathes (breathe.js) ----------
+   One clip plays at a time and loops while it plays: hover on desktop, one after the other on touch. */
+.breathe-wrap { position: relative; display: block; overflow: hidden; line-height: 0; }
+.breathe-wrap video { display: block; }
+.breathe-target { cursor: pointer; }
+.breathe-target:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.breathe-badge {
+  position: absolute; left: 12px; top: 12px; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(255,255,255,0.94); color: var(--navy);
+  box-shadow: 0 4px 12px rgba(0,32,96,0.18); transition: opacity 220ms ease, transform 220ms ease; pointer-events: none;
+}
+.breathe-badge svg { width: 11px; height: 11px; margin-left: 2px; }
+.breathe-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,0.35); opacity: 0; transition: opacity 220ms ease; pointer-events: none; }
+.breathe-bar i { display: block; height: 100%; background: var(--white); transform-origin: left center; transform: scaleX(0); }
+.breathe-wrap.is-playing .breathe-badge { opacity: 0; transform: scale(0.8); }
+.breathe-wrap.is-playing .breathe-bar { opacity: 1; }
+.breathe-target:hover .breathe-badge { transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .breathe-badge, .breathe-bar { transition: none; } }
+.swatch.light-text code.tok { background: rgba(255,255,255,0.16); color: var(--white); }  /* tokens inside dark swatches */
+
+/* Dark cards look after their own contents, wherever they sit */
+.card-dark code.tok { background: rgba(255,255,255,0.10); color: var(--white); }
+.card-dark .rule-list li { border-color: var(--line-on-navy); }
+.card-dark .rule-list li::before { color: var(--on-navy-muted); }
+
+/* ---------- Tables on phones: each row becomes a small labelled card ---------- */
+@media (max-width: 600px) {
+  .stack-table thead { display: none; }
+  .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; width: 100%; }
+  .stack-table tr { padding: 16px 18px; border-bottom: 1px solid var(--border-grey); }
+  .stack-table tr:last-child { border-bottom: 0; }
+  .stack-table td { padding: 3px 0 !important; border: 0 !important; text-align: left !important; }
+  .stack-table td[data-label]:not([data-label=""])::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-disabled); margin: 6px 0 2px; }
+  .stack-table td:first-child { font-weight: 700; color: var(--navy); font-size: 16px; }
+  .stack-table td:first-child::before { display: none !important; }
+}

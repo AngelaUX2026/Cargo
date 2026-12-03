@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-brand="smartsend">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onboarding email - Smart Send example page</title>
+<meta name="description" content="Example mockup: a Smart Send onboarding email, sent after a seller links their first shop. Describes real product features only.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../css/tokens.css">
+  <link rel="stylesheet" href="app.css">
+<style>
+  /* Email-client frame around a 600px, table-safe email. The email itself uses flat
+     colour only (no grid, no background images) so it renders in every client. */
+  body { background: var(--grey-100); }
+  .client { max-width: 760px; margin: 32px auto 64px; background: var(--white); border: 1px solid var(--grey-200); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+  .client-head { padding: 16px 24px; border-bottom: 1px solid var(--grey-200); display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; }
+  .client-head .av { width: 40px; height: 40px; display: block; }
+  .client-head .av img { width: 40px; height: 40px; }
+  .client-head .from { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .client-head .from span { font-weight: 400; color: var(--grey-600); font-size: 13px; }
+  .client-head .subj { font-size: 13px; color: var(--grey-700); margin-top: 2px; }
+  .client-head .when { font-size: 12px; color: var(--grey-600); font-variant-numeric: tabular-nums; }
+  .client-body { background: var(--grey-50); padding: 32px 16px; }
+
+  .em { max-width: 600px; margin: 0 auto; background: var(--white); border-radius: var(--r); overflow: hidden; border: 1px solid var(--grey-200); }
+  .em-head { background: var(--navy); padding: 24px 32px; }
+  .em-head img { height: 40px; width: auto; }
+  .em-hero { padding: 32px 32px 8px; }
+  .em-hero .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--grey-600); }
+  .em-hero h1 { font-size: 28px; line-height: 1.2; font-weight: 700; color: var(--navy); margin-top: 8px; letter-spacing: -0.01em; }
+  .em-hero p { font-size: 16px; line-height: 1.6; color: var(--grey-700); margin-top: 12px; }
+  .em-cta { padding: 16px 32px 8px; }
+  .em-cta .note { font-size: 13px; color: var(--grey-600); margin-top: 10px; }
+  .em-steps { padding: 16px 32px 8px; }
+  .em-step { display: grid; grid-template-columns: 32px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--grey-100); }
+  .em-step .n { width: 32px; height: 32px; border-radius: var(--r); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); font-variant-numeric: tabular-nums; }
+  .em-step h2 { font-size: 16px; font-weight: 600; color: var(--navy); line-height: 1.4; }
+  .em-step p { font-size: 14px; line-height: 1.6; color: var(--grey-700); margin-top: 4px; }
+  .em-step a { font-size: 14px; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; display: inline-block; margin-top: 6px; }
+  .em-panel { margin: 8px 32px 24px; border-radius: var(--r); border: 1px solid var(--grey-200); overflow: hidden; }
+  .em-panel .bar { background: var(--navy-2); color: var(--white); font-size: 12px; font-weight: 600; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; }
+  .em-panel table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .em-panel th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--grey-600); padding: 8px 12px; background: var(--grey-50); border-bottom: 1px solid var(--grey-200); }
+  .em-panel td { padding: 10px 12px; border-bottom: 1px solid var(--grey-100); color: var(--grey-700); }
+  .em-panel tr:last-child td { border-bottom: 0; }
+  .em-panel td b { color: var(--navy); font-weight: 600; }
+  .em-quote { margin: 0 32px 24px; padding: 18px 20px; background: var(--grey-50); border-left: 4px solid var(--navy); border-radius: var(--r); }
+  .em-quote q { font-size: 16px; font-weight: 600; color: var(--navy); line-height: 1.45; quotes: "\201C" "\201D"; }
+  .em-quote div { font-size: 13px; color: var(--grey-600); margin-top: 6px; }
+  .em-proof { padding: 16px 32px; border-top: 1px solid var(--grey-100); display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12.5px; color: var(--grey-700); }
+  .em-proof span { display: inline-flex; gap: 6px; align-items: center; }
+  .em-proof b { color: var(--navy); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .em-foot { background: var(--navy); color: var(--on-navy-muted); padding: 24px 32px; font-size: 12px; line-height: 1.6; }
+  .em-foot img { height: 32px; width: auto; margin-bottom: 12px; }
+  .em-foot a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .client { margin: 0; border-radius: 0; border-left: 0; border-right: 0; }
+    .client-head { grid-template-columns: 40px 1fr; } .client-head .when { display: none; }
+    .client-body { padding: 16px 8px; }
+    .em-head, .em-hero, .em-cta, .em-steps, .em-proof, .em-foot { padding-left: 20px; padding-right: 20px; }
+    .em-panel, .em-quote { margin-left: 20px; margin-right: 20px; }
+    .em-hero h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="guide-ribbon">Example mockup - an onboarding email, sent after a seller links their first shop. Real features only · <a href="../examples.html">Back to the guide</a></div>
+
+<div class="client">
+  <div class="client-head">
+    <span class="av"><img src="../favicon.svg" alt=""></span>
+    <div>
+      <div class="from">Smart Send by Parcel2Go <span>&lt;hello@smartsend.example&gt;</span></div>
+      <div class="subj"><b style="color:var(--navy)">You've connected eBay. Here's how to add Amazon.</b> · Your orders are importing now. Three things to set up next.</div>
+    </div>
+    <div class="when">09:16</div>
+  </div>
+
+  <div class="client-body">
+    <div class="em">
+      <div class="em-head"><img src="../logo-white.svg" alt="Smart Send by Parcel2Go"></div>
+
+      <div class="em-hero">
+        <div class="eyebrow">Your first shop is linked</div>
+        <h1>You've connected eBay. Here's how to add Amazon.</h1>
+        <p>Your eBay orders are importing into Smart Send now. Link your other shops and every order lands in the same list, with the same rules.</p>
+      </div>
+
+      <div class="em-cta">
+        <a class="btn btn-cta" href="integrations.html">Link another account</a>
+        <div class="note">Sign in to the channel from inside Smart Send. No developer needed.</div>
+      </div>
+
+      <div class="em-panel" role="img" aria-label="Crop of the Smart Send orders list with two imported eBay orders">
+        <div class="bar"><span>New Smart Send orders</span><span class="demo-tag">Demo data</span></div>
+        <table>
+          <thead><tr><th>Item</th><th>Channel</th><th>Service</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>Wizard robe</b></td><td><span class="lg w"><img src="../partner-logos/ebay.svg" alt="eBay"></span></td><td><span class="svc-l"><img class="clg" src="../courier-logos/evri.svg" alt="Evri" width="54" height="18">Standard</span></td><td><span class="badge pending">Ready</span></td></tr>
+            <tr><td><b>Wizard hat</b></td><td><span class="lg w"><img src="../partner-logos/ebay.svg" alt="eBay"></span></td><td><span class="svc-l"><img class="clg" src="../courier-logos/royal-mail.svg" alt="Royal Mail" width="54" height="18">Tracked 48</span></td><td><span class="badge pending">Ready</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="em-steps">
+        <div class="em-step">
+          <span class="n">1</span>
+          <div><h2>Link your other shops</h2><p>Amazon, Shopify, Etsy, TikTok Shop and more: 25 marketplaces and shop platforms in all. More than one account per channel is fine. Not on the list? Import by CSV with your own saved mapping.</p><a href="integrations.html">See all channels</a></div>
+        </div>
+        <div class="em-step">
+          <span class="n">2</span>
+          <div><h2>Check your three default rules</h2><p>Rule Manager has Domestic service, Dimensions and Weight set up for you. Change them once and they run on every matching order. Add your own to set the service, add protection or hold an order back.</p><a href="rules.html">Open Rule Manager</a></div>
+        </div>
+        <div class="em-step">
+          <span class="n">3</span>
+          <div><h2>Book the batch and print</h2><p>Select the ready orders, book once and print every label. With automatic notification on, we send each tracking number back to eBay for you.</p><a href="orders.html">Go to your orders</a></div>
+        </div>
+      </div>
+
+      <div class="em-quote">
+        <q>I used to spend an hour a day on shipping. Now it's 10 minutes.</q>
+        <div>Linzi, TikTok Shop, eBay and Amazon seller</div>
+      </div>
+
+      <div class="em-proof">
+        <span><b>18</b> couriers at Parcel2Go's rates</span>
+        <span>Free plan, no subscription needed</span>
+        <span>Backed by Parcel2Go - <b>4.4/5</b> on Trustpilot from 200,000+ reviews</span>
+      </div>
+
+      <div class="em-foot">
+        <img src="../logo-white.svg" alt="Smart Send by Parcel2Go">
+        <div>You're getting this because you linked an eBay account to Smart Send. Smart Send is a Parcel2Go product.</div>
+        <div style="margin-top:8px"><a href="#">Email preferences</a> · <a href="#">Unsubscribe</a> · <a href="#">Help centre</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* ============================================================
+   Example page app shell - Parcel2Go 2026
+   Depends on ../brand.css for tokens.
+   ============================================================ */
+
+.app-body { background: var(--surface-bg); color: var(--text-body); }
+
+/* Product header (distinct from the brand-guide nav) */
+.app-header {
+  position: sticky; top: 0; z-index: 50;
+  background: #fff; border-bottom: 1px solid var(--border-grey);
+}
+.app-header-inner {
+  max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 64px;
+  display: flex; align-items: center; gap: 24px;
+}
+.app-header .logo img { height: 24px; width: auto; display: block; }
+.app-nav { display: flex; gap: 4px; margin-left: 8px; }
+.app-nav a { font-size: 14px; font-weight: 600; color: var(--navy); padding: 8px 12px; border-radius: var(--r-full); }
+.app-nav a:hover { background: var(--surface-light); }
+.app-header-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.icon-btn { width: 40px; height: 40px; border-radius: var(--r-full); border: none; background: var(--surface-light); color: var(--navy); display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 720px) { .app-nav { display: none; } .app-header-inner { gap: 12px; } }
+
+/* Return-to-guide ribbon */
+.guide-ribbon {
+  background: var(--navy); color: #fff;
+  font-size: 12.5px; text-align: center; padding: 8px 16px;
+}
+.guide-ribbon a { color: #fff; font-weight: 700; text-decoration: underline; }
+
+.app-wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; }
+.app-narrow { max-width: 860px; }
+
+/* Mock hero */
+.app-hero { background: var(--hero-gradient); color: var(--text-body); margin: var(--inset); border-radius: var(--inset-r); border: 1px solid rgba(0,32,96,0.09); overflow: hidden; } /* P2G heroes: white, soft gradient, inset */
+.app-hero-inner { max-width: 1180px; margin: 0 auto; padding: clamp(48px,7vw,88px) 24px; position: relative; }
+
+/* Panels */
+.p-card { background: #fff; border: 1px solid transparent; border-radius: var(--r-md); padding: 24px; box-shadow: var(--elev-1); }
+.p-card + .p-card { margin-top: 16px; }
+
+/* Section titles inside app */
+.app-h { font-size: 22px; font-weight:700; color: var(--navy); letter-spacing: -0.01em; }
+
+/* App footer */
+.app-footer { background: var(--footer); color: rgba(255,255,255,0.7); font-size: 13px; }
+.app-footer-inner { max-width: 1180px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+.app-footer img { height: 20px; }
+
+/* Quote widget reuse (light) */
+.qw { background: #fff; border-radius: var(--r-lg); padding: 24px; box-shadow: var(--elev-2); }
+.qw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .qw-grid { grid-template-columns: 1fr; } }
+
+/* Price rows reuse */
+.epr { display: grid; grid-template-columns: auto 1fr auto auto; gap: 16px; align-items: center; background: #fff; border: 1px solid transparent; border-radius: var(--r-md); padding: 16px 18px; box-shadow: var(--elev-1); }
+.epr.rec { border: 2px solid var(--blue); box-shadow: none; position: relative; } /* the blue edge is the state - no shadow with it */
+.epr .cm { width: 44px; height: 44px; border-radius: 10px; background: var(--surface-light); display: flex; align-items: center; justify-content: center; font-weight:700; font-size: 12px; color: var(--navy); }
+.epr .svc { font-weight: 700; font-size: 15px; color: var(--navy); }
+.epr .eta { font-size: 12px; color: var(--text-disabled); margin-top: 2px; }
+.epr .amt { font-size: 22px; font-weight:700; color: var(--navy); white-space: nowrap; }
+.epr .amt .v { font-size: 11px; font-weight: 400; color: var(--text-disabled); }
+@media (max-width: 640px) {
+  .epr { grid-template-columns: auto 1fr; }
+  .epr .amt { grid-column: 2; text-align: right; }
+  .epr .btn { grid-column: 1 / -1; width: 100%; }
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; font-weight: 700; color: var(--navy); }
+.field input, .field select {
+  font-family: var(--font); font-size: 15px; padding: 11px 14px;
+  border-radius: var(--r-sm); border: 1.5px solid var(--border); background: #fff; color: var(--text-body); width: 100%;
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,84,169,0.15); }
+
+.trust-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.trust-inline .stars { color: var(--gold); letter-spacing: 1px; }
+
+/* Select (custom chevron) */
+.sel {
+  font-family: var(--font); font-size: 15px; padding: 11px 40px 11px 14px;
+  border-radius: var(--r-sm); border: 1.5px solid var(--border);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230054a9' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color: var(--text-body); appearance: none; cursor: pointer;
+}
+.sel:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,84,169,0.15); }
+
+/* Stepper */
+.stepper { display: flex; align-items: center; width: 100%; max-width: 460px; }
+.step { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
+.step-dot { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.step.done .step-dot { background: var(--navy); color: #fff; }
+.step.active .step-dot { background: var(--blue); color: #fff; }
+.step.todo .step-dot { background: #e5ebf0; color: var(--text-disabled); }
+.step-label { font-size: 11px; font-weight: 600; color: var(--text-disabled); white-space: nowrap; }
+.step.active .step-label, .step.done .step-label { color: var(--navy); }
+.step-line { flex: 1; height: 2px; background: #e5ebf0; margin: 0 6px 20px; }
+.step-line.done { background: var(--navy); }
+
+/* Pagination */
+.pager { display: flex; gap: 6px; align-items: center; }
+.pager button { width: 36px; height: 36px; border-radius: var(--r-sm); border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 14px; color: var(--navy); }
+.pager button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Crumbs */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.crumbs a { color: var(--blue); font-weight: 600; }
+.crumbs .sep, .crumbs .here { color: var(--text-disabled); }
+
+@media (max-width: 560px) { .app-wrap { padding: 24px 16px 64px; } .app-header-inner { padding: 0 16px; } }

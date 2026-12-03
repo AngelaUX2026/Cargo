@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collection Date - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="address-details.html">Address Details</a>
+        <span class="sep">/</span>
+        <span class="current">Collection Date</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Collection Date</h1>
+            <p class="ds-page-intro">Displays the scheduled collection date for the customer's parcel and allows them to change it via an inline date picker. Three variants cover the initial state, the date-selection calendar, and the confirmed state.</p>
+          </div>
+
+          <!-- When to Use -->
+          <section class="ds-section" id="when-to-use">
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The purchase journey requires the customer to be aware of or confirm a collection date</li>
+                  <li>The customer needs to choose an alternative collection date before proceeding</li>
+                  <li>A collection date has been confirmed and should be displayed for review</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The service does not support collection — use only for courier collection journeys</li>
+                  <li>A delivery date (not collection) needs to be shown — use a separate delivery date component</li>
+                  <li>The date cannot be changed by the customer — omit the change link entirely</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants">
+            <h2 class="ds-section__title">Variants</h2>
+            <p class="ds-section__description">Three variants reflect the customer's progress through date selection. The Default variant shows the pre-assigned date; the Calendar variant lets the customer pick an alternative; the Confirm variant confirms the chosen date.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;align-items:stretch;background:var(--surface-bg);padding:var(--space-32);gap:0;">
+
+                <div style="display:flex;flex-wrap:wrap;gap:var(--space-8);margin-bottom:var(--space-16);" role="toolbar" aria-label="Collection Date variants">
+                  <button class="tag tag--active" data-variant="default">Default</button>
+                  <button class="tag" data-variant="calendar">Calendar</button>
+                  <button class="tag" data-variant="confirm">Confirm</button>
+                </div>
+
+                <p id="cd-variant-description" class="ds-variant-description"></p>
+
+                <div id="cd-demo-canvas"></div>
+
+              </div>
+              <div class="ds-demo__label" id="cd-demo-label"></div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code id="cd-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class / Component</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Panel wrapper</td>
+                    <td><code>journey-panel</code></td>
+                    <td>Standard journey panel with <code>var(--content-width-panel)</code> (760px) max-width</td>
+                  </tr>
+                  <tr>
+                    <td>Heading</td>
+                    <td><code>journey-panel__heading</code></td>
+                    <td>H3, 28px bold. Always "Collection Date"</td>
+                  </tr>
+                  <tr>
+                    <td>Body text</td>
+                    <td>Inline paragraph</td>
+                    <td>Body 1 (16px). Contains the date as a bold inline link</td>
+                  </tr>
+                  <tr>
+                    <td>Date link / change link</td>
+                    <td>Inline <code>&lt;a&gt;</code></td>
+                    <td>Bold, <code>color: var(--color-secondary)</code>. Not a standalone <code>ds-link</code></td>
+                  </tr>
+                  <tr>
+                    <td>Calendar</td>
+                    <td><code>ds-calendar</code></td>
+                    <td>Calendar variant only. Initialised with <code>DSCalendar</code></td>
+                  </tr>
+                  <tr>
+                    <td>Confirm button</td>
+                    <td><code>btn btn--secondary btn--lg</code></td>
+                    <td>Calendar variant only. Secondary action</td>
+                  </tr>
+                  <tr>
+                    <td>Info alert</td>
+                    <td><code>alert alert--info</code></td>
+                    <td>Calendar variant only. Reminds customers that delivery timescales are working days</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+</div>
+
+<script>
+/* ── Minimal DSCalendar (single selection) ── */
+class DSCalendar {
+  constructor(container, options) {
+    this.el = container;
+    this.opts = Object.assign({ onChange: null }, options || {});
+    var d = new Date(); d.setDate(1); d.setHours(0,0,0,0);
+    this.current = d;
+    this.selected = null;
+    this.render();
+  }
+  navigate(delta) {
+    this.current = new Date(this.current.getFullYear(), this.current.getMonth() + delta, 1);
+    this.render();
+  }
+  selectDate(date) { this.selected = date; this.render(); if (this.opts.onChange) this.opts.onChange(date); }
+  render() {
+    var today = new Date(); today.setHours(0,0,0,0);
+    var yr = this.current.getFullYear(), mo = this.current.getMonth();
+    var monthName = this.current.toLocaleString('en-GB', { month: 'long' });
+    var days = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+    var firstDow = new Date(yr, mo, 1).getDay();
+    var daysInMo = new Date(yr, mo + 1, 0).getDate();
+    var daysInPrev = new Date(yr, mo, 0).getDate();
+    var sameDay = function(a, b) { return a && b && a.getTime() === b.getTime(); };
+    var html = '<div class="ds-calendar__header">' +
+      '<button class="ds-calendar__nav" data-nav="-1" aria-label="Previous month"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M6 1L1 6l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<span class="ds-calendar__title">' + monthName + ' ' + yr + '</span>' +
+      '<button class="ds-calendar__nav" data-nav="1" aria-label="Next month"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '</div><div class="ds-calendar__weekdays">' +
+      days.map(function(d) { return '<div class="ds-calendar__weekday">' + d + '</div>'; }).join('') +
+      '</div><div class="ds-calendar__grid">';
+    for (var i = firstDow - 1; i >= 0; i--) {
+      html += '<div class="ds-cal-cell"><button class="ds-calendar__day ds-calendar__day--other-month" tabindex="-1" aria-hidden="true">' + (daysInPrev - i) + '</button></div>';
+    }
+    for (var d = 1; d <= daysInMo; d++) {
+      var date = new Date(yr, mo, d); date.setHours(0,0,0,0);
+      var isToday = sameDay(date, today);
+      var isSelected = sameDay(date, this.selected);
+      var dayClass = 'ds-calendar__day' + (isSelected ? ' ds-calendar__day--selected' : isToday ? ' ds-calendar__day--today' : '');
+      var ariaCurrent = isSelected ? ' aria-pressed="true"' : '';
+      html += '<div class="ds-cal-cell"><button class="' + dayClass + '" data-ts="' + date.getTime() + '"' + ariaCurrent + ' aria-label="' + date.toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'}) + '">' + d + '</button></div>';
+    }
+    var totalCells = firstDow + daysInMo;
+    var trailing = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+    for (var d = 1; d <= trailing; d++) {
+      html += '<div class="ds-cal-cell"><button class="ds-calendar__day ds-calendar__day--other-month" tabindex="-1" aria-hidden="true">' + d + '</button></div>';
+    }
+    html += '</div>';
+    this.el.innerHTML = html;
+    var self = this;
+    this.el.querySelectorAll('.ds-calendar__nav').forEach(function(btn) {
+      btn.addEventListener('click', function() { self.navigate(parseInt(btn.dataset.nav)); });
+    });
+    this.el.querySelectorAll('button[data-ts]').forEach(function(btn) {
+      btn.addEventListener('click', function() { self.selectDate(new Date(parseInt(btn.dataset.ts))); });
+    });
+  }
+}
+</script>
+
+<script>
+(function () {
+  var INFO_ICON = '<svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>';
+
+  function infoLink(text) {
+    return '<a href="#" onclick="event.preventDefault()" class="ds-link ds-link--body-2">' + text + '</a>';
+  }
+
+  var VARIANTS = {
+    'default': {
+      label: 'Default',
+      description: 'The pre-assigned collection date is shown. The customer can proceed or choose to change it.',
+      html: function() {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);">' +
+          '<h3 class="journey-panel__heading">Collection Date</h3>' +
+          '<p style="font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);color:var(--text-body-primary);margin:0;">' +
+            'The collection date for your parcel is ' + infoLink('tomorrow (Monday 14 August)') + '. To change this date <a href="#" onclick="event.preventDefault();cdRender(\'calendar\')" class="ds-link ds-link--body-2">click here</a>.' +
+          '</p>' +
+        '</div>';
+      },
+      code: '<div class="journey-panel" style="max-width:var(--content-width-panel);">\n  <h3 class="journey-panel__heading">Collection Date</h3>\n  <p style="font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);color:var(--text-body-primary);margin:0;">\n    The collection date for your parcel is\n    <a href="#" class="ds-link ds-link--body-2">tomorrow (Monday 14 August)</a>.\n    To change this date\n    <a href="#" class="ds-link ds-link--body-2">click here</a>.\n  </p>\n</div>'
+    },
+    'calendar': {
+      label: 'Calendar',
+      description: 'An inline date picker lets the customer select an alternative collection date. A Confirm Date button and information alert accompany the calendar.',
+      html: function() {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);">' +
+          '<h3 class="journey-panel__heading">Collection Date</h3>' +
+          '<p style="font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">' +
+            'Selected Date: ' + infoLink('Thursday 17 August') + '.' +
+          '</p>' +
+          '<div style="display:flex;flex-direction:column;gap:var(--space-24);align-items:flex-start;">' +
+            '<div id="cd-cal" class="ds-calendar"></div>' +
+            '<button class="btn btn--secondary btn--lg" type="button" onclick="event.preventDefault()">Confirm Date</button>' +
+          '</div>' +
+          '<div class="alert alert--info" role="note" style="margin-top:var(--space-24);">' +
+            INFO_ICON +
+            '<div class="alert__content"><p class="alert__body">Please note that delivery timescales are working days. On this service, deliveries can take place Monday to Friday. Please bear this in mind when estimating the delivery of your parcel.</p></div>' +
+          '</div>' +
+        '</div>';
+      },
+      code: '<div class="journey-panel" style="max-width:var(--content-width-panel);">\n  <h3 class="journey-panel__heading">Collection Date</h3>\n  <p style="font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);color:var(--text-body-primary);margin:0 0 var(--space-24);">\n    Selected Date:\n    <a href="#" class="ds-link ds-link--body-2">Thursday 17 August</a>.\n  </p>\n  <div style="display:flex;flex-direction:column;gap:var(--space-24);align-items:flex-start;">\n    <div class="ds-calendar"></div>\n    <button class="btn btn--secondary btn--lg" type="button">Confirm Date</button>\n  </div>\n  <div class="alert alert--info" role="note" style="margin-top:var(--space-24);">\n    <!-- info icon SVG -->\n    <div class="alert__content">\n      <p class="alert__body">Please note that delivery timescales are working days. On this service, deliveries can take place Monday to Friday. Please bear this in mind when estimating the delivery of your parcel.</p>\n    </div>\n  </div>\n</div>',
+      afterRender: function() {
+        var el = document.getElementById('cd-cal');
+        if (!el) return;
+        var cal = new DSCalendar(el);
+        var d = new Date();
+        d.setDate(d.getDate() + 1);
+        d.setHours(0,0,0,0);
+        cal.selectDate(d);
+      }
+    },
+    'confirm': {
+      label: 'Confirm',
+      description: 'The customer has selected or confirmed their collection date. Shown after the Calendar variant is submitted.',
+      html: function() {
+        return '<div class="journey-panel" style="max-width:var(--content-width-panel);">' +
+          '<h3 class="journey-panel__heading">Collection Date</h3>' +
+          '<p style="font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);color:var(--text-body-primary);margin:0;">' +
+            'The collection date for your parcel is ' + infoLink('Thursday 17 August') + '. If you would like to change this date ' + infoLink('click here') + '.' +
+          '</p>' +
+        '</div>';
+      },
+      code: '<div class="journey-panel" style="max-width:var(--content-width-panel);">\n  <h3 class="journey-panel__heading">Collection Date</h3>\n  <p style="font-size:var(--font-size-body-2);line-height:var(--line-height-body-2);color:var(--text-body-primary);margin:0;">\n    The collection date for your parcel is\n    <a href="#" class="ds-link ds-link--body-2">Thursday 17 August</a>.\n    If you would like to change this date\n    <a href="#" class="ds-link ds-link--body-2">click here</a>.\n  </p>\n</div>'
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.querySelectorAll('[data-variant]').forEach(function(btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+    document.getElementById('cd-variant-description').textContent = v.description;
+    document.getElementById('cd-demo-canvas').innerHTML = v.html();
+    document.getElementById('cd-demo-label').textContent = v.label;
+    document.getElementById('cd-demo-code').textContent = v.code;
+    if (v.afterRender) v.afterRender();
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function(btn) {
+    btn.addEventListener('click', function() { render(btn.dataset.variant); });
+  });
+
+  window.cdRender = render;
+  render('default');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

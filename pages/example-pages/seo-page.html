@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-theme-title>Cheap Parcel Delivery UK - Compare &amp; Book | Parcel2Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      font-size: var(--font-size-body-1);
+      color: var(--text-body-primary);
+      background: var(--surface-base);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      width: 100%;
+      padding: var(--layout-section-gap) var(--layout-gutter);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-20);
+    }
+    .hero--navy { background: var(--surface-brand-06); }
+    .hero__eyebrow {
+      font-size: var(--font-size-body-2);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-brand-logo);
+      margin: 0;
+    }
+    .hero__heading {
+      font-size: var(--font-size-h2);
+      font-weight: var(--font-weight-bold);
+      line-height: var(--line-height-h2);
+      letter-spacing: var(--letter-spacing-h2);
+      color: var(--surface-base);
+      margin: 0;
+      max-width: var(--content-width-md);
+    }
+    .hero__subheading {
+      font-size: var(--font-size-body-1);
+      font-weight: var(--font-weight-regular);
+      color: rgba(255,255,255,0.8);
+      margin: 0;
+      max-width: var(--content-width-xs);
+    }
+    .hero__actions {
+      display: flex;
+      gap: var(--space-12);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* ── Breadcrumb bar ── */
+    .breadcrumb-bar {
+      background: var(--surface-brand-04);
+      border-bottom: var(--border-width-sm) solid var(--border-subtle);
+      padding: var(--space-12) var(--layout-gutter);
+    }
+
+    /* ── Responsive (hero + breadcrumb only — layout shells in components.css) ── */
+    @media (max-width: 760px) {
+      .hero { padding: var(--space-40) var(--layout-gutter-mobile); }
+      .breadcrumb-bar { padding: var(--space-12) var(--layout-gutter-mobile); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <a href="#" class="site-header__logo" aria-label="Parcel2Go home" data-theme-aria-label="{brand} home">
+      <img src="../../assets/logos/p2g-logo-on-light.svg" alt="Parcel2Go" data-theme-alt="{brand}" data-theme-logo="logo-on-light" style="height:32px;">
+    </a>
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <a href="#" class="site-header__nav-link">Smart Send</a>
+      <a href="#" class="site-header__nav-link">Get a Quote</a>
+      <a href="#" class="site-header__nav-link">Services</a>
+      <a href="#" class="site-header__nav-link">Track a Parcel</a>
+      <a href="#" class="site-header__nav-link">Seller Hub</a>
+      <a href="#" class="site-header__nav-link">Help</a>
+      <a href="#" class="site-header__nav-link">My Account</a>
+    </nav>
+    <div class="site-header__actions">
+      <div class="site-header__basket" aria-label="Basket, 0 items">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="#002060" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 6h18M16 10a4 4 0 01-8 0" stroke="#002060" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <a href="#" class="btn btn--primary" style="height:40px;padding:0 var(--space-16);font-size:var(--font-size-body-1);line-height:40px;flex-shrink:0;">Sign In</a>
+    </div>
+  </header>
+
+  <!-- ── Hero ── -->
+  <div class="hero hero--navy">
+    <p class="hero__eyebrow">Parcel delivery</p>
+    <h1 class="hero__heading">Cheap Parcel Delivery UK — Compare &amp; Save</h1>
+    <p class="hero__subheading">Compare prices from 20+ trusted couriers and send your parcel from as little as £2.99.</p>
+    <div class="hero__actions">
+      <a href="#" class="btn btn--primary btn--lg">Get a Quote</a>
+      <a href="#" class="btn btn--tertiary btn--lg" style="color:var(--surface-base);border-color:rgba(255,255,255,0.4);">How It Works</a>
+    </div>
+  </div>
+
+  <!-- ── Breadcrumb ── -->
+  <div class="breadcrumb-bar">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb__item"><a href="#" class="breadcrumb__link">Home</a></li>
+        <li class="breadcrumb__item"><a href="#" class="breadcrumb__link">Parcel delivery</a></li>
+        <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">Cheap parcel delivery UK</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- ── Intro ── -->
+  <div class="page-section">
+    <div class="section-inner">
+      <div class="intro-grid">
+        <div class="intro-grid__body">
+          <p class="section-eyebrow">Why <span data-theme-name>Parcel2Go</span></p>
+          <h2 class="section-heading">The UK's Most Trusted Way to Send a Parcel</h2>
+          <p>Whether you're sending a birthday gift or clearing out storage, <span data-theme-name>Parcel2Go</span> makes it simple to find the cheapest parcel delivery in the UK. Compare services from Evri, DPD, DHL, Parcelforce, and more — all in one place.</p>
+          <p>There are no hidden fees. What you see is what you pay. Just enter your parcel details, choose your service, and we'll handle the rest.</p>
+          <a href="#" class="btn btn--primary btn--lg" style="align-self:flex-start;margin-top:var(--space-8);">Get a Quote Now</a>
+        </div>
+        <div class="intro-grid__image">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" opacity="0.35"><rect x="10" y="20" width="60" height="45" rx="5" stroke="#002060" stroke-width="3"/><path d="M10 30h60" stroke="#002060" stroke-width="3"/><circle cx="25" cy="25" r="3" fill="#002060"/><circle cx="35" cy="25" r="3" fill="#002060"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Feature blocks ── -->
+  <div class="page-section page-section--alt">
+    <div class="section-inner">
+      <p class="section-eyebrow">How it works</p>
+      <h2 class="section-heading">Send a Parcel in Three Simple Steps</h2>
+      <div class="feature-stack">
+        <div class="card card--content card--image-left">
+          <div class="card__image">
+            <div class="placeholder-img">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="4" stroke="#002060" stroke-width="3"/><path d="M8 24h48" stroke="#002060" stroke-width="3"/><circle cx="20" cy="20" r="2" fill="#002060"/><circle cx="28" cy="20" r="2" fill="#002060"/></svg>
+            </div>
+          </div>
+          <div class="card__content">
+            <p class="card__heading">1. Compare prices</p>
+            <p class="card__text">Enter your parcel details — size, weight, and destination — and we'll instantly show you prices from 20+ couriers. Filter by speed, price, or collection type to find the right service for you.</p>
+            <div class="card__cta"><a href="#" class="btn btn--primary btn--lg">Compare Now</a></div>
+          </div>
+        </div>
+        <div class="card card--content card--image-right">
+          <div class="card__image">
+            <div class="placeholder-img">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="12" y="8" width="40" height="48" rx="4" stroke="#002060" stroke-width="3"/><path d="M20 24h24M20 32h16M20 40h20" stroke="#002060" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div class="card__content">
+            <p class="card__heading">2. Book and print your label</p>
+            <p class="card__text">Pay securely online and print your label at home. No printer? No problem. Thousands of drop-off points across the UK offer label printing in-store.</p>
+            <div class="card__cta"><a href="#" class="btn btn--secondary btn--lg">Find a Drop-Off Point</a></div>
+          </div>
+        </div>
+        <div class="card card--content card--image-left">
+          <div class="card__image">
+            <div class="placeholder-img">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" stroke="#002060" stroke-width="3"/><path d="M32 18v14l8 8" stroke="#002060" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="card__content">
+            <p class="card__heading">3. Track every step</p>
+            <p class="card__text">Once your parcel is collected, we'll send you live tracking updates at every milestone — right through to delivery confirmation.</p>
+            <div class="card__cta"><a href="#" class="btn btn--secondary btn--lg">Track a Parcel</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FAQ ── -->
+  <div class="page-section">
+    <div class="section-inner">
+      <p class="section-eyebrow">FAQs</p>
+      <h2 class="section-heading">Common Questions About Cheap Parcel Delivery</h2>
+      <p class="section-sub">Everything you need to know before you send. Can't find your answer? Visit our help centre.</p>
+      <div style="max-width:var(--content-width-md);">
+        <div class="ds-accordion" data-single="true">
+          <div class="ds-accordion__item">
+            <button class="ds-accordion__trigger" aria-expanded="true" aria-controls="seo-faq-1">
+              What is the cheapest way to send a parcel in the UK?
+              <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+            </button>
+            <div class="ds-accordion__body is-open" id="seo-faq-1" role="region">
+              <div class="ds-accordion__content">
+                <p>The cheapest way to send a parcel in the UK is usually with a budget economy service like Evri or Yodel, dropping off at a local ParcelShop rather than booking a home collection. Prices start from £2.99 for small parcels under 2kg. Use our quote tool to compare all available options for your specific parcel.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ds-accordion__item">
+            <button class="ds-accordion__trigger" aria-expanded="false" aria-controls="seo-faq-2">
+              How do I send a parcel with <span data-theme-name>Parcel2Go</span>?
+              <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+            </button>
+            <div class="ds-accordion__body" id="seo-faq-2" role="region">
+              <div class="ds-accordion__content">
+                <p>Enter your parcel's weight, dimensions, and destination into our quote tool. Choose a courier service that suits your budget and delivery speed. Pay securely online, print your label, and either drop it off at a local ParcelShop or book a home collection.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ds-accordion__item">
+            <button class="ds-accordion__trigger" aria-expanded="false" aria-controls="seo-faq-3">
+              How long does parcel delivery take?
+              <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+            </button>
+            <div class="ds-accordion__body" id="seo-faq-3" role="region">
+              <div class="ds-accordion__content">
+                <p>Delivery times vary by service. Economy services typically deliver within 2–5 working days, while express services can deliver next day or even same day in some areas. Each service's estimated delivery time is shown clearly when you compare prices.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ds-accordion__item">
+            <button class="ds-accordion__trigger" aria-expanded="false" aria-controls="seo-faq-4">
+              What size and weight limits apply?
+              <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+            </button>
+            <div class="ds-accordion__body" id="seo-faq-4" role="region">
+              <div class="ds-accordion__content">
+                <p>Limits vary by courier and service. Most standard services accept parcels up to 30kg and 120cm on their longest side. For larger or heavier items, we offer specialist pallet and freight services. Enter your parcel's details in the quote tool and we'll only show you services that can accommodate it.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ds-accordion__item">
+            <button class="ds-accordion__trigger" aria-expanded="false" aria-controls="seo-faq-5">
+              Is my parcel insured?
+              <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+            </button>
+            <div class="ds-accordion__body" id="seo-faq-5" role="region">
+              <div class="ds-accordion__content">
+                <p>All bookings include basic cover as standard. You can add enhanced compensation cover at checkout for higher-value items. We recommend adding cover for anything valuable or fragile.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="site-footer-signup">
+    <div class="site-footer-signup__inner">
+      <p class="site-footer-signup__text">Sign up for new and exclusive offers.</p>
+      <div class="site-footer-signup__form">
+        <div class="form-group" style="margin-bottom:0;flex:1;">
+          <label class="form-label" for="footer-email-seo">Enter Email Address</label>
+          <input type="email" id="footer-email-seo" class="form-input" placeholder="e.g. myname@email.com">
+        </div>
+        <button class="btn btn--primary btn--lg">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+
+      <div class="site-footer__brand">
+        <img src="../../assets/logos/p2g-logo-mono.svg" alt="Parcel2Go" data-theme-alt="{brand}" data-theme-logo="logo-mono" class="site-footer__logo">
+        <div>
+          <p class="site-footer__social-label">Connect with us</p>
+          <div class="site-footer__social-icons">
+            <a href="#" class="site-footer__social-link" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+            <a href="#" class="site-footer__social-link" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></a>
+            <a href="#" class="site-footer__social-link" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="#" class="site-footer__social-link" aria-label="X (Twitter)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <p class="site-footer__country-label">Country</p>
+          <div class="site-footer__flags">
+            <span class="site-footer__flag" title="United Kingdom">🇬🇧</span>
+            <span class="site-footer__flag" title="Ireland">🇮🇪</span>
+            <span class="site-footer__flag" title="Spain">🇪🇸</span>
+          </div>
+        </div>
+        <div>
+          <p class="site-footer__apps-label">Download our P2G App</p>
+          <div class="site-footer__app-badges">
+            <a href="#" class="site-footer__badge" aria-label="Get it on Google Play">
+              <svg width="20" height="22" viewBox="0 0 20 22" fill="none"><path d="M1.5 1L11 11L1.5 21" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"/><path d="M1.5 1L18.5 10.5" stroke="#EA4335" stroke-width="2" stroke-linecap="round"/><path d="M1.5 21L18.5 11.5" stroke="#FBBC04" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="site-footer__badge-text"><span class="site-footer__badge-sub">GET IT ON</span><span class="site-footer__badge-name">Google Play</span></span>
+            </a>
+            <a href="#" class="site-footer__badge" aria-label="Download on the App Store">
+              <svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M14.5 11.5C14.5 9 16 7.5 16 7.5C16 7.5 14 6.5 12 8C10.5 6.5 8.5 6.5 8.5 6.5C6.5 6.5 5 8 5 9.5C5 13 7 17.5 8.5 19C9 19.5 9.5 20 10 20C10.5 20 11 19.5 12 19.5C13 19.5 13.5 20 14 20C14.5 20 15 19.5 15.5 19C16.5 17.5 17 15 17 15" stroke="#555" stroke-width="1.5"/><circle cx="11" cy="4" r="2.5" stroke="#555" stroke-width="1.5"/></svg>
+              <span class="site-footer__badge-text"><span class="site-footer__badge-sub">Download on the</span><span class="site-footer__badge-name">App Store</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__nav">
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-tools">Useful Tools<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Useful Tools</h3>
+          <ul class="site-footer__list" id="fc-tools">
+            <li><a href="#">Get a Quote</a></li>
+            <li><a href="#">Parcel Tracking</a></li>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Postcode Finder</a></li>
+            <li><a href="#">Volume Calculator</a></li>
+            <li><a href="#">PrePay</a></li>
+            <li><a href="#">Mobile App</a></li>
+            <li><a href="#">Smart Send</a></li>
+            <li><a href="#">Refer a Friend</a></li>
+            <li><a href="#">Student Discount</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-about">About P2G<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">About P2G</h3>
+          <ul class="site-footer__list" id="fc-about">
+            <li><a href="#">Our Company</a></li>
+            <li><a href="#">Our Couriers</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Content Hub</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Modern Slavery Statement</a></li>
+            <li><a href="#">Site Map</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-dest">Top Destinations<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Top Destinations</h3>
+          <ul class="site-footer__list" id="fc-dest">
+            <li><a href="#">Parcel Delivery to Australia</a></li>
+            <li><a href="#">Parcel Delivery to France</a></li>
+            <li><a href="#">Parcel Delivery to Germany</a></li>
+            <li><a href="#">Parcel Delivery to Ireland</a></li>
+            <li><a href="#">Parcel Delivery to Spain</a></li>
+            <li><a href="#">Parcel Delivery to USA</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-cov">Coverage<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Coverage</h3>
+          <ul class="site-footer__list" id="fc-cov">
+            <li><a href="#">All Parcel Services</a></li>
+            <li><a href="#">UK Delivery</a></li>
+            <li><a href="#">Europe Delivery</a></li>
+            <li><a href="#">USA and Canada Delivery</a></li>
+            <li><a href="#">Worldwide Delivery</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-help">Help &amp; Support<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Help &amp; Support</h3>
+          <ul class="site-footer__list" id="fc-help">
+            <li><a href="#">Help Centre</a></li>
+            <li><a href="#">Make a Parcel Enquiry</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+    <div class="site-footer__legal">
+      &copy; Parcel2Go.com Ltd 1995&ndash;2026 All Rights Reserved. | Company Number: 02591405 | VAT Number: 597 849 161
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.site-footer__col-toggle').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!expanded));
+        var list = document.getElementById(this.getAttribute('aria-controls'));
+        if (list) list.classList.toggle('is-open', !expanded);
+      });
+    });
+  </script>
+
+  <script src="../../js/nav.js"></script>
+  <script>
+    document.querySelectorAll('.ds-accordion[data-single]').forEach(function(acc) {
+      acc.querySelectorAll('.ds-accordion__trigger').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var expanded = this.getAttribute('aria-expanded') === 'true';
+          if (acc.dataset.single) {
+            acc.querySelectorAll('.ds-accordion__trigger').forEach(function(b) {
+              b.setAttribute('aria-expanded', 'false');
+              document.getElementById(b.getAttribute('aria-controls')).classList.remove('is-open');
+            });
+          }
+          if (!expanded) {
+            this.setAttribute('aria-expanded', 'true');
+            document.getElementById(this.getAttribute('aria-controls')).classList.add('is-open');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Entry - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="parcel-details.html">Parcel Details</a>
+        <span class="sep">/</span>
+        <span class="current">Item Entry</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Item Entry</h1>
+            <p class="ds-page-intro">The core data-entry panel on the Parcel Details step. Customers declare their parcel's dimensions, describe each item, assign commodity codes, and declare quantities and values. Supports multiple parcels and multiple contents per parcel.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The customer needs to declare what is inside their parcel and its dimensions</li>
+                  <li>Sending internationally or to Northern Ireland where item-level customs data is required</li>
+                  <li>The customer is sending multiple parcels or multiple distinct items in a single booking</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>No item description or value declaration is required by the selected courier</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Item Entry variants">
+                  <button class="tag tag--active" data-variant="domestic-default">Default</button>
+                  <button class="tag" data-variant="domestic-filled">Form Complete</button>
+                  <button class="tag" data-variant="domestic-multi-contents">Multiple Contents</button>
+                  <button class="tag" data-variant="domestic-multi-parcels">Multiple Parcels</button>
+                  <button class="tag" data-variant="intl-default">Intl Default</button>
+                  <button class="tag" data-variant="intl-commodity">Intl Commodity</button>
+                  <button class="tag" data-variant="intl-filled">Intl Complete</button>
+                  <button class="tag" data-variant="intl-multi-contents">Intl Multiple Contents</button>
+                  <button class="tag" data-variant="intl-multi-parcels">Intl Multiple Parcels</button>
+                </div>
+                <p id="pie-variant-description" class="ds-variant-description"></p>
+                <div id="pie-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="pie-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class / Element</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Panel wrapper</td>
+                    <td><code>journey-panel</code></td>
+                    <td>One panel per parcel. Multiple parcels stack vertically with <code>gap: var(--space-24)</code></td>
+                  </tr>
+                  <tr>
+                    <td>Panel heading</td>
+                    <td><code>journey-panel__heading</code></td>
+                    <td>"Parcel Details" for single parcel; "Parcel 1", "Parcel 2" etc. for multiple parcels</td>
+                  </tr>
+                  <tr>
+                    <td>Dimension summary</td>
+                    <td>Inline flex row</td>
+                    <td>International only — shows pre-calculated weight and dimensions in subtitle-2 bold with an Edit Details link</td>
+                  </tr>
+                  <tr>
+                    <td>Dimension fields</td>
+                    <td><code>form-stack</code> + <code>form-group</code></td>
+                    <td>Two rows of paired unit inputs (Weight/Length, Width/Height) using <code>flex-direction:row</code> with <code>flex:1</code> on each field</td>
+                  </tr>
+                  <tr>
+                    <td>Item description alert</td>
+                    <td><code>alert alert--info</code></td>
+                    <td>International only — info alert prompting the customer to describe their item in detail with an example</td>
+                  </tr>
+                  <tr>
+                    <td>Parcel Contents + Quantity</td>
+                    <td><code>form-stack form-stack--row</code></td>
+                    <td>International — paired row. Contents takes <code>flex:1</code>, Quantity takes <code>flex:0.3</code> since it needs far less width</td>
+                  </tr>
+                  <tr>
+                    <td>Contents Value</td>
+                    <td><code>form-group</code> with £ prefix input</td>
+                    <td>Domestic only — item value declared per content block</td>
+                  </tr>
+                  <tr>
+                    <td>Commodity Code</td>
+                    <td><code>commodity-code</code></td>
+                    <td>International only. One component, three states — manual entry, recommended (radio list), chosen (a <code>select-box</code> row). Sits above Total Value, not beside it</td>
+                  </tr>
+                  <tr>
+                    <td>Description quality meter</td>
+                    <td><code>quality-meter</code> + <code>form-error</code></td>
+                    <td>International "Intl Complete" only — appears once Parcel Contents has a value and stays visible. The warning line reads like a form hint, not a boxed alert</td>
+                  </tr>
+                  <tr>
+                    <td>Total Value</td>
+                    <td><code>form-group</code> with £ prefix input</td>
+                    <td>International — sits directly below the Commodity Code component, full width of the 400px form-stack</td>
+                  </tr>
+                  <tr>
+                    <td>Country of Manufacture</td>
+                    <td><code>form-group</code> + <code>form-input form-input--select</code> + <code>form-hint</code></td>
+                    <td>International only — last field before Add More Contents. Carries a hint: "Enter the country where the goods were made to the best of your knowledge."</td>
+                  </tr>
+                  <tr>
+                    <td>Add More Contents</td>
+                    <td><code>ds-link ds-link--body-2</code></td>
+                    <td>Appends a second contents block within the same parcel</td>
+                  </tr>
+                  <tr>
+                    <td>Contents sub-heading</td>
+                    <td>Inline style subtitle-2</td>
+                    <td>Multiple Contents variants only — "Contents 1", "Contents 2" labels separating each item block</td>
+                  </tr>
+                  <tr>
+                    <td>Total value warning</td>
+                    <td><code>alert alert--warning</code></td>
+                    <td>Warning shown when the declared total value is entered. Updates dynamically as the customer types</td>
+                  </tr>
+                  <tr>
+                    <td>CTA row</td>
+                    <td><code>journey-cta</code></td>
+                    <td>"Duplicate Parcel" (secondary) + "Add Another Parcel" (secondary). Both create a copy of the current panel below</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Panel background</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Panel border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-32</code></td><td class="ds-token-value">32px</td><td></td><td>Panel padding (desktop)</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code> solid <code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">1px solid #EDEEF0</td><td></td><td>Section divider</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-2</code> + <code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">18px + 700</td><td></td><td>Dimension summary text</td></tr>
+                  <tr><td><code class="ds-token-name">--alert-info-light</code></td><td class="ds-token-value">#DFECFF</td><td><span class="ds-token-swatch" style="background:var(--alert-info-light);"></span></td><td>Info alert background</td></tr>
+                  <tr><td><code class="ds-token-name">--alert-warning-light</code></td><td class="ds-token-value">#FFF1E5</td><td><span class="ds-token-swatch" style="background:var(--alert-warning-light);"></span></td><td>Warning alert background</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Gap between parcels</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page nav -->
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+
+  var INFO_ICON = `<svg class="alert__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.75" fill="currentColor"/></svg>`;
+  var WARN_ICON = `<svg class="alert__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M9.134 3.375c.39-.675 1.342-.675 1.732 0l7.294 12.625A1 1 0 0117.294 17.5H2.706a1 1 0 01-.866-1.5L9.134 3.375z" stroke="currentColor" stroke-width="1.5"/><path d="M10 8.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.5" r="0.75" fill="currentColor"/></svg>`;
+
+  var HR = `<hr style="border:none;border-top:var(--border-width-sm) solid var(--border-subtle);margin:var(--space-24) 0;">`;
+
+  var CTA = `<div class="journey-cta" style="margin-top:var(--space-32);">
+  <button class="btn btn--secondary btn--sm">Duplicate Parcel</button>
+  <button class="btn btn--secondary btn--sm">+ Add Another Parcel</button>
+</div>`;
+
+  var VALUE_WARN = `<div class="alert alert--warning" style="margin-top:var(--space-24);">
+  ${WARN_ICON}
+  <div class="alert__content">
+    <p class="alert__body">Your total value for 1 item(s) in this parcel is <strong>£62.99</strong>.</p>
+  </div>
+</div>`;
+
+  var INFO_ALERT = `<div class="alert alert--info" style="margin-bottom:var(--space-24);">
+  ${INFO_ICON}
+  <div class="alert__content">
+    <p class="alert__title">Describe your item in detail. Example</p>
+    <p class="alert__body">Instead of saying 'Clothes', say 'Blue cotton t-shirt'. Including extra detail like size, colour, and material will prevent your items from being held at customs or returned to your address.</p>
+  </div>
+</div>`;
+
+  var DIM_SUMMARY = `<div style="display:flex;align-items:baseline;gap:var(--space-12);margin-bottom:var(--space-16);">
+  <p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0;">1kg | 34cm × 20cm × 10cm</p>
+  <a href="#" class="ds-link ds-link--body-2">Edit Details</a>
+</div>`;
+
+
+  /* ─── Commodity Code component (see pages/parcel-item-entry.html "Intl Commodity"/"Intl Complete")
+     One component, three states: manual entry, recommended codes, chosen code. ─── */
+  function codeChips(parts) {
+    var letters = ['a', 'b', 'c', 'd'];
+    return '<span class="commodity-code__chips">' + parts.map(function (p, i) {
+      return '<span class="commodity-code__chip commodity-code__chip--' + letters[i % 4] + '">' + p + '</span>';
+    }).join('') + '</span>';
+  }
+
+  function chosenCodeBlock(radioName, chips, category, desc) {
+    return `<div class="commodity-code">
+  <p class="commodity-code__label">Chosen Code:</p>
+  <div class="commodity-code__list">
+    <label class="select-box">
+      <input type="radio" class="ds-radio" name="${radioName}" checked>
+      <span class="select-box__content">
+        ${codeChips(chips)}
+        <span class="select-box__heading">${category}</span>
+        <span class="select-box__support">${desc}</span>
+      </span>
+    </label>
+  </div>
+  <a href="#" class="ds-link ds-link--body-2 commodity-code__links" style="display:inline-block;">Change Code</a>
+</div>`;
+  }
+
+  var MANUAL_CODE = `<div class="commodity-code commodity-code--manual">
+  <div class="form-group" style="margin-bottom:0;">
+    <label class="form-label" for="id-code">Enter Commodity Code*</label>
+    <input class="form-input" type="text" id="id-code" placeholder="e.g. 61091000">
+  </div>
+  <span class="form-hint"><span class="icon icon--question-circle" aria-hidden="true"></span>Enter a 10-digit commodity code.</span>
+  <a href="#" class="ds-link ds-link--body-2 commodity-code__links" style="display:inline-block;">View Common Codes</a>
+</div>`;
+
+  var CODE_RECOMMENDED = `<div class="commodity-code">
+  <p class="commodity-code__label">Commodity Code Suggestions:</p>
+  <div class="commodity-code__list">
+    <label class="select-box">
+      <input type="radio" class="ds-radio" name="ic-code">
+      <span class="select-box__content">
+        ${codeChips(['49', '01', '99', '00'])}
+        <span class="select-box__heading">Books</span>
+        <span class="select-box__support">Printed booklets and leaflets</span>
+      </span>
+    </label>
+  </div>
+  <div class="ds-links commodity-code__links">
+    <a href="#" class="ds-link ds-link--body-2">Common Codes</a>
+    <span class="ds-links__sep ds-link--body-2">|</span>
+    <a href="#" class="ds-link ds-link--body-2">More Suggestions</a>
+  </div>
+</div>`;
+
+  var CODE_CHOSEN = `<div class="commodity-code">
+  <p class="commodity-code__label">Chosen Code:</p>
+  <div class="commodity-code__list">
+    <label class="select-box">
+      <input type="radio" class="ds-radio" name="if-code" checked>
+      <span class="select-box__content">
+        ${codeChips(['49', '01', '99', '00'])}
+        <span class="select-box__heading">Books</span>
+        <span class="select-box__support">Printed booklets and leaflets</span>
+      </span>
+    </label>
+  </div>
+  <a href="#" class="ds-link ds-link--body-2 commodity-code__links" style="display:inline-block;">Change Code</a>
+</div>`;
+
+  var QUALITY_METER = `<div class="quality-meter" style="max-width:var(--content-width-form);">
+  <div class="quality-meter__header">
+    <span class="quality-meter__label">Description quality</span>
+    <span class="quality-meter__status quality-meter__status--needs-detail">Needs detail</span>
+  </div>
+  <div class="quality-meter__track"><div class="quality-meter__fill" style="width:20%;"></div></div>
+  <span class="form-error">${WARN_ICON}<span>Too generic for customs. Add the material, condition, and any brand or model.</span></span>
+</div>`;
+
+  var COUNTRY_TIP = 'Enter the country where the goods were made to the best of your knowledge.';
+
+  /* ─── DOMESTIC DEFAULT ─── */
+  var DOM_DEFAULT = `<div class="journey-panel">
+  <h3 class="journey-panel__heading">Parcel Details</h3>
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-group">
+      <label class="form-label" for="dd-contents">Parcel Contents*</label>
+      <input class="form-input" type="text" id="dd-contents" placeholder="e.g. Blue cotton t-shirt">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="dd-value">Contents Value*</label>
+      <div style="position:relative;">
+        <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+        <input class="form-input" type="number" id="dd-value" placeholder="0.00" style="padding-left:var(--space-24);">
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dd-weight">Weight*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dd-weight" placeholder="0">
+          <span class="form-field-suffix" aria-hidden="true">kg</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dd-length">Length*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dd-length" placeholder="0">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dd-width">Width*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dd-width" placeholder="0">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dd-height">Height*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dd-height" placeholder="0">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  ${HR}
+  ${CTA}
+</div>`;
+
+  /* ─── DOMESTIC FORM COMPLETE ─── */
+  var DOM_FILLED = `<div class="journey-panel">
+  <h3 class="journey-panel__heading">Parcel Details</h3>
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-group">
+      <label class="form-label" for="df-contents">Parcel Contents*</label>
+      <input class="form-input" type="text" id="df-contents" value="Purple Roxy Hoodie">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="df-value">Contents Value*</label>
+      <div style="position:relative;">
+        <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+        <input class="form-input" type="number" id="df-value" value="62.99" style="padding-left:var(--space-24);">
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="df-weight">Weight*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="df-weight" value="1.4">
+          <span class="form-field-suffix" aria-hidden="true">kg</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="df-length">Length*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="df-length" value="32">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="df-width">Width*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="df-width" value="30">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="df-height">Height*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="df-height" value="9">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  ${HR}
+  ${VALUE_WARN}
+  ${CTA}
+</div>`;
+
+  /* ─── DOMESTIC MULTIPLE CONTENTS ─── */
+  var DOM_MULTI_CONTENTS = `<div class="journey-panel">
+  <h3 class="journey-panel__heading">Parcel Details</h3>
+
+  ${HR}
+
+  <p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-16);">Contents 1</p>
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-group">
+      <label class="form-label" for="dmc1-contents">Parcel Contents*</label>
+      <input class="form-input" type="text" id="dmc1-contents" value="Purple Roxy Hoodie">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="dmc1-value">Contents Value*</label>
+      <div style="position:relative;">
+        <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+        <input class="form-input" type="number" id="dmc1-value" value="62.99" style="padding-left:var(--space-24);">
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dmc1-weight">Weight*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dmc1-weight" value="1.4">
+          <span class="form-field-suffix" aria-hidden="true">kg</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dmc1-length">Length*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dmc1-length" value="32">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dmc1-width">Width*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dmc1-width" value="30">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dmc1-height">Height*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dmc1-height" value="9">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-links" style="margin-top:var(--space-16);">
+    <a href="#" class="ds-link ds-link--body-2">Add More Contents</a>
+    <span class="ds-links__sep ds-link--body-2">|</span>
+    <a href="#" class="ds-link ds-link--body-2">Delete Contents</a>
+  </div>
+
+  ${HR}
+
+  <p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-16);">Contents 2</p>
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-group">
+      <label class="form-label" for="dmc2-contents">Parcel Contents*</label>
+      <input class="form-input" type="text" id="dmc2-contents" value="Navy Blue Chino Trousers">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="dmc2-value">Contents Value*</label>
+      <div style="position:relative;">
+        <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+        <input class="form-input" type="number" id="dmc2-value" value="45.00" style="padding-left:var(--space-24);">
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dmc2-weight">Weight*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dmc2-weight" value="0.8">
+          <span class="form-field-suffix" aria-hidden="true">kg</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dmc2-length">Length*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dmc2-length" value="28">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dmc2-width">Width*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dmc2-width" value="22">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="dmc2-height">Height*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="dmc2-height" value="6">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-links" style="margin-top:var(--space-16);">
+    <a href="#" class="ds-link ds-link--body-2">Add More Contents</a>
+    <span class="ds-links__sep ds-link--body-2">|</span>
+    <a href="#" class="ds-link ds-link--body-2">Delete Contents</a>
+  </div>
+
+  ${HR}
+  ${VALUE_WARN}
+  ${CTA}
+</div>`;
+
+  /* ─── DOMESTIC MULTIPLE PARCELS ─── */
+  var DOM_MULTI_PARCELS = `<div style="display:flex;flex-direction:column;gap:var(--space-24);">
+  <div class="journey-panel">
+    <h3 class="journey-panel__heading">Parcel 1</h3>
+
+    <div class="form-stack" style="max-width:var(--content-width-form);">
+      <div class="form-group">
+        <label class="form-label" for="dmp1-contents">Parcel Contents*</label>
+        <input class="form-input" type="text" id="dmp1-contents" value="Purple Roxy Hoodie">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dmp1-value">Contents Value*</label>
+        <div style="position:relative;">
+          <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+          <input class="form-input" type="number" id="dmp1-value" value="62.99" style="padding-left:var(--space-24);">
+        </div>
+      </div>
+      <div class="form-stack form-stack--row">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="dmp1-weight">Weight*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="dmp1-weight" value="1.4">
+            <span class="form-field-suffix" aria-hidden="true">kg</span>
+          </div>
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="dmp1-length">Length*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="dmp1-length" value="32">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-stack form-stack--row">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="dmp1-width">Width*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="dmp1-width" value="30">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="dmp1-height">Height*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="dmp1-height" value="9">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    ${HR}
+    ${VALUE_WARN}
+    ${CTA}
+  </div>
+
+  <div class="journey-panel">
+    <h3 class="journey-panel__heading">Parcel 2</h3>
+
+    <div class="form-stack" style="max-width:var(--content-width-form);">
+      <div class="form-group">
+        <label class="form-label" for="dmp2-contents">Parcel Contents*</label>
+        <input class="form-input" type="text" id="dmp2-contents" value="Navy Blue Chino Trousers">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dmp2-value">Contents Value*</label>
+        <div style="position:relative;">
+          <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+          <input class="form-input" type="number" id="dmp2-value" value="45.00" style="padding-left:var(--space-24);">
+        </div>
+      </div>
+      <div class="form-stack form-stack--row">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="dmp2-weight">Weight*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="dmp2-weight" value="0.8">
+            <span class="form-field-suffix" aria-hidden="true">kg</span>
+          </div>
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="dmp2-length">Length*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="dmp2-length" value="28">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-stack form-stack--row">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="dmp2-width">Width*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="dmp2-width" value="22">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="dmp2-height">Height*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="dmp2-height" value="6">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    ${HR}
+    <div class="alert alert--warning" style="margin-top:var(--space-24);">
+      ${WARN_ICON}
+      <div class="alert__content">
+        <p class="alert__body">Your total value for 1 item(s) in this parcel is <strong>£45.00</strong>.</p>
+      </div>
+    </div>
+    ${CTA}
+  </div>
+</div>`;
+
+  /* ─── INTERNATIONAL DEFAULT ─── */
+  var INTL_DEFAULT = `<div class="journey-panel">
+  <h3 class="journey-panel__heading">Parcel Details</h3>
+
+  ${DIM_SUMMARY}
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="id-weight">Weight*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="id-weight" placeholder="0">
+          <span class="form-field-suffix" aria-hidden="true">kg</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="id-length">Length*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="id-length" placeholder="0">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="id-width">Width*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="id-width" placeholder="0">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="id-height">Height*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="id-height" placeholder="0">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  ${HR}
+  ${INFO_ALERT}
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="id-contents">Parcel Contents*</label>
+        <input class="form-input" type="text" id="id-contents" placeholder="e.g. Blue cotton t-shirt, size M">
+      </div>
+      <div class="form-group" style="flex:0.3;">
+        <label class="form-label" for="id-qty">Quantity*</label>
+        <select class="form-input form-input--select" id="id-qty">
+          <option value="" selected disabled></option>
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:var(--content-width-form);margin-top:var(--space-16);">${MANUAL_CODE}</div>
+
+  <div class="form-group" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+    <label class="form-label" for="id-total">Total Value*</label>
+    <div style="position:relative;">
+      <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+      <input class="form-input" type="number" id="id-total" placeholder="0.00" style="padding-left:var(--space-24);">
+    </div>
+  </div>
+
+  <div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+    <div class="form-group">
+      <label class="form-label" for="id-country">Country of Manufacture*</label>
+      <select class="form-input form-input--select" id="id-country">
+        <option value="" selected disabled></option>
+        <option>United Kingdom</option>
+        <option>China</option>
+        <option>United States</option>
+        <option>Germany</option>
+        <option>India</option>
+      </select>
+      <span class="form-hint">${COUNTRY_TIP}</span>
+    </div>
+  </div>
+
+  <a href="#" class="ds-link ds-link--body-2" style="display:inline-block;margin-top:var(--space-16);">+ Add More Contents</a>
+
+  ${HR}
+  ${CTA}
+</div>`;
+
+  /* ─── INTERNATIONAL COMMODITY SEARCH ─── */
+  var INTL_COMMODITY = `<div class="journey-panel">
+  <h3 class="journey-panel__heading">Parcel Details</h3>
+
+  ${DIM_SUMMARY}
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="ic-weight">Weight*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="ic-weight" value="1.4">
+          <span class="form-field-suffix" aria-hidden="true">kg</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="ic-length">Length*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="ic-length" value="32">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="ic-width">Width*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="ic-width" value="30">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="ic-height">Height*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="ic-height" value="9">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  ${HR}
+  ${INFO_ALERT}
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="ic-contents">Parcel Contents*</label>
+        <input class="form-input" type="text" id="ic-contents" value="Book">
+      </div>
+      <div class="form-group" style="flex:0.3;">
+        <label class="form-label" for="ic-qty">Quantity*</label>
+        <select class="form-input form-input--select" id="ic-qty">
+          <option value="" disabled></option>
+          <option selected>1</option><option>2</option><option>3</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:var(--content-width-form);margin-top:var(--space-16);">${CODE_RECOMMENDED}</div>
+
+  <div class="form-group" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+    <label class="form-label" for="ic-total">Total Value*</label>
+    <div style="position:relative;">
+      <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+      <input class="form-input" type="number" id="ic-total" placeholder="0.00" style="padding-left:var(--space-24);">
+    </div>
+  </div>
+
+  <div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+    <div class="form-group">
+      <label class="form-label" for="ic-country">Country of Manufacture*</label>
+      <select class="form-input form-input--select" id="ic-country">
+        <option value="" selected disabled></option>
+        <option>United Kingdom</option>
+        <option>China</option>
+        <option>United States</option>
+        <option>Germany</option>
+        <option>India</option>
+      </select>
+      <span class="form-hint">${COUNTRY_TIP}</span>
+    </div>
+  </div>
+
+  <a href="#" class="ds-link ds-link--body-2" style="display:inline-block;margin-top:var(--space-16);">+ Add More Contents</a>
+
+  ${HR}
+  ${CTA}
+</div>`;
+
+  /* ─── INTERNATIONAL FORM COMPLETE ─── */
+  var INTL_FILLED = `<div class="journey-panel">
+  <h3 class="journey-panel__heading">Parcel Details</h3>
+
+  ${DIM_SUMMARY}
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="if-weight">Weight*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="if-weight" value="1.4">
+          <span class="form-field-suffix" aria-hidden="true">kg</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="if-length">Length*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="if-length" value="32">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="if-width">Width*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="if-width" value="30">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="if-height">Height*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="if-height" value="9">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  ${HR}
+  ${INFO_ALERT}
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="if-contents">Parcel Contents*</label>
+        <input class="form-input" type="text" id="if-contents" value="Purple Roxy Hoodie">
+      </div>
+      <div class="form-group" style="flex:0.3;">
+        <label class="form-label" for="if-qty">Quantity*</label>
+        <select class="form-input form-input--select" id="if-qty">
+          <option value="" disabled></option>
+          <option selected>2</option><option>1</option><option>3</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  ${QUALITY_METER}
+
+  <div style="max-width:var(--content-width-form);margin-top:var(--space-16);">${CODE_CHOSEN}</div>
+
+  <div class="form-group" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+    <label class="form-label" for="if-total">Total Value*</label>
+    <div style="position:relative;">
+      <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+      <input class="form-input" type="number" id="if-total" value="62.99" style="padding-left:var(--space-24);">
+    </div>
+  </div>
+
+  <div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+    <div class="form-group">
+      <label class="form-label" for="if-country">Country of Manufacture*</label>
+      <select class="form-input form-input--select" id="if-country">
+        <option value="" disabled></option>
+        <option selected>United Kingdom</option>
+        <option>China</option>
+        <option>United States</option>
+      </select>
+      <span class="form-hint">${COUNTRY_TIP}</span>
+    </div>
+  </div>
+
+  <a href="#" class="ds-link ds-link--body-2" style="display:inline-block;margin-top:var(--space-16);">+ Add More Contents</a>
+
+  ${HR}
+  ${VALUE_WARN}
+  ${CTA}
+</div>`;
+
+  /* ─── INTERNATIONAL MULTIPLE CONTENTS ─── */
+  var INTL_MULTI_CONTENTS = `<div class="journey-panel">
+  <h3 class="journey-panel__heading">Parcel Details</h3>
+
+  ${DIM_SUMMARY}
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="imc-weight">Weight*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="imc-weight" value="1.4">
+          <span class="form-field-suffix" aria-hidden="true">kg</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="imc-length">Length*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="imc-length" value="32">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="imc-width">Width*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="imc-width" value="30">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="imc-height">Height*</label>
+        <div class="form-field">
+          <input class="form-input--bare" type="number" id="imc-height" value="9">
+          <span class="form-field-suffix" aria-hidden="true">cm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  ${HR}
+  ${INFO_ALERT}
+
+  <p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-16);">Contents 1</p>
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="imc1-contents">Parcel Contents*</label>
+        <input class="form-input" type="text" id="imc1-contents" value="Purple Roxy Hoodie">
+      </div>
+      <div class="form-group" style="flex:0.3;">
+        <label class="form-label" for="imc1-qty">Quantity*</label>
+        <select class="form-input form-input--select" id="imc1-qty">
+          <option selected>1</option><option>2</option><option>3</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:var(--content-width-form);margin-top:var(--space-16);">${chosenCodeBlock('imc1-code', ['62', '09', '00'], "Women's Garments", 'Dresses, skirts, and blouses')}</div>
+
+  <div class="form-group" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+    <label class="form-label" for="imc1-total">Total Value*</label>
+    <div style="position:relative;">
+      <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+      <input class="form-input" type="number" id="imc1-total" value="62.99" style="padding-left:var(--space-24);">
+    </div>
+  </div>
+
+  <div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+    <div class="form-group">
+      <label class="form-label" for="imc1-country">Country of Manufacture*</label>
+      <select class="form-input form-input--select" id="imc1-country">
+        <option value="" disabled></option>
+        <option selected>United Kingdom</option>
+        <option>China</option>
+      </select>
+      <span class="form-hint">${COUNTRY_TIP}</span>
+    </div>
+  </div>
+
+  <div class="ds-links" style="margin-top:var(--space-16);">
+    <a href="#" class="ds-link ds-link--body-2">Add More Contents</a>
+    <span class="ds-links__sep ds-link--body-2">|</span>
+    <a href="#" class="ds-link ds-link--body-2">Delete Contents</a>
+  </div>
+
+  ${HR}
+
+  <p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-16);">Contents 2</p>
+
+  <div class="form-stack" style="max-width:var(--content-width-form);">
+    <div class="form-stack form-stack--row">
+      <div class="form-group" style="flex:1;">
+        <label class="form-label" for="imc2-contents">Parcel Contents*</label>
+        <input class="form-input" type="text" id="imc2-contents" value="Navy Blue Chino Trousers">
+      </div>
+      <div class="form-group" style="flex:0.3;">
+        <label class="form-label" for="imc2-qty">Quantity*</label>
+        <select class="form-input form-input--select" id="imc2-qty">
+          <option selected>1</option><option>2</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:var(--content-width-form);margin-top:var(--space-16);">${chosenCodeBlock('imc2-code', ['62', '03', '00'], "Men's Suits &amp; Trousers", 'Suits, jackets, and trousers for men')}</div>
+
+  <div class="form-group" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+    <label class="form-label" for="imc2-total">Total Value*</label>
+    <div style="position:relative;">
+      <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+      <input class="form-input" type="number" id="imc2-total" value="45.00" style="padding-left:var(--space-24);">
+    </div>
+  </div>
+
+  <div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+    <div class="form-group">
+      <label class="form-label" for="imc2-country">Country of Manufacture*</label>
+      <select class="form-input form-input--select" id="imc2-country">
+        <option value="" disabled></option>
+        <option selected>China</option>
+        <option>United Kingdom</option>
+      </select>
+      <span class="form-hint">${COUNTRY_TIP}</span>
+    </div>
+  </div>
+
+  <div class="ds-links" style="margin-top:var(--space-16);">
+    <a href="#" class="ds-link ds-link--body-2">Add More Contents</a>
+    <span class="ds-links__sep ds-link--body-2">|</span>
+    <a href="#" class="ds-link ds-link--body-2">Delete Contents</a>
+  </div>
+
+  ${HR}
+  ${VALUE_WARN}
+  ${CTA}
+</div>`;
+
+  /* ─── INTERNATIONAL MULTIPLE PARCELS ─── */
+  var INTL_MULTI_PARCELS = `<div style="display:flex;flex-direction:column;gap:var(--space-24);">
+  <div class="journey-panel">
+    <h3 class="journey-panel__heading">Parcel 1</h3>
+
+    ${DIM_SUMMARY}
+
+    <div class="form-stack" style="max-width:var(--content-width-form);">
+      <div class="form-stack form-stack--row">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="imp1-weight">Weight*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="imp1-weight" value="1.4">
+            <span class="form-field-suffix" aria-hidden="true">kg</span>
+          </div>
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="imp1-length">Length*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="imp1-length" value="32">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-stack form-stack--row">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="imp1-width">Width*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="imp1-width" value="30">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="imp1-height">Height*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="imp1-height" value="9">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    ${HR}
+    ${INFO_ALERT}
+
+    <div class="form-stack" style="max-width:var(--content-width-form);">
+      <div class="form-stack form-stack--row">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="imp1-contents">Parcel Contents*</label>
+          <input class="form-input" type="text" id="imp1-contents" value="Purple Roxy Hoodie">
+        </div>
+        <div class="form-group" style="flex:0.3;">
+          <label class="form-label" for="imp1-qty">Quantity*</label>
+          <select class="form-input form-input--select" id="imp1-qty">
+            <option selected>1</option><option>2</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:var(--content-width-form);margin-top:var(--space-16);">${chosenCodeBlock('imp1-code', ['62', '09', '00'], "Women's Garments", 'Dresses, skirts, and blouses')}</div>
+
+    <div class="form-group" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+      <label class="form-label" for="imp1-total">Total Value*</label>
+      <div style="position:relative;">
+        <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+        <input class="form-input" type="number" id="imp1-total" value="62.99" style="padding-left:var(--space-24);">
+      </div>
+    </div>
+
+    <div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+      <div class="form-group">
+        <label class="form-label" for="imp1-country">Country of Manufacture*</label>
+        <select class="form-input form-input--select" id="imp1-country">
+          <option value="" disabled></option>
+          <option selected>United Kingdom</option>
+        </select>
+        <span class="form-hint">${COUNTRY_TIP}</span>
+      </div>
+    </div>
+
+    <a href="#" class="ds-link ds-link--body-2" style="display:inline-block;margin-top:var(--space-16);">+ Add More Contents</a>
+
+    ${HR}
+    ${VALUE_WARN}
+    ${CTA}
+  </div>
+
+  <div class="journey-panel">
+    <h3 class="journey-panel__heading">Parcel 2</h3>
+
+    <div style="display:flex;align-items:baseline;gap:var(--space-12);margin-bottom:var(--space-16);">
+      <p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0;">0.8kg | 28cm × 22cm × 6cm</p>
+      <a href="#" class="ds-link ds-link--body-2">Edit Details</a>
+    </div>
+
+    <div class="form-stack" style="max-width:var(--content-width-form);">
+      <div class="form-stack form-stack--row">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="imp2-weight">Weight*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="imp2-weight" value="0.8">
+            <span class="form-field-suffix" aria-hidden="true">kg</span>
+          </div>
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="imp2-length">Length*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="imp2-length" value="28">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-stack form-stack--row">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="imp2-width">Width*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="imp2-width" value="22">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="imp2-height">Height*</label>
+          <div class="form-field">
+            <input class="form-input--bare" type="number" id="imp2-height" value="6">
+            <span class="form-field-suffix" aria-hidden="true">cm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    ${HR}
+    <div class="alert alert--info" style="margin-bottom:var(--space-24);">
+      ${INFO_ICON}
+      <div class="alert__content">
+        <p class="alert__title">Describe your item in detail. Example</p>
+    <p class="alert__body">Instead of saying 'Clothes', say 'Blue cotton t-shirt'. Including extra detail like size, colour, and material will prevent your items from being held at customs or returned to your address.</p>
+      </div>
+    </div>
+
+    <div class="form-stack" style="max-width:var(--content-width-form);">
+      <div class="form-stack form-stack--row">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="imp2-contents">Parcel Contents*</label>
+          <input class="form-input" type="text" id="imp2-contents" value="Navy Blue Chino Trousers">
+        </div>
+        <div class="form-group" style="flex:0.3;">
+          <label class="form-label" for="imp2-qty">Quantity*</label>
+          <select class="form-input form-input--select" id="imp2-qty">
+            <option selected>1</option><option>2</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:var(--content-width-form);margin-top:var(--space-16);">${chosenCodeBlock('imp2-code', ['62', '03', '00'], "Men's Suits &amp; Trousers", 'Suits, jackets, and trousers for men')}</div>
+
+    <div class="form-group" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+      <label class="form-label" for="imp2-total">Total Value*</label>
+      <div style="position:relative;">
+        <span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);color:var(--text-body-secondary);font-size:var(--font-size-body-2);">£</span>
+        <input class="form-input" type="number" id="imp2-total" value="45.00" style="padding-left:var(--space-24);">
+      </div>
+    </div>
+
+    <div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-16);">
+      <div class="form-group">
+        <label class="form-label" for="imp2-country">Country of Manufacture*</label>
+        <select class="form-input form-input--select" id="imp2-country">
+          <option value="" disabled></option>
+          <option selected>China</option>
+        </select>
+        <span class="form-hint">${COUNTRY_TIP}</span>
+      </div>
+    </div>
+
+    <a href="#" class="ds-link ds-link--body-2" style="display:inline-block;margin-top:var(--space-16);">+ Add More Contents</a>
+
+    ${HR}
+    <div class="alert alert--warning" style="margin-top:var(--space-24);">
+      ${WARN_ICON}
+      <div class="alert__content">
+        <p class="alert__body">Your total value for 1 item(s) in this parcel is <strong>£45.00</strong>.</p>
+      </div>
+    </div>
+    ${CTA}
+  </div>
+</div>`;
+
+  /* ─── VARIANTS MAP ─── */
+  var VARIANTS = {
+    'domestic-default': {
+      description: 'A single empty domestic parcel panel ready for item description, value, and dimensions to be entered.',
+      html: DOM_DEFAULT
+    },
+    'domestic-filled': {
+      description: 'All fields filled with a value summary warning alert shown.',
+      html: DOM_FILLED
+    },
+    'domestic-multi-contents': {
+      description: 'Two distinct item sections within one parcel, each with description, value, and dimensions.',
+      html: DOM_MULTI_CONTENTS
+    },
+    'domestic-multi-parcels': {
+      description: 'Two separate parcel panels, each with their own item details and value warning.',
+      html: DOM_MULTI_PARCELS
+    },
+    'intl-default': {
+      description: 'Dimension summary with editable unit inputs and an info alert, followed by empty parcel contents, quantity, a manual commodity code entry, total value, and country of manufacture.',
+      html: INTL_DEFAULT
+    },
+    'intl-commodity': {
+      description: 'The customer has started describing the item. Commodity code suggestions appear as a selectable list once parcel contents has a value.',
+      html: INTL_COMMODITY
+    },
+    'intl-filled': {
+      description: 'All fields filled including a chosen commodity code, quantity, and total value, with the description quality meter and a summary warning alert.',
+      html: INTL_FILLED
+    },
+    'intl-multi-contents': {
+      description: 'Two customs item sections within one international parcel, each with country of manufacture, commodity code, quantity, and value.',
+      html: INTL_MULTI_CONTENTS
+    },
+    'intl-multi-parcels': {
+      description: 'Two separate international parcel panels, each with dimension summary, customs fields, and value warnings.',
+      html: INTL_MULTI_PARCELS
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('pie-variant-description').textContent = v.description;
+    document.getElementById('pie-demo-canvas').innerHTML = v.html;
+    document.getElementById('pie-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('domestic-default');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

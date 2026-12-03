@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's in the Parcel? - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="parcel-details.html">Parcel Details</a>
+        <span class="sep">/</span>
+        <span class="current">What's in the Parcel?</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>What's in the Parcel?</h1>
+            <p class="ds-page-intro">An informational banner shown at the top of the parcel contents entry area. Explains why commodity codes or item descriptions are required, varying by destination — international shipments require HS/commodity codes, Northern Ireland shipments require item descriptions for Windsor Framework compliance.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The customer is sending internationally and commodity codes are required for customs</li>
+                  <li>The destination is Northern Ireland and Windsor Framework compliance requires item descriptions</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Sending domestically within Great Britain — no commodity codes or customs info is needed</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="What's in the Parcel variants">
+                  <button class="tag tag--active" data-variant="international">International</button>
+                  <button class="tag" data-variant="northern-ireland">Northern Ireland</button>
+                </div>
+                <p id="witp-variant-description" class="ds-variant-description"></p>
+                <div id="witp-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="witp-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Banner wrapper</td>
+                    <td><code>parcel-info-banner</code></td>
+                    <td>Flex row layout — image left, text right. Add <code>parcel-info-banner--stacked</code> for the stacked (image top-right, text below) layout used at narrower widths</td>
+                  </tr>
+                  <tr>
+                    <td>Illustration</td>
+                    <td><code>parcel-info-banner__img</code></td>
+                    <td>72×72px in row layout, 88×88px in stacked layout</td>
+                  </tr>
+                  <tr>
+                    <td>Body wrapper</td>
+                    <td><code>parcel-info-banner__body</code></td>
+                    <td>Wraps the heading and body text</td>
+                  </tr>
+                  <tr>
+                    <td>Heading</td>
+                    <td><code>parcel-info-banner__heading</code></td>
+                    <td>Always "What's in the parcel?"</td>
+                  </tr>
+                  <tr>
+                    <td>Body text</td>
+                    <td><code>parcel-info-banner__text</code></td>
+                    <td>Dynamic — changes based on destination. May contain an inline <code>ds-link</code> for contextual help</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Background</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code> solid <code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">1px solid #AFC2D3</td><td></td><td>Border</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-20</code> <code class="ds-token-name">--space-24</code></td><td class="ds-token-value">20px 24px</td><td></td><td>Padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Gap (row)</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Heading colour</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Body text colour</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page nav -->
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* Illustration placeholder — replace src with the exported Figma asset once available */
+  var imgTag = '<img class="parcel-info-banner__img" src="../assets/images/Commodity-IMG.png?v=2" alt="" aria-hidden="true">';
+
+  var VARIANTS = {
+    'international': {
+      description: 'Commodity codes (HS or tariff codes) are required for customs processing.',
+      html: `<div class="parcel-info-banner">
+  <img class="parcel-info-banner__img" src="../assets/images/Commodity-IMG.png?v=2" alt="" aria-hidden="true">
+  <div class="parcel-info-banner__body">
+    <p class="parcel-info-banner__heading">What's in the parcel?</p>
+    <p class="parcel-info-banner__text">Commodity codes (also known as HS or tariff codes) are required for customs to process international deliveries. All items in your parcel need to be listed separately.</p>
+    <a href="#" class="ds-link ds-link--body-2">What are Commodity Codes?</a>
+  </div>
+</div>`
+    },
+    'northern-ireland': {
+      description: 'Item descriptions are required to comply with Windsor Framework regulations.',
+      html: `<div class="parcel-info-banner">
+  <img class="parcel-info-banner__img" src="../assets/images/Commodity-IMG.png?v=2" alt="" aria-hidden="true">
+  <div class="parcel-info-banner__body">
+    <p class="parcel-info-banner__heading">What's in the parcel?</p>
+    <p class="parcel-info-banner__text">Because your parcel is being delivered to Northern Ireland, we need the number of items and a description for each to ensure smooth processing and compliance with <a href="#" class="ds-link ds-link--body-2">Windsor Framework</a> regulations.</p>
+  </div>
+</div>`
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('witp-variant-description').textContent = v.description;
+    document.getElementById('witp-demo-canvas').innerHTML = v.html;
+    document.getElementById('witp-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('international');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

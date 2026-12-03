@@ -1,0 +1,932 @@
+/* ============================================================
+   Smart Send brand guide 2026 - shared tokens & layout
+   Ship like it's your business.
+   Forked from the Parcel2Go 2026 guide's brand.css on 2026-09-30.
+   Every P2G class name is kept so the same component patterns work;
+   the values are re-tokened to smartsend-core-ui (navy, green, greys, Inter).
+   NO new colours. Only add classes to this file - never rename or remove.
+   ============================================================ */
+
+/* Cargo tokens - the design system is the source of truth for colour and type
+   (CONTRIBUTING.md, the one-way rule). Guide tokens with a Cargo equivalent point at it
+   with var(), so a change merged into css/tokens.css shows up here with no extra step.
+   Each page links css/tokens.css before this file.
+   The old guide value is kept in a comment. Literal values are guide-only. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---------- Smart Send core (smartsend-core-ui) ---------- */
+  --navy: var(--color-secondary-strong); /* Cargo, was #002060 */  /* primary - heroes, headings, structure, the grid ground */
+  --navy-2: var(--tint-brand-700); /* Cargo, was #16325C */  /* dark panel (the skill calls it --navy-mid) */
+  --navy-mid: var(--tint-brand-700); /* Cargo, was #16325C */  /* skill name, same value */
+  --green: var(--color-primary); /* Cargo, was #27CE5A */  /* accent - one CTA or highlight per section. Green bg + NAVY text. Never white text on green. */
+  --green-light:   rgba(39,206,90,0.12);
+
+  --grey-50: var(--tint-neutral-200); /* Cargo, was #F7F7F7 */
+  --grey-100: var(--tint-neutral-300); /* Cargo, was #EFEFEF */
+  --grey-200:      #E0E0E0;
+  --grey-300:      #C8C8C8;
+  --grey-400: var(--tint-neutral-400); /* Cargo, was #9E9E9E */
+  --grey-600: var(--tint-neutral-500); /* Cargo, was #666666 */
+  --grey-700: var(--color-ink); /* Cargo, was #444444 */  /* body */
+
+  /* Status - product states only, never decoration */
+  --success: var(--color-success); /* Cargo, was #27CE5A */
+  --info: var(--color-info); /* Cargo, was #0072CE */
+  --warning: var(--color-warning); /* Cargo, was #F5A623 */
+  --danger: var(--color-error); /* Cargo, was #E53935 */
+
+  /* The grid ground - navy that darkens, with the grid constant on top. 1px lines on a 40px
+     module (5 x 8px base) and a 160px major line for depth sit as the top four layers,
+     unchanged everywhere. Under them: a soft navy-2 lift at the top, then a linear shade
+     that darkens the navy towards the base. The grid keeps it technical; the darkening adds
+     depth. Navy only - never green, never a colour glow, the grid always on top.
+     Sizes live in the shorthand, so apply it with `background:` (not background-image). */
+  --grid-line:     rgba(255,255,255,0.055);  /* minor, 40px */
+  --grid-major:    rgba(255,255,255,0.05);   /* major, 160px - adds depth */
+  --grid-size:     40px;
+  --grid-ground:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(var(--grid-major) 1px, transparent 1px) 0 0 / 160px 160px,
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px) 0 0 / 160px 160px,
+    radial-gradient(90% 70% at 70% 0%, rgba(22,50,92,0.85) 0%, rgba(22,50,92,0) 65%),
+    linear-gradient(180deg, rgba(0,8,30,0) 0%, rgba(0,8,30,0.55) 100%),
+    #002060;
+
+  /* The grid on white (Jay, 2026-09-30; revised 2026-10-01): light grey carrying the same 40px / 160px
+     grid in faint navy lines. It runs the FULL WIDTH of one section, edge to edge (.section.on-gridlight) -
+     never a boxed panel inside a white section with more boxes on top. One section per page, never on navy. */
+  --grid-line-light:  rgba(0,32,96,0.07);   /* minor, 40px */
+  --grid-major-light: rgba(0,32,96,0.06);   /* major, 160px */
+  --grid-light:
+    linear-gradient(var(--grid-line-light) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, var(--grid-line-light) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(var(--grid-major-light) 1px, transparent 1px) 0 0 / 160px 160px,
+    linear-gradient(90deg, var(--grid-major-light) 1px, transparent 1px) 0 0 / 160px 160px,
+    #F7F7F7;
+
+  /* Dark on dark (Apple's base/elevated rule, 2026-09-30): a raised surface is BRIGHTER than the ground
+     under it, never a flat darker fill: a white wash over solid navy, one even step up (about 1.25:1,
+     Apple's elevated step); the top highlight reads as light from above.
+     Always OPAQUE (Jay, 2026-10-01): the grid never shows through a card or a table - the wash sits on a
+     solid navy base, and nothing is blurred glass on the grid. Glass stays for cards over photos (.fui.dark).
+     Only on dark grounds - on a light section a dark card stays a solid navy panel. */
+  --elev-dark-fill:     linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.04)), #002060;
+  --elev-dark-fill-2:   linear-gradient(180deg, rgba(255,255,255,0.105), rgba(255,255,255,0.06)), #002060;   /* hover, links only */
+  --elev-dark-edge:     rgba(255,255,255,0.10);
+  --elev-dark-edge-2:   rgba(255,255,255,0.18);
+  --elev-dark-shadow:   inset 0 1px 0 rgba(255,255,255,0.10), 0 1px 2px rgba(0,8,30,0.30), 0 18px 40px -18px rgba(0,8,30,0.55);
+  --elev-dark-shadow-2: inset 0 1px 0 rgba(255,255,255,0.16), 0 2px 4px rgba(0,8,30,0.30), 0 24px 48px -16px rgba(0,8,30,0.60);
+  --elev-dark-blur:     none;   /* opaque - nothing to blur */
+  /* Centre-aligned positions, one per layer: a minor and a major line run down the page
+     centre, so at 1200px the container edges and every 40px module sit on the 12-col grid. */
+  --grid-pos:
+    calc(50% + 20px) 0, calc(50% + 20px) 0,
+    calc(50% + 80px) 0, calc(50% + 80px) 0,
+    0 0, 0 0;
+
+  /* ---------- P2G token names, mapped to Smart Send values ----------
+     Kept so P2G component patterns resolve. Smart Send has no working blue:
+     links and secondary actions are navy. #0072CE is the info status only. */
+  --blue: var(--color-secondary); /* Cargo, was #002060 */
+  --cta: var(--color-primary); /* Cargo, was #27CE5A */  /* CTA = green background, navy text */
+  --cta-text: var(--text-on-primary); /* Cargo, was #002060 */
+  --cta-hover: var(--color-primary); /* Cargo, was #27CE5A */  /* hover darkens with a navy overlay, not a new colour */
+  --cta-press: var(--color-primary); /* Cargo, was #27CE5A */
+  --logo-green: var(--color-brand-logo); /* Cargo, was #27CE5A */
+
+  /* Text */
+  --text-heading: var(--text-heading-primary); /* Cargo, was #002060 */
+  --text-body: var(--text-body-primary); /* Cargo, was #444444 */
+  --text-muted: var(--tint-neutral-500); /* Cargo, was #666666 */
+  --text-disabled: var(--text-body-disabled); /* Cargo, was #9E9E9E */
+  --text-link: var(--text-hyperlink-primary); /* Cargo, was #002060 */
+
+  /* Surfaces */
+  --white: var(--color-white); /* Cargo, was #ffffff */
+  --surface-light: var(--tint-neutral-200); /* Cargo, was #F7F7F7 */  /* tinted cards, alternating rows */
+  /* --surface-bg comes from Cargo (same name), was #F7F7F7 */  /* light section background */
+  --surface-mid: var(--tint-neutral-300); /* Cargo, was #EFEFEF */
+  --footer: var(--surface-footer); /* Cargo, was #002060 */
+
+  /* On-navy text (contrast on #002060: 100% 15.3:1, muted 8.4:1, faint 6.2:1) */
+  --on-navy: var(--text-body-inverse); /* Cargo, was #ffffff */
+  --on-navy-muted: rgba(255,255,255,0.72);
+  --on-navy-faint: rgba(255,255,255,0.60);
+  --line-on-navy:  rgba(255,255,255,0.12);
+
+  /* Status aliases (P2G names) */
+  --gold: var(--color-vip); /* Cargo, was #F5A623 */
+  --orange: var(--color-warning); /* Cargo, was #F5A623 */
+  --error: var(--color-error); /* Cargo, was #E53935 */
+  --focus: var(--color-focus-ring); /* Cargo, was #0072CE */  /* focus ring on light; white on navy (see :focus-visible) */
+  --disabled: var(--surface-disabled); /* Cargo, was #9E9E9E */
+
+  /* Borders */
+  --border: var(--border-primary); /* Cargo, was #C8C8C8 */  /* inputs */
+  --border-grey: var(--border-subtle); /* Cargo, was #E0E0E0 */  /* cards, dividers */
+  --border-active: var(--border-selected); /* Cargo, was #002060 */
+  /* --border-error comes from Cargo (same name), was #E53935 */
+
+  /* Hero ground. In the P2G guide this is white + a warm glow.
+     In Smart Send the hero is navy that darkens, with the grid constant on top (--grid-ground).
+     Name kept for pattern compatibility. */
+  --hero-gradient: var(--grid-ground);
+  --on-hero:        #ffffff;
+  --on-hero-body:   rgba(255,255,255,0.80);  /* 10.1:1 */
+  --on-hero-muted:  rgba(255,255,255,0.72);  /* 8.4:1 */
+  --line-on-hero:   rgba(255,255,255,0.14);
+  --shadow-parcel:  none;  /* P2G parcel cutouts only - never used in Smart Send */
+
+  /* Shadows (navy-tinted on light, deeper on the grid) */
+  --shadow-sm: var(--shadow-soft); /* Cargo, was 0 1px 4px rgba(0,32,96,0.08) */
+  --shadow: var(--shadow-card); /* Cargo, was 0 1px 4px rgba(0,32,96,0.08), 0 4px 16px rgba(0,32,96,0.06) */
+  --shadow-lg: var(--shadow-modal); /* Cargo, was 0 8px 32px rgba(0,32,96,0.12) */
+  --shadow-win: 0 24px 60px rgba(0,0,0,0.34), 0 4px 14px rgba(0,0,0,0.22);
+
+  /* Type */
+  --font: var(--font-family); /* Cargo, was 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif */
+
+  /* Radius - sharper than P2G on purpose (software, not logistics) */
+  --r-sm: 4px;      /* tags, badges, chips */
+  --r-md: 8px;      /* cards, buttons, inputs, windows */
+  --r-lg: 8px;
+  --r-full: 9999px; /* status dots and avatars only */
+
+  /* Spacing - 8px base. Skill names alongside the P2G scale. */
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --s-9: 96px; --s-10: 128px;
+
+  /* Layout */
+  --max-w: 1200px;
+  --nav-h: 60px;
+}
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-body);
+  background: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { max-width: 100%; display: block; }
+a { color: var(--navy); text-decoration: none; }
+button { font-family: var(--font); cursor: pointer; }
+
+::selection { background: var(--green); color: var(--navy); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.on-navy :focus-visible, .on-navy2 :focus-visible, .on-grid :focus-visible, .on-hero :focus-visible,
+#top-nav :focus-visible { outline-color: var(--white); }
+
+/* Tabular numerals on any changing figure */
+.tnum, .stat-num, .kpi-val, .ss-table td.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Type scale (smartsend-core-ui) ----------
+   Display 56/700/1.1 · H1 40/700/1.15 · H2 28/700/1.2 · H3 20/600/1.3 · H4 16/600/1.4
+   Body L 16/400/1.6 · Body 14/400/1.6 · Small 12/400/1.5 · Label 11/500 uppercase +0.5px */
+h1, h2, h3, h4 { color: inherit; font-weight: 700; }
+.t-oversized { font-size: clamp(38px, 6vw, 56px); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; } /* Display */
+.t-h1        { font-size: clamp(30px, 4.4vw, 40px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.t-h2        { font-size: clamp(24px, 3.2vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+.t-h3        { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+.t-h4        { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.t-sub1      { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.t-sub2      { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.t-body      { font-size: 16px; font-weight: 400; line-height: 1.6; }  /* Body L */
+.t-body2     { font-size: 14px; font-weight: 400; line-height: 1.6; }  /* Body */
+.t-caption   { font-size: 12px; font-weight: 400; line-height: 1.5; }  /* Small */
+.t-label     { font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 0.5px; text-transform: uppercase; }
+
+.t-eyebrow {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ---------- Top navigation ---------- */
+#top-nav {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--nav-h);
+  background: var(--navy);
+  border-bottom: 1px solid var(--line-on-navy);
+  font-family: var(--font);
+}
+.top-nav-inner {
+  max-width: var(--max-w); height: 100%;
+  margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.nav-logo { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.nav-logo img { height: 26px; width: auto; display: block; }   /* 146 x 37 lockup: ~103px wide */
+.nav-tag { font-size: 11px; font-weight: 500; color: var(--on-navy-faint); letter-spacing: 0.5px; text-transform: uppercase; padding-left: 14px; border-left: 1px solid var(--line-on-navy); line-height: 1.4; }
+.nav-links { display: flex; gap: 2px; }
+.nav-link {
+  padding: 7px 12px;
+  font-size: 13.5px; font-weight: 500;
+  color: var(--on-navy-muted);
+  border-radius: var(--r-sm);
+  transition: color 150ms ease, background 150ms ease;
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--on-navy); background: rgba(255,255,255,0.08); }
+.nav-link.active { color: var(--navy); background: var(--white); font-weight: 600; }
+
+@media (max-width: 860px) {
+  .nav-links { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .top-nav-inner { padding: 0 16px; }
+  .nav-logo > span:not(.wordmark) { display: none; }
+  .nav-logo img { height: 25px; }
+}
+
+/* ---------- Wordmark lockup (P2G pattern - Smart Send always uses the supplied SVG instead) ---------- */
+.wordmark { display: inline-flex; align-items: baseline; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.wordmark .wm-parcel2 { color: var(--white); }
+.wordmark .wm-go { color: var(--green); position: relative; }
+.wordmark.on-light .wm-parcel2 { color: var(--navy); }
+
+/* ---------- Sections & layout ---------- */
+.section { padding: var(--s-9) 24px; }
+.section-inner { max-width: var(--max-w); margin: 0 auto; }
+.section.on-navy  { background: var(--navy);  color: var(--on-navy); }
+.section.on-navy2 { background: var(--navy-2); color: var(--on-navy); }
+.section.on-white { background: var(--white); color: var(--text-body); }
+.section.on-light { background: var(--surface-bg); color: var(--text-body); }
+.section.on-white .t-eyebrow, .section.on-light .t-eyebrow { color: var(--grey-600); }
+.section.on-navy .t-eyebrow, .section.on-navy2 .t-eyebrow { color: var(--on-navy-faint); }
+.section.on-white h2, .section.on-light h2,
+.section.on-white h3, .section.on-light h3 { color: var(--navy); }
+
+.lede { font-size: 18px; line-height: 1.6; max-width: 640px; }
+.section.on-navy .lede, .section.on-navy2 .lede { color: var(--on-navy-muted); }
+.section.on-white .lede, .section.on-light .lede { color: var(--text-body); }
+
+@media (max-width: 720px) {
+  .section { padding: var(--s-8) 16px; }
+  .lede { font-size: 16px; }
+}
+
+/* ---------- The grid ground (Smart Send's hero rule) ----------
+   Navy that darkens, the grid constant on top. The 1px lines sit on a 40px module with a
+   160px major line; under them, a soft navy-2 lift at the top and a shade that darkens
+   the navy towards the base. The lines never change - same alpha, top to bottom.
+   Offset so a vertical line runs down the page centre: at 1200px the container edges,
+   the centre line and the 40px module all line up with the 12-column layout.
+   Use on heroes, covers, display ads and at most one feature panel per page.
+   Never as an in-product app background. Never green in the ground, no blobs, no noise. */
+/* The grid on white - a full-width section band, edge to edge; content sits straight on it or on white cards.
+   (.grid-panel, the boxed version, is retired - Jay 2026-10-01: no grid in a box with boxes on top.) */
+.section.on-gridlight { background: var(--grid-light); background-position: var(--grid-pos); color: var(--text-body); border-top: 1px solid var(--grey-200); border-bottom: 1px solid var(--grey-200); }
+.section.on-gridlight .t-eyebrow { color: var(--grey-600); }
+.section.on-gridlight h2, .section.on-gridlight h3 { color: var(--navy); }
+.section.on-gridlight .lede { color: var(--text-body); }
+
+.on-grid, .on-hero {
+  background: var(--grid-ground);
+  background-position: var(--grid-pos);
+  color: var(--on-navy);
+}
+.section.on-grid, .section.on-hero { color: var(--on-hero-body); }
+.on-grid h1, .on-grid h2, .on-grid h3,
+.on-hero h1, .on-hero h2, .on-hero h3 { color: var(--on-hero); }
+.on-grid .t-eyebrow, .on-hero .t-eyebrow { color: var(--on-navy-faint); }
+.on-grid .lede, .on-hero .lede { color: var(--on-hero-body); }
+.on-grid .muted, .on-grid .stat-label, .on-grid .hero-muted,
+.on-hero .muted, .on-hero .stat-label, .on-hero .hero-muted { color: var(--on-hero-muted); }
+.on-grid code.tok, .on-hero code.tok { background: rgba(255,255,255,0.1); color: var(--white); }
+.hl { color: var(--green); }                /* the one green word in a headline */
+
+/* ---------- The highlight box (type device) ----------
+   A solid green box behind the words, navy text (7.3:1). Two forms: one key word in a
+   headline, or a short whole line (max ~5 words) on ads and covers. One per view, on navy,
+   the grid or white. Never on photos, never on body copy, never with green text in the same
+   heading. box-decoration-break keeps the box clean when a line wraps. */
+.hl-box {
+  background: var(--green); color: var(--navy);
+  padding: 0.04em 0.14em; border-radius: 4px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* Optional entrance for a single word: the box wipes in left to right as the word lands */
+.hl-box.wipe {
+  background: linear-gradient(var(--green), var(--green)) no-repeat 0 0 / 0% 100%;
+  color: var(--white);
+  animation: hlWipe 560ms cubic-bezier(0.2,0,0,1) forwards; animation-delay: var(--hl-delay, 1.5s);
+}
+@keyframes hlWipe { to { background-size: 100% 100%; color: var(--navy); } }
+@media (prefers-reduced-motion: reduce) {
+  .hl-box.wipe { animation: none; background-size: 100% 100%; color: var(--navy); }
+}
+
+/* ---------- Real logos in UI mocks (never a text pill) ----------
+   .lg  marketplace mark on a white tile - 20px in rows, .lg-md 24px in cards.
+        Keeps its own colours; the white tile is the navy treatment from the logo wall.
+   .clg courier logo (the supplied 3:1 tile) - 18px in rows, service name as text beside it. */
+.lg {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  height: 20px; min-width: 20px; padding: 0 5px; vertical-align: middle;
+  background: var(--white); border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--grey-200);
+}
+.lg img { height: 12px; width: auto; max-width: 64px; display: block; }
+.lg.w img { height: 9px; }                 /* wide wordmarks: eBay, WooCommerce */
+.lg-md { height: 24px; min-width: 24px; padding: 0 6px; }
+.lg-md img { height: 14px; } .lg-md.w img { height: 11px; }
+.lg-txt { font-size: 11px; font-weight: 600; color: var(--navy); padding: 0 6px; } /* channels with no usable mark */
+.fui.dark .lg, .card-dark .lg, .kpi.on-dark-kpi .lg, .lg.on-dark { box-shadow: none; } /* white tile straight on navy: no hairline */
+.clg { display: inline-block; height: 18px; width: auto; aspect-ratio: 3 / 1; border-radius: 3px; vertical-align: middle; outline: 1px solid rgba(0,32,96,0.08); outline-offset: -1px; }
+.clg.md { height: 22px; }
+.svc-l { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.fui .sep > span { white-space: nowrap; }
+/* Neutral filter / descriptor chip (never a marketplace name - those are logos) */
+.fchip { display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; line-height: 1.3; padding: 3px 8px; border-radius: var(--r-sm); background: var(--grey-100); color: var(--navy); border: 1px solid var(--grey-200); white-space: nowrap; }
+.fchip.on { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.on-navy .fchip, .on-grid .fchip, .card-dark .fchip { background: rgba(255,255,255,0.07); border-color: var(--line-on-navy); color: var(--white); }
+/* Logo sizes inside the floating cards, ad crops and rule selects */
+.fui .lg { height: 1.8em; min-width: 1.8em; padding: 0 0.45em; }
+.fui .lg img { height: 1.08em; } .fui .lg.w img { height: 0.82em; }
+.fui .clg { height: 1.55em; }
+.fui .t.svc-l { gap: 0.45em; padding-top: 0.15em; padding-bottom: 0.15em; }
+.fui .t .clg { height: 1.35em; }
+.dad-ui .lg { height: 14px; min-width: 16px; padding: 0 3px; border-radius: 3px; }
+.dad-ui .lg img { height: 8px; } .dad-ui .lg.w img { height: 6px; }
+.dad-ui .clg { height: 12px; border-radius: 2px; }
+.dad-ui .svc-l { gap: 4px; }
+.sel .lg { box-shadow: none; padding: 0; height: auto; min-width: 0; background: transparent; }
+.sel.svc-l .clg, .sel .clg { height: 14px; }
+.ss-table .lg { height: 22px; } .ss-table .lg img { height: 13px; } .ss-table .lg.w img { height: 10px; } .ss-table .clg { height: 18px; }
+.section.on-grid + .section.on-navy,
+.section.on-hero + .section.on-navy { border-top: 1px solid var(--line-on-navy); }
+
+/* ---------- Buttons ----------
+   .btn-primary is the CTA (as in P2G): green, navy text, 7.3:1. One per section.
+   .btn-secondary is Smart Send's navy primary action. Radius 8px. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: none; border-radius: var(--r-md);
+  font-family: var(--font); font-weight: 600; line-height: 1; text-decoration: none;
+  transition: box-shadow 150ms ease, transform 150ms ease, background 150ms ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-lg { font-size: 16px; padding: 15px 28px; }
+.btn-sm { font-size: 14px; padding: 12px 22px; }
+.btn-xs { font-size: 12px; padding: 8px 16px; }
+.btn-primary, .btn-cta { background: var(--cta); color: var(--cta-text); }
+.btn-primary:hover, .btn-cta:hover { box-shadow: inset 0 0 0 999px rgba(0,32,96,0.10); }
+.btn-primary:active, .btn-cta:active { box-shadow: inset 0 0 0 999px rgba(0,32,96,0.18); }
+.btn-secondary, .btn-navy { background: var(--navy); color: var(--white); }
+.btn-secondary:hover, .btn-navy:hover { background: var(--navy-2); }
+.btn-ghost { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); }
+.btn-ghost:hover { background: rgba(0,32,96,0.05); }
+.btn-ghost-inverse { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.45); }
+.btn-ghost-inverse:hover { box-shadow: inset 0 0 0 1.5px var(--white); }
+.btn[disabled], .btn.is-disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border-grey);
+  border-radius: var(--r-md);
+  padding: var(--s-6);
+}
+.card.tinted { background: var(--surface-light); border-color: transparent; }
+.card-dark {
+  background: var(--navy-2);
+  border: 1px solid var(--line-on-navy);
+  border-radius: var(--r-md);
+  padding: var(--s-6);
+  color: var(--on-navy);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 1px 2px rgba(0,32,96,0.12), 0 12px 28px -12px rgba(0,32,96,0.35);   /* solid navy panel on light sections */
+}
+/* On a dark ground the dark card takes the raised fill - opaque, always one step brighter than the ground */
+.section.on-navy2, .on-navy2 {   /* on navy-2 the solid base is navy-2, so the card still sits one step above */
+  --elev-dark-fill:   linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.04)), #16325C;
+  --elev-dark-fill-2: linear-gradient(180deg, rgba(255,255,255,0.105), rgba(255,255,255,0.06)), #16325C;
+}
+.on-grid .card-dark, .on-hero .card-dark, .section.on-navy .card-dark, .section.on-navy2 .card-dark, .ground-navy .card-dark {
+  background: var(--elev-dark-fill); border-color: var(--elev-dark-edge); box-shadow: var(--elev-dark-shadow);
+  -webkit-backdrop-filter: var(--elev-dark-blur); backdrop-filter: var(--elev-dark-blur);
+}
+
+/* ---------- Trust chips / stat blocks ---------- */
+.stat-block .stat-num {
+  font-size: clamp(34px, 4.6vw, 48px);
+  font-weight: 700; letter-spacing: -0.025em; line-height: 1.05;
+}
+.stat-block .stat-label { font-size: 14px; margin-top: 8px; line-height: 1.45; }
+.section.on-navy .stat-label, .section.on-navy2 .stat-label { color: var(--on-navy-muted); }
+
+.carrier-chip {
+  display: inline-flex; align-items: center;
+  padding: 9px 16px;
+  border-radius: var(--r-sm);
+  font-weight: 600; font-size: 14px; letter-spacing: 0;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--line-on-navy);
+  color: var(--on-navy-muted);
+  white-space: nowrap;
+}
+.carrier-chip.on-light-chip {
+  background: var(--white); border-color: var(--border-grey); color: var(--navy);
+}
+
+.stars { color: var(--gold); letter-spacing: 2px; font-size: 18px; }
+
+/* Real courier logo chips */
+.courier-wall { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.courier-logo-chip { height: 40px; width: auto; border-radius: var(--r-md); display: block; }
+.courier-logo-chip.sm { height: 32px; }
+@media (max-width: 520px) { .courier-logo-chip { height: 34px; } }
+
+/* ---------- 12-column grid ----------
+   Everything lays out on a shared 12-col grid inside the --max-w container.
+   .grid-2/3/4 are convenience spans (6 / 4 / 3 columns each); use .grid-12
+   with .col-N for bespoke layouts. Collapses 12 -> 6 -> 12 for tablet/mobile. */
+.grid-12, .grid-2, .grid-3, .grid-4 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+.grid-2 > * { grid-column: span 6; }
+.grid-3 > * { grid-column: span 4; }
+.grid-4 > * { grid-column: span 3; }
+.col-3 { grid-column: span 3; } .col-4 { grid-column: span 4; } .col-5 { grid-column: span 5; }
+.col-6 { grid-column: span 6; } .col-7 { grid-column: span 7; } .col-8 { grid-column: span 8; }
+.col-9 { grid-column: span 9; } .col-12 { grid-column: span 12; }
+@media (max-width: 960px) {
+  .grid-4 > * { grid-column: span 6; }
+  .grid-3 > * { grid-column: span 6; }
+  .col-3, .col-4, .col-5 { grid-column: span 6; }
+  .col-7, .col-8, .col-9 { grid-column: span 12; }
+}
+@media (max-width: 640px) {
+  .grid-2 > *, .grid-3 > *, .grid-4 > *,
+  .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-9 { grid-column: span 12; }
+}
+
+/* ---------- Do / don't ---------- */
+.dd-item { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border-grey); background: var(--white); color: var(--text-body); }
+.dd-visual { padding: var(--s-6); min-height: 150px; display: flex; align-items: center; justify-content: center; }
+.dd-caption { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; font-size: 14px; line-height: 1.5; border-top: 1px solid var(--border-grey); }
+.dd-caption .dd-mark { font-weight: 700; flex-shrink: 0; display: inline-flex; }
+.dd-item.do .dd-mark { color: var(--navy); } /* green is the CTA - ticks use navy */
+.dd-item.dont .dd-mark { color: var(--error); }
+
+/* ---------- Footer ---------- */
+#site-footer {
+  background: var(--footer); color: var(--on-navy-muted);
+  padding: var(--s-7) 24px;
+  border-top: 1px solid var(--line-on-navy);
+}
+.footer-inner {
+  max-width: var(--max-w); margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: 24px;
+  align-items: center; justify-content: space-between;
+  font-size: 13px;
+}
+.footer-inner a { color: var(--on-navy-muted); }
+.footer-inner a:hover { color: var(--white); }
+
+/* ---------- Reveal motion (quick and functional) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 280ms cubic-bezier(0.2,0,0,1), transform 280ms cubic-bezier(0.2,0,0,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 60ms; }
+.reveal-d2 { transition-delay: 120ms; }
+.reveal-d3 { transition-delay: 180ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+}
+
+/* ---------- P2G-only motion (kept for pattern compatibility; not used in Smart Send) ---------- */
+.infinity-float { animation: infFloat 4s ease-in-out infinite; }
+@keyframes infFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .infinity-float { animation: none; } }
+.infinity-stroke path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: infinity-draw 2.4s cubic-bezier(0.4,0,0.2,1) forwards 300ms;
+}
+@keyframes infinity-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .infinity-stroke path { stroke-dashoffset: 0; animation: none; }
+}
+
+/* ---------- Placeholder frames (labelled, awaiting final assets) ----------
+   The grid ground on dark, grey-50 + dashed border on light. */
+.ph-frame {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--grid-ground);
+  border: 1px dashed rgba(255,255,255,0.28);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  color: #fff; min-height: 200px; padding: 22px;
+}
+.ph-frame.light {
+  background: var(--grey-50);
+  color: var(--navy);
+  border: 1px dashed var(--grey-300);
+}
+.ph-chip {
+  position: absolute; top: 14px; left: 14px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 5px 10px; border-radius: var(--r-sm);
+  background: rgba(255,255,255,0.14); color: #fff;
+}
+.ph-frame.light .ph-chip { background: rgba(0,32,96,0.08); color: var(--navy); }
+.ph-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-60%); opacity: 0.5; }
+.ph-label { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; opacity: 0.8; position: relative; }
+.ph-desc { font-size: 15px; font-weight: 600; line-height: 1.4; margin-top: 6px; max-width: 32ch; position: relative; }
+
+/* ---------- Utility ---------- */
+.mt-2 { margin-top: var(--s-2); } .mt-4 { margin-top: var(--s-4); }
+.mt-5 { margin-top: var(--s-5); } .mt-6 { margin-top: var(--s-6); }
+.mt-7 { margin-top: var(--s-7); } .mt-8 { margin-top: var(--s-8); }
+.mb-4 { margin-bottom: var(--s-4); } .mb-5 { margin-bottom: var(--s-5); }
+.mb-6 { margin-bottom: var(--s-6); }
+.muted { color: var(--on-navy-muted); }
+.center { text-align: center; }
+code.tok {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85em;
+  background: rgba(0,32,96,0.07);
+  padding: 2px 6px; border-radius: var(--r-sm);
+  color: var(--navy);
+}
+.on-navy code.tok, .on-navy2 code.tok { background: rgba(255,255,255,0.1); color: var(--white); }
+
+/* Custom parcel cutout - P2G only. Smart Send never leads with parcels; kept so markup doesn't break. */
+.parcel-cutout { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+
+/* ---------- Display ads (shared by brand-guide.html and ad-examples.html) ----------
+   Built at real pixel sizes inside .dad-fit, which scales them down to fit (see fitAds() on each page).
+   Smart Send ads sit on the grid ground, carry one cropped UI panel (or one image with one
+   floating card), one number and one green CTA. */
+.dad-fit { position: relative; width: 100%; overflow: hidden; }
+.dad {
+  position: relative; overflow: hidden; transform-origin: top left;
+  font-family: var(--font); color: var(--on-hero-body);
+  background: var(--grid-ground);
+  border: 1px solid var(--line-on-hero);
+  box-shadow: 0 10px 28px rgba(0,16,48,0.18);
+}
+.dad .dad-logo { display: block; height: auto; }
+.dad .dad-h { color: var(--on-hero); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.dad .dad-sub { color: var(--on-hero-body); line-height: 1.35; }
+.dad .dad-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--cta); color: var(--cta-text); font-weight: 600;
+  border-radius: var(--r-md); white-space: nowrap;
+}
+.dad .dad-proof { display: flex; align-items: center; gap: 6px; color: var(--on-hero-muted); white-space: nowrap; }
+.dad .dad-proof b { color: var(--on-hero); font-weight: 600; }
+.dad .dad-proof .stars { font-size: 1em; letter-spacing: 1px; }
+.dad .dad-parcel { display: none; } /* P2G only */
+.dad-meta { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; }
+
+/* ============================================================
+   Smart Send additions - product UI pieces shared across pages
+   ============================================================ */
+
+/* ---------- Framed app window: navy chrome, white canvas, soft shadow ----------
+   The product always sits in a frame on the grid. Never floating, never tilted. */
+.app-win {
+  background: var(--white);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-win);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: var(--grey-700);
+  font-family: var(--font);
+  text-align: left;
+}
+.on-white .app-win, .on-light .app-win { border-color: var(--border-grey); box-shadow: var(--shadow-lg); }
+/* The product in a frame. Smart Send lives inside parcel2go.com, so a framed full screen carries the
+   Parcel2Go header on top - white, the P2G logo, P2G's nav, mirrored and never restyled - then the Smart Send
+   strip, naming the screen in a navy pill. Smart Send has no header of its own: it works headless.
+   Sizes are in em, so each frame sets one font-size and the header scales with it. */
+.app-bar {
+  display: flex; align-items: center; gap: 1.6em;
+  height: 48px; padding: 0 16px;
+  background: var(--white); color: var(--navy);
+  border-bottom: 1px solid var(--grey-200);
+  font-family: 'Plus Jakarta Sans', var(--font); font-size: 12px;
+}
+.app-bar .app-logo { height: 22px; width: auto; flex-shrink: 0; }
+.app-nav { display: flex; gap: 1.4em; flex: 1 1 0%; width: 0; min-width: 0; overflow: hidden; font-weight: 700; white-space: nowrap; color: var(--navy); }   /* zero base width: fills the bar, never widens the frame */
+.app-sub { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 16px; background: var(--grey-50); border-bottom: 1px solid var(--grey-200); }
+.app-tabs { display: flex; gap: 4px; min-width: 0; overflow: hidden; }
+.app-tab { font-size: 12px; font-weight: 500; color: var(--grey-600); padding: 4px 10px; border-radius: var(--r-sm); white-space: nowrap; }
+.app-tab.is-active { color: var(--white); background: var(--navy); font-weight: 600; }   /* the subtle navy */
+.app-bar-end { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.app-canvas { background: var(--white); padding: 20px; }
+
+/* Demo data tag - label any figure you wouldn't publish */
+.demo-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--r-sm);
+  background: rgba(255,255,255,0.1); color: var(--on-navy-muted);
+  border: 1px solid rgba(255,255,255,0.14);
+  white-space: nowrap;
+}
+.demo-tag.on-light-tag { background: var(--grey-100); color: var(--grey-600); border-color: var(--grey-200); }
+
+/* KPI tile */
+.kpi {
+  border: 1px solid var(--border-grey); border-radius: var(--r-md);
+  padding: 14px 16px; background: var(--white);
+}
+.kpi-label { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--grey-600); line-height: 1.4; }
+.kpi-val { font-size: 28px; font-weight: 700; line-height: 1.15; color: var(--navy); margin-top: 6px; letter-spacing: -0.02em; }
+.kpi-note { font-size: 12px; color: var(--grey-600); margin-top: 4px; line-height: 1.4; }
+.kpi.on-dark-kpi { background: var(--elev-dark-fill); border-color: var(--elev-dark-edge); box-shadow: var(--elev-dark-shadow); }   /* dark on dark: brighter than the ground */
+.kpi.on-dark-kpi .kpi-label, .kpi.on-dark-kpi .kpi-note { color: var(--on-navy-muted); }
+.kpi.on-dark-kpi .kpi-val { color: var(--white); }
+
+/* Status badge - dot carries the status colour, label stays navy (no off-palette text shades) */
+.status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; line-height: 1.3;
+  padding: 4px 10px; border-radius: var(--r-sm);
+  color: var(--navy); background: rgba(0,32,96,0.07);
+  white-space: nowrap;
+}
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--navy); flex-shrink: 0; }
+.status.is-delivered, .status.is-booked { background: var(--green-light); }
+.status.is-delivered::before, .status.is-booked::before { background: var(--success); }
+.status.is-transit { background: rgba(0,114,206,0.10); }
+.status.is-transit::before { background: var(--info); }
+.status.is-pending, .status.is-ready { background: rgba(245,166,35,0.14); }
+.status.is-pending::before, .status.is-ready::before { background: var(--warning); }
+.status.is-failed { background: rgba(229,57,53,0.10); }
+.status.is-failed::before { background: var(--danger); }
+.status.is-cancelled { background: var(--grey-100); color: var(--grey-600); }
+.status.is-cancelled::before { background: var(--grey-400); }
+.status.sm { font-size: 11px; padding: 3px 8px; }
+
+/* Marketplace / integration chip - clean text chip, 4px radius */
+.mkt {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; line-height: 1.3;
+  padding: 3px 8px; border-radius: var(--r-sm);
+  background: var(--grey-100); color: var(--navy);
+  border: 1px solid var(--grey-200);
+  white-space: nowrap;
+}
+.mkt.on-dark-chip { background: rgba(255,255,255,0.07); border-color: var(--line-on-navy); color: var(--white); }
+
+/* Integration logo chip (real marks, white tile) */
+.int-chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 16px;
+  background: var(--white); border-radius: var(--r-md);
+  font-size: 14px; font-weight: 600; color: var(--navy);
+  white-space: nowrap;
+}
+.int-chip img { height: 20px; width: auto; }
+
+/* Product table */
+.ss-table { width: 100%; border-collapse: collapse; font-size: 13px; color: var(--grey-700); }
+.ss-table th {
+  text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase;
+  color: var(--grey-600); padding: 8px 10px; border-bottom: 1px solid var(--border-grey); white-space: nowrap;
+}
+.ss-table td { padding: 9px 10px; border-bottom: 1px solid var(--grey-100); vertical-align: middle; white-space: nowrap; }
+.ss-table tbody tr:nth-child(even) td { background: var(--grey-50); }
+.ss-table td.strong { color: var(--navy); font-weight: 600; }
+.ss-table .chk { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--grey-300); display: inline-block; vertical-align: middle; }
+.ss-table .chk.on { background: var(--navy); border-color: var(--navy); position: relative; }
+.ss-table .chk.on::after { content: ""; position: absolute; left: 3.5px; top: 0.5px; width: 4px; height: 8px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+
+/* Tier marker - tier shown by FORM (one, two, three marks) in navy; Pro adds the green accent mark */
+.tier-mark { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--navy); white-space: nowrap; }
+.tier-mark .marks { display: inline-flex; gap: 3px; align-items: flex-end; }
+.tier-mark .marks i { display: block; width: 4px; border-radius: 1px; background: var(--navy); }
+.tier-mark .marks i:nth-child(1) { height: 8px; }
+.tier-mark .marks i:nth-child(2) { height: 12px; }
+.tier-mark .marks i:nth-child(3) { height: 16px; }
+.tier-mark .marks i.accent { background: var(--green); }
+.tier-mark.on-dark-tier { color: var(--white); }
+.tier-mark.on-dark-tier .marks i { background: var(--white); }
+.tier-mark.on-dark-tier .marks i.accent { background: var(--green); }
+
+/* Inline icon sizing (stroke icons: navy on light, white on navy, never green) */
+.ss-icon { width: 24px; height: 24px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Display ad sizes (P2G class names, Smart Send layout) ----------
+   P2G puts a custom parcel where the warmth is. Smart Send puts ONE cropped UI panel
+   (.dad-ui) that proves the claim. Logo = logo-white.svg. Sizes are the real IAB pixels. */
+.dad-meta { color: var(--grey-600); }
+.dad .dad-ui {
+  position: absolute; overflow: hidden;
+  background: var(--white); color: var(--grey-700);
+  border-radius: 6px; border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.34), 0 2px 6px rgba(0,0,0,0.2);
+  font-family: var(--font); font-size: 10px; line-height: 1.3; text-align: left;
+}
+/* Headless crop title: names the screen - no app bar, no logo (Smart Send sits under the host's header) */
+.dad-ui .dui-title { height: 16px; background: var(--navy); color: var(--white); display: flex; align-items: center; padding: 0 7px; font-size: 8px; font-weight: 600; letter-spacing: 0.1px; }
+.dad-ui .dui-body { padding: 8px; }
+.dad-ui .dui-k { font-size: 8px; font-weight: 500; letter-spacing: 0.4px; text-transform: uppercase; color: var(--grey-600); }
+.dad-ui .dui-v { font-size: 20px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.dad-ui .dui-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--grey-100); font-variant-numeric: tabular-nums; }
+.dad-ui .dui-row:last-child { border-bottom: none; }
+.dad-ui .dui-row b { color: var(--navy); font-weight: 600; }
+
+/* MPU 300 x 250 - copy left, cropped UI panel bleeding off the right edge */
+.dad-mpu { width: 300px; height: 250px; }
+.dad-mpu .dad-logo { position: absolute; left: 16px; top: 16px; width: 96px; } /* 96px = the logo minimum */
+.dad-mpu .dad-h { position: absolute; left: 16px; top: 60px; width: 136px; font-size: 21px; }
+.dad-mpu .dad-proof { position: absolute; left: 16px; bottom: 56px; width: 136px; font-size: 9.5px; white-space: normal; line-height: 1.35; }
+.dad-mpu .dad-cta { position: absolute; left: 16px; bottom: 16px; font-size: 12px; padding: 8px 12px; }   /* clears the UI crop */
+.dad-mpu .dad-ui { right: 12px; top: 56px; width: 124px; }
+
+/* Leaderboard 728 x 90 */
+.dad-leader { width: 728px; height: 90px; display: flex; align-items: center; gap: 18px; padding: 0 18px; }
+.dad-leader .dad-logo { width: 104px; flex-shrink: 0; }
+.dad-leader .dad-copy { flex: 1; min-width: 0; padding-left: 18px; border-left: 1px solid var(--line-on-hero); }
+.dad-leader .dad-h { font-size: 18px; }
+.dad-leader .dad-proof { font-size: 10.5px; margin-top: 5px; }
+.dad-leader .dad-ui { position: relative; width: 124px; height: 66px; flex-shrink: 0; }
+.dad-leader .dad-cta { font-size: 14px; padding: 10px 18px; flex-shrink: 0; }
+
+/* Half page 300 x 600 - headline up top, the UI panel in the middle, CTA at the foot */
+.dad-half { width: 300px; height: 600px; padding: 22px; display: flex; flex-direction: column; }
+.dad-half .dad-logo { width: 96px; }
+.dad-half .dad-h { font-size: 29px; margin-top: 22px; }
+.dad-half .dad-sub { font-size: 14px; margin-top: 10px; }
+.dad-half .dad-ui { position: relative; width: 100%; margin-top: 20px; }
+.dad-half .dad-proof { font-size: 11px; margin-top: auto; }
+.dad-half .dad-cta { font-size: 16px; padding: 13px 0; margin-top: 12px; width: 100%; }
+
+/* Mobile banner 320 x 100 */
+.dad-mobile { width: 320px; height: 100px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 12px; }
+.dad-mobile .dad-copy { flex: 1; min-width: 0; }
+.dad-mobile .dad-logo { width: 96px; } /* never below 96px wide */
+.dad-mobile .dad-h { font-size: 14.5px; margin-top: 7px; white-space: nowrap; }
+.dad-mobile .dad-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.dad-mobile .dad-cta { font-size: 11px; padding: 6px 12px; }
+.dad-mobile .dad-proof { font-size: 9px; gap: 4px; }
+.dad-mobile .dad-ui { position: relative; width: 96px; height: 76px; flex-shrink: 0; }
+
+/* 1:1 social - built at 540 x 540 (half of 1080) - the product leads */
+.dad-square { width: 540px; height: 540px; padding: 32px; display: flex; flex-direction: column; }
+.dad-square .dad-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.dad-square .dad-logo { width: 120px; margin-top: 4px; }
+.dad-square .dad-photo { width: 290px; height: 232px; object-fit: cover; border-radius: var(--r-md); box-shadow: var(--shadow-win); }
+.dad-square .dad-ui { position: relative; width: 290px; }
+.dad-square .dad-h { font-size: 42px; margin-top: 26px; max-width: 13ch; }
+.dad-square .dad-sub { font-size: 16px; margin-top: 10px; max-width: 36ch; }
+.dad-square .dad-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; }
+.dad-square .dad-proof { font-size: 13px; }
+.dad-square .dad-cta { font-size: 17px; padding: 13px 24px; }
+
+/* ============================================================
+   Presentation pass 2 (2026-09-30): motion + the imagery system.
+   Motion is functional and data-led: UI 150-200ms, hero entrances 600-900ms,
+   figures count once. Only the grid pulses, the logo marquee and the slow drift
+   of floating cards loop. prefers-reduced-motion = everything static.
+   ============================================================ */
+
+/* ---------- Headline: words rise in with a gentle spring, the green word lands last ---------- */
+.wr .w { display: inline-block; opacity: 0; transform: translateY(0.42em); animation: wrIn 700ms cubic-bezier(0.34,1.45,0.64,1) forwards; animation-delay: calc(100ms + var(--i, 0) * 120ms); }
+.wr .w-last { animation-delay: 950ms; } /* lands at ~1.6s */
+@keyframes wrIn { to { opacity: 1; transform: none; } }
+
+/* ---------- Grid pulses: short light segments travel the 40px lines (motion.js) ---------- */
+[data-grid-pulse] { position: relative; isolation: isolate; }
+[data-grid-pulse] > .gp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+[data-grid-pulse] > :not(.gp-canvas) { position: relative; z-index: 1; }
+
+/* ---------- Count up once (motion.js) ---------- */
+.count { font-variant-numeric: tabular-nums; }
+
+/* ---------- Logo marquee: slow, pauses on hover, edge fade, static wrap for reduced motion ---------- */
+.mq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.mq-track { display: flex; width: max-content; animation: mqScroll 60s linear infinite; }
+.mq:hover .mq-track, .mq:focus-within .mq-track { animation-play-state: paused; }
+.mq-set { display: flex; align-items: center; gap: 10px; padding-right: 10px; }
+.mq-tile { height: 48px; min-width: 112px; padding: 0 16px; display: grid; place-items: center; background: var(--white); border-radius: var(--r-md); flex-shrink: 0; }
+.mq-tile img { height: 22px; width: auto; max-width: 104px; object-fit: contain; }
+.mq-tile img.wide { height: 16px; }
+.mq-tile .word { font-size: 13px; font-weight: 600; color: var(--navy); white-space: nowrap; letter-spacing: -0.01em; }
+@keyframes mqScroll { to { transform: translateX(-50%); } }
+
+/* ---------- The floating interface (imagery) ----------
+   One or two cards per image, coded in HTML from real Smart Send screens, never baked in.
+   Dark glass on dark areas, white cards for one-line facts. Green only on Book and the tick.
+   Placed in the image's clear third, never over a face. Demo data labelled. */
+.fui-stage { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--navy); container-type: inline-size; }
+.fui-stage > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fui {
+  position: absolute; z-index: 2; text-align: left;
+  font-size: clamp(10px, 1.75cqi, 13px); line-height: 1.35;
+  border-radius: var(--r-md); padding: 1em 1.15em;
+  box-shadow: 0 18px 40px rgba(0,10,40,0.38);
+  font-variant-numeric: tabular-nums;
+}
+.fui.dark { background: rgba(22,50,92,0.74); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255,255,255,0.14); color: var(--white); }
+.fui.dark { box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 18px 40px rgba(0,10,40,0.38); }   /* glass gains the top highlight */
+.fui.light { background: rgba(255,255,255,0.95); color: var(--navy); border: 1px solid rgba(0,32,96,0.08); }
+.fui .k { font-size: 0.85em; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.72; }
+.fui .big { font-size: 2em; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; margin-top: 2px; }
+.fui .big small { font-size: 0.54em; font-weight: 500; opacity: 0.75; }
+.fui .row { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.fui .row + .row { margin-top: 0.6em; }
+.fui .sub { font-size: 0.92em; color: var(--grey-600); }
+.fui.dark .sub { color: var(--on-navy-muted); }
+.fui .sep { margin-top: 0.8em; padding-top: 0.8em; border-top: 1px solid var(--grey-200); }
+.fui.dark .sep { border-top-color: rgba(255,255,255,0.14); }
+.fui .book { background: var(--green); color: var(--navy); font-weight: 700; font-size: 0.96em; border-radius: var(--r-sm); padding: 0.5em 0.9em; white-space: nowrap; }
+.fui .lnk { font-weight: 600; opacity: 0.85; }
+.fui .chip { display: inline-flex; align-items: center; gap: 0.55em; font-weight: 600; white-space: nowrap; }
+.fui .tick { width: 1.25em; height: 1.25em; border-radius: 50%; background: var(--green); display: inline-grid; place-items: center; flex-shrink: 0; }
+.fui .tick svg { width: 0.75em; height: 0.75em; }
+.fui .mk { font-size: 0.85em; font-weight: 600; padding: 0.15em 0.55em; border-radius: var(--r-sm); background: rgba(255,255,255,0.14); white-space: nowrap; }
+.fui.light .mk { background: var(--grey-100); }
+.fui .t { display: inline-block; padding: 0.2em 0.55em; border-radius: var(--r-sm); background: rgba(255,255,255,0.12); font-weight: 600; }
+.fui .rl + .rl { margin-top: 0.65em; }
+.fui .bars { display: flex; align-items: flex-end; gap: 4px; height: 3.4em; margin-top: 0.8em; }
+.fui .bars i { display: block; flex: 1; max-width: 9px; border-radius: 2px 2px 0 0; background: rgba(255,255,255,0.32); }
+.fui .bars i.on { background: var(--white); }
+.fui .prog { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.18); margin-top: 0.8em; overflow: hidden; }
+.fui .prog i { display: block; height: 100%; background: var(--white); }
+.fui-demo { position: absolute; left: 12px; bottom: 10px; z-index: 2; font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+
+/* Cards drift gently: 6px, 6s, staggered. The entrance uses the translate property so it composes. */
+.fui { animation: fuiDrift 6s ease-in-out infinite; }
+.fui.f2 { animation-delay: -3s; }
+@keyframes fuiDrift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+/* Entrance (motion.js adds .fui-arm, then .in when in view): the image first, then the cards */
+.fui-arm > img { opacity: 0; scale: 1.03; transition: opacity 700ms ease, scale 900ms cubic-bezier(0.2,0,0,1); }
+.fui-arm .fui { opacity: 0; translate: 0 14px; transition: opacity 400ms ease, translate 650ms cubic-bezier(0.34,1.3,0.64,1); }
+.fui-arm.in > img { opacity: 1; scale: 1; }
+.fui-arm.in .fui { opacity: 1; translate: 0 0; transition-delay: 450ms; }
+.fui-arm.in .fui.f2 { transition-delay: 620ms; }
+
+/* Cutouts straight on the grid ground (kit and people, transparent PNG) */
+.cut-stage { position: relative; overflow: hidden; border-radius: var(--r-md); container-type: inline-size; }
+.cut-stage > img { position: relative; display: block; width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wr .w { opacity: 1; transform: none; animation: none; }
+  .mq { -webkit-mask-image: none; mask-image: none; }
+  .mq-track { animation: none; width: auto; }
+  .mq-set { flex-wrap: wrap; padding-right: 0; }
+  .mq-set[aria-hidden="true"] { display: none; }
+  .fui { animation: none; }
+  .fui-arm > img, .fui-arm .fui { opacity: 1; scale: none; translate: none; transition: none; }
+}
+
+/* Phones: a card can't sit in a clear third at 340px without covering someone, so on
+   .fui-stack stages the photo keeps its full frame and one card floats across its lower
+   edge onto the grid ground. */
+@media (max-width: 560px) {
+  .fui-stage.fui-stack { aspect-ratio: auto; background: var(--grid-ground); padding-bottom: 12px; }
+  .fui-stage.fui-stack > img { height: auto; }
+  .fui-stage.fui-stack .fui { position: relative; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; width: auto !important; margin: -30px 12px 0; }
+  .fui-stage.fui-stack .fui.f2 { display: none; }
+  .fui-stage.fui-stack .fui-demo { top: 10px; bottom: auto; }
+}
+
+/* ---------- Film player (.film + film.js): a muted preview while in view, never with reduced motion;
+ one press restarts it with sound and controls. Used for the brand film (home) and the promo film (ad examples). ---------- */
+.film { margin: var(--s-8) 0 0; }
+.film-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: var(--navy); box-shadow: 0 0 0 1px rgba(0,32,96,0.08), 0 2px 4px rgba(0,32,96,0.08), 0 34px 70px -30px rgba(0,32,96,0.5); }
+.film-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.film-play { position: absolute; left: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border: 0; border-radius: var(--r-full); background: var(--white); color: var(--navy); font: 600 15px/1 var(--font); box-shadow: 0 12px 30px rgba(0,8,30,0.35); cursor: pointer; transition: transform 150ms ease, box-shadow 150ms ease; }
+.film-play:hover { transform: translateY(-1px); box-shadow: 0 16px 34px rgba(0,8,30,0.42); }
+.film-play:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.film-play .ic { width: 34px; height: 34px; border-radius: 50%; background: var(--green); display: grid; place-items: center; flex-shrink: 0; }
+.film-play .ic svg { width: 13px; height: 13px; margin-left: 2px; }
+.film-play small { font-size: 13px; font-weight: 500; color: var(--grey-600); font-variant-numeric: tabular-nums; }
+.film.is-watching .film-play { display: none; }
+.film figcaption { margin-top: 14px; font-size: 13px; color: var(--grey-600); }
+.section.on-navy .film figcaption, .section.on-navy2 .film figcaption, .on-grid .film figcaption { color: var(--on-navy-faint); }
+@media (max-width: 600px) { .film-play { left: 12px; bottom: 12px; padding: 8px 14px 8px 8px; font-size: 14px; } .film-play .ic { width: 28px; height: 28px; } }

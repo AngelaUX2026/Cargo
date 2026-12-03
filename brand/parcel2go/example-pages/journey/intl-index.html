@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Parcel2Go - Quote results (Journey refresh)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../css/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+<style>
+.popcard{background:#fff;border:1px solid transparent;box-shadow:var(--elev-1);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column}
+.popcard .bar{height:56px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px}
+.popcard .body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.fgroup .lbl{font-size:12px;font-weight:700;color:var(--heading);margin-bottom:8px}
+.opt{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:2px 0;color:#334}
+.toggle{width:42px;height:24px;border-radius:999px;background:var(--secondary);position:relative;flex-shrink:0}
+.toggle::after{content:"";position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#fff}
+.srow{background:#fff;border:1px solid transparent;box-shadow:var(--elev-1);border-radius:var(--radius-lg);overflow:hidden}
+.srow .strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;border-bottom:1px solid var(--border-grey);flex-wrap:wrap}
+.srow .inner{padding:16px}
+.rating-box{border:1px solid var(--border-grey);border-radius:6px;padding:6px 10px;text-align:center;min-width:96px}
+.offer{display:flex;align-items:center;gap:12px}
+.offer .price .big{font-size:18px;font-weight:700;color:var(--heading);line-height:1}
+</style>
+</head>
+<body>
+<div id="header"></div>
+
+<main><div class="page"><div class="container">
+  <div style="display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;margin-bottom:18px">
+    <a href="quote-results.html" class="strong small" style="padding:8px 18px;color:var(--secondary);text-decoration:none">Domestic journey</a>
+    <a href="intl-index.html" class="strong small" style="padding:8px 18px;background:var(--secondary);color:#fff;text-decoration:none">International journey</a>
+  </div>
+  <div class="results">
+    <aside>
+      <div class="spread" style="margin-bottom:12px"><h4 style="font-size:16px">Filters <span class="tiny muted" style="font-weight:600">(0 Applied)</span></h4></div>
+      <div class="card" style="position:sticky;top:16px;padding:16px">
+        <div class="row" style="gap:10px;margin-bottom:14px"><span class="toggle"></span><span class="strong small">Show VAT</span></div>
+        <div class="stack" style="gap:4px;font-size:13px">
+          <div><span class="strong">From:</span> UK - Mainland</div>
+          <div><span class="strong">To:</span> Germany</div>
+          <div><span class="strong">Parcel:</span> 1kg | 34 × 20 × 10 cm</div>
+          <a class="small strong">Edit quote</a>
+        </div>
+        <div class="hr"></div>
+        <div class="fgroup" style="margin-bottom:14px"><div class="lbl">Sort By</div>
+          <select class="select"><option>Price (Low to High)</option><option>Price (High to Low)</option><option>Fastest delivery</option><option>Highest rated</option></select></div>
+        <div id="filtergroups"></div>
+        <button class="btn btn-ghost btn-block" style="margin-top:14px">Clear filter</button>
+      </div>
+    </aside>
+    <div>
+      <h2 style="margin-bottom:14px">Popular services</h2>
+      <div class="pop" id="popular" style="margin-bottom:30px"></div>
+      <h3 style="margin-bottom:14px">Services <span class="muted" style="font-weight:500;font-size:15px">from £3.18 exc VAT</span></h3>
+      <div class="stack" id="services"></div>
+    </div>
+  </div>
+</div></div></main>
+
+<div id="footer"></div>
+<script src="app.js"></script>
+<script>
+mountChrome();
+const filters=[['Service Type','radio',['Collection','Drop Off','Lockers','Same Day','Shop to Shop']],['Delivery Speed','checkbox',['Next Day+','2+ Days','3+ Days']],['Star Rating','stars',[4,3,2]],['Label Printing','checkbox',['Print Own Labels','Print at Drop Off Location','Courier Supplies the Labels']],['Additional Features','checkbox',['£20 Protection','Delivery Guarantee','SMS','Proof of Delivery']]];
+document.getElementById('filtergroups').innerHTML=filters.map(([g,type,opts])=>`<div class="fgroup" style="margin-bottom:14px"><div class="lbl">${g}</div>${opts.map(o=>`<label class="opt"><input type="${type==='radio'?'radio':'checkbox'}" name="${g}">${type==='stars'?`${stars(o,12)}<span>&amp; Up</span>`:o}</label>`).join('')}</div>`).join('');
+
+const popular=[{courier:'FedEx',bar:'#4d148c',title:'Parcel2Go<br>Recommended',feats:['Next Day Delivery','Drop Off Service','£20 protection included'],exc:'£7.29',inc:'£8.75'},{courier:'Yodel Direct',bar:'#8bc53f',title:'Best Value<br>for Money',feats:['2+ Day Service','Drop Off Service','£20 protection included'],exc:'£3.49',inc:'£4.19'},{courier:'UPS Access Point',bar:'#5c3a21',title:'Highly Trusted<br>Service',feats:['Next Day Delivery','Collection Service','£20 protection included'],exc:'£5.99',inc:'£7.19'}];
+document.getElementById('popular').innerHTML=popular.map(p=>`<div class="popcard"><div class="bar" style="background:${p.bar}">${p.courier}</div><div class="body"><h4 style="font-size:18px;text-align:center;line-height:1.2">${p.title}</h4><ul style="margin:0;padding-left:18px;font-size:13px;color:#334;display:flex;flex-direction:column;gap:4px">${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul><div class="center" style="margin-top:auto"><div><span style="font-size:24px;font-weight:700;color:var(--heading)">${p.exc}</span> <span class="tiny muted">exc VAT</span></div><div class="tiny muted">${p.inc} inc VAT</div></div><button class="btn btn-cta btn-block" onclick="go()">Book</button></div></div>`).join('');
+
+const TAGS={promo:['#ff6f00','Promotion'],warn:['#b01515','Cut-off soon'],social:['#002060','Popular choice']};
+const services=[{courier:'EVRi',bg:'#0a2472',name:'Evri Worldwide Express 24 Drop Off',max:'1kg · 35 × 23 × 3 cm',rating:4.4,tags:['promo','social'],flags:[['track','Fully tracked'],['printer','Printer needed']],avail:'Drop Off Today',availLink:'Find Nearby Locations',eta:'3+ Days',dates:'20 Apr – 21 Apr',wo:['£3.18','£3.82'],w:['£3.49','£4.19']},{courier:'Yodel',bg:'#8bc53f',name:'Yodel Direct',max:'1kg · 35 × 23 × 3 cm',rating:4.1,tags:['social'],flags:[['track','Fully tracked'],['pen','Signature optional']],avail:'Collection Tomorrow',availLink:'Book within 10 hours',eta:'3+ Days',dates:'20 Apr – 21 Apr',wo:['£3.49','£4.19'],w:['£3.79','£4.55']},{courier:'FedEx',bg:'#4d148c',name:'FedEx UK Drop Off',max:'1kg · 35 × 23 × 3 cm',rating:4.6,tags:['promo'],flags:[['track','Fully tracked'],['printer','Printer needed']],avail:'Drop Off Today',availLink:'Find Nearby Locations',eta:'1 Day',dates:'19 Apr',wo:['£7.29','£8.75'],w:['£7.99','£9.59']},{courier:'PFORCE',bg:'#d6002a',name:'Parcelforce Worldwide Express 24 Drop Off',max:'1kg · 35 × 23 × 3 cm',rating:4.5,tags:['warn','social'],flags:[['track','Fully tracked'],['pen','Signature required']],avail:'Drop Off Today',availLink:'Find Nearby Locations',eta:'1 Day',dates:'19 Apr',wo:['£8.15','£9.78'],w:['£8.95','£10.74']},{courier:'DHL',bg:'#ffcc00',fg:'#d40511',name:'DHL UK Drop Off',max:'1kg · 35 × 23 × 3 cm',rating:4.2,tags:['social'],flags:[['track','Fully tracked'],['printer','No printer needed']],avail:'Drop Off Today',availLink:'Find Nearby Locations',eta:'2+ Days',dates:'20 Apr – 21 Apr',wo:['£4.75','£5.70'],w:['£5.25','£6.30']},{courier:'UPS',bg:'#5c3a21',name:'UPS Access Point™',max:'1kg · 35 × 23 × 3 cm',rating:4.3,tags:['promo','social'],flags:[['track','Fully tracked'],['printer','No printer needed']],avail:'Drop Off Today',availLink:'Find Nearby Locations',eta:'1 Day',dates:'19 Apr',wo:['£5.99','£7.19'],w:['£6.59','£7.91']}];
+document.getElementById('services').innerHTML=services.map(s=>`<div class="srow"><div class="strip"><div class="row" style="gap:6px">${s.tags.map(t=>`<span class="tag" style="background:${TAGS[t][0]}">${TAGS[t][1]}</span>`).join('')}</div><div class="row" style="gap:16px">${s.flags.map(f=>`<span class="flag">${ICON[f[0]]()}${f[1]}</span>`).join('')}</div></div><div class="inner"><div class="spread" style="margin-bottom:12px"><div class="row" style="gap:14px"><span class="courier" style="background:${s.bg};color:${s.fg||'#fff'};width:72px;height:40px">${s.courier}</span><span class="strong" style="color:var(--heading);font-size:15px">${s.name}</span></div><div class="row" style="gap:16px"><span class="tiny muted">Max: ${s.max}</span><a class="small strong row" style="gap:2px">More Details ${ICON.chevron(15)}</a></div></div><div class="spread" style="gap:18px;flex-wrap:wrap;align-items:flex-end"><div class="row" style="gap:22px;flex-wrap:wrap"><div class="rating-box"><div class="tiny strong" style="color:var(--heading)">Rating: ${s.rating.toFixed(1)}</div>${stars(s.rating,12)}</div><div><div class="tiny muted">Availability</div><div class="small strong">${s.avail}</div><a class="tiny strong">${s.availLink}</a></div><div><div class="tiny muted">Estimated Delivery</div><div class="row" style="gap:8px;margin-top:2px"><span class="eta-badge">${s.eta}</span><span class="small">${s.dates}</span></div></div></div><div class="row" style="gap:14px;flex-wrap:wrap;justify-content:flex-end"><div class="offer"><div class="price center"><div class="big">${s.wo[0]}</div><div class="tiny muted">${s.wo[1]} inc VAT</div></div><button class="btn btn-outline" onclick="go()" style="width:150px">Book without<br>Protection</button></div><div class="offer"><div class="price center"><div class="big">${s.w[0]}</div><div class="tiny muted">${s.w[1]} inc VAT</div></div><button class="btn btn-cta" onclick="go()" style="width:150px">Book with<br>Protection</button></div></div></div></div>`).join('');
+
+function go(){window.location.href='intl-address.html';}
+</script>
+</body>
+</html>

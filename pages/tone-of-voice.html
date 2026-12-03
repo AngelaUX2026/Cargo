@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tone of voice - Cargo Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="content.html">Content</a>
+        <span class="sep">/</span>
+        <span class="current">Tone of Voice</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Tone of Voice</h1>
+            <p class="ds-page-intro">We sound like a confident, helpful friend who knows shipping inside out. Plain, clear, and warm - never corporate or jargony.</p>
+          </div>
+
+          <!-- Section: Our voice -->
+          <section class="ds-section" id="voice" data-section>
+            <h2 class="ds-section__title">Our Voice</h2>
+            <p class="ds-section__description">The core characteristics of how we communicate.</p>
+
+            <div class="ds-principles-grid">
+              <div class="ds-principle-card">
+                <h3 class="ds-principle-card__title">Positive</h3>
+                <p class="ds-principle-card__body">We focus on what users can do, not what they can't. Lead with the benefit, not the restriction.</p>
+              </div>
+              <div class="ds-principle-card">
+                <h3 class="ds-principle-card__title">Plain-speaking</h3>
+                <p class="ds-principle-card__body">We use everyday language. If a 14-year-old wouldn't understand it, rewrite it.</p>
+              </div>
+              <div class="ds-principle-card">
+                <h3 class="ds-principle-card__title">Human</h3>
+                <p class="ds-principle-card__body">We talk to people like people. Direct, warm, and specific.</p>
+              </div>
+              <div class="ds-principle-card">
+                <h3 class="ds-principle-card__title">Confident</h3>
+                <p class="ds-principle-card__body">We don't hedge. Say "you'll receive your parcel" not "your parcel should arrive".</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: Casing rules -->
+          <section class="ds-section" id="casing" data-section>
+            <h2 class="ds-section__title">Casing Rules</h2>
+            <p class="ds-section__description">Title case for headings, buttons, labels, navigation, and marketing copy. Capitalise the first letter of each major word - articles (a, an, the), short prepositions (of, in, from, to), and conjunctions (and, but) stay lowercase unless they open the phrase.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Do</div>
+                <ul class="ds-do__list">
+                  <li>Get a Quote</li>
+                  <li>Send a Parcel</li>
+                  <li>Book Now</li>
+                  <li>Compare Delivery Prices</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Don't</div>
+                <ul class="ds-dont__list">
+                  <li>Get a quote (sentence case)</li>
+                  <li>SEND A PARCEL (all caps)</li>
+                  <li>Get A Quote (every word capped)</li>
+                  <li>compare delivery prices (no caps)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="alert alert--info" role="alert" style="margin-top: 1rem;">
+              <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+              <div class="alert__content">
+                <p class="alert__body"><strong>Exception:</strong> The only exception is "SEND" in the Parcel2Go logo lockup.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: CTAs -->
+          <section class="ds-section" id="ctas" data-section>
+            <h2 class="ds-section__title">CTAs</h2>
+            <p class="ds-section__description">Call-to-action labels must be verb-led, direct, and describe the outcome.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Do</div>
+                <ul class="ds-do__list">
+                  <li>Get a Quote</li>
+                  <li>Compare Prices</li>
+                  <li>Book Now</li>
+                  <li>Track My Parcel</li>
+                  <li>Download Label</li>
+                  <li>Save and Continue</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Don't</div>
+                <ul class="ds-dont__list">
+                  <li>Submit</li>
+                  <li>Click here</li>
+                  <li>OK</li>
+                  <li>Yes</li>
+                  <li>Next</li>
+                  <li>Go</li>
+                  <li>Button</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="table-wrapper table-wrapper--elevated">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Situation</th>
+                    <th>Label</th>
+                    <th>Not This</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Start the journey</td>
+                    <td style="color: var(--color-success); font-weight: 600;">Get a Quote</td>
+                    <td style="color: var(--color-error);">Submit</td>
+                  </tr>
+                  <tr>
+                    <td>Compare options</td>
+                    <td style="color: var(--color-success); font-weight: 600;">Compare Prices</td>
+                    <td style="color: var(--color-error);">See more</td>
+                  </tr>
+                  <tr>
+                    <td>Confirm booking</td>
+                    <td style="color: var(--color-success); font-weight: 600;">Book Now</td>
+                    <td style="color: var(--color-error);">Confirm</td>
+                  </tr>
+                  <tr>
+                    <td>Track shipment</td>
+                    <td style="color: var(--color-success); font-weight: 600;">Track My Parcel</td>
+                    <td style="color: var(--color-error);">Track</td>
+                  </tr>
+                  <tr>
+                    <td>Get help</td>
+                    <td style="color: var(--color-success); font-weight: 600;">Contact Us</td>
+                    <td style="color: var(--color-error);">Click here</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Microcopy -->
+          <section class="ds-section" id="microcopy" data-section>
+            <h2 class="ds-section__title">Microcopy</h2>
+            <p class="ds-section__description">Microcopy is the small text that guides, reassures, and delights. It's where our personality lives.</p>
+
+            <div class="table-wrapper table-wrapper--elevated">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Context</th>
+                    <th>What We Say</th>
+                    <th>What We Don't Say</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>No printer available</td>
+                    <td>"No printer? No problem. We offer label-free drop-off."</td>
+                    <td>"You must print a label to use this service."</td>
+                  </tr>
+                  <tr>
+                    <td>Booking confirmed</td>
+                    <td>"Sit back, we've got it."</td>
+                    <td>"Your booking has been submitted."</td>
+                  </tr>
+                  <tr>
+                    <td>Empty search</td>
+                    <td>"Nothing found for that postcode. Double-check it and try again."</td>
+                    <td>"No results found."</td>
+                  </tr>
+                  <tr>
+                    <td>Processing payment</td>
+                    <td>"Just a moment - we're processing your payment."</td>
+                    <td>"Please wait..."</td>
+                  </tr>
+                  <tr>
+                    <td>Parcel delivered</td>
+                    <td>"It's arrived! Your parcel was delivered."</td>
+                    <td>"Delivery completed."</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Numbers and pricing -->
+          <section class="ds-section" id="numbers" data-section>
+            <h2 class="ds-section__title">Numbers and Pricing</h2>
+            <p class="ds-section__description">Write prices clearly and simply.</p>
+
+            <div class="card card--elevated" style="padding: 1.25rem 1.5rem; margin-bottom: 1.25rem;">
+              <p style="font-size: 0.9rem; color: var(--text-body-primary); margin: 0 0 1rem; line-height: 1.55;">Price is a supporting proof point, not the headline. Use it to close an argument, not open one.</p>
+              <ul class="ds-rule-list" style="margin-top: 0;">
+                <li>Always use the £ symbol with no space: £3.49</li>
+                <li>Use "from £2.99" when showing minimum prices</li>
+                <li>Show "*exc VAT" in small print with an asterisk - never inline with the price</li>
+                <li>Avoid unnecessary decimal places when the pence are .00 ("£10" not "£10.00")</li>
+              </ul>
+            </div>
+
+          </section>
+
+          <!-- Section: Common rewrites -->
+          <section class="ds-section" id="rewrites" data-section>
+            <h2 class="ds-section__title">Common Rewrites</h2>
+            <p class="ds-section__description">Tone in action - before and after.</p>
+
+            <div class="ds-rewrite-list">
+              <div class="ds-rewrite-card">
+                <div class="ds-rewrite-card__before">
+                  <span class="ds-rewrite-card__pill">Before</span>
+                  <p class="ds-rewrite-card__text">"Your shipment has been successfully processed and is pending collection by the courier."</p>
+                </div>
+                <div class="ds-rewrite-card__after">
+                  <span class="ds-rewrite-card__pill">After</span>
+                  <p class="ds-rewrite-card__text">"We've got it. Your parcel is ready for collection."</p>
+                </div>
+              </div>
+
+              <div class="ds-rewrite-card">
+                <div class="ds-rewrite-card__before">
+                  <span class="ds-rewrite-card__pill">Before</span>
+                  <p class="ds-rewrite-card__text">"Please be advised that delivery times may vary depending on carrier availability."</p>
+                </div>
+                <div class="ds-rewrite-card__after">
+                  <span class="ds-rewrite-card__pill">After</span>
+                  <p class="ds-rewrite-card__text">"Delivery times can vary - we'll keep you updated."</p>
+                </div>
+              </div>
+
+              <div class="ds-rewrite-card">
+                <div class="ds-rewrite-card__before">
+                  <span class="ds-rewrite-card__pill">Before</span>
+                  <p class="ds-rewrite-card__text">"An error has occurred. Please try again or contact customer support."</p>
+                </div>
+                <div class="ds-rewrite-card__after">
+                  <span class="ds-rewrite-card__pill">After</span>
+                  <p class="ds-rewrite-card__text">"Something went wrong. Try again, or give us a call if it keeps happening."</p>
+                </div>
+              </div>
+
+              <div class="ds-rewrite-card">
+                <div class="ds-rewrite-card__before">
+                  <span class="ds-rewrite-card__pill">Before</span>
+                  <p class="ds-rewrite-card__text">"Click the button below to proceed to the next step."</p>
+                </div>
+                <div class="ds-rewrite-card__after">
+                  <span class="ds-rewrite-card__pill">After</span>
+                  <p class="ds-rewrite-card__text">"Next, choose your carrier."</p>
+                </div>
+              </div>
+
+              <div class="ds-rewrite-card">
+                <div class="ds-rewrite-card__before">
+                  <span class="ds-rewrite-card__pill">Before</span>
+                  <p class="ds-rewrite-card__text">"Compare the cheapest parcel delivery prices – from only £2.39."</p>
+                </div>
+                <div class="ds-rewrite-card__after">
+                  <span class="ds-rewrite-card__pill">After</span>
+                  <p class="ds-rewrite-card__text">"Compare 20+ couriers, book in 2 minutes. 4.3/5 from 200,000 customers who did the same."</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: Spelling and style -->
+          <section class="ds-section" id="style" data-section>
+            <h2 class="ds-section__title">Spelling and Style</h2>
+            <p class="ds-section__description">UK English throughout.</p>
+
+            <div class="table-wrapper table-wrapper--elevated">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Use</th>
+                    <th>Not</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>organise</td>
+                    <td>organize</td>
+                  </tr>
+                  <tr>
+                    <td>colour</td>
+                    <td>color</td>
+                  </tr>
+                  <tr>
+                    <td>travelling</td>
+                    <td>traveling</td>
+                  </tr>
+                  <tr>
+                    <td>recognise</td>
+                    <td>recognize</td>
+                  </tr>
+                  <tr>
+                    <td>centre</td>
+                    <td>center</td>
+                  </tr>
+                  <tr>
+                    <td>labour</td>
+                    <td>labor</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="alert alert--info" role="alert" style="margin-top: 1rem;">
+              <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+              <div class="alert__content">
+                <p class="alert__body">Use an ampersand (&amp;) only in tight labels like navigation or button pairs. Use "and" in sentences and body copy.</p>
+              </div>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#voice" class="ds-on-page-nav__link">Our Voice</a>
+          <a href="#casing" class="ds-on-page-nav__link">Casing Rules</a>
+          <a href="#ctas" class="ds-on-page-nav__link">CTAs</a>
+          <a href="#microcopy" class="ds-on-page-nav__link">Microcopy</a>
+          <a href="#numbers" class="ds-on-page-nav__link">Numbers and Pricing</a>
+          <a href="#rewrites" class="ds-on-page-nav__link">Common Rewrites</a>
+          <a href="#style" class="ds-on-page-nav__link">Spelling and Style</a>
+        </nav>
+
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </div><!-- /ds-main -->
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  (function () {
+    const links = document.querySelectorAll('.ds-on-page-nav__link');
+    const sections = document.querySelectorAll('[data-section]');
+    function onScroll() {
+      let current = '';
+      sections.forEach(function (sec) {
+        if (sec.getBoundingClientRect().top <= 100) current = sec.id;
+      });
+      links.forEach(function (l) {
+        l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + current);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Box - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <!-- qb styles now in components.css -->
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="templates.html">Templates</a>
+        <span class="sep">/</span>
+        <span class="current">Quote Box</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Quote Box</h1>
+            <p class="ds-page-intro">The Quote Box is the primary conversion pattern — a contained input group that collects the minimum information needed to generate a delivery quote. It appears on landing pages, within hero bands, and as standalone entry points on service pages. All three tab states are built entirely from existing form, button, and card tokens.</p>
+          </div>
+
+          <!-- ─── Anatomy ─── -->
+          <section class="ds-section" id="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Element</th><th>Token / Component</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td>Tab bar</td><td><code class="ds-token-name">--surface-brand-06</code> background, <code class="ds-token-name">--radius-sm</code> on active tab</td><td>Three tabs: Send UK to UK, Send Internationally, Multiple Parcels. Hidden on mobile — replaced by a <code>&lt;select&gt;</code>.</td></tr>
+                  <tr><td>Tab (active)</td><td><code class="ds-token-name">--surface-base</code>, <code class="ds-token-name">--text-heading-primary</code></td><td>Pill that merges into the body below</td></tr>
+                  <tr><td>Tab (inactive)</td><td><code>rgba(0,0,0,0.18)</code> overlay on the brand surface</td><td></td></tr>
+                  <tr><td>Body</td><td><code class="ds-token-name">--space-20</code> top, <code class="ds-token-name">--space-24</code> sides and bottom</td><td>Contains field row, optional checkbox, optional parcel rows, and action bar</td></tr>
+                  <tr><td>Dropdown field</td><td><a href="forms.html" class="ds-link ds-link--body-2"><code>.form-input.form-select</code></a></td><td>Send From, Send To, Quantity</td></tr>
+                  <tr><td>Drawer field</td><td><code>.form-field.qb__trigger</code> (a button)</td><td>Send UK to UK only: Length and Weight look like fields but open a <a href="drawers.html" class="ds-link ds-link--body-2">Drawer</a>. The chosen value fills the field.</td></tr>
+                  <tr><td>Quote drawers</td><td><a href="drawers.html" class="ds-link ds-link--body-2"><code>.drawer</code></a> + <code>.quote-drawer</code></td><td>Length: two <a href="select-box.html" class="ds-link ds-link--body-2">Select Boxes</a> and Confirm Length. Weight: a kg field with Confirm Weight, plus four Select Boxes (With Heading) for weight categories. Right-hand on desktop, from the bottom on mobile.</td></tr>
+                  <tr><td>Unit input</td><td><a href="forms.html" class="ds-link ds-link--body-2"><code>.form-field</code> + <code>.form-input--bare</code> + <code>.form-field-suffix</code></a></td><td>Number input with inline suffix label (kg, cm)</td></tr>
+                  <tr><td>Checkbox</td><td><a href="checkboxes-radio.html" class="ds-link ds-link--body-2"><code>.form-check-input</code> + <code>.ds-form-check</code></a> in <code>.qb__check</code></td><td>Multiple Parcels only: "Parcels Are the Same Size and Weight". Label in regular weight</td></tr>
+                  <tr><td>Parcel row</td><td>Numbered <code>1</code>, <code>2</code>… in <code class="ds-token-name">--text-heading-primary</code> bold, or <code>x3</code> when the parcels are the same</td><td>Multiple Parcels only. One row per parcel, drawn from the Quantity (1 to 50); one row when the box is ticked. Each row: Length, Width, Height, Weight</td></tr>
+                  <tr><td>CTA button</td><td><a href="buttons.html" class="ds-link ds-link--body-2"><code>.btn--primary .btn--lg</code></a></td><td>Always primary. Right-aligned in the actions bar.</td></tr>
+                  <tr><td>Action bar</td><td><code class="ds-token-name">--border-subtle</code> top rule, <code class="ds-token-name">--space-20</code> gap</td><td>Separates fields from CTA</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ─── Three Tabs (Default) ─── -->
+          <section class="ds-section" id="three-tabs">
+            <h2 class="ds-section__title">Three Tabs</h2>
+            <p class="ds-section__description">The default variant with three service tabs: <strong>Send UK to UK</strong>, <strong>Send Internationally</strong>, and <strong>Multiple Parcels</strong>. Use this on the homepage and primary landing pages. The tabs are interactive — click to switch panels in the demo below.</p>
+
+            <div class="qb" data-tabs>
+                  <div class="quote-tabs" role="tablist" aria-label="Delivery type">
+                    <button class="quote-tabs__tab" role="tab" aria-selected="true" aria-controls="qb-panel-uk">Send UK to UK</button>
+                    <button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="qb-panel-intl">Send Internationally</button>
+                    <button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="qb-panel-multi">Multiple Parcels</button>
+                  </div>
+                  <div class="qb__tab-select-wrap">
+                    <select class="qb__tab-select" aria-label="Delivery type">
+                      <option value="0">Send UK to UK</option>
+                      <option value="1">Send Internationally</option>
+                      <option value="2">Multiple Parcels</option>
+                    </select>
+                  </div>
+
+                  <div class="qb__body">
+                    <!-- Panel: UK to UK -->
+                    <div class="qb__panel qb__panel--active" id="qb-panel-uk" role="tabpanel">
+                      <div class="qb__row">
+                        <div class="qb__field">
+                          <label class="form-label" for="uk-to">Send To*</label>
+                          <select class="form-input form-select" id="uk-to">
+                            <option>UK - Mainland</option>
+                            <option>Scottish Highlands and Islands</option>
+                            <option>Northern Ireland</option>
+                            <option>Channel Islands</option>
+                            <option>Guernsey</option>
+                            <option>Isle of Man</option>
+                            <option>Jersey</option>
+                          </select>
+                        </div>
+                        <div class="qb__field">
+                          <label class="form-label" for="uk-length">Length*</label>
+                          <button type="button" class="form-field qb__trigger" id="uk-length" data-qb-open="qb-drawer-length" aria-haspopup="dialog">
+                            <span class="qb__trigger-value">Less Than 1 Metre</span>
+                          </button>
+                        </div>
+                        <div class="qb__field">
+                          <label class="form-label" for="uk-weight">Weight*</label>
+                          <button type="button" class="form-field qb__trigger" id="uk-weight" data-qb-open="qb-drawer-weight" aria-haspopup="dialog">
+                            <span class="qb__trigger-value">1</span>
+                            <span class="form-field-suffix">kg</span>
+                          </button>
+                        </div>
+                        <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+                      </div>
+                    </div>
+
+                    <!-- Panel: International -->
+                    <div class="qb__panel" id="qb-panel-intl" role="tabpanel">
+                      <div class="qb__row">
+                        <div class="qb__field">
+                          <label class="form-label" for="intl-from">Send From*</label>
+                          <select class="form-input form-select" id="intl-from">
+                            <option>UK - Mainland</option>
+                            <option>Northern Ireland</option>
+                          </select>
+                        </div>
+                        <div class="qb__field">
+                          <label class="form-label" for="intl-to">Send To*</label>
+                          <select class="form-input form-select" id="intl-to">
+                            <option>France</option>
+                            <option>Germany</option>
+                            <option>Spain</option>
+                            <option selected>United States</option>
+                          </select>
+                        </div>
+                        <div class="qb__field">
+                          <label class="form-label" for="intl-length">Length*</label>
+                          <div class="form-field">
+                            <input class="form-input--bare" type="number" id="intl-length" min="0">
+                            <span class="form-field-suffix">cm</span>
+                          </div>
+                        </div>
+                        <div class="qb__field">
+                          <label class="form-label" for="intl-width">Width*</label>
+                          <div class="form-field">
+                            <input class="form-input--bare" type="number" id="intl-width" min="0">
+                            <span class="form-field-suffix">cm</span>
+                          </div>
+                        </div>
+                        <div class="qb__field">
+                          <label class="form-label" for="intl-height">Height*</label>
+                          <div class="form-field">
+                            <input class="form-input--bare" type="number" id="intl-height" min="0">
+                            <span class="form-field-suffix">cm</span>
+                          </div>
+                        </div>
+                        <div class="qb__field">
+                          <label class="form-label" for="intl-weight">Weight*</label>
+                          <div class="form-field">
+                            <input class="form-input--bare" type="number" id="intl-weight" min="0" value="1">
+                            <span class="form-field-suffix">kg</span>
+                          </div>
+                        </div>
+                        <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+                      </div>
+                    </div>
+
+                    <!-- Panel: Multiple Parcels -->
+                    <div class="qb__panel" id="qb-panel-multi" role="tabpanel" data-qb-multi>
+                      <div class="qb__row">
+                        <div class="qb__field">
+                          <label class="form-label" for="multi-from">Send From*</label>
+                          <select class="form-input form-select" id="multi-from">
+                            <option>UK - Mainland</option>
+                            <option>Northern Ireland</option>
+                          </select>
+                        </div>
+                        <div class="qb__field">
+                          <label class="form-label" for="multi-to">Send To*</label>
+                          <select class="form-input form-select" id="multi-to">
+                            <option>UK - Mainland</option>
+                            <option>France</option>
+                            <option>Germany</option>
+                          </select>
+                        </div>
+                        <div class="qb__field">
+                          <label class="form-label" for="multi-qty">Quantity*</label>
+                          <select class="form-input form-select" id="multi-qty" data-qb-qty>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                            <option>6</option>
+                            <option>7</option>
+                            <option>8</option>
+                            <option>9</option>
+                            <option>10</option>
+                            <option>11</option>
+                            <option>12</option>
+                            <option>13</option>
+                            <option>14</option>
+                            <option>15</option>
+                            <option>16</option>
+                            <option>17</option>
+                            <option>18</option>
+                            <option>19</option>
+                            <option>20</option>
+                            <option>21</option>
+                            <option>22</option>
+                            <option>23</option>
+                            <option>24</option>
+                            <option>25</option>
+                            <option>26</option>
+                            <option>27</option>
+                            <option>28</option>
+                            <option>29</option>
+                            <option>30</option>
+                            <option>31</option>
+                            <option>32</option>
+                            <option>33</option>
+                            <option>34</option>
+                            <option>35</option>
+                            <option>36</option>
+                            <option>37</option>
+                            <option>38</option>
+                            <option>39</option>
+                            <option>40</option>
+                            <option>41</option>
+                            <option>42</option>
+                            <option>43</option>
+                            <option>44</option>
+                            <option>45</option>
+                            <option>46</option>
+                            <option>47</option>
+                            <option>48</option>
+                            <option>49</option>
+                            <option>50</option>
+                          </select>
+                        </div>
+                        <div class="qb__check">
+                          <label class="ds-form-check">
+                            <input class="form-check-input" type="checkbox" id="multi-same" data-qb-same>
+                            <span class="ds-form-check__body"><span class="ds-form-check__label">Parcels Are the Same Size and Weight</span></span>
+                          </label>
+                        </div>
+                      </div>
+                      <!-- One row per parcel (Length, Width, Height, Weight), drawn from the Quantity -->
+                      <div class="qb__parcel-rows"></div>
+                      <div class="qb__actions">
+                        <button class="btn btn--primary btn--lg">Get a Quote</button>
+                      </div>
+                    </div>
+                  </div><!-- /qb__body -->
+            </div><!-- /qb -->
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;div class="qb" data-tabs&gt;
+  &lt;div class="quote-tabs" role="tablist" aria-label="Delivery type"&gt;
+    &lt;button class="quote-tabs__tab" role="tab" aria-selected="true" aria-controls="panel-uk"&gt;Send UK to UK&lt;/button&gt;
+    &lt;button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="panel-intl"&gt;Send Internationally&lt;/button&gt;
+    &lt;button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="panel-multi"&gt;Multiple Parcels&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="qb__tab-select-wrap"&gt;
+    &lt;select class="qb__tab-select" aria-label="Delivery type"&gt;
+      &lt;option value="0"&gt;Send UK to UK&lt;/option&gt;
+      &lt;option value="1"&gt;Send Internationally&lt;/option&gt;
+      &lt;option value="2"&gt;Multiple Parcels&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class="qb__body"&gt;
+
+    &lt;!-- Send UK to UK: Length and Weight open the quote drawers --&gt;
+    &lt;div class="qb__panel qb__panel--active" id="panel-uk" role="tabpanel"&gt;
+      &lt;div class="qb__row"&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="uk-to"&gt;Send To*&lt;/label&gt;
+          &lt;select class="form-input form-select" id="uk-to"&gt;
+            &lt;option&gt;UK - Mainland&lt;/option&gt;
+            &lt;option&gt;Scottish Highlands and Islands&lt;/option&gt;
+            &lt;option&gt;Northern Ireland&lt;/option&gt;
+            &lt;option&gt;Channel Islands&lt;/option&gt;
+            &lt;option&gt;Guernsey&lt;/option&gt;
+            &lt;option&gt;Isle of Man&lt;/option&gt;
+            &lt;option&gt;Jersey&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="uk-length"&gt;Length*&lt;/label&gt;
+          &lt;button type="button" class="form-field qb__trigger" id="uk-length" data-qb-open="qb-drawer-length" aria-haspopup="dialog"&gt;
+            &lt;span class="qb__trigger-value"&gt;Less Than 1 Metre&lt;/span&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="uk-weight"&gt;Weight*&lt;/label&gt;
+          &lt;button type="button" class="form-field qb__trigger" id="uk-weight" data-qb-open="qb-drawer-weight" aria-haspopup="dialog"&gt;
+            &lt;span class="qb__trigger-value"&gt;1&lt;/span&gt;
+            &lt;span class="form-field-suffix"&gt;kg&lt;/span&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;"&gt;Get a Quote&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Send Internationally: Weight sits last --&gt;
+    &lt;div class="qb__panel" id="panel-intl" role="tabpanel"&gt;
+      &lt;div class="qb__row"&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="intl-from"&gt;Send From*&lt;/label&gt;
+          &lt;select class="form-input form-select" id="intl-from"&gt;
+            &lt;option&gt;UK - Mainland&lt;/option&gt;
+            &lt;option&gt;Northern Ireland&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="intl-to"&gt;Send To*&lt;/label&gt;
+          &lt;select class="form-input form-select" id="intl-to"&gt;
+            &lt;option&gt;France&lt;/option&gt;
+            &lt;option&gt;Germany&lt;/option&gt;
+            &lt;option&gt;Spain&lt;/option&gt;
+            &lt;option selected&gt;United States&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="intl-length"&gt;Length*&lt;/label&gt;
+          &lt;div class="form-field"&gt;
+            &lt;input class="form-input--bare" type="number" id="intl-length" min="0"&gt;
+            &lt;span class="form-field-suffix"&gt;cm&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="intl-width"&gt;Width*&lt;/label&gt;
+          &lt;div class="form-field"&gt;
+            &lt;input class="form-input--bare" type="number" id="intl-width" min="0"&gt;
+            &lt;span class="form-field-suffix"&gt;cm&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="intl-height"&gt;Height*&lt;/label&gt;
+          &lt;div class="form-field"&gt;
+            &lt;input class="form-input--bare" type="number" id="intl-height" min="0"&gt;
+            &lt;span class="form-field-suffix"&gt;cm&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="intl-weight"&gt;Weight*&lt;/label&gt;
+          &lt;div class="form-field"&gt;
+            &lt;input class="form-input--bare" type="number" id="intl-weight" min="0" value="1"&gt;
+            &lt;span class="form-field-suffix"&gt;kg&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;"&gt;Get a Quote&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Multiple Parcels --&gt;
+    &lt;div class="qb__panel" id="panel-multi" role="tabpanel" data-qb-multi&gt;
+      &lt;div class="qb__row"&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="multi-from"&gt;Send From*&lt;/label&gt;
+          &lt;select class="form-input form-select" id="multi-from"&gt;
+            &lt;option&gt;UK - Mainland&lt;/option&gt;
+            &lt;option&gt;Northern Ireland&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="multi-to"&gt;Send To*&lt;/label&gt;
+          &lt;select class="form-input form-select" id="multi-to"&gt;
+            &lt;option&gt;UK - Mainland&lt;/option&gt;
+            &lt;option&gt;France&lt;/option&gt;
+            &lt;option&gt;Germany&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class="qb__field"&gt;
+          &lt;label class="form-label" for="multi-qty"&gt;Quantity*&lt;/label&gt;
+          &lt;select class="form-input form-select" id="multi-qty" data-qb-qty&gt;
+            &lt;option&gt;1&lt;/option&gt;
+            &lt;option&gt;2&lt;/option&gt;
+            &lt;option&gt;3&lt;/option&gt;
+            &lt;option&gt;4&lt;/option&gt;
+            &lt;option&gt;5&lt;/option&gt;
+            &lt;option&gt;6&lt;/option&gt;
+            &lt;option&gt;7&lt;/option&gt;
+            &lt;option&gt;8&lt;/option&gt;
+            &lt;option&gt;9&lt;/option&gt;
+            &lt;option&gt;10&lt;/option&gt;
+            &lt;option&gt;11&lt;/option&gt;
+            &lt;option&gt;12&lt;/option&gt;
+            &lt;option&gt;13&lt;/option&gt;
+            &lt;option&gt;14&lt;/option&gt;
+            &lt;option&gt;15&lt;/option&gt;
+            &lt;option&gt;16&lt;/option&gt;
+            &lt;option&gt;17&lt;/option&gt;
+            &lt;option&gt;18&lt;/option&gt;
+            &lt;option&gt;19&lt;/option&gt;
+            &lt;option&gt;20&lt;/option&gt;
+            &lt;option&gt;21&lt;/option&gt;
+            &lt;option&gt;22&lt;/option&gt;
+            &lt;option&gt;23&lt;/option&gt;
+            &lt;option&gt;24&lt;/option&gt;
+            &lt;option&gt;25&lt;/option&gt;
+            &lt;option&gt;26&lt;/option&gt;
+            &lt;option&gt;27&lt;/option&gt;
+            &lt;option&gt;28&lt;/option&gt;
+            &lt;option&gt;29&lt;/option&gt;
+            &lt;option&gt;30&lt;/option&gt;
+            &lt;option&gt;31&lt;/option&gt;
+            &lt;option&gt;32&lt;/option&gt;
+            &lt;option&gt;33&lt;/option&gt;
+            &lt;option&gt;34&lt;/option&gt;
+            &lt;option&gt;35&lt;/option&gt;
+            &lt;option&gt;36&lt;/option&gt;
+            &lt;option&gt;37&lt;/option&gt;
+            &lt;option&gt;38&lt;/option&gt;
+            &lt;option&gt;39&lt;/option&gt;
+            &lt;option&gt;40&lt;/option&gt;
+            &lt;option&gt;41&lt;/option&gt;
+            &lt;option&gt;42&lt;/option&gt;
+            &lt;option&gt;43&lt;/option&gt;
+            &lt;option&gt;44&lt;/option&gt;
+            &lt;option&gt;45&lt;/option&gt;
+            &lt;option&gt;46&lt;/option&gt;
+            &lt;option&gt;47&lt;/option&gt;
+            &lt;option&gt;48&lt;/option&gt;
+            &lt;option&gt;49&lt;/option&gt;
+            &lt;option&gt;50&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class="qb__check"&gt;
+          &lt;label class="ds-form-check"&gt;
+            &lt;input class="form-check-input" type="checkbox" id="multi-same" data-qb-same&gt;
+            &lt;span class="ds-form-check__body"&gt;&lt;span class="ds-form-check__label"&gt;Parcels Are the Same Size and Weight&lt;/span&gt;&lt;/span&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;!-- One row per parcel (Length, Width, Height, Weight), drawn from the Quantity --&gt;
+      &lt;div class="qb__parcel-rows"&gt;&lt;/div&gt;
+      &lt;div class="qb__actions"&gt;
+        &lt;button class="btn btn--primary btn--lg"&gt;Get a Quote&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- One parcel row, as drawn into .qb__parcel-rows (prefix 1, 2, 3… or x3 when the same) --&gt;
+&lt;div class="qb__parcel-row"&gt;
+  &lt;span class="qb__parcel-prefix"&gt;1&lt;/span&gt;
+  &lt;div class="qb__field"&gt;
+    &lt;label class="form-label" for="multi-1-length"&gt;Length*&lt;/label&gt;
+    &lt;div class="form-field"&gt;
+      &lt;input class="form-input--bare" type="number" id="multi-1-length" min="0"&gt;
+      &lt;span class="form-field-suffix"&gt;cm&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="qb__field"&gt;
+    &lt;label class="form-label" for="multi-1-width"&gt;Width*&lt;/label&gt;
+    &lt;div class="form-field"&gt;
+      &lt;input class="form-input--bare" type="number" id="multi-1-width" min="0"&gt;
+      &lt;span class="form-field-suffix"&gt;cm&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="qb__field"&gt;
+    &lt;label class="form-label" for="multi-1-height"&gt;Height*&lt;/label&gt;
+    &lt;div class="form-field"&gt;
+      &lt;input class="form-input--bare" type="number" id="multi-1-height" min="0"&gt;
+      &lt;span class="form-field-suffix"&gt;cm&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="qb__field"&gt;
+    &lt;label class="form-label" for="multi-1-weight"&gt;Weight*&lt;/label&gt;
+    &lt;div class="form-field"&gt;
+      &lt;input class="form-input--bare" type="number" id="multi-1-weight" min="0" value="1"&gt;
+      &lt;span class="form-field-suffix"&gt;kg&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Quote drawers, once per page --&gt;
+&lt;div class="drawer-backdrop" id="qb-drawer-length" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-length-title" data-qb-drawer&gt;
+  &lt;div class="drawer" role="document"&gt;
+    &lt;div class="drawer__header"&gt;
+      &lt;div class="drawer__header-row"&gt;
+        &lt;span aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close&gt;&lt;span class="icon icon--close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;h2 class="drawer__title" id="qb-drawer-length-title"&gt;Is Your Parcel Longer Than 1 Metre?&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class="drawer__body"&gt;
+      &lt;div class="quote-drawer"&gt;
+        &lt;div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-drawer-length-title"&gt;
+          &lt;label class="select-box"&gt;
+            &lt;input type="radio" class="ds-radio" name="qb-length" value="under" checked&gt;
+            &lt;span class="select-box__label"&gt;Less Than 1 Metre&lt;/span&gt;
+          &lt;/label&gt;
+          &lt;label class="select-box"&gt;
+            &lt;input type="radio" class="ds-radio" name="qb-length" value="over"&gt;
+            &lt;span class="select-box__label"&gt;More Than 1 Metre&lt;/span&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;button type="button" class="btn btn--primary btn--lg btn--full" data-qb-confirm="length"&gt;Confirm Length&lt;/button&gt;
+        &lt;h3 class="quote-drawer__subtitle"&gt;I Don't Have a Tape Measure&lt;/h3&gt;
+        &lt;div class="quote-drawer__help"&gt;
+          &lt;div class="quote-drawer__help-text"&gt;
+            &lt;p class="quote-drawer__text"&gt;A kitchen countertop is roughly 1 metre high from the floor.&lt;/p&gt;
+            &lt;p class="quote-drawer__text"&gt;Is your parcel's longest side taller than that?&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class="quote-drawer__illustration"&gt;&lt;img src="../assets/images/counter_top.png" alt="" width="142" height="146"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="drawer-backdrop" id="qb-drawer-weight" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-weight-title" data-qb-drawer&gt;
+  &lt;div class="drawer" role="document"&gt;
+    &lt;div class="drawer__header"&gt;
+      &lt;div class="drawer__header-row"&gt;
+        &lt;span aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close&gt;&lt;span class="icon icon--close" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;h2 class="drawer__title" id="qb-drawer-weight-title"&gt;Enter Your Parcel Weight&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class="drawer__body"&gt;
+      &lt;div class="quote-drawer"&gt;
+        &lt;div class="quote-drawer__weight"&gt;
+          &lt;div class="form-group"&gt;
+            &lt;label class="form-label" for="qb-drawer-weight-input"&gt;Weight*&lt;/label&gt;
+            &lt;div class="form-field"&gt;
+              &lt;input class="form-input--bare" type="number" id="qb-drawer-weight-input" min="0" value="1" data-qb-weight&gt;
+              &lt;span class="form-field-suffix"&gt;kg&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;button type="button" class="btn btn--secondary btn--lg" data-qb-confirm="weight"&gt;Confirm Weight&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;h3 class="quote-drawer__subtitle" id="qb-weight-cats"&gt;Or Choose a Weight Category&lt;/h3&gt;
+        &lt;div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-weight-cats"&gt;
+          &lt;label class="select-box"&gt;
+            &lt;input type="radio" class="ds-radio" name="qb-weight-cat" value="0.75" data-qb-weight-pick&gt;
+            &lt;span class="select-box__content"&gt;
+              &lt;span class="select-box__heading"&gt;Up to 750g&lt;/span&gt;
+              &lt;span class="select-box__support"&gt;e.g. Letters and small books&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/label&gt;
+          &lt;label class="select-box"&gt;
+            &lt;input type="radio" class="ds-radio" name="qb-weight-cat" value="1" data-qb-weight-pick&gt;
+            &lt;span class="select-box__content"&gt;
+              &lt;span class="select-box__heading"&gt;Up to 1kg&lt;/span&gt;
+              &lt;span class="select-box__support"&gt;e.g. Video games, books, t-shirts or hoodies&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/label&gt;
+          &lt;label class="select-box"&gt;
+            &lt;input type="radio" class="ds-radio" name="qb-weight-cat" value="2" data-qb-weight-pick&gt;
+            &lt;span class="select-box__content"&gt;
+              &lt;span class="select-box__heading"&gt;1-2kg&lt;/span&gt;
+              &lt;span class="select-box__support"&gt;e.g. Shoes, boots, children's toys or a steam iron&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/label&gt;
+          &lt;label class="select-box"&gt;
+            &lt;input type="radio" class="ds-radio" name="qb-weight-cat" value="5" data-qb-weight-pick&gt;
+            &lt;span class="select-box__content"&gt;
+              &lt;span class="select-box__heading"&gt;2-5kg&lt;/span&gt;
+              &lt;span class="select-box__support"&gt;e.g. Laptops, games consoles or small power tools&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;h3 class="quote-drawer__subtitle"&gt;More Than 5kg?&lt;/h3&gt;
+        &lt;p class="quote-drawer__text"&gt;Enter the exact weight above. If you're unsure, try using bathroom scales to weigh your parcel.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- ─── Single Tab ─── -->
+          <section class="ds-section" id="single-tab">
+            <h2 class="ds-section__title">Single Tab</h2>
+            <p class="ds-section__description">One full-width tab header. Use when only one service type is relevant on a given page — for example, a dedicated international shipping page where UK domestic options are not needed.</p>
+
+            <div class="qb">
+              <div class="quote-tabs" role="tablist">
+                <button class="quote-tabs__tab" role="tab" aria-selected="true">Send UK to UK</button>
+              </div>
+              <div class="qb__body">
+                <div class="qb__row">
+                  <div class="qb__field">
+                    <label class="form-label" for="st-to">Send To*</label>
+                    <select class="form-input form-select" id="st-to">
+                      <option>UK - Mainland</option>
+                      <option>Scottish Highlands and Islands</option>
+                      <option>Northern Ireland</option>
+                      <option>Channel Islands</option>
+                      <option>Guernsey</option>
+                      <option>Isle of Man</option>
+                      <option>Jersey</option>
+                    </select>
+                  </div>
+                  <div class="qb__field">
+                    <label class="form-label" for="st-length">Length*</label>
+                    <button type="button" class="form-field qb__trigger" id="st-length" data-qb-open="qb-drawer-length" aria-haspopup="dialog">
+                      <span class="qb__trigger-value">Less Than 1 Metre</span>
+                    </button>
+                  </div>
+                  <div class="qb__field">
+                    <label class="form-label" for="st-weight">Weight*</label>
+                    <button type="button" class="form-field qb__trigger" id="st-weight" data-qb-open="qb-drawer-weight" aria-haspopup="dialog">
+                      <span class="qb__trigger-value">1</span>
+                      <span class="form-field-suffix">kg</span>
+                    </button>
+                  </div>
+                  <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;div class="qb"&gt;
+  &lt;div class="quote-tabs" role="tablist"&gt;
+    &lt;button class="quote-tabs__tab" role="tab" aria-selected="true"&gt;
+      Send UK to UK
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="qb__body"&gt;
+    &lt;div class="qb__row"&gt;
+      &lt;!-- fields --&gt;
+      &lt;button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;"&gt;Get a Quote&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- ─── No Tabs ─── -->
+          <section class="ds-section" id="no-tabs">
+            <h2 class="ds-section__title">No Tabs</h2>
+            <p class="ds-section__description">No tab bar — fields appear directly inside the white container. Use on pages where the service context is already established, such as embedded within a hero band or a dedicated quote widget.</p>
+
+            <div class="qb qb--no-tabs">
+              <div class="qb__body">
+                <div class="qb__row">
+                  <div class="qb__field">
+                    <label class="form-label" for="nt-to">Send To*</label>
+                    <select class="form-input form-select" id="nt-to">
+                      <option>UK - Mainland</option>
+                      <option>Scottish Highlands and Islands</option>
+                      <option>Northern Ireland</option>
+                      <option>Channel Islands</option>
+                      <option>Guernsey</option>
+                      <option>Isle of Man</option>
+                      <option>Jersey</option>
+                    </select>
+                  </div>
+                  <div class="qb__field">
+                    <label class="form-label" for="nt-length">Length*</label>
+                    <button type="button" class="form-field qb__trigger" id="nt-length" data-qb-open="qb-drawer-length" aria-haspopup="dialog">
+                      <span class="qb__trigger-value">Less Than 1 Metre</span>
+                    </button>
+                  </div>
+                  <div class="qb__field">
+                    <label class="form-label" for="nt-weight">Weight*</label>
+                    <button type="button" class="form-field qb__trigger" id="nt-weight" data-qb-open="qb-drawer-weight" aria-haspopup="dialog">
+                      <span class="qb__trigger-value">1</span>
+                      <span class="form-field-suffix">kg</span>
+                    </button>
+                  </div>
+                  <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy">Copy</button>
+              </div>
+              <pre><code>&lt;div class="qb qb--no-tabs"&gt;
+  &lt;div class="qb__body"&gt;
+    &lt;div class="qb__row"&gt;
+      &lt;!-- fields --&gt;
+      &lt;button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;"&gt;Get a Quote&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </section>
+
+          <!-- ─── Responsive Behaviour ─── -->
+          <section class="ds-section" id="responsive">
+            <h2 class="ds-section__title">Responsive Behaviour</h2>
+            <p class="ds-section__description">The Quote Box responds to its own width (a container query), not the screen's, so it behaves the same in a hero, a page column or a preview. No field gets narrower than <code class="ds-token-name">--form-field-min-width</code> (100px): when a row runs out of room, fields wrap to the next line instead of squashing.</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Quote Box Width</th><th>Layout</th><th>Tab Behaviour</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Default</strong> (&gt;760px)</td>
+                    <td>Fields in one row; they wrap rather than go below 100px. Parcel rows: 4 across</td>
+                    <td>Tabs shown</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Compact</strong> (&le;760px)</td>
+                    <td>Two fields per row, Get a Quote full width. Parcel rows: 2 &times; 2</td>
+                    <td>Tabs shown</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Stacked</strong> (&le;500px)</td>
+                    <td>One field per row. Parcel rows: stacked</td>
+                    <td>Tabs replaced by the <code>.qb__tab-select</code> dropdown</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="alert alert--info" role="alert">
+              <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+              <div class="alert__content">
+                <p class="alert__body"><strong>Resize to test.</strong> The demo above is live. Narrow your browser window to see the Compact and Stacked states in action.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── When to Use ─── -->
+          <section class="ds-section" id="when-to-use">
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use a Quote Box when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The page's primary goal is to start a quote journey</li>
+                  <li>You need to surface all three service types (UK, international, multiple)</li>
+                  <li>Embedding inside or below a <a href="hero.html" class="ds-link ds-link--body-2">Hero</a> pattern</li>
+                  <li>A self-contained entry point is needed on a landing or service page</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use a Quote Box when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The user is mid-journey — use full <a href="forms.html" class="ds-link ds-link--body-2">Form</a> patterns instead</li>
+                  <li>The page already has a Hero with a CTA button — avoid stacking two conversion entry points</li>
+                  <li>Only one service type is ever shown — use Single Tab or No Tabs to reduce cognitive load</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="alert alert--info" role="alert">
+              <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+              <div class="alert__content">
+                <p class="alert__body"><strong>One entry point per page.</strong> Don't place a Quote Box and a Hero CTA button on the same page — pick one primary conversion pattern and let it lead.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── Tokens ─── -->
+          <section class="ds-section" id="tokens">
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-brand-06</code> / <code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060 / #002060</td><td></td><td>Tab bar background / parcel row prefix text</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Unit suffix text (kg, cm) via <code>.form-field-suffix</code></td></tr>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Body background, active tab background</td></tr>
+                  <tr><td><code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">#EDEEF0</td><td><span class="ds-token-swatch" style="background:var(--border-subtle);"></span></td><td>Container border, action bar top rule, parcel rows divider</td></tr>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Select and unit input borders via <code>.form-input</code> / <code>.form-field</code></td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Container corner radius</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-sm</code></td><td class="ds-token-value">4px</td><td></td><td>Active tab, input border radius via <code>.form-input</code></td></tr>
+                  <tr><td><code class="ds-token-name">--space-20</code></td><td class="ds-token-value">20px</td><td></td><td>Body top padding, action bar gap</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Body side and bottom padding</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code></td><td class="ds-token-value">12px</td><td></td><td>Gap between fields in a row</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Tab labels</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Tab labels, parcel prefix</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+                  <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#three-tabs" class="ds-on-page-nav__link">Three Tabs</a>
+          <a href="#single-tab" class="ds-on-page-nav__link">Single Tab</a>
+          <a href="#no-tabs" class="ds-on-page-nav__link">No Tabs</a>
+          <a href="#responsive" class="ds-on-page-nav__link">Responsive Behaviour</a>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Quote drawers: Length and Weight on the UK tab open these -->
+<div class="drawer-backdrop" id="qb-drawer-length" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-length-title" data-qb-drawer>
+  <div class="drawer" role="document">
+    <div class="drawer__header">
+      <div class="drawer__header-row">
+        <span aria-hidden="true"></span>
+        <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+      </div>
+      <h2 class="drawer__title" id="qb-drawer-length-title">Is Your Parcel Longer Than 1 Metre?</h2>
+    </div>
+    <div class="drawer__body">
+      <div class="quote-drawer">
+        <div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-drawer-length-title">
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-length" value="under" checked>
+            <span class="select-box__label">Less Than 1 Metre</span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-length" value="over">
+            <span class="select-box__label">More Than 1 Metre</span>
+          </label>
+        </div>
+        <button type="button" class="btn btn--primary btn--lg btn--full" data-qb-confirm="length">Confirm Length</button>
+        <h3 class="quote-drawer__subtitle">I Don't Have a Tape Measure</h3>
+        <div class="quote-drawer__help">
+          <div class="quote-drawer__help-text">
+            <p class="quote-drawer__text">A kitchen countertop is roughly 1 metre high from the floor.</p>
+            <p class="quote-drawer__text">Is your parcel's longest side taller than that?</p>
+          </div>
+          <div class="quote-drawer__illustration"><img src="../assets/images/counter_top.png" alt="" width="142" height="146"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="qb-drawer-weight" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-weight-title" data-qb-drawer>
+  <div class="drawer" role="document">
+    <div class="drawer__header">
+      <div class="drawer__header-row">
+        <span aria-hidden="true"></span>
+        <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+      </div>
+      <h2 class="drawer__title" id="qb-drawer-weight-title">Enter Your Parcel Weight</h2>
+    </div>
+    <div class="drawer__body">
+      <div class="quote-drawer">
+        <div class="quote-drawer__weight">
+          <div class="form-group">
+            <label class="form-label" for="qb-drawer-weight-input">Weight*</label>
+            <div class="form-field">
+              <input class="form-input--bare" type="number" id="qb-drawer-weight-input" min="0" value="1" data-qb-weight>
+              <span class="form-field-suffix">kg</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn--secondary btn--lg" data-qb-confirm="weight">Confirm Weight</button>
+        </div>
+        <h3 class="quote-drawer__subtitle" id="qb-weight-cats">Or Choose a Weight Category</h3>
+        <div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-weight-cats">
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="0.75" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">Up to 750g</span>
+              <span class="select-box__support">e.g. Letters and small books</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="1" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">Up to 1kg</span>
+              <span class="select-box__support">e.g. Video games, books, t-shirts or hoodies</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="2" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">1-2kg</span>
+              <span class="select-box__support">e.g. Shoes, boots, children's toys or a steam iron</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="5" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">2-5kg</span>
+              <span class="select-box__support">e.g. Laptops, games consoles or small power tools</span>
+            </span>
+          </label>
+        </div>
+        <h3 class="quote-drawer__subtitle">More Than 5kg?</h3>
+        <p class="quote-drawer__text">Enter the exact weight above. If you're unsure, try using bathroom scales to weigh your parcel.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  /* ── Quote Box tab switching ── */
+  document.querySelectorAll('.qb[data-tabs]').forEach(function (qb) {
+    var tabs = qb.querySelectorAll('.quote-tabs__tab');
+    var panels = qb.querySelectorAll('.qb__panel');
+    var sel = qb.querySelector('.qb__tab-select');
+
+    function switchTo(index) {
+      tabs.forEach(function (t, i) {
+        t.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+      panels.forEach(function (p, i) {
+        p.classList.toggle('qb__panel--active', i === index);
+      });
+      if (sel) sel.value = index;
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { switchTo(i); });
+    });
+
+    if (sel) {
+      sel.addEventListener('change', function () { switchTo(parseInt(this.value, 10)); });
+    }
+  });
+
+  /* ── On-page nav scroll spy ── */
+  (function () {
+    var secs = document.querySelectorAll('section[id]');
+    var links = document.querySelectorAll('.ds-on-page-nav__link');
+    function onScroll() {
+      var cur = '';
+      secs.forEach(function (s) { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+      links.forEach(function (l) {
+        l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

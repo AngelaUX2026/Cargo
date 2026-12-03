@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breadcrumbs - Cargo Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Breadcrumbs</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Breadcrumbs</h1>
+            <p class="ds-page-intro">Breadcrumbs show the user's location within the site hierarchy. Use them on pages three or more levels deep to help users navigate back up.</p>
+          </div>
+
+          <!-- Section: Demo -->
+          <section class="ds-section" id="demo" data-section="demo">
+            <h2 class="ds-section__title">Demo</h2>
+            <p class="ds-section__description">The current page is always plain text - never a link.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="padding:var(--space-32);">
+                <nav class="breadcrumb" aria-label="Breadcrumb example">
+                  <span class="breadcrumb__item">
+                    <a href="#" class="breadcrumb__link">Home</a>
+                    <span class="breadcrumb__separator"> / </span>
+                  </span>
+                  <span class="breadcrumb__item">
+                    <a href="#" class="breadcrumb__link">Send a parcel</a>
+                    <span class="breadcrumb__separator"> / </span>
+                  </span>
+                  <span class="breadcrumb__item">
+                    <span class="breadcrumb__current" aria-current="page">Choose a carrier</span>
+                  </span>
+                </nav>
+              </div>
+              <div class="ds-demo__label">Current page is not a link</div>
+            </div>
+          </section>
+
+          <!-- Section: Anatomy -->
+          <section class="ds-section" id="anatomy" data-section="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">Token values that make up breadcrumb navigation components.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Font size</td></tr>
+                  <tr><td><code class="ds-token-name">--space-4</code></td><td class="ds-token-value">4px</td><td></td><td>Item gap</td></tr>
+                  <tr><td><code class="ds-token-name">--text-hyperlink-primary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--text-hyperlink-primary);"></span></td><td>Link colour</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Current page font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Current page colour</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-disabled</code></td><td class="ds-token-value">#595959</td><td><span class="ds-token-swatch" style="background:var(--text-body-disabled);"></span></td><td>Inactive colour</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Variants -->
+          <section class="ds-section" id="variants" data-section="variants">
+            <h2 class="ds-section__title">Variants</h2>
+            <p class="ds-section__description">Use the appropriate depth for the page's position in the site hierarchy.</p>
+
+            <div style="display:flex;flex-direction:column;gap:var(--space-24);">
+
+              <!-- Short -->
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="padding:var(--space-32);">
+                  <nav class="breadcrumb" aria-label="Short breadcrumb example">
+                    <span class="breadcrumb__item">
+                      <a href="#" class="breadcrumb__link">Home</a>
+                      <span class="breadcrumb__separator"> / </span>
+                    </span>
+                    <span class="breadcrumb__item">
+                      <span class="breadcrumb__current" aria-current="page">Tracking</span>
+                    </span>
+                  </nav>
+                </div>
+                <div class="ds-demo__label">Short - 2 Levels</div>
+              </div>
+
+              <!-- Long -->
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="padding:var(--space-32);">
+                  <nav class="breadcrumb" aria-label="Long breadcrumb example">
+                    <span class="breadcrumb__item">
+                      <a href="#" class="breadcrumb__link">Home</a>
+                      <span class="breadcrumb__separator"> / </span>
+                    </span>
+                    <span class="breadcrumb__item">
+                      <a href="#" class="breadcrumb__link">Business</a>
+                      <span class="breadcrumb__separator"> / </span>
+                    </span>
+                    <span class="breadcrumb__item">
+                      <a href="#" class="breadcrumb__link">Accounts</a>
+                      <span class="breadcrumb__separator"> / </span>
+                    </span>
+                    <span class="breadcrumb__item">
+                      <span class="breadcrumb__current" aria-current="page">Usage report</span>
+                    </span>
+                  </nav>
+                </div>
+                <div class="ds-demo__label">Long - 4 Levels</div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- Section: Tokens -->
+          <section class="ds-section" id="tokens" data-section="tokens">
+            <h2 class="ds-section__title">Tokens</h2>
+            <p class="ds-section__description">Design tokens used by the breadcrumb component.</p>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Text size for all breadcrumb items</td></tr>
+                  <tr><td><code class="ds-token-name">--text-hyperlink-primary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--text-hyperlink-primary);"></span></td><td>Link colour for ancestor items</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Font weight for the current page label</td></tr>
+                  <tr><td><code class="ds-token-name">--space-4</code></td><td class="ds-token-value">4px</td><td></td><td>Gap between items and separators</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Code -->
+          <section class="ds-section" id="code" data-section="code">
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">Copy the markup below and update the <code>href</code> values to match your URL structure.</p>
+
+            <div class="ds-card">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span>HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;
+  &lt;span class="breadcrumb__item"&gt;
+    &lt;a href="/" class="breadcrumb__link"&gt;Home&lt;/a&gt;
+    &lt;span class="breadcrumb__separator"&gt; / &lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="breadcrumb__item"&gt;
+    &lt;a href="/send" class="breadcrumb__link"&gt;Send a parcel&lt;/a&gt;
+    &lt;span class="breadcrumb__separator"&gt; / &lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="breadcrumb__item"&gt;
+    &lt;span class="breadcrumb__current" aria-current="page"&gt;Choose a carrier&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/nav&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: Accessibility -->
+          <section class="ds-section" id="accessibility" data-section="accessibility">
+            <h2 class="ds-section__title">Accessibility</h2>
+            <p class="ds-section__description">Breadcrumbs must be identifiable by assistive technologies and communicate the current location clearly.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Landmark identification</td>
+                    <td>Wrap in <code>&lt;nav aria-label="Breadcrumb"&gt;</code> so screen readers announce it as a navigation landmark</td>
+                  </tr>
+                  <tr>
+                    <td>Current page indicator</td>
+                    <td>Mark the current page with <code>aria-current="page"</code> and do not wrap it in a link</td>
+                  </tr>
+                  <tr>
+                    <td>Consistent labels</td>
+                    <td>Keep breadcrumb labels matching the page <code>h1</code> exactly to avoid confusion</td>
+                  </tr>
+                  <tr>
+                    <td>DOM placement</td>
+                    <td>Place the breadcrumb above the page heading so users encounter it before the main content</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: When to use -->
+          <section class="ds-section" id="when-to-use" data-section="when-to-use">
+            <h2 class="ds-section__title">When to Use</h2>
+
+            <div class="ds-do-dont">
+                <div class="ds-do-dont__col ds-do-dont__col--do">
+                  <div class="ds-do-dont__label">Use breadcrumbs when</div>
+                  <ul class="ds-do-dont__list">
+                    <li>Always start breadcrumbs from the homepage</li>
+                    <li>Mark the current page with <code>aria-current="page"</code></li>
+                    <li>Keep breadcrumb labels consistent with the page h1</li>
+                    <li>Place breadcrumbs above the page heading</li>
+                  </ul>
+                </div>
+                <div class="ds-do-dont__col ds-do-dont__col--dont">
+                  <div class="ds-do-dont__label">Do not use when</div>
+                  <ul class="ds-do-dont__list">
+                    <li>Link the current page - it should always be plain text</li>
+                    <li>Show breadcrumbs on top-level pages</li>
+                    <li>Truncate breadcrumb items on desktop</li>
+                    <li>Use breadcrumbs inside a dialog or drawer</li>
+                  </ul>
+              </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page nav -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#demo" class="ds-on-page-nav__link">Demo</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  function copyCode(btn) {
+    const code = btn.closest('.ds-code-block').querySelector('code');
+    navigator.clipboard.writeText(code.innerText).then(function () {
+      btn.textContent = 'Copied!';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+    });
+  }
+</script>
+  <script>
+    (function() {
+      const links = document.querySelectorAll('.ds-on-page-nav__link');
+      const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+      window.addEventListener('scroll', function() {
+        let cur = '';
+        sections.forEach(s => { if (s && s.getBoundingClientRect().top <= 120) cur = s.id; });
+        links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

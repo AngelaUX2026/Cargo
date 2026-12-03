@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-theme-title>Quote Results - Parcel2Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-family); font-size: var(--font-size-body-1); color: var(--text-body-primary); background: var(--surface-bg); }
+    .journey-toolbar { background: var(--surface-brand-06); border-bottom: var(--border-width-sm) solid var(--border-subtle); padding: var(--space-12) var(--layout-gutter); }
+    .journey-toolbar__inner { max-width: var(--layout-max-width); margin: 0 auto; display: flex; align-items: center; gap: var(--space-12); flex-wrap: wrap; }
+    .journey-toolbar__label { font-size: var(--font-size-caption); font-weight: var(--font-weight-semibold); color: var(--surface-base); white-space: nowrap; text-transform: uppercase; letter-spacing: 0.4px; }
+    .journey-toolbar__spacer { flex: 1; }
+    .journey-toolbar .toggle span { color: var(--surface-base); font-size: var(--font-size-caption); font-weight: var(--font-weight-semibold); }
+    .journey-logic { background: var(--surface-brand-03); border-bottom: var(--border-width-md) solid var(--border-primary); padding: var(--space-16) var(--layout-gutter); }
+    .journey-logic__inner { max-width: var(--layout-max-width); margin: 0 auto; display: flex; gap: var(--space-16); align-items: flex-start; }
+    .journey-logic__content { font-size: var(--font-size-body-2); line-height: var(--line-height-body-2); color: var(--text-body-primary); }
+    .journey-logic__content strong { display: block; font-weight: var(--font-weight-bold); margin-bottom: var(--space-8); }
+    .journey-logic__content ul { margin: 0; padding-left: var(--space-20); display: flex; flex-direction: column; gap: var(--space-4); }
+  </style>
+</head>
+<body>
+
+  <!-- Variant toolbar -->
+  <div class="journey-toolbar">
+    <div class="journey-toolbar__inner">
+      <span class="journey-toolbar__label">Variant</span>
+      <button class="btn btn--secondary-inverse btn--secondary-inverse--active btn--sm" data-layout="sidebar">Sidebar Filter</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-layout="drawer">Filter Drawer</button>
+      <span class="journey-toolbar__spacer"></span>
+      <label class="toggle" id="logic-toggle">
+        <input type="checkbox" id="logic-toggle-input" aria-controls="journey-logic">
+        <div class="toggle__track"><div class="toggle__thumb"></div></div>
+        <span>Show logic</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Logic box (hidden by default) -->
+  <div class="journey-logic" id="journey-logic" hidden>
+    <div class="journey-logic__inner">
+      <div class="journey-logic__content" id="journey-logic-content"></div>
+    </div>
+  </div>
+
+  <div id="site-header"></div>
+
+  <div class="journey-layout">
+    <div class="quote-layout" id="quote-layout">
+      <aside class="quote-layout__filter" id="filter-home" aria-label="Filters"></aside>
+      <main class="quote-layout__results">
+        <div class="quote-layout__bar">
+          <h1 class="quote-layout__heading" id="results-heading" aria-live="polite">Quote Results</h1>
+          <button type="button" class="btn btn--secondary btn--sm quote-layout__trigger" id="filter-open" aria-haspopup="dialog" aria-controls="filter-drawer"><span class="icon icon--filter" aria-hidden="true"></span>Customise Results</button>
+        </div>
+        <div id="recommended"></div>
+        <div class="quote-list" id="results"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Filter drawer: the same filter moves in here on tablet, mobile and the Filter Drawer variant -->
+  <div class="drawer-backdrop" id="filter-drawer" role="dialog" aria-modal="true" aria-labelledby="filter-drawer-title" onclick="handleBackdropClick(event, 'filter-drawer')">
+    <div class="drawer" role="document">
+      <div class="drawer__header">
+        <div class="drawer__header-row">
+          <h2 class="drawer__title" id="filter-drawer-title">Customise Results</h2>
+          <button class="drawer__close" aria-label="Close drawer" onclick="closeDrawer('filter-drawer')"><span class="icon icon--close" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="drawer__body" id="filter-drawer-body"></div>
+      <div class="drawer__footer">
+        <button type="button" class="btn btn--primary btn--sm btn--full" id="filter-apply" onclick="closeDrawer('filter-drawer')">Show Results</button>
+      </div>
+    </div>
+  </div>
+
+<script src="../../js/nav.js"></script>
+<script>
+  /* ─── Filter builder ─── */
+  var FSTAR = '<span class="icon icon--star-full" aria-hidden="true"></span>';
+  var FOUT = '<span class="icon icon--star-outline" aria-hidden="true"></span>';
+  function stars(n) {
+    var s = ''; for (var i = 0; i < 5; i++) s += i < n ? FSTAR : FOUT;
+    return '<span class="quote-filter__stars"><span class="quote-filter__stars-row" role="img" aria-label="' + n + ' stars">' + s + '</span><span class="quote-filter__stars-text">&amp; Up</span></span>';
+  }
+  function opt(type, name, label, checked) {
+    var cls = type === 'radio' ? 'ds-radio' : 'ds-checkbox';
+    return '\n          <label class="ds-form-check"><input type="' + type + '" name="' + name + '" class="' + cls + '"' + (checked ? ' checked' : '') + '><span class="ds-form-check__body"><span class="ds-form-check__label">' + label + '</span></span></label>';
+  }
+  function group(legend, type, name, items, picked) {
+    picked = picked || [];
+    return '\n      <fieldset class="quote-filter__group">\n        <legend class="quote-filter__legend">' + legend + '</legend>\n        <div class="quote-filter__options">' +
+      items.map(function (it, i) { return opt(type, name, it, picked.indexOf(i) > -1); }).join('') + '\n        </div>\n      </fieldset>';
+  }
+  /* Standard form fields from the Forms page: label above, select or unit input below */
+  function selectField(id, label, options, attrs) {
+    return '\n      <div class="form-group"><label class="form-label" for="' + id + '">' + label + '</label><select class="form-input form-select" id="' + id + '"' + (attrs || '') + '>' +
+      options.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></div>';
+  }
+  function unitField(id, label, value, unit) {
+    return '\n          <div class="form-group" style="flex:1;"><label class="form-label" for="' + id + '">' + label + '</label><div class="form-field"><input class="form-input--bare" id="' + id + '" type="text" inputmode="decimal" value="' + value + '"><span class="form-field-suffix" aria-hidden="true">' + unit + '</span></div></div>';
+  }
+  function filter(o) {
+    o = o || {};
+    var p = o.picked || {};
+    var count = o.count || 0;
+    var cls = 'quote-filter' + (o.mod ? ' quote-filter--' + o.mod : '');
+    var edit = '\n      <div class="quote-filter__edit form-stack"' + (o.editing ? '' : ' hidden') + '>' +
+      selectField('qf-from', 'Send From*', [['uk', 'UK - Mainland'], ['ni', 'Northern Ireland']]) +
+      selectField('qf-to', 'Send To*', [['de', 'Germany'], ['fr', 'France'], ['uk', 'UK - Mainland']]) +
+      '\n        <div class="form-stack form-stack--row">' + unitField('qf-length', 'Length*', '34', 'cm') + unitField('qf-width', 'Width*', '20', 'cm') + '\n        </div>' +
+      '\n        <div class="form-stack form-stack--row">' + unitField('qf-height', 'Height*', '10', 'cm') + unitField('qf-weight', 'Weight*', '1', 'kg') + '\n        </div>' +
+      '\n        <button type="button" class="btn btn--primary btn--sm btn--full" data-qf-update>Update Quote</button>\n      </div>';
+    return '<div class="' + cls + '">\n' +
+'  <div class="quote-filter__heading">\n    <h2 class="quote-filter__title">Filters</h2>\n    <span class="quote-filter__count" data-qf-count>(' + count + ' Applied)</span>\n' +
+'    <button type="button" class="btn btn--tertiary btn--sm quote-filter__trigger" data-qf-open><span class="icon icon--filter" aria-hidden="true"></span>Customise Results</button>\n  </div>\n' +
+'  <form class="quote-filter__panel" onsubmit="return false;">\n' +
+(o.vatToggle === false ? '' : '    <div class="quote-filter__vat">\n      <label class="toggle"><input type="checkbox" data-qf-vat' + (o.vat === false ? '' : ' checked') + '><div class="toggle__track"><div class="toggle__thumb"></div></div><span class="quote-filter__vat-label">Show VAT</span></label>\n    </div>\n') +
+'    <div class="quote-filter__details"' + (o.editing ? ' hidden' : '') + '>\n      <p><span class="quote-card__strong">From:</span> UK - Mainland</p>\n      <p><span class="quote-card__strong">To:</span> Germany</p>\n      <p><span class="quote-card__strong">Parcel:</span> 1kg | 34cm x 20cm x 10cm</p>\n      <a href="#" class="ds-link ds-link--body-2" data-qf-edit>Edit Quote</a>\n    </div>' + edit + '\n' +
+'    <hr class="quote-filter__divider">\n' +
+selectField('qf-sort', 'Sort By', [['price', 'Price (Low to High)'], ['price-desc', 'Price (High to Low)'], ['rating', 'Star Rating'], ['speed', 'Delivery Speed']], ' data-qf-sort').replace(/^\n {6}/, '    ') + '\n' +
+group('Service Type', 'radio', 'qf-service', ['Collection', 'Drop Off', 'Lockers', 'Same Day', 'Shop to Shop'], p.service) +
+group('Delivery Speed', 'checkbox', 'qf-speed', ['Next Day+', '2+ Days', '3+ Days'], p.speed) +
+group('Star Rating', 'checkbox', 'qf-stars', [stars(4), stars(3), stars(2)], p.stars) +
+group('Label Printing', 'checkbox', 'qf-label', ['Print Own Labels', 'Print at Drop Off Location', 'Courier Supplies the Labels'], p.label) +
+group('Additional Features', 'checkbox', 'qf-extras', ['&pound;20 Protection', 'Delivery Guarantee', 'SMS', 'Proof of Delivery'], p.extras) + '\n' +
+'    <div class="quote-filter__actions"><button type="button" class="btn btn--secondary btn--sm" data-qf-clear>Clear Filter</button></div>\n  </form>\n</div>';
+  }
+  /* Wires up the count, Edit Quote and Clear Filter on any filter inside root */
+  function wireFilter(root, onChange) {
+    root.querySelectorAll('.quote-filter').forEach(function (f) {
+      var count = f.querySelector('[data-qf-count]');
+      function recount() {
+        var groups = {};
+        f.querySelectorAll('.quote-filter__group input:checked').forEach(function (i) { groups[i.name] = (groups[i.name] || 0) + 1; });
+        var n = 0; Object.keys(groups).forEach(function (k) { n += groups[k]; });
+        count.textContent = '(' + n + ' Applied)';
+        if (onChange) onChange(f);
+      }
+      f.addEventListener('change', recount);
+      var edit = f.querySelector('[data-qf-edit]');
+      var details = f.querySelector('.quote-filter__details');
+      var editor = f.querySelector('.quote-filter__edit');
+      if (edit) edit.addEventListener('click', function (e) { e.preventDefault(); details.hidden = true; editor.hidden = false; f.querySelector('#qf-from').focus(); });
+      var upd = f.querySelector('[data-qf-update]');
+      if (upd) upd.addEventListener('click', function () { editor.hidden = true; details.hidden = false; edit.focus(); });
+      var clear = f.querySelector('[data-qf-clear]');
+      if (clear) clear.addEventListener('click', function () { f.querySelectorAll('.quote-filter__group input').forEach(function (i) { i.checked = false; }); recount(); });
+    });
+  }
+  /* ─── Promo panel builder ─── */
+  function promo(o) {
+    o = o || {};
+    var c = o.courier || 'fedex';
+    var LOGO = { dhl: 'DHL', dpd: 'DPD', evri: 'Evri', fedex: 'FedEx', inpost: 'InPostDirect', multi: 'Multi Courier', parcelforce: 'Parcelforce', 'post-office': 'Post Office', 'royal-mail': 'Royal Mail', ups: 'UPS', 'ups-access-point': 'UPS Access Point' };
+    var NAME = LOGO[c] === 'InPostDirect' ? 'InPost' : LOGO[c];
+    var logo = '<img class="promo-panel__logo" src="' + (o.base || '../') + 'assets/partners/couriers/' + LOGO[c] + '.svg" alt="' + NAME + '">';
+    var brand = '\n    <div class="promo-panel__brand">' + logo + '</div>';
+    var band = '\n  <div class="card__image promo-panel__brand">' + logo + '</div>';
+    var body = '\n  <div class="card__content promo-panel__body">\n    <h3 class="promo-panel__title">' + (o.title || '<span data-theme-name>Parcel2Go</span> Recommended') + '</h3>\n' +
+'    <ul class="promo-panel__points">\n      <li>Next Day Delivery</li>\n      <li>Drop Off Service</li>\n      <li>&pound;20 Protection Included</li>\n    </ul>\n' +
+'    <hr class="promo-panel__divider">\n' +
+'    <div class="promo-panel__price">\n      <div class="promo-panel__price-main"><span class="promo-panel__amount">' + (o.price || '&pound;7.49') + '</span></div>\n      <span class="promo-panel__vat">' + (o.inc || '&pound;8.99') + ' Inc VAT</span>\n    </div>\n' +
+'    <div class="card__cta promo-panel__cta"><button type="button" class="btn btn--primary btn--sm btn--full">Book</button></div>\n  </div>';
+    if (o.size === 'lg') {
+      return '<div class="card card--content card--image-left promo-panel promo-panel--lg promo-panel--' + c + '">\n  <div class="card__image promo-panel__media">\n    <img class="promo-panel__photo" src="' + (o.base || '../') + 'assets/images/Promo-FedEx.jpg" alt="">' + brand + '\n  </div>' + body + '\n</div>';
+    }
+    return '<div class="card card--content card--image-top promo-panel promo-panel--' + c + '">' + band + body + '\n</div>';
+  }
+  function promoBanner(o) {
+    o = o || {};
+    return '<div class="card card--brand promo-panel promo-panel--banner" role="region" aria-label="' + (o.title || 'Better Rates May Be Available') + '">\n' +
+'  <div class="promo-panel__body">\n    <h3 class="promo-panel__title">' + (o.title || 'Better Rates May Be Available') + '</h3>\n' +
+'    <p class="promo-panel__text">' + (o.text || 'Sign in or create a free account to see prices for regular senders.') + '</p>\n  </div>\n' +
+'  <a href="#" class="btn btn--secondary btn--sm">' + (o.cta || 'Sign In') + '</a>\n</div>';
+  }
+  function promoGroup(o) {
+    o = o || {};
+    var c = o.courier || 'evri';
+    var LOGO = { dhl: 'DHL', dpd: 'DPD', evri: 'Evri', fedex: 'FedEx', inpost: 'InPostDirect', multi: 'Multi Courier', parcelforce: 'Parcelforce', 'post-office': 'Post Office', 'royal-mail': 'Royal Mail', ups: 'UPS', 'ups-access-point': 'UPS Access Point' };
+    var NAME = LOGO[c] === 'InPostDirect' ? 'InPost' : LOGO[c];
+    return '<details class="card promo-panel promo-panel--group promo-panel--' + c + '"' + (o.open ? ' open' : '') + '>\n' +
+'  <summary class="promo-panel__summary">\n    <img class="promo-panel__logo" src="' + (o.base || '../') + 'assets/partners/couriers/' + LOGO[c] + '.svg" alt="">\n' +
+'    <span class="promo-panel__summary-text"><span class="promo-panel__title">Services From ' + NAME + '</span><span class="promo-panel__text">' + (o.summary || '4 Services From &pound;3.49') + '</span></span>\n' +
+'    <span class="promo-panel__chevron icon icon--chevron-sm-down" aria-hidden="true"></span>\n  </summary>\n' +
+'  <div class="promo-panel__services">' + (o.services || '\n    <!-- quote-card items -->') + '\n  </div>\n</details>';
+  }
+  var STAR = '<span class="icon icon--star-full" aria-hidden="true"></span>';
+  var HALF = '<span class="icon icon--star-half" aria-hidden="true"></span>';
+  var OUT = '<span class="icon icon--star-outline" aria-hidden="true"></span>';
+
+  /* Adds 20% VAT to a price such as '&pound;2.15' and returns '&pound;2.58 Inc VAT' */
+  function incVat(price) {
+    var n = parseFloat(String(price).replace(/[^0-9.]/g, ''));
+    return '&pound;' + (Math.round(n * 120) / 100).toFixed(2) + ' Inc VAT';
+  }
+  function card(o) {
+    o = o || {};
+    var cls = 'quote-card' + (o.mod ? ' quote-card--' + o.mod : '');
+    var promos = (o.promos || []).map(function (p) {
+      return '\n        <span class="quote-tag quote-tag--' + p[0] + '">' + p[1] + '</span>';
+    }).join('');
+    var feats = (o.features || []).map(function (f) { return f; });
+    var tabs = feats.map(function (f) {
+      return '\n        <li class="quote-tag quote-tag--feature"><span class="icon icon--' + f[0] + '" aria-hidden="true"></span>' + f[1] + '</li>';
+    }).join('');
+    var chips = feats.map(function (f) {
+      return '\n        <li class="quote-chip quote-chip--plain"><span class="icon icon--' + f[0] + '" aria-hidden="true"></span>' + f[1] + '</li>';
+    }).join('');
+    var logo = o.logo
+      ? '<img class="service-header__logo" src="../../assets/partners/couriers/' + o.logo + '.svg" alt="' + o.logoAlt + '">'
+      : '';
+    var hdrCls = 'service-header' + (o.logo ? '' : ' service-header--text-only');
+    var title = o.title;
+    var labels = (promos || tabs)
+      ? '\n    <div class="quote-card__labels">\n      <div class="quote-card__promos">' + promos + '\n      </div>\n      <ul class="quote-card__features quote-card__features--tabs">' + tabs + '\n      </ul>\n    </div>'
+      : '';
+    var btnAttr = o.disabled ? ' disabled' : '';
+    return '<div class="' + cls + '">\n  <div class="quote-card__inner">' + labels + '\n    <div class="quote-card__body">\n' +
+'      <div class="' + hdrCls + '">\n        <div class="service-header__name">' + logo + '<h3 class="service-header__title">' + title + '</h3></div>\n        <div class="service-header__info"><span class="service-header__max">Max Weight: ' + o.max + '</span></div>\n      </div>\n' +
+'      <ul class="quote-card__features quote-card__features--chips">' + chips + '\n      </ul>\n' +
+'      <hr class="quote-card__divider">\n' +
+'      <div class="quote-card__highlights">\n        <div class="quote-rating"><div class="quote-rating__stars" role="img" aria-label="' + o.rating + ' out of 5">' + STAR + STAR + STAR + STAR + HALF + '</div><span>' + o.reviews + ' Reviews</span></div>\n        <div class="quote-card__info">\n' +
+'          <div class="quote-card__pickup"><span>Collection:</span><span class="quote-card__strong">' + o.pickup + '</span></div>\n' +
+'          <div class="quote-card__delivery"><span>Delivery:</span><span class="quote-card__strong">' + o.delivery + '</span></div>\n        </div>\n      </div>\n' +
+'      <div class="quote-card__ctas">\n' +
+'        <div class="quote-card__cta quote-card__cta--standard">\n          <div class="quote-price"><span class="quote-price__amount">' + o.price + '</span><span class="quote-price__vat">' + incVat(o.price) + '</span></div>\n          <button class="btn btn--secondary btn--quote"' + btnAttr + '>Book Service</button>\n        </div>\n' +
+'        <div class="quote-card__cta quote-card__cta--highlight">\n          <div class="quote-price"><span class="quote-price__amount">' + o.price2 + '</span><span class="quote-price__vat">' + incVat(o.price2) + '</span></div>\n          <button class="btn btn--primary btn--quote"' + btnAttr + '>Book &amp; Protect</button>\n        </div>\n' +
+'      </div>\n    </div>\n  </div>\n</div>';
+  }
+
+  var BASE = { logo: 'Evri', logoAlt: 'Evri', title: 'Evri Home Collection', max: '15kg', pickup: 'Tue 14 Oct', delivery: 'Thu 16 Oct', rating: 4.5, reviews: '1,284', price: '&pound;4.99', price2: '&pound;6.49',
+    promos: [['promo', 'Promotion'], ['social', 'Most Popular']],
+    features: [['printer', 'Printer Needed'], ['parcel', 'Tracked']] };
+  function mk(extra) { var o = {}; Object.keys(BASE).forEach(function (k) { o[k] = BASE[k]; }); Object.keys(extra || {}).forEach(function (k) { o[k] = extra[k]; }); return o; }
+
+
+  /* ─── Example data (illustrative prices, not live rates) ─── */
+  var SERVICES = [
+    { id: 1, logo: 'Evri', title: 'Evri Drop Off', type: 'Drop Off', days: 2, rating: 4.4, reviews: '18,204', label: 1, extras: [0], price: 2.99, protect: 1.50, max: '15kg', promos: [['social', 'Most Popular']] },
+    { id: 2, logo: 'Evri', title: 'Evri Home Collection', type: 'Collection', days: 2, rating: 4.3, reviews: '9,512', label: 0, extras: [0, 2], price: 3.89, protect: 1.50, max: '15kg', promos: [] },
+    { id: 3, logo: 'Royal Mail', title: 'Royal Mail Tracked 48', type: 'Drop Off', days: 2, rating: 4.6, reviews: '12,880', label: 1, extras: [0, 3], price: 3.49, protect: 1.50, max: '20kg', promos: [] },
+    { id: 4, logo: 'Royal Mail', title: 'Royal Mail Tracked 24', type: 'Drop Off', days: 1, rating: 4.7, reviews: '7,341', label: 1, extras: [0, 1, 3], price: 4.59, protect: 1.50, max: '20kg', promos: [['promo', 'Promotion']] },
+    { id: 5, logo: 'DPD', title: 'DPD Next Day Collection', type: 'Collection', days: 1, rating: 4.8, reviews: '6,018', label: 0, extras: [0, 1, 2, 3], price: 6.99, protect: 1.75, max: '30kg', promos: [] },
+    { id: 6, logo: 'InPostDirect', title: 'InPost Locker to Locker', type: 'Lockers', days: 2, rating: 4.5, reviews: '3,227', label: 2, extras: [0, 2], price: 2.79, protect: 1.25, max: '15kg', promos: [] },
+    { id: 7, logo: 'UPS', title: 'UPS Access Point', type: 'Shop to Shop', days: 3, rating: 3.9, reviews: '1,906', label: 1, extras: [0], price: 4.19, protect: 1.50, max: '20kg', promos: [['warning', 'Delays Expected']] },
+    { id: 8, logo: 'Parcelforce', title: 'Parcelforce Express 24', type: 'Collection', days: 1, rating: 4.1, reviews: '2,455', label: 0, extras: [0, 1, 3], price: 9.49, protect: 2.00, max: '30kg', promos: [] },
+    { id: 9, logo: 'DHL', title: 'DHL Same Day', type: 'Same Day', days: 0, rating: 4.2, reviews: '812', label: 2, extras: [1, 2, 3], price: 14.99, protect: 2.00, max: '25kg', promos: [] }
+  ];
+  var TYPES = ['Collection', 'Drop Off', 'Lockers', 'Same Day', 'Shop to Shop'];
+  var DAYNAMES = ['Wed 15 Oct', 'Thu 16 Oct', 'Fri 17 Oct', 'Mon 20 Oct'];
+
+  var filterEl, state = { sort: 'price' };
+
+  function money(n) { return '&pound;' + n.toFixed(2); }
+
+  function serviceCard(s) {
+    return (card({ logo: s.logo, logoAlt: s.logo.replace('InPostDirect', 'InPost'), title: s.title, max: s.max,
+      pickup: s.type === 'Collection' || s.type === 'Same Day' ? 'Wed 15 Oct' : 'Drop Off Today',
+      delivery: DAYNAMES[Math.min(s.days, 3)], rating: s.rating, reviews: s.reviews,
+      price: money(s.price), price2: money(s.price + s.protect),
+      promos: s.promos, features: [[s.label === 0 ? 'printer' : 'printer-no-printer', s.label === 0 ? 'Printer Needed' : 'No Printer Needed'], ['parcel', 'Tracked']] }));
+  }
+
+  function picked(name) {
+    return Array.prototype.map.call(filterEl.querySelectorAll('input[name="' + name + '"]:checked'), function (i) {
+      return Array.prototype.indexOf.call(filterEl.querySelectorAll('input[name="' + name + '"]'), i);
+    });
+  }
+
+  function matches(s) {
+    var service = picked('qf-service'), speed = picked('qf-speed'), stars = picked('qf-stars'), label = picked('qf-label'), extras = picked('qf-extras');
+    if (service.length && TYPES[service[0]] !== s.type) return false;
+    if (speed.length && !speed.some(function (i) { return i === 0 ? s.days <= 1 : i === 1 ? s.days === 2 : s.days >= 3; })) return false;
+    if (stars.length && s.rating < Math.min.apply(null, stars.map(function (i) { return 4 - i; }))) return false;
+    if (label.length && label.indexOf(s.label) === -1) return false;
+    if (extras.some(function (i) { return s.extras.indexOf(i) === -1; })) return false;
+    return true;
+  }
+
+  function render() {
+    var list = SERVICES.filter(matches).sort(function (a, b) {
+      if (state.sort === 'price-desc') return b.price - a.price;
+      if (state.sort === 'rating') return b.rating - a.rating;
+      if (state.sort === 'speed') return a.days - b.days || a.price - b.price;
+      return a.price - b.price;
+    });
+    document.getElementById('results-heading').textContent = list.length + (list.length === 1 ? ' Service' : ' Services') + ' Found';
+    document.getElementById('filter-apply').textContent = 'Show ' + list.length + (list.length === 1 ? ' Result' : ' Results');
+
+    // Recommended offers: Small promo panels, one per courier
+    document.getElementById('recommended').innerHTML = '<div class="quote-promos">' +
+      promo({ base: '../../', courier: 'fedex', price: money(5.49), inc: money(5.49 * 1.2) }) +
+      promo({ base: '../../', courier: 'evri', price: money(2.99), inc: money(2.99 * 1.2) }) +
+      promo({ base: '../../', courier: 'royal-mail', price: money(3.49), inc: money(3.49 * 1.2) }) + '</div>';
+
+    var out = '';
+    if (!list.length) {
+      out = '<div class="alert alert--info" role="status"><div class="alert__content"><p class="alert__body"><strong>No Services Match These Filters</strong> - try removing one, or <a href="#" class="ds-link ds-link--body-2" id="clear-inline">clear all filters</a>.</p></div></div>';
+    } else {
+      list.forEach(function (s, i) {
+        out += serviceCard(s);
+        if (i === 1) out += promoBanner({ title: 'Better Rates May Be Available', text: 'Sign in or create a free account to see prices for regular senders.', cta: 'Sign In' });
+      });
+    }
+    document.getElementById('results').innerHTML = out;
+    if (window.applyThemeName) window.applyThemeName();
+    var ci = document.getElementById('clear-inline');
+    if (ci) ci.addEventListener('click', function (e) { e.preventDefault(); filterEl.querySelector('[data-qf-clear]').click(); });
+  }
+
+  /* ─── Drawer (from the Drawers page) ─── */
+  var lastFocus = null;
+  function openDrawer(id) {
+    lastFocus = document.activeElement;
+    document.getElementById('filter-drawer-body').appendChild(filterEl);
+    var backdrop = document.getElementById(id);
+    backdrop.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    var panel = backdrop.querySelector('[role="document"]');
+    panel.setAttribute('tabindex', '-1');
+    panel.focus();
+  }
+  function closeDrawer(id) {
+    document.getElementById(id).classList.remove('is-open');
+    document.body.style.overflow = '';
+    document.getElementById('filter-home').appendChild(filterEl);
+    if (lastFocus) lastFocus.focus();
+  }
+  function handleBackdropClick(e, id) { if (e.target === e.currentTarget) closeDrawer(id); }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.getElementById('filter-drawer').classList.contains('is-open')) closeDrawer('filter-drawer');
+  });
+  window.openDrawer = openDrawer; window.closeDrawer = closeDrawer; window.handleBackdropClick = handleBackdropClick;
+  document.getElementById('filter-open').addEventListener('click', function () { openDrawer('filter-drawer'); });
+
+  /* ─── Variant toolbar and logic ─── */
+  var LOGIC = {
+    sidebar: '<strong>Sidebar Filter - desktop default</strong><ul><li>Filter sits in a 320px column on the left; results fill the rest</li><li>At 960px and below the column hides and Customise Results opens the filter in a drawer</li><li>Show VAT is not live yet, so every price shows exc VAT with the inc VAT price (20% added) underneath</li><li>Small promo panels sit above the results, one per courier</li><li>Sort By and every filter update the list straight away; the heading gives the live count</li><li>The Better Rates banner sits after the second result</li></ul>',
+    drawer: '<strong>Filter Drawer - desktop with the filter in a drawer</strong><ul><li>Results use the full width; Customise Results opens the filter from the right</li><li>The drawer holds the same filter, so choices carry over when it closes</li><li>Show Results closes the drawer and states how many services match</li><li>Escape, the close button or a click on the backdrop also close it</li></ul>'
+  };
+  var layout = document.getElementById('quote-layout');
+  var current = 'sidebar';
+  document.querySelectorAll('[data-layout]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      current = b.getAttribute('data-layout');
+      layout.classList.toggle('quote-layout--drawer', current === 'drawer');
+      document.querySelectorAll('[data-layout]').forEach(function (x) { x.classList.toggle('btn--secondary-inverse--active', x === b); });
+      document.getElementById('journey-logic-content').innerHTML = LOGIC[current];
+    });
+  });
+  document.getElementById('journey-logic-content').innerHTML = LOGIC.sidebar;
+  var logicToggle = document.getElementById('logic-toggle-input');
+  logicToggle.addEventListener('change', function () { document.getElementById('journey-logic').hidden = !logicToggle.checked; });
+
+  /* ─── Start ─── */
+  var home = document.getElementById('filter-home');
+  home.innerHTML = filter({ vatToggle: false });
+  filterEl = home.querySelector('.quote-filter');
+  wireFilter(home, render);
+  filterEl.querySelector('[data-qf-sort]').addEventListener('change', function (e) { state.sort = e.target.value; render(); });
+  render();
+</script>
+</body>
+</html>

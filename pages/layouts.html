@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layouts - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+  <div class="ds-layout">
+
+    <nav class="ds-sidebar" id="sidebar"></nav>
+    <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="ds-main">
+      <div class="ds-topbar">
+        <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+        <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+          <a href="../design-system/index.html">Home</a>
+          <span class="sep">/</span>
+          <a href="foundations.html">Foundations</a>
+          <span class="sep">/</span>
+          <span class="current">Layouts</span>
+        </nav>
+        <span class="ds-topbar__version">v1.0.0</span>
+      </div>
+
+      <div class="ds-content">
+        <div class="ds-content-with-nav">
+          <div class="ds-content-body">
+
+            <div class="ds-page-header">
+              <h1>Layouts</h1>
+              <p class="ds-page-intro">The structural templates used across product pages. For column grid rules, breakpoints, and layout tokens, see <a href="grid.html" class="ds-link ds-link--body-1">Grid</a>.</p>
+            </div>
+
+
+            <!-- Full Width -->
+            <section class="ds-section" id="full-width" data-section>
+              <h2 class="ds-section__title">Full Width</h2>
+              <p class="ds-section__description">A single column spanning all 12 columns within the max-width container. Used for hero sections, marketing banners, and full-bleed tables.</p>
+
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="display:flex;">
+                  <div class="layout-diagram__zone layout-diagram__zone--full" style="min-height:120px;">
+                    <span class="layout-diagram__label">Content</span>
+                    <span class="layout-diagram__spec">12 columns · full width</span>
+                  </div>
+                </div>
+                <div class="ds-demo__label">Max-width 1200px · 12 columns · full width</div>
+              </div>
+
+              <div class="table-wrapper" style="margin-top:var(--space-32);">
+                <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--layout-max-width</code></td><td class="ds-token-value">1200px</td><td>Max-width</td></tr>
+                  <tr><td><span class="badge badge--neutral">No Token</span></td><td class="ds-token-value">12</td><td>Total columns</td></tr>
+                </tbody>
+              </table>
+              </div>
+            </section>
+
+            <!-- Content + Sidebar -->
+            <section class="ds-section" id="content-sidebar" data-section>
+              <h2 class="ds-section__title">Content + Sidebar</h2>
+              <p class="ds-section__description">A two-column layout used across every step of the parcel booking flow. The main column holds the stacked journey panels; the sidebar displays the persistent order summary.</p>
+
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="display:flex;gap:var(--space-8);align-items:stretch;">
+                  <div style="flex:8;display:flex;flex-direction:column;gap:var(--space-8);">
+                    <div class="layout-diagram__zone layout-diagram__zone--main">
+                      <span class="layout-diagram__label">8 columns</span>
+                      <span class="layout-diagram__spec">Content</span>
+                    </div>
+                    <div class="layout-diagram__zone layout-diagram__zone--main">
+                      <span class="layout-diagram__label">8 columns</span>
+                      <span class="layout-diagram__spec">Content</span>
+                    </div>
+                  </div>
+                  <div class="layout-diagram__zone layout-diagram__zone--sidebar" style="flex:4;align-self:stretch;">
+                    <span class="layout-diagram__label">4 columns</span>
+                    <span class="layout-diagram__spec">Sidebar</span>
+                  </div>
+                </div>
+                <div class="ds-demo__label">For devices ≥ 961px · 8 + 4 columns</div>
+              </div>
+
+              <div class="ds-demo" style="margin-top:var(--space-24);">
+                <div class="ds-demo__canvas" style="display:flex;flex-direction:column;gap:var(--space-8);">
+                  <div class="layout-diagram__zone layout-diagram__zone--main" style="flex:1;width:100%;">
+                    <span class="layout-diagram__label">Content</span>
+                    <span class="layout-diagram__spec">Full width · stacked panels</span>
+                  </div>
+                  <div class="layout-diagram__zone layout-diagram__zone--sidebar" style="flex:1;width:100%;">
+                    <span class="layout-diagram__label">Sidebar</span>
+                    <span class="layout-diagram__spec">Full width · below panels</span>
+                  </div>
+                </div>
+                <div class="ds-demo__label">For devices ≤ 960px · Single column · Sidebar below panels</div>
+              </div>
+
+              <div class="table-wrapper" style="margin-top:var(--space-32);">
+                <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="badge badge--neutral">No Token</span></td><td class="ds-token-value">≥ 961px</td><td>Breakpoint (desktop)</td></tr>
+                  <tr><td><span class="badge badge--neutral">No Token</span></td><td class="ds-token-value">≤ 960px</td><td>Breakpoint (mobile)</td></tr>
+                  <tr><td><code class="ds-token-name">--journey-sidebar-width</code></td><td class="ds-token-value">360px</td><td>Sidebar width (fixed)</td></tr>
+                </tbody>
+              </table>
+              </div>
+
+              <p style="margin-top:var(--space-24);">See the <a href="purchase-journey.html" class="ds-link ds-link--body-2">Purchase Journey</a> section for full panel and component documentation.</p>
+            </section>
+
+            <!-- Page Sections -->
+            <section class="ds-section" id="page-sections" data-section>
+              <h2 class="ds-section__title">Page Sections</h2>
+              <p class="ds-section__description">The vertical rhythm that separates distinct content sections on a page. Consistent spacing creates breathing room and helps users scan the page hierarchy.</p>
+
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="display:flex;flex-direction:column;gap:0;padding:var(--space-24);">
+                  <div class="layout-section-block">
+                    <span class="layout-diagram__label">Section</span>
+                  </div>
+                  <div class="layout-section-gap">
+                    <div class="layout-section-gap__line"></div>
+                    <span class="layout-section-gap__label">--space-64 · 64px</span>
+                    <div class="layout-section-gap__line"></div>
+                  </div>
+                  <div class="layout-section-block">
+                    <span class="layout-diagram__label">Section</span>
+                  </div>
+                  <div class="layout-section-gap">
+                    <div class="layout-section-gap__line"></div>
+                    <span class="layout-section-gap__label">--space-64 · 64px</span>
+                    <div class="layout-section-gap__line"></div>
+                  </div>
+                  <div class="layout-section-block">
+                    <span class="layout-diagram__label">Section</span>
+                  </div>
+                </div>
+                <div class="ds-demo__label">Sections separated by 64px using the .ds-section class</div>
+              </div>
+
+              <div class="table-wrapper" style="margin-top:var(--space-32);">
+                <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--space-64</code></td><td class="ds-token-value">64px</td><td>Between sections</td></tr>
+                  <tr><td><code class="ds-token-name">--space-8</code></td><td class="ds-token-value">8px</td><td>Section title bottom margin</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td>Section description bottom margin</td></tr>
+                </tbody>
+              </table>
+              </div>
+
+              <div class="ds-code-block" style="margin-top:var(--space-24);">
+                <div class="ds-code-block__header">
+                  <span class="ds-code-block__lang">HTML</span>
+                  <button class="ds-code-block__copy">Copy</button>
+                </div>
+                <pre><code>&lt;section class="ds-section" id="section-name" data-section&gt;
+  &lt;h2 class="ds-section__title"&gt;Section Title&lt;/h2&gt;
+  &lt;p class="ds-section__description"&gt;Optional description.&lt;/p&gt;
+  &lt;!-- section content --&gt;
+&lt;/section&gt;</code></pre>
+              </div>
+
+            </section>
+
+            <!-- Purchase Journey Panels -->
+            <section class="ds-section" id="journey-panels" data-section>
+              <h2 class="ds-section__title">Purchase Journey Panels</h2>
+              <p class="ds-section__description">Within the Purchase Journey, stacked panels in the main column use a tighter 24px gap. The sidebar spans the full height alongside.</p>
+
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="display:flex;gap:var(--space-16);align-items:flex-start;">
+                  <div style="flex:8;display:flex;flex-direction:column;">
+                    <div class="layout-section-block">
+                      <span class="layout-diagram__label">Journey Panel</span>
+                    </div>
+                    <div class="layout-section-gap">
+                      <div class="layout-section-gap__line"></div>
+                      <span class="layout-section-gap__label">--space-24 · 24px</span>
+                      <div class="layout-section-gap__line"></div>
+                    </div>
+                    <div class="layout-section-block">
+                      <span class="layout-diagram__label">Journey Panel</span>
+                    </div>
+                    <div class="layout-section-gap">
+                      <div class="layout-section-gap__line"></div>
+                      <span class="layout-section-gap__label">--space-24 · 24px</span>
+                      <div class="layout-section-gap__line"></div>
+                    </div>
+                    <div class="layout-section-block">
+                      <span class="layout-diagram__label">Journey Panel</span>
+                    </div>
+                  </div>
+                  <div class="layout-diagram__zone layout-diagram__zone--sidebar" style="flex:4;align-self:stretch;">
+                    <span class="layout-diagram__label">4 columns</span>
+                    <span class="layout-diagram__spec">Sidebar</span>
+                  </div>
+                </div>
+                <div class="ds-demo__label">Journey panels separated by 24px · Sidebar spans full height</div>
+              </div>
+
+              <div class="table-wrapper" style="margin-top:var(--space-32);">
+                <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td>Between journey panels</td></tr>
+                </tbody>
+              </table>
+              </div>
+            </section>
+
+            <!-- Cards -->
+            <section class="ds-section" id="cards" data-section>
+              <h2 class="ds-section__title">Cards</h2>
+              <p class="ds-section__description">Cards support two layout orientations. Horizontal pairs an image with content side by side; vertical stacks image above content and works best inside a multi-column grid.</p>
+
+              <h3 class="ds-section__subtitle">Horizontal</h3>
+              <p style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);margin:0 0 var(--space-16);line-height:1.6;">Image and content sit side by side. Use <code>card--image-left</code> as the default; alternate with <code>card--image-right</code> to create rhythm in stacked layouts.</p>
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="display:flex;flex-direction:column;gap:var(--space-8);width:100%;">
+                  <div style="display:flex;gap:var(--space-8);width:100%;">
+                    <div class="layout-diagram__zone layout-diagram__zone--sidebar" style="flex:2;">
+                      <span class="layout-diagram__label">Image</span>
+                    </div>
+                    <div class="layout-diagram__zone layout-diagram__zone--main" style="flex:5;">
+                      <span class="layout-diagram__label">Content</span>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:var(--space-8);width:100%;">
+                    <div class="layout-diagram__zone layout-diagram__zone--main" style="flex:5;">
+                      <span class="layout-diagram__label">Content</span>
+                    </div>
+                    <div class="layout-diagram__zone layout-diagram__zone--sidebar" style="flex:2;">
+                      <span class="layout-diagram__label">Image</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-demo__label">card--image-left and card--image-right · Collapses to vertical stack below 600px</div>
+              </div>
+
+              <h3 class="ds-section__subtitle" style="margin-top:var(--space-32);">Vertical Grid</h3>
+              <p style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);margin:0 0 var(--space-16);line-height:1.6;">Image stacks above content. Pair with <code>card-grid--2</code>, <code>card-grid--3</code>, or <code>card-grid--4</code> for equal-height columns.</p>
+              <div class="ds-demo">
+                <div class="ds-demo__canvas" style="display:flex;gap:var(--space-8);">
+                  <div style="flex:1;display:flex;flex-direction:column;gap:var(--space-8);">
+                    <div class="layout-diagram__zone layout-diagram__zone--sidebar" style="padding:var(--space-16);">
+                      <span class="layout-diagram__label">Image</span>
+                    </div>
+                    <div class="layout-diagram__zone layout-diagram__zone--main" style="flex:1;padding:var(--space-16);">
+                      <span class="layout-diagram__label">Content</span>
+                    </div>
+                  </div>
+                  <div style="flex:1;display:flex;flex-direction:column;gap:var(--space-8);">
+                    <div class="layout-diagram__zone layout-diagram__zone--sidebar" style="padding:var(--space-16);">
+                      <span class="layout-diagram__label">Image</span>
+                    </div>
+                    <div class="layout-diagram__zone layout-diagram__zone--main" style="flex:1;padding:var(--space-16);">
+                      <span class="layout-diagram__label">Content</span>
+                    </div>
+                  </div>
+                  <div style="flex:1;display:flex;flex-direction:column;gap:var(--space-8);">
+                    <div class="layout-diagram__zone layout-diagram__zone--sidebar" style="padding:var(--space-16);">
+                      <span class="layout-diagram__label">Image</span>
+                    </div>
+                    <div class="layout-diagram__zone layout-diagram__zone--main" style="flex:1;padding:var(--space-16);">
+                      <span class="layout-diagram__label">Content</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-demo__label">card-grid--3 · Collapses to 2 columns below 900px, 1 column below 600px</div>
+              </div>
+
+              <p style="margin-top:var(--space-24);">See the <a href="cards.html" class="ds-link ds-link--body-2">Cards</a> component page for full variants and documentation.</p>
+            </section>
+          <div id="ds-page-nav-auto"></div>
+
+          </div>
+
+          <nav class="ds-on-page-nav" aria-label="On this page">
+            <div class="ds-on-page-nav__title">On this page</div>
+            <a href="#full-width" class="ds-on-page-nav__link">Full Width</a>
+            <a href="#content-sidebar" class="ds-on-page-nav__link">Content + Sidebar</a>
+            <a href="#page-sections" class="ds-on-page-nav__link">Page Sections</a>
+            <a href="#journey-panels" class="ds-on-page-nav__link">Purchase Journey Panels</a>
+            <a href="#cards" class="ds-on-page-nav__link">Cards</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Future Concepts is unlisted: reached only by its direct address, and kept out of search engines -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Future Concepts</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body class="ds-fc-page">
+<main class="ds-fc">
+  <header class="ds-fc__intro">
+    <h1 class="ds-fc__title">Future Concepts</h1>
+    <p class="ds-fc__lede">Ideas from the design team, from micro-interactions and component changes to whole landing pages. Nothing here is live. Only build from concepts marked Approved.</p>
+    <div class="alert alert--info" role="note">
+      <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+      <div class="alert__content">
+        <p class="alert__title">Sample Concepts</p>
+        <p class="alert__body">The six concepts below are fictional examples that show the format. The authors are not real people.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="ds-fc__filter-bar">
+    <div class="form-group ds-fc__designer">
+      <label class="form-label" for="fc-designer">Designer</label>
+      <select class="form-input form-select" id="fc-designer" data-fc-designer>
+          <option value="all">All Designers</option>
+          <option value="Alex Sample">Alex Sample (2)</option>
+          <option value="Jo Placeholder">Jo Placeholder (2)</option>
+          <option value="Sam Example">Sam Example (2)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <span class="form-label" id="fc-type-label">Type</span>
+      <div class="ds-fc__filters" role="group" aria-labelledby="fc-type-label">
+      <button type="button" class="tag tag--active" data-fc-filter="all" aria-pressed="true">All (6)</button>
+      <button type="button" class="tag" data-fc-filter="Micro-Interaction" aria-pressed="false">Micro-Interaction (2)</button>
+      <button type="button" class="tag" data-fc-filter="Component Change" aria-pressed="false">Component Change (2)</button>
+      <button type="button" class="tag" data-fc-filter="Pattern" aria-pressed="false">Pattern (1)</button>
+      <button type="button" class="tag" data-fc-filter="Landing Page" aria-pressed="false">Landing Page (1)</button>
+      </div>
+    </div>
+  </div>
+  <p class="ds-fc__count" data-fc-count aria-live="polite">Showing 6 of 6 concepts</p>
+
+  <div class="ds-fc__grid">
+      <a class="card ds-fc-card" href="compact-promo-panel.html" data-fc-author="Alex Sample" data-fc-type="Component Change">
+        <div class="ds-fc-card__top"><span class="ds-fc-card__type">Component Change</span><span class="badge badge--neutral">Proposed</span></div>
+        <h2 class="ds-fc-card__title">Compact Promo Panel</h2>
+        <p class="ds-fc-card__area">Promo Panel</p>
+        <p class="ds-fc-card__summary">A slim, side-by-side version of the Small promo panel for mobile, so offers take up less of the screen above the results.</p>
+        <p class="ds-fc-card__meta">Alex Sample · 16 Oct 2026</p>
+      </a>
+      <a class="card ds-fc-card" href="smart-send-sellers-landing-page.html" data-fc-author="Jo Placeholder" data-fc-type="Landing Page">
+        <div class="ds-fc-card__top"><span class="ds-fc-card__type">Landing Page</span><span class="badge badge--neutral">Proposed</span></div>
+        <h2 class="ds-fc-card__title">Smart Send Sellers Landing Page</h2>
+        <p class="ds-fc-card__area">Landing Pages</p>
+        <p class="ds-fc-card__summary">A landing page for marketplace sellers moving across to Smart Send: a dark hero, three reasons to switch, and one clear call to action.</p>
+        <p class="ds-fc-card__meta">Jo Placeholder · 16 Oct 2026</p>
+      </a>
+      <a class="card ds-fc-card" href="copy-confirmation.html" data-fc-author="Alex Sample" data-fc-type="Micro-Interaction">
+        <div class="ds-fc-card__top"><span class="ds-fc-card__type">Micro-Interaction</span><span class="badge badge--success">Approved</span></div>
+        <h2 class="ds-fc-card__title">Copy Confirmation</h2>
+        <p class="ds-fc-card__area">Buttons</p>
+        <p class="ds-fc-card__summary">The Copy button turns into a tick and "Copied" for two seconds, so customers know their reference number is on the clipboard.</p>
+        <p class="ds-fc-card__meta">Alex Sample · 15 Oct 2026</p>
+      </a>
+      <a class="card ds-fc-card" href="animated-stepper-progress.html" data-fc-author="Jo Placeholder" data-fc-type="Micro-Interaction">
+        <div class="ds-fc-card__top"><span class="ds-fc-card__type">Micro-Interaction</span><span class="badge badge--error">Rejected</span></div>
+        <h2 class="ds-fc-card__title">Animated Stepper Progress</h2>
+        <p class="ds-fc-card__area">Stepper</p>
+        <p class="ds-fc-card__summary">The checkout stepper bar fills smoothly when a step is completed, instead of jumping.</p>
+        <p class="ds-fc-card__meta">Jo Placeholder · 14 Oct 2026</p>
+      </a>
+      <a class="card ds-fc-card" href="inline-action-link.html" data-fc-author="Sam Example" data-fc-type="Component Change">
+        <div class="ds-fc-card__top"><span class="ds-fc-card__type">Component Change</span><span class="badge badge--info">In Review</span></div>
+        <h2 class="ds-fc-card__title">Inline Action Link</h2>
+        <p class="ds-fc-card__area">Alerts</p>
+        <p class="ds-fc-card__summary">An optional link at the end of an alert, so the customer can act on the message straight away.</p>
+        <p class="ds-fc-card__meta">Sam Example · 13 Oct 2026</p>
+      </a>
+      <a class="card ds-fc-card" href="no-matching-services.html" data-fc-author="Sam Example" data-fc-type="Pattern">
+        <div class="ds-fc-card__top"><span class="ds-fc-card__type">Pattern</span><span class="badge badge--primary">Shipped</span></div>
+        <h2 class="ds-fc-card__title">No Matching Services</h2>
+        <p class="ds-fc-card__area">Quote Results</p>
+        <p class="ds-fc-card__summary">What the Quote Results list shows when the filters leave nothing: a clear message and one-click ways back to results.</p>
+        <p class="ds-fc-card__meta">Sam Example · 12 Oct 2026</p>
+      </a>
+  </div>
+
+  <div class="empty-state ds-fc__empty" data-fc-empty hidden>
+    <p class="empty-state__title">No Concepts Match</p>
+    <p class="empty-state__body">Try another designer or type.</p>
+    <button type="button" class="btn btn--secondary btn--sm" data-fc-reset>Show All Concepts</button>
+  </div>
+
+  <section class="ds-fc__how">
+    <h2 class="ds-fc__how-title">Adding a Concept</h2>
+    <ol>
+      <li>Check the design against Cargo first: tokens only, Title Case, existing components, both brand themes, accessibility. Flag anything that clashes to the designer and agree a fix.</li>
+      <li>Copy any concept page in <code>future-concepts/</code>, name it after the concept, and fill in every block.</li>
+      <li>Add its card to the top of this archive (newest first), with <code>data-fc-type</code> and <code>data-fc-author</code>. Add the designer to the Designer list if they are new, and update the counts.</li>
+      <li>Status starts as Proposed. Change it only when the design team decides. Never delete a concept: Rejected and Shipped stay as history.</li>
+    </ol>
+  </section>
+</main>
+<script>
+(function () {
+  // Two filters that work together: Designer (dropdown) and Type (tags)
+  var buttons = document.querySelectorAll('[data-fc-filter]');
+  var designer = document.querySelector('[data-fc-designer]');
+  var cards = document.querySelectorAll('[data-fc-type]');
+  var count = document.querySelector('[data-fc-count]');
+  var empty = document.querySelector('[data-fc-empty]');
+  var type = 'all';
+  function apply() {
+    var who = designer.value, shown = 0;
+    cards.forEach(function (c) {
+      var show = (type === 'all' || c.getAttribute('data-fc-type') === type) && (who === 'all' || c.getAttribute('data-fc-author') === who);
+      c.hidden = !show;
+      if (show) shown++;
+    });
+    count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' concepts';
+    empty.hidden = shown > 0;
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      type = b.getAttribute('data-fc-filter');
+      buttons.forEach(function (x) { var on = x === b; x.classList.toggle('tag--active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  designer.addEventListener('change', apply);
+  document.querySelector('[data-fc-reset]').addEventListener('click', function () {
+    designer.value = 'all';
+    buttons[0].click();
+  });
+})();
+</script>
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

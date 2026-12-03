@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badges &amp; Tags - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    /* ── Status list ── */
+    .ds-status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: var(--border-width-sm) solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-base);
+    }
+
+    .ds-status-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-16);
+      padding: 14px var(--space-20);
+      border-bottom: var(--border-width-sm) solid #f0f3f7;
+    }
+
+    .ds-status-row:last-child {
+      border-bottom: none;
+    }
+
+    .ds-status-row__badge {
+      flex-shrink: 0;
+      min-width: 110px;
+    }
+
+    .ds-status-row__desc {
+      font-size: var(--font-size-body-2);
+      color: var(--text-body-primary);
+      line-height: 1.5;
+    }
+
+    /* ── Icon badge helper ── */
+    .badge__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.75;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* ── Do / Don't grid ── */
+    .ds-do-dont {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-20);
+    }
+
+    @media (max-width: 640px) {
+      .ds-do-dont {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ds-do-dont__col {
+      border-radius: 10px;
+      padding: var(--space-24);
+      border: var(--border-width-sm) solid;
+    }
+
+    .ds-do-dont__col--do {
+      background: #f0faf2;
+      border-color: #a3d9af;
+    }
+
+    .ds-do-dont__col--dont {
+      background: #fdf2f2;
+      border-color: #f0b4b4;
+    }
+
+    .ds-do-dont__label {
+      font-size: var(--font-size-caption);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-16);
+    }
+
+    .ds-do-dont__col--do .ds-do-dont__label {
+      color: var(--color-success);
+    }
+
+    .ds-do-dont__col--dont .ds-do-dont__label {
+      color: var(--color-error);
+    }
+
+    .ds-do-dont__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-10);
+    }
+
+    .ds-do-dont__list li {
+      font-size: var(--font-size-body-2);
+      color: var(--text-body-primary);
+      line-height: 1.5;
+      padding-left: var(--space-20);
+      position: relative;
+    }
+
+    .ds-do-dont__list li::before {
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .ds-do-dont__col--do .ds-do-dont__list li::before {
+      content: "\2713";
+      color: var(--color-success);
+    }
+
+    .ds-do-dont__col--dont .ds-do-dont__list li::before {
+      content: "\00D7";
+      color: var(--color-error);
+    }
+
+    /* ── Demo canvas spacing ── */
+    .ds-demo__canvas .badge + .badge {
+      margin-left: var(--space-8);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="ds-layout">
+
+    <!-- SIDEBAR -->
+    <nav class="ds-sidebar" id="sidebar"></nav>
+    <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN -->
+    <div class="ds-main">
+
+      <!-- TOPBAR -->
+      <div class="ds-topbar">
+        <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+        <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+          <a href="../design-system/index.html">Home</a>
+          <span class="sep">/</span>
+          <a href="components.html">Components</a>
+          <span class="sep">/</span>
+          <span class="current">Badges &amp; Tags</span>
+        </nav>
+        <span class="ds-topbar__version">v1.0.0</span>
+      </div>
+
+      <!-- CONTENT -->
+      <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+        <!-- Page header -->
+        <div class="ds-page-header">
+          <div style="display:flex;align-items:center;gap:var(--space-12);margin-bottom:var(--space-12);">
+            <h1 style="margin:0;">Badges &amp; Tags</h1>
+          </div>
+          <p class="ds-page-intro">Badges show status or counts. Tags are interactive labels used for filtering, categorisation, and metadata.</p>
+        </div>
+
+        <!-- ─── 1. Badges ─── -->
+        <section class="ds-section" id="badges">
+          <h2 class="ds-section__title">Badges</h2>
+          <p class="ds-section__description">Compact status indicators. Never use badges for interactive actions - if something needs to be clicked, use a button or tag instead.</p>
+
+          <div class="ds-demo">
+            <div class="ds-demo__canvas" style="display:flex;flex-wrap:wrap;gap:var(--space-10);align-items:center;">
+              <span class="badge badge--primary">Primary</span>
+              <span class="badge badge--secondary">Secondary</span>
+              <span class="badge badge--success">Delivered</span>
+              <span class="badge badge--warning">Delayed</span>
+              <span class="badge badge--error">Failed</span>
+              <span class="badge badge--info">In transit</span>
+              <span class="badge badge--neutral">Draft</span>
+              <span class="badge badge--vip">VIP</span>
+            </div>
+            <div class="ds-demo__label">All badge variants</div>
+          </div>
+
+          <div class="ds-code-block">
+            <div class="ds-code-block__header">
+              <span>HTML</span>
+              <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+            </div>
+<pre><code>&lt;span class="badge badge--primary"&gt;Primary&lt;/span&gt;
+&lt;span class="badge badge--secondary"&gt;Secondary&lt;/span&gt;
+&lt;span class="badge badge--success"&gt;Delivered&lt;/span&gt;
+&lt;span class="badge badge--warning"&gt;Delayed&lt;/span&gt;
+&lt;span class="badge badge--error"&gt;Failed&lt;/span&gt;
+&lt;span class="badge badge--info"&gt;In transit&lt;/span&gt;
+&lt;span class="badge badge--neutral"&gt;Draft&lt;/span&gt;
+&lt;span class="badge badge--vip"&gt;VIP&lt;/span&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- ─── 2. Status badges (real examples) ─── -->
+        <section class="ds-section" id="status">
+          <h2 class="ds-section__title">Status Badges (Real Examples)</h2>
+          <p class="ds-section__description">How badges are used in the product context. Colour carries meaning - keep it consistent across the product.</p>
+
+          <div class="ds-status-list">
+            <div class="ds-status-row">
+              <span class="ds-status-row__badge">
+                <span class="badge badge--success">Delivered</span>
+              </span>
+              <span class="ds-status-row__desc">Parcel has arrived at destination.</span>
+            </div>
+            <div class="ds-status-row">
+              <span class="ds-status-row__badge">
+                <span class="badge badge--info">In transit</span>
+              </span>
+              <span class="ds-status-row__desc">Parcel is on its way.</span>
+            </div>
+            <div class="ds-status-row">
+              <span class="ds-status-row__badge">
+                <span class="badge badge--warning">Delayed</span>
+              </span>
+              <span class="ds-status-row__desc">Later than expected.</span>
+            </div>
+            <div class="ds-status-row">
+              <span class="ds-status-row__badge">
+                <span class="badge badge--error">Failed attempt</span>
+              </span>
+              <span class="ds-status-row__desc">Delivery was attempted but unsuccessful.</span>
+            </div>
+            <div class="ds-status-row">
+              <span class="ds-status-row__badge">
+                <span class="badge badge--neutral">Pending</span>
+              </span>
+              <span class="ds-status-row__desc">Booking created, not yet collected.</span>
+            </div>
+          </div>
+
+          <div class="alert alert--info" role="alert" style="margin-top:var(--space-20);">
+            <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+            <div class="alert__content">
+              <p class="alert__body"><strong>Colour consistency matters.</strong> Green always means delivered. Amber always means delayed. Red always means a problem. Don't reuse colours for different meanings on the same page.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── 3. Tags ─── -->
+        <section class="ds-section" id="tags">
+          <h2 class="ds-section__title">Tags</h2>
+          <p class="ds-section__description">Tags are interactive labels for filtering and categorisation. They can be selected or removed. Unlike badges, tags respond to user interaction.</p>
+
+          <!-- Active / default tags -->
+          <div class="ds-demo">
+            <div class="ds-demo__canvas" style="display:flex;flex-direction:column;gap:var(--space-20);">
+              <div>
+                <p style="font-size:var(--font-size-caption);font-weight:600;color:var(--text-body-disabled);text-transform:uppercase;letter-spacing:0.06em;margin:0 0 var(--space-10);">Selectable tags</p>
+                <div style="display:flex;gap:var(--space-8);flex-wrap:wrap;">
+                  <span class="tag tag--active">Next day</span>
+                  <span class="tag">Standard</span>
+                  <span class="tag">Economy</span>
+                  <span class="tag">Tracked</span>
+                  <span class="tag">Signed for</span>
+                </div>
+              </div>
+              <div>
+                <p style="font-size:var(--font-size-caption);font-weight:600;color:var(--text-body-disabled);text-transform:uppercase;letter-spacing:0.06em;margin:0 0 var(--space-10);">Dismissible tags</p>
+                <div style="display:flex;gap:var(--space-8);flex-wrap:wrap;">
+                  <span class="tag">Evri <button class="tag__close" aria-label="Remove Evri filter">&times;</button></span>
+                  <span class="tag">Under 5kg <button class="tag__close" aria-label="Remove weight filter">&times;</button></span>
+                  <span class="tag">Next day <button class="tag__close" aria-label="Remove speed filter">&times;</button></span>
+                </div>
+              </div>
+            </div>
+            <div class="ds-demo__label">Selectable and dismissible tag variants</div>
+          </div>
+
+          <div class="ds-code-block">
+            <div class="ds-code-block__header">
+              <span>HTML</span>
+              <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+            </div>
+<pre><code>&lt;!-- Selectable tags --&gt;
+&lt;span class="tag tag--active"&gt;Next day&lt;/span&gt;
+&lt;span class="tag"&gt;Standard&lt;/span&gt;
+&lt;span class="tag"&gt;Economy&lt;/span&gt;
+
+&lt;!-- Dismissible tags --&gt;
+&lt;span class="tag"&gt;
+  Evri
+  &lt;button class="tag__close" aria-label="Remove Evri filter"&gt;&amp;times;&lt;/button&gt;
+&lt;/span&gt;
+&lt;span class="tag"&gt;
+  Under 5kg
+  &lt;button class="tag__close" aria-label="Remove weight filter"&gt;&amp;times;&lt;/button&gt;
+&lt;/span&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- ─── Quote Tags ─── -->
+        <section class="ds-section" id="quote-tags">
+          <h2 class="ds-section__title">Quote Tags</h2>
+          <p class="ds-section__description">Quote tags sit on top of a <a href="quote-result-card.html" class="ds-link ds-link--body-2">Quote Result Card</a>. Promotion tags are on the left and feature tabs are on the right. Below tablet width the feature tabs become chips inside the card.</p>
+
+          <div class="ds-demo">
+            <div class="ds-demo__canvas" style="display:flex;flex-direction:column;gap:var(--space-20);">
+              <div>
+                <p style="font-size:var(--font-size-caption);font-weight:600;color:var(--text-body-disabled);text-transform:uppercase;letter-spacing:0.06em;margin:0 0 var(--space-10);">Promotion tags</p>
+                <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;">
+                  <span class="quote-tag quote-tag--promo">Promotion</span>
+                  <span class="quote-tag quote-tag--warning">Warning</span>
+                  <span class="quote-tag quote-tag--social">Social Validation</span>
+                </div>
+              </div>
+              <div>
+                <p style="font-size:var(--font-size-caption);font-weight:600;color:var(--text-body-disabled);text-transform:uppercase;letter-spacing:0.06em;margin:0 0 var(--space-10);">Feature tabs</p>
+                <ul class="quote-card__features quote-card__features--tabs" style="margin-left:0;">
+                  <li class="quote-tag quote-tag--feature"><span class="icon icon--printer" aria-hidden="true"></span>Printer Needed</li>
+                  <li class="quote-tag quote-tag--feature"><span class="icon icon--parcel" aria-hidden="true"></span>Tracked</li>
+                </ul>
+              </div>
+            </div>
+            <div class="ds-demo__label">Promotion tags and feature tabs</div>
+          </div>
+
+          <div class="ds-code-block">
+            <div class="ds-code-block__header">
+              <span>HTML</span>
+              <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+            </div>
+<pre><code>&lt;!-- Promotion tags --&gt;
+&lt;span class="quote-tag quote-tag--promo"&gt;Promotion&lt;/span&gt;
+&lt;span class="quote-tag quote-tag--warning"&gt;Warning&lt;/span&gt;
+&lt;span class="quote-tag quote-tag--social"&gt;Social Validation&lt;/span&gt;
+
+&lt;!-- Feature tabs --&gt;
+&lt;ul class="quote-card__features quote-card__features--tabs"&gt;
+  &lt;li class="quote-tag quote-tag--feature"&gt;
+    &lt;span class="icon icon--printer" aria-hidden="true"&gt;&lt;/span&gt;Printer Needed
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- ─── 4. With icons ─── -->
+        <section class="ds-section" id="icons">
+          <h2 class="ds-section__title">With Icons</h2>
+          <p class="ds-section__description">Badges can include a small indicator before the label to reinforce status visually. Keep icons simple - a dot is often enough.</p>
+
+          <div class="ds-demo">
+            <div class="ds-demo__canvas" style="display:flex;flex-wrap:wrap;gap:var(--space-10);align-items:center;">
+              <span class="badge badge--success">
+                <span class="badge__dot" aria-hidden="true"></span>
+                Delivered
+              </span>
+              <span class="badge badge--warning">
+                <span class="badge__dot" aria-hidden="true"></span>
+                Delayed
+              </span>
+              <span class="badge badge--error">
+                <span class="badge__dot" aria-hidden="true"></span>
+                Failed
+              </span>
+              <span class="badge badge--info">
+                <span class="badge__dot" aria-hidden="true"></span>
+                In transit
+              </span>
+              <span class="badge badge--neutral">
+                <span class="badge__dot" aria-hidden="true"></span>
+                Pending
+              </span>
+            </div>
+            <div class="ds-demo__label">Badges with dot indicators</div>
+          </div>
+
+          <div class="ds-code-block">
+            <div class="ds-code-block__header">
+              <span>HTML</span>
+              <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+            </div>
+<pre><code>&lt;span class="badge badge--success"&gt;
+  &lt;!-- Dot indicator - style inline or via token --&gt;
+  &lt;span style="width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.75;display:inline-block;" aria-hidden="true"&gt;&lt;/span&gt;
+  Delivered
+&lt;/span&gt;</code></pre>
+          </div>
+
+          <div class="alert alert--info" role="alert" style="margin-top:var(--space-20);">
+            <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+            <div class="alert__content">
+              <p class="alert__body">The dot uses <code>currentColor</code> so it always matches the badge text colour automatically. No extra classes needed.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── 5. Anatomy ─── -->
+        <section class="ds-section" id="anatomy">
+          <h2 class="ds-section__title">Anatomy</h2>
+          <p class="ds-section__description">Token values that make up badge and tag components.</p>
+
+          <div class="table-wrapper">
+            <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--font-size-caption</code></td><td class="ds-token-value">12px</td><td>Font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td>Font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-full</code></td><td class="ds-token-value">9999px</td><td>Border radius (badge)</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td>Border radius (tag)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-2</code> / <code class="ds-token-name">--space-8</code></td><td class="ds-token-value">2px / 8px</td><td>Padding (badge)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-4</code> / <code class="ds-token-name">--space-12</code></td><td class="ds-token-value">4px / 12px</td><td>Padding (tag)</td></tr>
+                </tbody>
+              </table>
+          </div>
+        </section>
+
+        <!-- ─── 6. Guidelines ─── -->
+        <section class="ds-section" id="guidelines">
+          <h2 class="ds-section__title">Guidelines</h2>
+          <p class="ds-section__description">Rules to keep badges and tags working well across the product.</p>
+
+          <div class="ds-do-dont">
+            <div class="ds-do-dont__col ds-do-dont__col--do">
+              <div class="ds-do-dont__label">Do</div>
+              <ul class="ds-do-dont__list">
+                <li>Keep badge labels to 1-2 words</li>
+                <li>Use semantic colours consistently - green for success, red for errors, amber for warnings</li>
+                <li>Use tags for filterable or removable categories</li>
+                <li>Include an <code>aria-label</code> on tag close buttons</li>
+                <li>Use <code>badge--neutral</code> when status is unknown or not yet active</li>
+              </ul>
+            </div>
+            <div class="ds-do-dont__col ds-do-dont__col--dont">
+              <div class="ds-do-dont__label">Don't</div>
+              <ul class="ds-do-dont__list">
+                <li>Use badges as interactive elements - use a button instead</li>
+                <li>Stack more than 3 badges together in a single row</li>
+                <li>Use badges purely for decoration with no semantic meaning</li>
+                <li>Change badge colour meaning from page to page</li>
+                <li>Write long badge labels - truncate or rethink the label if it's more than 2 words</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+          <div id="ds-page-nav-auto"></div>
+
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#badges" class="ds-on-page-nav__link">Badges</a>
+          <a href="#status" class="ds-on-page-nav__link">Status</a>
+          <a href="#tags" class="ds-on-page-nav__link">Tags</a>
+          <a href="#quote-tags" class="ds-on-page-nav__link">Quote Tags</a>
+          <a href="#icons" class="ds-on-page-nav__link">With Icons</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#guidelines" class="ds-on-page-nav__link">Guidelines</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+</main>
+    </div><!-- /ds-main -->
+  </div><!-- /ds-layout -->
+
+  <script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+  <script>
+    // Copy code block
+    function copyCode(btn) {
+      const pre = btn.closest('.ds-code-block').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = original; }, 1800);
+      });
+    }
+
+    // Dismissible tag demo behaviour
+    document.querySelectorAll('.tag__close').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var tag = btn.closest('.tag');
+        tag.style.opacity = '0';
+        tag.style.transform = 'scale(0.85)';
+        tag.style.transition = 'opacity 0.2s, transform 0.2s';
+        setTimeout(function() { tag.remove(); }, 200);
+      });
+    });
+
+    // Selectable tag toggle
+    document.querySelectorAll('.tag:not(:has(.tag__close))').forEach(function(tag) {
+      tag.addEventListener('click', function() {
+        tag.classList.toggle('tag--active');
+      });
+      tag.style.cursor = 'pointer';
+    });
+  </script>
+  <script>
+    (function () {
+      const secs = document.querySelectorAll('section[id], .ds-section[id]');
+      const links = document.querySelectorAll('.ds-on-page-nav__link');
+      function onScroll() {
+        let cur = '';
+        secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+        links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

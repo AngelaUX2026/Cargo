@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    .ds-who-intro {
+      font-size: var(--font-size-body-1);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-heading-primary);
+      line-height: 1.5;
+      margin: 0 0 var(--space-16);
+    }
+    .ds-who-body {
+      font-size: var(--font-size-body-1);
+      color: var(--text-body-primary);
+      line-height: 1.6;
+      margin: 0 0 var(--space-12);
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-layout">
+
+    <nav class="ds-sidebar" id="sidebar"></nav>
+    <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="ds-main">
+      <div class="ds-topbar">
+        <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+        <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+          <a href="../design-system/index.html">Home</a>
+          <span class="sep">/</span>
+          <span class="current">Brand</span>
+        </nav>
+        <span class="ds-topbar__version">v1.0.0</span>
+      </div>
+
+      <main class="ds-content">
+        <div class="ds-content-with-nav">
+          <div class="ds-content-body">
+
+            <div class="ds-page-header">
+              <h1>Brand</h1>
+              <p class="ds-page-intro">The values, principles, and personality that define how Parcel2Go looks, feels, and communicates.</p>
+            </div>
+
+            <!-- Who We Are -->
+            <div class="ds-section" id="who-we-are">
+              <h2 class="ds-section__title">Who We Are</h2>
+
+              <p class="ds-who-intro">Parcel2Go is the UK's leading parcel delivery comparison platform, helping consumers and small businesses send parcels easily, flexibly, and cost-effectively.</p>
+              <p class="ds-who-body">By partnering with trusted carriers, we enable customers to compare services and prices to find the option that works best for them.</p>
+              <p class="ds-who-body">Our brand exists to remove friction from parcel sending - making it simple, transparent, and reassuring at every touchpoint.</p>
+            </div>
+
+            <!-- Our Core Values -->
+            <div class="ds-section" id="core-values">
+              <h2 class="ds-section__title">Our Core Values</h2>
+
+              <div class="ds-principles">
+                <div class="card card--elevated">
+                  <p class="ds-principle__name">Pioneering</p>
+                  <p class="ds-principle__desc">We look for smarter, better ways to help customers send parcels.</p>
+                </div>
+                <div class="card card--elevated">
+                  <p class="ds-principle__name">Trustworthy</p>
+                  <p class="ds-principle__desc">We act in customers' best interests and deliver on our promises.</p>
+                </div>
+                <div class="card card--elevated">
+                  <p class="ds-principle__name">Human</p>
+                  <p class="ds-principle__desc">We communicate clearly, respectfully, and with warmth.</p>
+                </div>
+                <div class="card card--elevated">
+                  <p class="ds-principle__name">Collaborative</p>
+                  <p class="ds-principle__desc">We work with partners to deliver the best customer experience.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Design principles -->
+            <div class="ds-section" id="design-principles">
+              <h2 class="ds-section__title">Design Principles</h2>
+              <p class="ds-section__description">The values that shape every decision we make.</p>
+
+              <div class="ds-principles">
+
+                <div class="ds-principle">
+                  <div class="ds-principle__number">01</div>
+                  <div class="ds-principle__name">Simple</div>
+                  <p class="ds-principle__desc">Remove complexity at every step. If it needs explaining, it needs simplifying.</p>
+                </div>
+
+                <div class="ds-principle">
+                  <div class="ds-principle__number">02</div>
+                  <div class="ds-principle__name">Clear</div>
+                  <p class="ds-principle__desc">Every word, element, and interaction should earn its place.</p>
+                </div>
+
+                <div class="ds-principle">
+                  <div class="ds-principle__number">03</div>
+                  <div class="ds-principle__name">Consistent</div>
+                  <p class="ds-principle__desc">The same pattern, the same outcome. Users should never have to relearn.</p>
+                </div>
+
+                <div class="ds-principle">
+                  <div class="ds-principle__number">04</div>
+                  <div class="ds-principle__name">Trustworthy</div>
+                  <p class="ds-principle__desc">Design that delivers on its promise - every time.</p>
+                </div>
+
+              </div>
+            </div>
+
+          </div><!-- /ds-content-body -->
+
+          <nav class="ds-on-page-nav" aria-label="On this page">
+            <div class="ds-on-page-nav__title">On this page</div>
+            <a href="#who-we-are" class="ds-on-page-nav__link">Who We Are</a>
+            <a href="#core-values" class="ds-on-page-nav__link">Our Core Values</a>
+            <a href="#design-principles" class="ds-on-page-nav__link">Design Principles</a>
+          </nav>
+        </div><!-- /ds-content-with-nav -->
+      </main>
+    </div>
+
+  </div>
+
+  <script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+  <script>
+    (function () {
+      const secs = document.querySelectorAll('section[id], .ds-section[id]');
+      const links = document.querySelectorAll('.ds-on-page-nav__link');
+      function onScroll() {
+        let cur = '';
+        secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+        links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

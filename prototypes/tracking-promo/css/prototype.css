@@ -1,0 +1,650 @@
+/*
+ * Tracking-page promo prototype — ADDITIONS ONLY.
+ *
+ * This file contains nothing that already exists in the real
+ * css/tokens.css / css/components.css two directories up. Everything here
+ * is either a genuinely new component this page introduces (.tracking-card,
+ * .promo-card, .promo-zone) or a small scoped layout rule this page needs
+ * (the mobile page-frame simulation, the postcode-form sizing inside
+ * .alert). It never redefines a real class like .btn, .alert, .form-input,
+ * .site-header, .caption or .eyebrow — those come from the real
+ * components.css, linked directly in page().
+ *
+ * Load order matters: this file loads AFTER the real tokens.css/
+ * components.css (see components.py's page()), so anything here that
+ * targets a real class name is a deliberate, scoped addition on top of it —
+ * never a full redefinition.
+ *
+ * Token coverage: every colour/size value below either uses a real token or
+ * has one added to tokens.css for it (see --icon-size-xl). The exceptions
+ * are flex-basis/min-width/max-width figures on responsive flex children
+ * (e.g. 200/220/280/320/520/240px on .tracking-card__status-body,
+ * .promo-card__body, .tracking-card__postcode-form .form-input,
+ * .tracking-history__disclaimer) — these are wrap-breakpoint mechanics, not
+ * design values, and the real system doesn't tokenize this category either
+ * (e.g. .site-footer__inner's `grid-template-columns: 220px 1fr` in
+ * components.css) — plus the .tracking-history__dot/::after positioning
+ * offsets (2/4/7/20px), which are one-off geometry for centring a dot and
+ * its connecting line rather than a reusable design value.
+ */
+
+button { font-family: inherit; cursor: pointer; }
+
+/* The real .ds-link is only ever used on <a> in the design system's own
+   docs; "Show More" needs to be a <button> (no href, just a JS toggle), so
+   it needs the UA button chrome (background/border/padding) stripped —
+   otherwise .ds-link's colour/underline render correctly but sit inside a
+   default grey button box, which reads as "wrong styling" rather than a
+   plain text link. */
+button.ds-link {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* ================= Layout shell =================
+   Prototype-only wrapper — the real system has no page-level shell class
+   since pages aren't assembled from a shared skeleton like this. */
+
+.page-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page-container--desktop {
+  max-width: var(--layout-max-width);
+  padding: var(--space-32) var(--space-32) var(--space-80);
+}
+
+.page-container--mobile {
+  max-width: var(--content-max-mobile);
+  padding: var(--space-20) var(--space-16) var(--space-48);
+}
+
+/* Prototype-only addition — NOT a real token. These static pages simulate
+   "the mobile template" as a fixed-width frame rather than one fluid
+   responsive page, since that's how the brief asked for them to be
+   reviewed. Desktop uses the real --layout-max-width instead of inventing
+   a parallel token; mobile has no real equivalent to point at. */
+:root {
+  --content-max-mobile: 480px;
+}
+
+/* Real .site-header has no notion of a fixed mobile frame (it's naturally
+   responsive) — this modifier exists only so the mobile page's header
+   matches the narrower simulated frame above. */
+.site-header--mobile { padding: 0 var(--space-16); }
+
+/* ================= Footer =================
+   PLACEHOLDER ONLY — not the real .site-footer component. The real one
+   (see components.css) is a much larger grid with brand/social/country/
+   app-badge/nav columns; this page's brief always treated the footer as
+   "existing, unchanged" and out of scope. Named .proto-footer specifically
+   so it can never collide with the real .site-footer class — swap this
+   block out for the genuine component rather than renaming it back. */
+
+.proto-footer {
+  width: 100%;
+  background: var(--surface-footer);
+  margin-top: auto;
+}
+
+.proto-footer__inner {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.proto-footer__inner--desktop {
+  max-width: var(--layout-max-width);
+  padding: var(--space-24) var(--space-32);
+}
+
+.proto-footer__inner--mobile {
+  max-width: var(--content-max-mobile);
+  padding: var(--space-24) var(--space-16);
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.proto-footer__logo {
+  font-size: var(--font-size-subtitle-2);
+  line-height: var(--line-height-subtitle-2);
+  font-weight: var(--font-weight-bold);
+  color: var(--surface-base);
+}
+
+.proto-footer__note {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  color: rgba(255, 255, 255, 0.7); /* matches the real .site-footer's own secondary-text colour exactly (components.css) — not a token there either, so not one here */
+}
+
+/* ================= Tracking status card =================
+   New component — not yet in the design system. Follows .card--elevated's
+   own convention (shadow carries the surface, no border) and the
+   __element naming every other component uses. */
+
+.tracking-card {
+  /* Gap to the next panel (.tracking-history) matches
+     purchase-journey-structure.md's "Stacking multiple panels" rule
+     (gap: var(--space-24)) exactly, rather than the --space-8 this used to
+     be before tracking-history existed. */
+  background: var(--surface-base);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-32);
+  margin-bottom: var(--space-24);
+}
+
+.tracking-card--mobile {
+  padding: var(--space-20);
+}
+
+.tracking-card__refs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24) var(--space-32);
+  flex-wrap: wrap;
+}
+
+.tracking-card--mobile .tracking-card__refs {
+  gap: var(--space-16) var(--space-20);
+}
+
+.tracking-card__courier {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  flex-shrink: 0;
+}
+
+.tracking-card__courier-logo {
+  height: var(--space-32);
+  width: auto;
+  display: block;
+}
+
+.tracking-card__refs-secondary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  flex-wrap: wrap;
+}
+
+.tracking-card--mobile .tracking-card__refs-secondary {
+  gap: var(--space-20);
+}
+
+.tracking-card__ref-label {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  color: var(--color-secondary);
+  text-transform: uppercase;
+}
+
+.tracking-card__ref-value {
+  font-size: var(--font-size-body-1);
+  line-height: var(--line-height-body-1);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-heading-primary);
+  margin-top: var(--space-2);
+}
+
+.tracking-card__ref-value--copy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.tracking-card__divider {
+  height: var(--border-width-sm);
+  background: var(--border-subtle);
+  margin: var(--space-24) 0;
+}
+
+.tracking-card--mobile .tracking-card__divider {
+  margin: var(--space-20) 0;
+}
+
+.tracking-card__status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+  flex-wrap: wrap;
+}
+
+.tracking-card--mobile .tracking-card__status {
+  gap: var(--space-16);
+}
+
+.tracking-card__status-icon {
+  width: var(--icon-size-xl);
+  height: var(--icon-size-xl);
+  border-radius: var(--radius-full);
+  background: var(--surface-brand-01);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tracking-card__status-body {
+  flex: 1 1 280px;
+  min-width: 220px;
+}
+
+.tracking-card__headline {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-h3);
+  color: var(--text-heading-primary);
+  margin: 0 0 var(--space-8);
+}
+
+.tracking-card--mobile .tracking-card__headline {
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+  letter-spacing: var(--letter-spacing-h4);
+}
+
+.tracking-card__description {
+  font-size: var(--font-size-body-1);
+  line-height: var(--line-height-body-1);
+  color: var(--text-body-primary);
+  margin: 0 0 var(--space-8);
+  max-width: 520px;
+}
+
+.tracking-card__eta-box {
+  /* 2px-effective border without a layout shift: a real 1px solid border
+     plus a 1px box-shadow ring, same technique the real system uses for
+     select-box selected/error emphasis (see .select-box:has(input:checked)
+     in components.css) rather than just bumping border-width, which would
+     resize the box. Colour comes from a status-tone modifier below, so
+     different tracking statuses are visibly distinct at a glance. */
+  border: var(--border-width-sm) solid var(--border-primary);
+  box-shadow: 0 0 0 1px transparent;
+  border-radius: var(--radius-md);
+  padding: var(--space-16) var(--space-24);
+  min-width: 200px;
+}
+
+/* Status tone — same colour system as .alert (info/warning/error/success),
+   border/box-shadow in the bold tone, background in the matching light
+   tone (per Angela, 2026-09-17). */
+.tracking-card__eta-box--info {
+  border-color: var(--color-info);
+  box-shadow: 0 0 0 1px var(--color-info);
+  background: var(--alert-info-light);
+}
+.tracking-card__eta-box--warning {
+  border-color: var(--color-warning);
+  box-shadow: 0 0 0 1px var(--color-warning);
+  background: var(--alert-warning-light);
+}
+.tracking-card__eta-box--error {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 1px var(--color-error);
+  background: var(--alert-error-light);
+}
+.tracking-card__eta-box--success {
+  border-color: var(--color-success);
+  box-shadow: 0 0 0 1px var(--color-success);
+  background: var(--alert-success-light);
+}
+
+.tracking-card--mobile .tracking-card__eta-box {
+  padding: var(--space-14) var(--space-18);
+  min-width: 0;
+  width: 100%;
+}
+
+.tracking-card__eta-date {
+  font-size: var(--font-size-subtitle-1);
+  line-height: var(--line-height-subtitle-1);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-heading-primary);
+  margin-top: var(--space-4);
+}
+
+.tracking-card__eta-time {
+  font-size: var(--font-size-body-2);
+  line-height: var(--line-height-body-2);
+  color: var(--text-body-primary);
+  margin-top: var(--space-2);
+}
+
+.tracking-card__actions-label {
+  font-size: var(--font-size-body-2);
+  line-height: var(--line-height-body-2);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  color: var(--text-heading-primary);
+  margin-bottom: var(--space-12);
+}
+
+.tracking-card__actions {
+  display: flex;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.tracking-card--mobile .tracking-card__actions {
+  flex-direction: column;
+}
+
+.tracking-card--mobile .tracking-card__actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ================= Postcode reveal (scoped addition) =================
+   New — not an .alert (per Angela, 2026-09-15). A plain heading (reuses
+   the real .subtitle-2 utility, colour added here since that utility is
+   size-agnostic) plus the postcode field + CTA underneath. Hidden by
+   default; toggled by the More Details button in tracking_card(). */
+
+.tracking-card__postcode {
+  margin-top: var(--space-16);
+}
+
+.tracking-card__postcode-heading {
+  color: var(--text-heading-primary);
+  margin: 0 0 var(--space-12);
+}
+
+.tracking-card__postcode-form {
+  display: flex;
+  gap: var(--space-10);
+  flex-wrap: wrap;
+}
+
+.tracking-card__postcode-form .form-input { flex: 1 1 200px; }
+
+.tracking-card--mobile .tracking-card__postcode-form { flex-direction: column; }
+.tracking-card--mobile .tracking-card__postcode-form .form-input { flex: none; width: 100%; }
+.tracking-card--mobile .tracking-card__postcode .btn { width: 100%; justify-content: center; }
+
+/* ================= Promo zone =================
+   New section wrapper. The "More For You" label uses the real .caption +
+   .eyebrow classes as-is (no redefinition here) — .eyebrow is documented
+   in components.css as "marketing pages only, not a standalone type
+   style", which fits this promo content and is why it's used here rather
+   than on the functional "Delivery Options" label in the tracking card. */
+
+.promo-zone {
+  margin-top: var(--space-40);
+}
+
+.tracking-card--mobile ~ .promo-zone,
+.page-container--mobile .promo-zone {
+  margin-top: var(--space-24);
+}
+
+/* Scoped spacing addition on top of the real .eyebrow — not a redefinition. */
+.promo-zone .eyebrow {
+  display: block;
+  margin: 0 0 var(--space-16);
+}
+
+/* 3-column grid, collapsing to a single column at the mobile breakpoint —
+   replaced the original single-column stack of horizontal-row cards
+   (Angela, 2026-09-16, after comparing both side by side). */
+.promo-stack {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-16);
+}
+
+.page-container--mobile .promo-stack {
+  grid-template-columns: 1fr;
+}
+
+/* ================= Promo card (single reusable component) =================
+   New component — not yet in the design system. Follows .card--elevated's
+   own convention (shadow carries the surface, no border). Internal layout
+   is vertical — icon, then heading, then body, then CTA. */
+
+.promo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-20);
+  background: var(--surface-base);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-24);
+}
+
+.promo-card--mobile {
+  padding: var(--space-20);
+}
+
+.promo-card__icon {
+  width: var(--space-48);
+  height: var(--space-48);
+  border-radius: var(--radius-full);
+  background: var(--surface-brand-01);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.promo-card__body {
+  flex: none;
+  width: 100%;
+}
+
+.promo-card__heading {
+  /* Matches the real .card__title convention for a compact info card
+     (subtitle-2, bold) rather than body-1. */
+  font-size: var(--font-size-subtitle-2);
+  line-height: var(--line-height-subtitle-2);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-heading-primary);
+}
+
+.promo-card__text {
+  font-size: var(--font-size-body-2);
+  line-height: var(--line-height-body-2);
+  color: var(--text-body-primary);
+  margin-top: var(--space-4);
+}
+
+.promo-card__cta {
+  flex-shrink: 0;
+  /* Pins the CTA to the bottom of the card — cards in the same grid row are
+     stretched to equal height by CSS Grid's default align-items: stretch,
+     so this is the only thing needed to line every CTA up on one baseline
+     regardless of how many lines the body copy above it runs to. */
+  margin-top: auto;
+}
+
+.promo-card--mobile .promo-card__cta.btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ================= Tracking history =================
+   New component — not yet in the design system. Sits directly under the
+   tracking card. Follows the same shadow-card / no-border surface
+   convention as .tracking-card and .promo-card. The section heading is a
+   bare <h2 class="h3"> (real h3/.h3 combinator rule already supplies size/
+   weight/colour/margin — no override needed). Badges reuse the real
+   .badge/.badge--* component as-is; see content.py for why the colours
+   deviate from the reference screenshot. */
+
+.tracking-history {
+  /* No margin-top of its own — the gap above comes from .tracking-card's
+     margin-bottom, one source of truth for the panel-stacking gap rather
+     than two competing margins relying on collapse. */
+  background: var(--surface-base);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-32);
+}
+
+.tracking-history--mobile {
+  padding: var(--space-20);
+}
+
+.tracking-history__intro {
+  color: var(--text-body-primary);
+  margin: 0 0 var(--space-16);
+}
+
+.tracking-history__ref {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--font-size-body-1);
+  line-height: var(--line-height-body-1);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-heading-primary);
+  margin-bottom: var(--space-24);
+}
+
+.tracking-history__timeline {
+  list-style: none;
+  margin: 0 0 var(--space-24);
+  padding: 0;
+}
+
+.tracking-history__event {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: 0 0 var(--space-24) var(--space-32);
+}
+
+/* Same [hidden]-vs-author-display fix as elsewhere in this file (see the
+   real system's own .select-box__location-map[hidden] precedent) — this
+   sets display:flex, so hiding a "Show More" row needs an explicit rule. */
+.tracking-history__event[hidden] { display: none; }
+
+.tracking-history__dot {
+  position: absolute;
+  left: var(--space-2);
+  top: 4px;
+  width: var(--space-12);
+  height: var(--space-12);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: var(--border-width-md) solid var(--border-primary);
+  background: var(--surface-base);
+}
+
+.tracking-history__event--active .tracking-history__dot {
+  left: 0;
+  top: var(--space-2);
+  width: var(--space-16);
+  height: var(--space-16);
+  border: none;
+  background: var(--color-secondary);
+}
+
+/* Connecting line to the next row — suppressed on the true last row, and
+   on whichever row currently precedes a hidden "Show More" row, so the
+   line never dangles below the last visible dot. */
+.tracking-history__event::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 20px;
+  bottom: 0;
+  width: var(--border-width-sm);
+  background: var(--border-subtle);
+}
+.tracking-history__event:last-child::after,
+.tracking-history__event:has(+ [hidden])::after {
+  display: none;
+}
+
+.tracking-history__event-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.tracking-history__event-title {
+  font-size: var(--font-size-body-1);
+  line-height: var(--line-height-body-1);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-heading-primary);
+  margin: 0 0 var(--space-4);
+}
+
+.tracking-history__event--active .tracking-history__event-title {
+  color: var(--color-secondary);
+}
+
+.tracking-history__event-meta {
+  font-size: var(--font-size-body-2);
+  line-height: var(--line-height-body-2);
+  color: var(--text-body-disabled);
+  margin: 0;
+}
+
+.tracking-history__event .badge {
+  flex-shrink: 0;
+  margin-top: var(--space-2);
+}
+
+/* Sits above the footer/local-tracking CTA now, not below it. */
+.tracking-history__more {
+  display: inline-block;
+  margin: 0 0 var(--space-24);
+}
+
+.tracking-history__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-16);
+}
+
+.tracking-history__disclaimer {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  color: var(--text-body-disabled);
+  margin: 0;
+  flex: 1 1 240px;
+}
+
+.tracking-history--mobile .tracking-history__footer {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tracking-history--mobile .tracking-history__footer .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* flex:1 1 240px on .tracking-history__disclaimer is a horizontal
+   flex-basis — once the footer switches to flex-direction:column above,
+   the same shorthand reads as a *height* instead, stretching the
+   disclaimer to a 240px-tall box. Same bug/fix as .alert__form .form-input
+   on mobile elsewhere in this file. */
+.tracking-history--mobile .tracking-history__disclaimer {
+  flex: none;
+  width: 100%;
+}

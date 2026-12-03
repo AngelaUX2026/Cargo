@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import Tax &amp; Duties - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="parcel-details.html">Parcel Details</a>
+        <span class="sep">/</span>
+        <span class="current">Import Tax &amp; Duties</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Import Tax &amp; Duties</h1>
+            <p class="ds-page-intro">Shown on the Parcel Details step for international shipments. Lets the customer choose who pays import taxes and duties — the sender (pre-paid, DDP) or the recipient on delivery (DDU). Includes an expandable info panel explaining the benefit of pre-paying.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The customer is sending internationally to a country that charges import duties or taxes</li>
+                  <li>The chosen courier supports DDP (Delivered Duty Paid) as an option</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Sending domestically within Great Britain — no import duties apply</li>
+                  <li>The courier does not support pre-paid duty options</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Why Pay? Panel -->
+          <section class="ds-section" id="why-pay-panel" data-section>
+            <h2 class="ds-section__title">Why Pay? Panel</h2>
+            <p class="ds-section__description">A persistent info panel embedded inside the Import Tax &amp; Duties journey panel. It appears in all variants — including when DDP is unavailable — to explain the benefits of pre-paying taxes and duties before the parcel is sent. The panel uses the <code>parcel-info-banner</code> component with the Tax &amp; Duties illustration and a 3-item checklist.</p>
+            <p class="ds-section__description" style="margin-top:var(--space-8);">Future state: the messaging inside this panel will adapt depending on the customer's selection — for example, showing different copy when the customer chooses DDU (recipient pays) to encourage them to reconsider.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="background: var(--surface-bg); padding: var(--space-32);">
+                <div id="why-pay-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="why-pay-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- DDU/DDP Variants -->
+          <section class="ds-section" id="ddu-ddp-variants" data-section>
+            <h2 class="ds-section__title">DDU/DDP Variants</h2>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="DDU/DDP variants">
+                  <button class="tag tag--active" data-variant="ddu-only">DDU/DDP Only</button>
+                  <button class="tag" data-variant="ddu-ddp-options">DDU/DDP Options</button>
+                  <button class="tag" data-variant="ddu-ddp-yes">DDU/DDP - Yes</button>
+                  <button class="tag" data-variant="ddu-ddp-no">DDU/DDP - No</button>
+                </div>
+                <p id="itd-variant-description" class="ds-variant-description"></p>
+                <div id="itd-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="itd-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- IOSS Variants -->
+          <section class="ds-section" id="ioss-variants" data-section>
+            <h2 class="ds-section__title">IOSS Variants</h2>
+            <p class="ds-section__description">When a shipment may qualify for IOSS (Import One Stop Shop) exemption, the customer is asked where they sold their item. Depending on the marketplace selected and route, additional DDU/DDP options may appear.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background:var(--surface-bg); padding:var(--space-32); gap:0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="IOSS variants">
+                  <button class="tag tag--active" data-ioss-variant="ioss">IOSS</button>
+                  <button class="tag" data-ioss-variant="marketplace">Marketplace</button>
+                  <button class="tag" data-ioss-variant="ioss-ddu-ddp">IOSS, DDU &amp; DDP</button>
+                  <button class="tag" data-ioss-variant="ioss-ddu-ddp-ioss">Chooses IOSS</button>
+                  <button class="tag" data-ioss-variant="ioss-ddu-ddp-yes">Chooses DDU/DDP</button>
+                </div>
+                <p id="ioss-variant-description" class="ds-variant-description"></p>
+                <div id="ioss-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="ioss-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Panel wrapper</td>
+                    <td><code>journey-panel</code></td>
+                    <td>Standard journey panel containing the duty payment heading, radio options, Why Pay? Panel, and CTA row</td>
+                  </tr>
+                  <tr>
+                    <td>Radio option group</td>
+                    <td><code>duty-radio-group</code></td>
+                    <td>Flex column container for the DDP and DDU radio rows. Only shown when DDP is available (not in the DDU/DDP Only variant)</td>
+                  </tr>
+                  <tr>
+                    <td>Radio option row</td>
+                    <td><code>duty-radio-option</code></td>
+                    <td>Label wrapping a <code>ds-radio</code> input and a <code>duty-radio-option__label</code> span. One row per choice (DDP / DDU)</td>
+                  </tr>
+                  <tr>
+                    <td>Option label</td>
+                    <td><code>duty-radio-option__label</code></td>
+                    <td>Text label for the radio option. In the DDP - Yes variant, also wraps a <code>duty-radio-option__detail</code> block</td>
+                  </tr>
+                  <tr>
+                    <td>Charge detail block</td>
+                    <td><code>duty-radio-option__detail</code></td>
+                    <td>Shown below the DDP label when that option is selected. Contains the <code>duty-radio-option__charge</code> bold line and an explanatory paragraph</td>
+                  </tr>
+                  <tr>
+                    <td>Charge amount line</td>
+                    <td><code>duty-radio-option__charge</code></td>
+                    <td>Bold summary of the charge applied — e.g. "The following charge of: £XX.XX has been applied to your order."</td>
+                  </tr>
+                  <tr>
+                    <td>Why Pay? Panel</td>
+                    <td><code>parcel-info-banner</code></td>
+                    <td>Embedded inside the journey panel with <code>margin-top: var(--space-24)</code>. Shows the Tax &amp; Duties illustration, a heading, and a 3-item benefit checklist. Present in all variants.</td>
+                  </tr>
+                  <tr>
+                    <td>Checklist</td>
+                    <td><code>parcel-info-banner__checklist</code></td>
+                    <td>Unordered list of benefits inside the Why Pay? Panel — each item uses <code>parcel-info-banner__checklist-item</code> with a brand check SVG icon</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Panel background</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code> solid <code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">1px solid #EDEEF0</td><td></td><td>Panel border</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Panel border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-32</code></td><td class="ds-token-value">32px</td><td></td><td>Panel padding (desktop)</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Heading colour</td></tr>
+                  <tr><td><code class="ds-token-name">--space-16</code></td><td class="ds-token-value">16px</td><td></td><td>Option gap</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Section gap (between panels)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page nav -->
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#why-pay-panel" class="ds-on-page-nav__link">Why Pay? Panel</a>
+          <a href="#ddu-ddp-variants" class="ds-on-page-nav__link">DDU/DDP Variants</a>
+          <a href="#ioss-variants" class="ds-on-page-nav__link">IOSS Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+
+  var CHECK_ICON = '<svg class="parcel-info-banner__checklist-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>';
+
+  var WHY_PAY_PANEL = '\n  <div class="parcel-info-banner" style="margin-top:var(--space-24);">\n    <img class="parcel-info-banner__img" src="../assets/images/Tax-Duties-IMG.png?v=2" alt="" aria-hidden="true">\n    <div class="parcel-info-banner__body">\n      <p class="parcel-info-banner__heading">Why Choose to Pay Taxes and Duties Before You Send?</p>\n      <ul class="parcel-info-banner__checklist">\n        <li class="parcel-info-banner__checklist-item">' + CHECK_ICON + '<span><strong>Faster</strong> - Quicker processing at customs.</span></li>\n        <li class="parcel-info-banner__checklist-item">' + CHECK_ICON + '<span><strong>Cheaper</strong> - Charges are less than what the recipient would pay.</span></li>\n        <li class="parcel-info-banner__checklist-item">' + CHECK_ICON + '<span><strong>Better Experience</strong> - No charges for the recipient.</span></li>\n      </ul>\n    </div>\n  </div>';
+
+  var VARIANTS = {
+    'ddu-only': {
+      description: 'DDP is not yet available because the customer has not provided tariff codes and item descriptions. The Why Pay? Panel is shown to encourage them to complete their customs information.',
+      html: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Import Tax &amp; Duties</h3>\n  <p style="margin-top:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">We can\'t offer DDP options until you have provided tariff codes and descriptions for your parcel\'s contents.</p>' + WHY_PAY_PANEL + '\n</div>'
+    },
+    'ddu-ddp-options': {
+      description: 'Both payment options are available. The customer chooses whether they (DDP) or the recipient (DDU) will pay import taxes and duties.',
+      html: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Import Tax &amp; Duties</h3>\n  <p style="margin-top:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Would you like to pay the taxes and import duties to ensure faster processing and no charges for the recipient?</p>\n  <div class="duty-radio-group">\n    <label class="duty-radio-option">\n      <input type="radio" class="ds-radio" name="duty-payment" value="ddp">\n      <span class="duty-radio-option__label">Yes, I\'ll pay for any taxes and duties. (DDP)</span>\n    </label>\n    <label class="duty-radio-option">\n      <input type="radio" class="ds-radio" name="duty-payment" value="ddu">\n      <span class="duty-radio-option__label">No, the recipient will pay for any taxes and duties. (DDU)</span>\n    </label>\n  </div>' + WHY_PAY_PANEL + '\n</div>'
+    },
+    'ddu-ddp-yes': {
+      description: 'The customer has selected DDP (they will pay). The charge applied to the order is shown below the selected option.',
+      html: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Import Tax &amp; Duties</h3>\n  <p style="margin-top:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Would you like to pay the taxes and import duties to ensure faster processing and no charges for the recipient?</p>\n  <div class="duty-radio-group">\n    <label class="duty-radio-option">\n      <input type="radio" class="ds-radio" name="duty-payment" value="ddp" checked>\n      <span class="duty-radio-option__label">\n        Yes, I\'ll pay for any taxes and duties. (DDP)\n        <span class="duty-radio-option__detail">\n          <span class="duty-radio-option__charge">The following charge of: £XX.XX has been applied to your order.</span>\n          <span>This is an estimate based on the information provided. The actual charge may vary.</span>\n        </span>\n      </span>\n    </label>\n    <label class="duty-radio-option">\n      <input type="radio" class="ds-radio" name="duty-payment" value="ddu">\n      <span class="duty-radio-option__label">No, the recipient will pay for any taxes and duties. (DDU)</span>\n    </label>\n  </div>' + WHY_PAY_PANEL + '\n</div>'
+    },
+    'ddu-ddp-no': {
+      description: 'The customer has selected DDU (recipient pays on delivery). The Why Pay? Panel remains visible to encourage reconsideration.',
+      html: '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Import Tax &amp; Duties</h3>\n  <p style="margin-top:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Would you like to pay the taxes and import duties to ensure faster processing and no charges for the recipient?</p>\n  <div class="duty-radio-group">\n    <label class="duty-radio-option">\n      <input type="radio" class="ds-radio" name="duty-payment" value="ddp">\n      <span class="duty-radio-option__label">Yes, I\'ll pay for any taxes and duties. (DDP)</span>\n    </label>\n    <label class="duty-radio-option">\n      <input type="radio" class="ds-radio" name="duty-payment" value="ddu" checked>\n      <span class="duty-radio-option__label">No, the recipient will pay for any taxes and duties. (DDU)</span>\n    </label>\n  </div>' + WHY_PAY_PANEL + '\n</div>'
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('itd-variant-description').textContent = v.description;
+    document.getElementById('itd-demo-canvas').innerHTML = v.html;
+    document.getElementById('itd-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('ddu-only');
+
+  var WHY_PAY_STANDALONE = '<div class="parcel-info-banner">\n  <img class="parcel-info-banner__img" src="../assets/images/Tax-Duties-IMG.png?v=2" alt="" aria-hidden="true">\n  <div class="parcel-info-banner__body">\n    <p class="parcel-info-banner__heading">Why Choose to Pay Taxes and Duties Before You Send?</p>\n    <ul class="parcel-info-banner__checklist">\n      <li class="parcel-info-banner__checklist-item">' + CHECK_ICON + '<span><strong>Faster</strong> - Quicker processing at customs.</span></li>\n      <li class="parcel-info-banner__checklist-item">' + CHECK_ICON + '<span><strong>Cheaper</strong> - Charges are less than what the recipient would pay.</span></li>\n      <li class="parcel-info-banner__checklist-item">' + CHECK_ICON + '<span><strong>Better Experience</strong> - No charges for the recipient.</span></li>\n    </ul>\n  </div>\n</div>';
+  document.getElementById('why-pay-demo-canvas').innerHTML = WHY_PAY_STANDALONE;
+  document.getElementById('why-pay-demo-code').textContent = WHY_PAY_STANDALONE;
+})();
+</script>
+
+<script>
+(function () {
+
+  var CHECK_ICON_IOSS = '<svg class="parcel-info-banner__checklist-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>';
+
+  var IOSS_WHY_PAY = '<div class="parcel-info-banner" style="margin-top:var(--space-24);">\n  <img class="parcel-info-banner__img" src="../assets/images/Tax-Duties-IMG.png?v=2" alt="" aria-hidden="true">\n  <div class="parcel-info-banner__body">\n    <p class="parcel-info-banner__heading">Why Choose to Pay Taxes and Duties Before You Send?</p>\n    <ul class="parcel-info-banner__checklist">\n      <li class="parcel-info-banner__checklist-item">' + CHECK_ICON_IOSS + '<span><strong>Faster</strong> - Quicker processing at customs.</span></li>\n      <li class="parcel-info-banner__checklist-item">' + CHECK_ICON_IOSS + '<span><strong>Cheaper</strong> - Charges are less than what the recipient would pay.</span></li>\n      <li class="parcel-info-banner__checklist-item">' + CHECK_ICON_IOSS + '<span><strong>Better Experience</strong> - No charges for the recipient.</span></li>\n    </ul>\n  </div>\n</div>';
+
+  var IOSS_PANEL_HEADER = '<div class="journey-panel">\n  <h3 class="journey-panel__heading">Import Tax &amp; Duties*</h3>\n  <p style="margin-top:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">If you sold your item through a marketplace using IOSS, select or provide the IOSS number below. This confirms VAT has been collected and paid by the marketplace, so your buyer won\'t need to pay before delivery.</p>\n  <a href="#" class="ds-link ds-link--body-2" style="margin-top:var(--space-8);display:inline-block;">Click Here to Find Out More About IOSS</a>\n  <p style="margin-top:var(--space-24);font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);">Where Did You Sell Your Item?</p>';
+
+  // 6 tiles laid out as a fixed 3x2 grid (.marketplace-grid) - 5 marketplaces
+  // plus one spacer, since "Other" has no logo to show.
+  var MARKETPLACE_LOGOS = {
+    amazon: '../assets/partners/marketplaces/Amazon.svg',
+    ebay: '../assets/partners/marketplaces/Ebay.svg',
+    etsy: '../assets/partners/marketplaces/Etsy.svg',
+    noths: '../assets/partners/marketplaces/NOTHS.svg'
+  };
+  function marketplaceTile(value, label, selected) {
+    var logo = MARKETPLACE_LOGOS[value];
+    var brand = logo
+      ? '<img src="' + logo + '" alt="' + label + '" class="marketplace-tile__logo">'
+      : '<span class="marketplace-tile__brand">' + label + '</span>';
+    return '<label class="marketplace-tile' + (selected ? ' marketplace-tile--selected' : '') + '">' +
+      '<input type="radio" class="ds-radio" name="ioss-mp" value="' + value + '"' + (selected ? ' checked' : '') + '>' +
+      brand +
+    '</label>';
+  }
+  function marketplaceGrid(selectedValue) {
+    var tiles = [
+      ['amazon', 'Amazon'], ['ebay', 'eBay'], ['etsy', 'Etsy'],
+      ['noths', 'Not On The High Street'], ['other', 'Other']
+    ].map(function (t) { return marketplaceTile(t[0], t[1], t[0] === selectedValue); }).join('');
+    return '<div class="marketplace-grid">' + tiles + '<div class="marketplace-tile marketplace-tile--spacer"></div></div>';
+  }
+
+  var GRID_OTHER = marketplaceGrid('other');
+  var GRID_EBAY = marketplaceGrid('ebay');
+
+  var IOSS_NUMBER_FIELD = '\n  <div class="form-group" style="margin-top:var(--space-16);max-width:var(--content-width-form);">\n    <label class="form-label" for="ioss-num">IOSS Number <span class="form-label__optional">(Optional)</span></label>\n    <input type="text" class="form-input" id="ioss-num">\n    <span class="form-hint">If you have an IOSS number please provide it here</span>\n  </div>';
+
+  var DDU_DDP_OPTIONS_NONE = '\n  <hr style="border:none;border-top:var(--border-width-sm) solid var(--border-subtle);margin:var(--space-24) 0;">\n  <p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin-bottom:var(--space-16);">Would You Like to Pay the Taxes and Import Duties to Ensure Faster Processing and No Charges for the Recipient?</p>\n  <div class="duty-radio-group" style="margin-top:0;">\n    <label class="duty-radio-option"><input type="radio" class="ds-radio" name="ioss-duty" value="ddp"><span class="duty-radio-option__label">Yes, I\'ll pay for any taxes and duties. (DDP)</span></label>\n    <label class="duty-radio-option"><input type="radio" class="ds-radio" name="ioss-duty" value="ddu"><span class="duty-radio-option__label">No, the recipient will pay for any taxes and duties. (DDU)</span></label>\n    <label class="duty-radio-option"><input type="radio" class="ds-radio" name="ioss-duty" value="ioss"><span class="duty-radio-option__label">I have an IOSS number.</span></label>\n  </div>';
+
+  var DDU_DDP_OPTIONS_IOSS = '\n  <hr style="border:none;border-top:var(--border-width-sm) solid var(--border-subtle);margin:var(--space-24) 0;">\n  <p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin-bottom:var(--space-16);">Would You Like to Pay the Taxes and Import Duties to Ensure Faster Processing and No Charges for the Recipient?</p>\n  <div class="duty-radio-group" style="margin-top:0;">\n    <label class="duty-radio-option"><input type="radio" class="ds-radio" name="ioss-duty" value="ddp"><span class="duty-radio-option__label">Yes, I\'ll pay for any taxes and duties. (DDP)</span></label>\n    <label class="duty-radio-option"><input type="radio" class="ds-radio" name="ioss-duty" value="ddu"><span class="duty-radio-option__label">No, the recipient will pay for any taxes and duties. (DDU)</span></label>\n    <label class="duty-radio-option"><input type="radio" class="ds-radio" name="ioss-duty" value="ioss" checked><span class="duty-radio-option__label">I have an IOSS number.</span></label>\n  </div>' + IOSS_NUMBER_FIELD;
+
+  var DDU_DDP_OPTIONS_DDP = '\n  <hr style="border:none;border-top:var(--border-width-sm) solid var(--border-subtle);margin:var(--space-24) 0;">\n  <p style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin-bottom:var(--space-16);">Would You Like to Pay the Taxes and Import Duties to Ensure Faster Processing and No Charges for the Recipient?</p>\n  <div class="duty-radio-group" style="margin-top:0;">\n    <label class="duty-radio-option"><input type="radio" class="ds-radio" name="ioss-duty" value="ddp" checked><span class="duty-radio-option__label">Yes, I\'ll pay for any taxes and duties. (DDP)<span class="duty-radio-option__detail"><span class="duty-radio-option__charge">The Following Charge of: £XX.XX Has Been Applied to Your Order.</span><span>This amount is based on the contents, commodity code, and declared value. Any misdeclaration may result in additional customs charges. An admin fee of £4.50 is included and the total charges are less than what your recipient would pay.</span></span></span></label>\n    <label class="duty-radio-option"><input type="radio" class="ds-radio" name="ioss-duty" value="ddu"><span class="duty-radio-option__label">No, the recipient will pay for any taxes and duties. (DDU)</span></label>\n    <label class="duty-radio-option"><input type="radio" class="ds-radio" name="ioss-duty" value="ioss"><span class="duty-radio-option__label">I have an IOSS number.</span></label>\n  </div>';
+
+  var IOSS_VARIANTS = {
+    'ioss': {
+      description: 'Default state — "Other" is always pre-selected. The customer has indicated they sold through a non-listed platform. An optional IOSS number field is shown so they can provide their IOSS number if they have one.',
+      html: IOSS_PANEL_HEADER + '\n' + GRID_OTHER + IOSS_NUMBER_FIELD + '\n</div>'
+    },
+    'marketplace': {
+      description: 'eBay selected. A recognised IOSS-registered marketplace has been chosen. No IOSS number input is needed as VAT is collected by the marketplace.',
+      html: IOSS_PANEL_HEADER + '\n' + GRID_EBAY + '\n</div>'
+    },
+    'ioss-ddu-ddp': {
+      description: 'Default state — "Other" is always pre-selected. DDU/DDP options are available for the route. The customer must choose whether they or the recipient pays import taxes and duties, or confirm they have an IOSS number.',
+      html: IOSS_PANEL_HEADER + '\n' + GRID_OTHER + DDU_DDP_OPTIONS_NONE + IOSS_WHY_PAY + '\n</div>'
+    },
+    'ioss-ddu-ddp-ioss': {
+      description: 'The customer has selected "I have an IOSS number." The IOSS number input appears below the radio options.',
+      html: IOSS_PANEL_HEADER + '\n' + GRID_OTHER + DDU_DDP_OPTIONS_IOSS + IOSS_WHY_PAY + '\n</div>'
+    },
+    'ioss-ddu-ddp-yes': {
+      description: 'The customer has selected DDP (they pay). The charge applied to the order is shown below the selected option.',
+      html: IOSS_PANEL_HEADER + '\n' + GRID_OTHER + DDU_DDP_OPTIONS_DDP + IOSS_WHY_PAY + '\n</div>'
+    }
+  };
+
+  function renderIOSS(key) {
+    var v = IOSS_VARIANTS[key];
+    document.getElementById('ioss-variant-description').textContent = v.description;
+    document.getElementById('ioss-demo-canvas').innerHTML = v.html;
+    document.getElementById('ioss-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-ioss-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.iossVariant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-ioss-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { renderIOSS(btn.dataset.iossVariant); });
+  });
+
+  renderIOSS('ioss');
+
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

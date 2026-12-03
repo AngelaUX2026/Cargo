@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Example pages - Parcel2Go brand guide 2026</title>
+<meta name="description" content="The real Parcel2Go booking journey and account pages, built on the design system.">
+<link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="brand.css">
+<style>
+  .flow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  @media (max-width: 760px) { .flow { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* Dark elevation - on navy grounds a card is brighter than the ground, never a darker hole */
+  .win-card { position: relative; background: var(--elev-dark-fill); border-radius: 20px; overflow: hidden; border: 1px solid var(--elev-dark-edge); box-shadow: var(--elev-dark-shadow); transition: transform 260ms var(--ease-lift), border-color 260ms, box-shadow 260ms, background 260ms; }
+  .win-card:hover { transform: translateY(-4px); background: var(--elev-dark-fill-hover); border-color: rgba(255,255,255,0.18); box-shadow: var(--elev-dark-shadow-hover); }
+  @media (prefers-reduced-motion: reduce) { .win-card, .win-card:hover { transition: none; transform: none; } }
+
+  .win { position: relative; background: #fff; border-bottom: 1px solid var(--line-on-navy); }
+  .win-bar { height: 38px; background: #eef1f5; display: flex; align-items: center; gap: 14px; padding: 0 14px; border-bottom: 1px solid #e0e5ec; }
+  .win-dots { display: flex; gap: 6px; flex-shrink: 0; }
+  .win-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .win-dots i:nth-child(1){ background:#ff5f57; } .win-dots i:nth-child(2){ background:#febc2e; } .win-dots i:nth-child(3){ background:#28c840; }
+  .win-url { flex: 1; background: #fff; border-radius: var(--r-full); height: 22px; display: flex; align-items: center; padding: 0 12px; font-size: 11.5px; color: #5b6b7b; font-family: ui-monospace, monospace; overflow: hidden; white-space: nowrap; }
+  .win-url svg { margin-right: 6px; flex-shrink: 0; }
+
+  .win-shot { position: relative; height: 300px; overflow: hidden; background: #fff; }
+  .win-shot iframe { width: 1440px; height: 1700px; border: 0; transform: scale(0.4); transform-origin: top left; pointer-events: none; }
+  @media (max-width: 1180px) { .win-shot iframe { transform: scale(0.34); } }
+  @media (max-width: 760px) { .win-shot { height: 340px; } .win-shot iframe { transform: scale(0.5); } }
+  @media (max-width: 520px) { .win-shot { height: 460px; } .win-shot iframe { width: 100%; height: 100%; transform: none; } .win-step { top: auto; bottom: 14px; left: auto; right: 14px; width: 36px; height: 36px; font-size: 14px; } } /* phones see each page's own mobile layout */
+
+  .win-step { position: absolute; top: 52px; left: 16px; z-index: 3;
+    width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;
+    box-shadow: 0 1px 2px rgba(0,10,40,0.30), 0 6px 14px -4px rgba(0,10,40,0.45); border: 2px solid rgba(255,255,255,0.9); }
+
+  .win-caption { padding: 20px 22px 24px; }
+  .win-caption h3 { font-size: 21px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+  .win-caption p { font-size: 14px; line-height: 1.55; color: var(--on-navy-muted); margin-top: 8px; }
+  .win-open { margin-top: 14px; font-size: 14px; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 6px; }
+  .win-card:hover .win-open { text-decoration: underline; text-underline-offset: 4px; }
+</style>
+</head>
+<body>
+
+  <!-- Site header: js/site-header.js (shared with the design system) -->
+
+<header class="section on-hero" style="padding-top:clamp(64px,8vw,100px);padding-bottom:var(--s-8)">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Example pages</p>
+    <h1 class="t-h1 reveal reveal-d1" style="color:var(--navy);margin-top:16px;max-width:20ch">The real journey, on the new system.</h1>
+    <p class="lede reveal reveal-d2" style="margin-top:20px">The live Parcel2Go booking pages, rebuilt on the refreshed design system - a white, soft-gradient hero led by a custom parcel, navy doing the work below it, green kept for the one primary action per screen, real courier logos and the two-price service tile. The refresh is branding only - grounds, surfaces, imagery and words. The quote box, forms and flow work exactly as they do today. Follow the flow end to end, or open any page full screen.</p>
+  </div>
+</header>
+
+<!-- Booking journey -->
+<section class="section on-navy">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">The live booking journey</p>
+    <h2 class="t-h2 reveal reveal-d1" style="color:#fff;margin-top:12px;margin-bottom:28px">Homepage to confirmation, in seven steps</h2>
+
+    <div class="flow">
+
+      <div class="win-card reveal">
+        <a class="card-link" href="example-pages/journey/homepage.html" aria-label="Open homepage" style="position:absolute;inset:0;z-index:4"></a>
+        <div class="win">
+          <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div><div class="win-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>parcel2go.com</div></div>
+          <span class="win-step">1</span>
+          <div class="win-shot"><iframe src="example-pages/journey/homepage.html" loading="lazy" title="Homepage" tabindex="-1"></iframe></div>
+        </div>
+        <div class="win-caption"><h3>Homepage</h3><p>The inset white hero led by a custom parcel, the quick quote as it works today, the real courier wall, and people who breathe on hover.</p><span class="win-open">Open full page →</span></div>
+      </div>
+
+      <div class="win-card reveal reveal-d1">
+        <a class="card-link" href="example-pages/journey/quote-results.html" aria-label="Open quote results" style="position:absolute;inset:0;z-index:4"></a>
+        <div class="win">
+          <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div><div class="win-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>parcel2go.com/quote</div></div>
+          <span class="win-step">2</span>
+          <div class="win-shot"><iframe src="example-pages/journey/quote-results.html" loading="lazy" title="Quote results" tabindex="-1"></iframe></div>
+        </div>
+        <div class="win-caption"><h3>Quote results</h3><p>The service tile in the wild - two prices, with and without protection, per courier.</p><span class="win-open">Open full page →</span></div>
+      </div>
+
+      <div class="win-card reveal">
+        <a class="card-link" href="example-pages/journey/address.html" aria-label="Open address details" style="position:absolute;inset:0;z-index:4"></a>
+        <div class="win">
+          <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div><div class="win-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>parcel2go.com/address</div></div>
+          <span class="win-step">3</span>
+          <div class="win-shot"><iframe src="example-pages/journey/address.html" loading="lazy" title="Address details" tabindex="-1"></iframe></div>
+        </div>
+        <div class="win-caption"><h3>Address details</h3><p>Stepper, floating-label forms and the sticky order rail.</p><span class="win-open">Open full page →</span></div>
+      </div>
+
+      <div class="win-card reveal reveal-d1">
+        <a class="card-link" href="example-pages/journey/parcel.html" aria-label="Open parcel details" style="position:absolute;inset:0;z-index:4"></a>
+        <div class="win">
+          <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div><div class="win-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>parcel2go.com/parcel</div></div>
+          <span class="win-step">4</span>
+          <div class="win-shot"><iframe src="example-pages/journey/parcel.html" loading="lazy" title="Parcel details" tabindex="-1"></iframe></div>
+        </div>
+        <div class="win-caption"><h3>Parcel details</h3><p>Size and weight, add-ons and protection options.</p><span class="win-open">Open full page →</span></div>
+      </div>
+
+      <div class="win-card reveal">
+        <a class="card-link" href="example-pages/journey/summary.html" aria-label="Open order summary" style="position:absolute;inset:0;z-index:4"></a>
+        <div class="win">
+          <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div><div class="win-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>parcel2go.com/summary</div></div>
+          <span class="win-step">5</span>
+          <div class="win-shot"><iframe src="example-pages/journey/summary.html" loading="lazy" title="Order summary" tabindex="-1"></iframe></div>
+        </div>
+        <div class="win-caption"><h3>Order summary</h3><p>Order breakdown, protection and delivery guarantee before pay.</p><span class="win-open">Open full page →</span></div>
+      </div>
+
+      <div class="win-card reveal reveal-d1">
+        <a class="card-link" href="example-pages/journey/payment.html" aria-label="Open payment" style="position:absolute;inset:0;z-index:4"></a>
+        <div class="win">
+          <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div><div class="win-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>parcel2go.com/payment</div></div>
+          <span class="win-step">6</span>
+          <div class="win-shot"><iframe src="example-pages/journey/payment.html" loading="lazy" title="Payment" tabindex="-1"></iframe></div>
+        </div>
+        <div class="win-caption"><h3>Payment</h3><p>Secure payment options with the order total held alongside.</p><span class="win-open">Open full page →</span></div>
+      </div>
+
+      <div class="win-card reveal">
+        <a class="card-link" href="example-pages/journey/confirmation.html" aria-label="Open confirmation" style="position:absolute;inset:0;z-index:4"></a>
+        <div class="win">
+          <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div><div class="win-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>parcel2go.com/confirmed</div></div>
+          <span class="win-step">7</span>
+          <div class="win-shot"><iframe src="example-pages/journey/confirmation.html" loading="lazy" title="Confirmation" tabindex="-1"></iframe></div>
+        </div>
+        <div class="win-caption"><h3>Confirmation</h3><p>Booked. The promise on P2G navy, with Sven handing over the parcel - then labels and what happens next.</p><span class="win-open">Open full page →</span></div>
+      </div>
+
+      <div class="win-card reveal reveal-d1">
+        <a class="card-link" href="example-pages/journey/intl-index.html" aria-label="Open international journey" style="position:absolute;inset:0;z-index:4"></a>
+        <div class="win">
+          <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div><div class="win-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>parcel2go.com/international</div></div>
+          <span class="win-step" style="background:var(--blue)">+</span>
+          <div class="win-shot"><iframe src="example-pages/journey/intl-index.html" loading="lazy" title="International journey" tabindex="-1"></iframe></div>
+        </div>
+        <div class="win-caption"><h3>International journey</h3><p>The same system for cross-border sending, with added customs steps.</p><span class="win-open">Open full page →</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Account & tracking -->
+<section class="section on-navy2">
+  <div class="section-inner">
+    <p class="t-eyebrow reveal">Account &amp; post-purchase</p>
+    <h2 class="t-h2 reveal reveal-d1" style="color:#fff;margin-top:12px;margin-bottom:28px">After the booking</h2>
+    <div class="flow">
+
+      <div class="win-card reveal">
+        <a class="card-link" href="example-pages/my-account.html" aria-label="Open my account" style="position:absolute;inset:0;z-index:4"></a>
+        <div class="win">
+          <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div><div class="win-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>parcel2go.com/account</div></div>
+          <div class="win-shot"><iframe src="example-pages/my-account.html" loading="lazy" title="My account" tabindex="-1"></iframe></div>
+        </div>
+        <div class="win-caption"><h3>My account</h3><p>Login area and order history with status badges and pagination.</p><span class="win-open">Open full page →</span></div>
+      </div>
+
+      <div class="win-card reveal reveal-d1">
+        <a class="card-link" href="example-pages/tracking.html" aria-label="Open tracking" style="position:absolute;inset:0;z-index:4"></a>
+        <div class="win">
+          <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div><div class="win-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5b6b7b" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>parcel2go.com/track</div></div>
+          <div class="win-shot"><iframe src="example-pages/tracking.html" loading="lazy" title="Tracking" tabindex="-1"></iframe></div>
+        </div>
+        <div class="win-caption"><h3>Tracking</h3><p>The status moment on the light hero ground, Sven on the case, and a warm timeline.</p><span class="win-open">Open full page →</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer">
+  <div class="footer-inner">
+    <img src="logo-white.svg" alt="Parcel2Go" style="height:22px;width:auto">
+    <span>Brand guide 2026 - internal reference. Ship like it matters.</span>
+    <span><a href="index.html">Brand identity</a> · <a href="ad-examples.html">Ad examples</a></span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<script src="../../js/site-header.js"></script>
+</body>
+</html>

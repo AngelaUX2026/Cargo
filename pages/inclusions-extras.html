@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inclusions &amp; Extras - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="order-summary-page.html">Order Summary Page</a>
+        <span class="sep">/</span>
+        <span class="current">Inclusions &amp; Extras</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Inclusions &amp; Extras</h1>
+            <p class="ds-page-intro">A single list covering what the service already includes and what the customer can still add. A tick means included, a secondary-colour plus means available to add. Keeping both in one list lets the customer see the full picture of their service without hunting across separate panels.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Summarising service features in a <a href="summary-accordion.html" class="ds-link ds-link--body-2">Summary Accordion</a></li>
+                  <li>Extras can still be added without leaving the Order Summary</li>
+                  <li>Customs documents or label downloads need surfacing against an order</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Selling an extra with full description and pricing — use <a href="upsells.html" class="ds-link ds-link--body-2">Upsells</a></li>
+                  <li>The customer must choose before continuing — use <a href="select-box.html" class="ds-link ds-link--body-2">Select Box</a></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Status markers -->
+          <section class="ds-section" id="status-markers" data-section>
+            <h2 class="ds-section__title">Status Markers</h2>
+            <p class="ds-section__description">The marker on the right of each row is the whole point of the component. It answers one question — is this already mine, or can I add it? Never mix the two meanings, and never use a marker for anything else.</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Marker</th>
+                    <th>Class</th>
+                    <th>Meaning</th>
+                    <th>Interactive</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Tick</td>
+                    <td><code>inclusions__status--included</code></td>
+                    <td>Already part of the service, at no extra cost</td>
+                    <td>No — the row is a <code>&lt;div&gt;</code></td>
+                  </tr>
+                  <tr>
+                    <td>Plus</td>
+                    <td><code>inclusions__status--available</code></td>
+                    <td>Not yet added. The price is stated in the label</td>
+                    <td>Yes — the row is a <code>&lt;button&gt;</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Inclusions and Extras variants">
+                  <button class="tag tag--active" data-variant="default">Default</button>
+                  <button class="tag" data-variant="upgrade">Service Upgrade</button>
+                  <button class="tag" data-variant="customs-warning">Customs Warning</button>
+                  <button class="tag" data-variant="mailing-formats">Mailing Formats</button>
+                  <button class="tag" data-variant="download-label">Download Label</button>
+                  <button class="tag" data-variant="customs-complete">Customs Complete</button>
+                </div>
+                <p id="ie-variant-description" class="ds-variant-description"></p>
+                <div id="ie-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="ie-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Wrapper</td>
+                    <td><code>inclusions</code></td>
+                    <td>Vertical stack, <code class="ds-token-name">--space-12</code> gap</td>
+                  </tr>
+                  <tr>
+                    <td>Row</td>
+                    <td><code>inclusions__row</code></td>
+                    <td>A <code>&lt;div&gt;</code> when included, a <code>&lt;button&gt;</code> when the extra can be added</td>
+                  </tr>
+                  <tr>
+                    <td>Leading icon</td>
+                    <td><code>inclusions__icon</code></td>
+                    <td>Identifies the feature — shield, phone, clock, printer. Marked <code>aria-hidden</code></td>
+                  </tr>
+                  <tr>
+                    <td>Label</td>
+                    <td><code>inclusions__label</code></td>
+                    <td>Flexes to fill. States the price inline for anything chargeable</td>
+                  </tr>
+                  <tr>
+                    <td>Status marker</td>
+                    <td><code>inclusions__status</code></td>
+                    <td>Filled circle with a tick or plus. Carries <code>role="img"</code> and an <code>aria-label</code></td>
+                  </tr>
+                  <tr>
+                    <td>Count pill</td>
+                    <td><code>inclusions__count</code></td>
+                    <td>Used by the mailing formats variant to show quantity per format</td>
+                  </tr>
+                  <tr>
+                    <td>Upgrade card</td>
+                    <td><code>inclusions__upgrade</code></td>
+                    <td>Bordered promo block for a faster or premium service</td>
+                  </tr>
+                  <tr>
+                    <td>Alerts</td>
+                    <td><code>alert alert--*</code></td>
+                    <td>Standard alerts for customs status. Appended below the rows</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Content rules -->
+          <section class="ds-section" id="content-rules" data-section>
+            <h2 class="ds-section__title">Content Rules</h2>
+            <ul class="ds-best-practices">
+              <li>Chargeable extras always state the price in the label, exc VAT — <em>Add Text for &pound;0.30 exc VAT</em>.</li>
+              <li>Free inclusions still state <em>&pound;0.00</em> where the customer might otherwise expect a charge, such as printing in shop.</li>
+              <li>Available extras lead with a verb: <em>Add</em>, <em>Upgrade</em>.</li>
+              <li>Included items are named as facts, not actions: <em>Delivery Guarantee</em>, not <em>Get Delivery Guarantee</em>.</li>
+              <li>Order rows with available extras first, then inclusions — what the customer can act on comes before what is already settled.</li>
+            </ul>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--space-12</code></td><td class="ds-token-value">12px</td><td></td><td>Row gap</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-size-md</code></td><td class="ds-token-value">20px</td><td></td><td>Icon size</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-size-md</code></td><td class="ds-token-value">20px</td><td></td><td>Marker size</td></tr>
+                  <tr><td><code class="ds-token-name">--icon-size-xs</code></td><td class="ds-token-value">12px</td><td></td><td>Marker glyph size</td></tr>
+                  <tr><td><code class="ds-token-name">--color-success</code></td><td class="ds-token-value">#197A3A</td><td><span class="ds-token-swatch" style="background:var(--color-success);"></span></td><td>Included marker</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Available marker</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-inverse</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--text-body-inverse);"></span></td><td>Marker glyph</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Count pill background</td></tr>
+                  <tr><td><code class="ds-token-name">--border-selected</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--border-selected);"></span></td><td>Upgrade card border</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Text size</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#status-markers" class="ds-on-page-nav__link">Status Markers</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#content-rules" class="ds-on-page-nav__link">Content Rules</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+
+  // Real icons from the Icons page.
+  var SHIELD = 'icon--protection';
+  var PHONE  = 'icon--mobile';
+  var CLOCK  = 'icon--delivery-guarantee';
+  var PRINT  = 'icon--printer';
+  var MAIL   = 'icon--envelope';
+
+  // Canonical alert icons — matches the icons used on the Alerts page for each variant.
+  var IC_INFO = '<svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>';
+  var IC_WARN = '<svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM17.0196 11.1919C16.9093 10.5703 17.3874 9.99998 18.0187 9.99998H21.9816C22.6129 9.99998 23.0909 10.5703 22.9807 11.1919L21.2126 21.1624C21.1267 21.6469 20.7056 22 20.2135 22H19.7868C19.2947 22 18.8736 21.6469 18.7876 21.1624L17.0196 11.1919ZM19.9361 30C18.2618 30 17 28.5355 17 27.0438C17 25.6083 18.0816 24 19.9361 24C21.764 24 23 25.407 23 27.0438C23 28.6504 21.8151 30 19.9361 30Z" fill="currentColor"/></svg>';
+  var IC_SUCCESS = '<svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.85786 5.85786C9.60859 2.10714 14.6957 0 20 0C25.3043 0 30.3914 2.10714 34.1421 5.85786C37.8929 9.60859 40 14.6957 40 20C40 25.3043 37.8929 30.3914 34.1421 34.1421C30.3914 37.8929 25.3043 40 20 40C14.6957 40 9.60859 37.8929 5.85786 34.1421C2.10714 30.3914 0 25.3043 0 20C0 14.6957 2.10714 9.60859 5.85786 5.85786ZM29.4159 16.4161C29.6019 16.2301 29.7494 16.0094 29.85 15.7664C29.9507 15.5234 30.0025 15.263 30.0025 15.0001C30.0025 14.7371 29.9507 14.4767 29.85 14.2337C29.7494 13.9908 29.6019 13.77 29.4159 13.5841C29.23 13.3981 29.0092 13.2506 28.7663 13.15C28.5233 13.0493 28.2629 12.9975 27.9999 12.9975C27.737 12.9975 27.4766 13.0493 27.2336 13.15C26.9906 13.2506 26.7699 13.3981 26.5839 13.5841L17.9999 22.1721L13.4159 17.5841C13.23 17.3981 13.0092 17.2506 12.7663 17.15C12.5233 17.0493 12.2629 16.9975 11.9999 16.9975C11.737 16.9975 11.4766 17.0493 11.2336 17.15C10.9906 17.2506 10.7699 17.3981 10.5839 17.5841C10.398 17.77 10.2505 17.9908 10.1498 18.2337C10.0492 18.4767 9.99741 18.7371 9.99741 19.0001C9.99741 19.263 10.0492 19.5234 10.1498 19.7664C10.2505 20.0094 10.398 20.2301 10.5839 20.4161L16.5839 26.4161C16.7697 26.6023 16.9904 26.7501 17.2334 26.8509C17.4764 26.9517 17.7369 27.0036 17.9999 27.0036C18.263 27.0036 18.5235 26.9517 18.7665 26.8509C19.0094 26.7501 19.2301 26.6023 19.4159 26.4161L29.4159 16.4161Z" fill="currentColor"/></svg>';
+
+  function row(label, iconClass, state) {
+    var markClass = state === 'included' ? 'icon--confirm-circle-fill' : 'icon--add-circle-fill';
+    var srText = state === 'included' ? 'Included' : 'Available to add';
+    var tag = state === 'included' ? 'div' : 'button';
+    var typeAttr = state === 'included' ? '' : ' type="button"';
+    return '\n  <' + tag + ' class="inclusions__row"' + typeAttr + '>\n' +
+'    <span class="inclusions__icon icon ' + iconClass + '" aria-hidden="true"></span>\n' +
+'    <span class="inclusions__label">' + label + '</span>\n' +
+'    <span class="inclusions__status inclusions__status--' + state + ' icon ' + markClass + '" role="img" aria-label="' + srText + '"></span>\n' +
+'  </' + tag + '>';
+  }
+
+  function countRow(label, count) {
+    return '\n  <div class="inclusions__row">\n' +
+'    <span class="inclusions__icon icon ' + MAIL + '" aria-hidden="true"></span>\n' +
+'    <span class="inclusions__label">' + label + '</span>\n' +
+'    <span class="inclusions__count">' + count + '</span>\n' +
+'  </div>';
+  }
+
+  var BASE_ROWS =
+    row('Add Parcel Protection for &pound;0.79 exc VAT', SHIELD, 'available') +
+    row('Add Text for &pound;0.30 exc VAT', PHONE, 'available') +
+    row('Delivery Guarantee', CLOCK, 'included') +
+    row('Print your label in shop for &pound;0.00', PRINT, 'included');
+
+  var PROTECTION_ROWS =
+    row('Full Parcel Protection', SHIELD, 'included') +
+    row('Delivery Guarantee', CLOCK, 'included');
+
+  var UPGRADE_CARD = '\n  <div class="inclusions__upgrade">\n' +
+'    <img src="../assets/partners/couriers/InPostDirect.svg" alt="InPost" class="inclusions__upgrade-logo">\n' +
+'    <p class="inclusions__upgrade-title">Need a Quicker Service?</p>\n' +
+'    <p class="inclusions__upgrade-text">Upgrade to an InPost Locker for &pound;0.60 exc VAT</p>\n' +
+'    <button class="btn btn--secondary btn--sm">Upgrade</button>\n' +
+'  </div>';
+
+  var CUSTOMS_WARNING = '\n  <div class="alert alert--warning" role="alert">\n' +
+'    ' + IC_WARN + '\n' +
+'    <div class="alert__content">\n' +
+'      <div class="alert__title">Important Information Regarding Your Parcel</div>\n' +
+'      <div class="alert__body">Parcels to the USA containing the following items must have the necessary customs documents. Please make sure you fill in any of the documents below to ensure your parcel is not delayed.</div>\n' +
+'    </div>\n' +
+'  </div>';
+
+  var CUSTOMS_WARNING_DOCS = '\n  <div class="alert alert--warning" role="alert">\n' +
+'    ' + IC_WARN + '\n' +
+'    <div class="alert__content">\n' +
+'      <div class="alert__title">Important Information Regarding Your Parcel</div>\n' +
+'      <div class="alert__body">Parcels to the USA containing the following items must have the necessary customs documents. Please make sure you fill in any of the documents below to ensure your parcel is not delayed.</div>\n' +
+'      <div class="ds-links ds-links--stacked" style="margin-top:var(--space-12);">\n' +
+'        <div class="ds-links"><span class="ds-link-plain ds-link--body-2">Electronics</span><span class="ds-links__sep ds-link--body-2">-</span><a href="#" class="ds-link ds-link--body-2">Download</a></div>\n' +
+'        <div class="ds-links"><span class="ds-link-plain ds-link--body-2">Footwear</span><span class="ds-links__sep ds-link--body-2">-</span><a href="#" class="ds-link ds-link--body-2">Download</a></div>\n' +
+'        <div class="ds-links"><span class="ds-link-plain ds-link--body-2">Clothing</span><span class="ds-links__sep ds-link--body-2">-</span><a href="#" class="ds-link ds-link--body-2">Download</a></div>\n' +
+'      </div>\n' +
+'    </div>\n' +
+'  </div>';
+
+  var CUSTOMS_SUCCESS = '\n  <div class="alert alert--success" role="status">\n' +
+'    ' + IC_SUCCESS + '\n' +
+'    <div class="alert__content">\n' +
+'      <div class="alert__body">Your customs documents have been stored and will be sent electronically to customs.</div>\n' +
+'    </div>\n' +
+'  </div>';
+
+  var CUSTOMS_INFO = '\n  <div class="alert alert--info" role="note">\n' +
+'    ' + IC_INFO + '\n' +
+'    <div class="alert__content">\n' +
+'      <div class="alert__title">Have You Completed the Customs Documents?</div>\n' +
+'      <div class="alert__body">Your international parcel needs documentation to cross customs. For faster clearance tips, visit our customs information page.</div>\n' +
+'      <div class="alert__actions">\n' +
+'        <button class="btn btn--primary btn--sm">Complete Documents</button>\n' +
+'        <a href="#" class="ds-link ds-link--body-2">Customs Information</a>\n' +
+'      </div>\n' +
+'    </div>\n' +
+'  </div>';
+
+  var DOWNLOAD_BTN = '\n  <button class="btn btn--primary btn--sm" style="align-self:flex-start;">Download Label &amp; Docs</button>';
+
+  var MAILING_ROWS =
+    countRow('Letters (up to 100g)', '150') +
+    countRow('Large Letters (up to 100g)', '50') +
+    countRow('Large Letters (up to 251-500g)', '2') +
+    countRow('Small Parcel (up to 1kg)', '1');
+
+  function wrap(inner) {
+    return '<div class="inclusions">' + inner + '\n</div>';
+  }
+
+  var VARIANTS = {
+    'default': {
+      description: 'The standard list. Two chargeable extras the customer can still add, and two features already included in the service.',
+      html: wrap(BASE_ROWS)
+    },
+    'upgrade': {
+      description: 'A faster or premium service is available for this route. The upgrade card sits below the rows so it reads as an offer, not as another inclusion.',
+      html: wrap(BASE_ROWS + UPGRADE_CARD)
+    },
+    'customs-warning': {
+      description: 'The destination requires customs paperwork that has not been provided. The warning appears below the rows so the service summary stays readable.',
+      html: wrap(BASE_ROWS + CUSTOMS_WARNING)
+    },
+    'mailing-formats': {
+      description: 'Used for bulk mailing services where the order is a set of formats and quantities rather than a list of extras. Count pills replace the status markers.',
+      html: wrap(MAILING_ROWS)
+    },
+    'download-label': {
+      description: 'Shown once the order is paid for. Protection and guarantee are confirmed, and the label and documents can be downloaded.',
+      html: wrap(PROTECTION_ROWS + DOWNLOAD_BTN)
+    },
+    'customs-complete': {
+      description: 'The full international set — confirmed inclusions, label download, stored customs documents, a prompt to check them, and per-category document downloads.',
+      html: wrap(PROTECTION_ROWS + DOWNLOAD_BTN + CUSTOMS_SUCCESS + CUSTOMS_INFO + CUSTOMS_WARNING_DOCS)
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('ie-variant-description').textContent = v.description;
+    document.getElementById('ie-demo-canvas').innerHTML = v.html;
+    document.getElementById('ie-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('default');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

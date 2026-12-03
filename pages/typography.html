@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography - Cargo Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="foundations.html">Foundations</a>
+        <span class="sep">/</span>
+        <span class="current">Typography</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content with on-page nav -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+
+        <!-- Main body -->
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Typography</h1>
+            <p class="ds-page-intro"><span data-theme-font="name">Plus Jakarta Sans</span> is our single typeface. Weight and size create hierarchy - never a second typeface.</p>
+          </div>
+
+          <!-- Section: Typeface -->
+          <section class="ds-section" id="typeface">
+            <h2 class="ds-section__title">Typeface</h2>
+            <p class="ds-section__description">One typeface across the whole product, chosen to be friendly and easy to read at every size. Each brand theme sets its own, so this page always shows the typeface for the theme you have selected.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="display:block;padding:0;">
+                <div style="padding:var(--space-48);background:var(--surface-base)">
+                  <div style="font-family:var(--font-family);font-size:64px;font-weight:var(--font-weight-bold);color:var(--text-heading-primary);letter-spacing:var(--letter-spacing-h1);line-height:1.1" data-theme-font="name">Plus Jakarta Sans</div>
+                  <div style="font-family:var(--font-family);font-size:var(--font-size-subtitle-1);font-weight:var(--font-weight-regular);color:var(--text-body-disabled);margin-top:var(--space-16)">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                  <div style="font-family:var(--font-family);font-size:var(--font-size-subtitle-1);font-weight:var(--font-weight-regular);color:var(--text-body-disabled)">abcdefghijklmnopqrstuvwxyz</div>
+                  <div style="font-family:var(--font-family);font-size:var(--font-size-subtitle-1);font-weight:var(--font-weight-regular);color:var(--text-body-disabled)">0123456789 !?£$%&amp;</div>
+                </div>
+              </div>
+              <div class="ds-demo__label"><span data-theme-font="name">Plus Jakarta Sans</span> - regular, semibold, bold</div>
+            </div>
+
+            <div class="alert alert--info" role="alert" style="margin-top:var(--space-24);margin-bottom:var(--space-24);">
+              <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+              <div class="alert__content">
+                <p class="alert__body"><strong>Google Fonts import</strong> - Add this to the top of your CSS file to load <span data-theme-font="name">Plus Jakarta Sans</span>:</p>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">CSS</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code data-theme-font="import">@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap');</code></pre>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">CSS</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>body {
+  <span data-theme-font="family">font-family: 'Plus Jakarta Sans', sans-serif;</span>
+}</code></pre>
+            </div>
+          </section>
+
+          <!-- Section: Type scale -->
+          <section class="ds-section" id="scale">
+            <h2 class="ds-section__title">Type Scale</h2>
+            <p class="ds-section__description">The full type scale. All sizes are in px. All headings are 700 Bold. Subtitle 2 is 600 Semibold. Body and Caption are 400 Regular.</p>
+
+            <div class="ds-card">
+
+              <!-- H1 Oversized -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>H1 Oversized</strong>
+                  90px / Bold<br>
+                  -2px letter-spacing<br>
+                  100px line height
+                </div>
+                <div style="font-size:clamp(var(--font-size-h2),6vw,var(--font-size-h1-oversized));font-weight:var(--font-weight-bold);line-height:1.1;letter-spacing:var(--letter-spacing-h1);color:var(--text-heading-primary)">
+                  Oversized Heading
+                </div>
+              </div>
+
+              <!-- H1 -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>H1</strong>
+                  48px / Bold<br>
+                  -2px letter-spacing<br>
+                  60px line height
+                </div>
+                <div style="font-size:clamp(var(--font-size-h3),4vw,var(--font-size-h1));font-weight:var(--font-weight-bold);line-height:var(--line-height-h1);letter-spacing:var(--letter-spacing-h1);color:var(--text-heading-primary)">
+                  Primary Heading
+                </div>
+              </div>
+
+              <!-- H2 -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>H2</strong>
+                  36px / Bold<br>
+                  -1px letter-spacing<br>
+                  48px line height
+                </div>
+                <div style="font-size:var(--font-size-h2);font-weight:var(--font-weight-bold);line-height:var(--line-height-h2);letter-spacing:-1px;color:var(--text-heading-primary)">
+                  Section Heading
+                </div>
+              </div>
+
+              <!-- H3 -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>H3</strong>
+                  28px / Bold<br>
+                  -1px letter-spacing<br>
+                  36px line height
+                </div>
+                <div style="font-size:var(--font-size-h3);font-weight:var(--font-weight-bold);line-height:var(--line-height-h3);letter-spacing:var(--letter-spacing-h3);color:var(--text-heading-primary)">
+                  Sub-Section Heading
+                </div>
+              </div>
+
+              <!-- H4 -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>H4</strong>
+                  24px / Bold<br>
+                  0 letter-spacing<br>
+                  32px line height
+                </div>
+                <div style="font-size:var(--font-size-h4);font-weight:var(--font-weight-bold);line-height:var(--line-height-h4);letter-spacing:var(--letter-spacing-h3);color:var(--text-heading-primary)">
+                  Card Heading
+                </div>
+              </div>
+
+              <!-- Subtitle 1 -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>Subtitle 1</strong>
+                  20px / Bold<br>
+                  0 letter-spacing<br>
+                  26px line height
+                </div>
+                <div style="font-size:var(--font-size-subtitle-1);font-weight:var(--font-weight-bold);line-height:var(--line-height-subtitle-1);letter-spacing:var(--letter-spacing-h3);color:var(--text-heading-primary)">
+                  Feature Subtitle
+                </div>
+              </div>
+
+              <!-- Subtitle 2 -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>Subtitle 2</strong>
+                  18px / Semibold<br>
+                  0 letter-spacing<br>
+                  24px line height
+                </div>
+                <div style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-semibold);line-height:var(--line-height-subtitle-2);letter-spacing:var(--letter-spacing-h3);color:var(--text-heading-primary)">
+                  Secondary Subtitle
+                </div>
+              </div>
+
+              <!-- Body 1 -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>Body 1</strong>
+                  16px / Regular<br>
+                  0 letter-spacing<br>
+                  22px line height
+                </div>
+                <div style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-regular);line-height:var(--line-height-body-1);letter-spacing:0;color:var(--text-body-primary)">
+                  The primary body text size used for most content throughout the product.
+                </div>
+              </div>
+
+              <!-- Body 2 -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>Body 2</strong>
+                  14px / Regular<br>
+                  0 letter-spacing<br>
+                  20px line height
+                </div>
+                <div style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-regular);line-height:var(--line-height-body-2);letter-spacing:0;color:var(--text-body-primary)">
+                  Secondary body text for supporting content, labels, and UI elements.
+                </div>
+              </div>
+
+              <!-- Button LG -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>Button LG</strong>
+                  18px / Bold<br>
+                  0 letter-spacing<br>
+                  24px line height
+                </div>
+                <div style="font-size:var(--font-size-button-lg);font-weight:var(--font-weight-bold);line-height:var(--line-height-button-lg);letter-spacing:0;color:var(--text-body-primary)">
+                  Get a Quote
+                </div>
+              </div>
+
+              <!-- Button SM -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>Button SM</strong>
+                  16px / Bold<br>
+                  0 letter-spacing<br>
+                  22px line height
+                </div>
+                <div style="font-size:var(--font-size-button-sm);font-weight:var(--font-weight-bold);line-height:var(--line-height-button-sm);letter-spacing:0;color:var(--text-body-primary)">
+                  Compare Prices
+                </div>
+              </div>
+
+              <!-- Caption -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>Caption</strong>
+                  12px / Regular<br>
+                  0 letter-spacing<br>
+                  16px line height
+                </div>
+                <div class="caption" style="color:var(--text-body-disabled);">
+                  Helper text and supplementary information
+                </div>
+              </div>
+
+              <!-- Eyebrow modifier -->
+              <div class="ds-type-row">
+                <div class="ds-type-meta">
+                  <strong>+ .eyebrow</strong> / Bold<br>
+                  Uppercase — marketing pages only, not a standalone type style
+                </div>
+                <div class="caption eyebrow">
+                  Marketing Highlight
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- Section: Hierarchy -->
+          <section class="ds-section" id="hierarchy">
+            <h2 class="ds-section__title">Hierarchy in Practice</h2>
+            <p class="ds-section__description">Weight and size do the heavy lifting. Here's how a real content block comes together.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="display:block;padding:var(--space-40) var(--space-48);">
+                <article style="max-width:var(--content-width-xs)">
+                  <h2 style="font-size:var(--font-size-h2);font-weight:var(--font-weight-bold);line-height:var(--line-height-h2);letter-spacing:-1px;color:var(--text-heading-primary);margin:0 0 var(--space-16)">Compare parcel delivery</h2>
+                  <h3 style="font-size:var(--font-size-h3);font-weight:var(--font-weight-bold);line-height:var(--line-height-h3);letter-spacing:var(--letter-spacing-h3);color:var(--text-heading-primary);margin:0 0 var(--space-12)">Choose your courier</h3>
+                  <p style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-regular);line-height:var(--line-height-body-1);color:var(--text-body-primary);margin:0 0 var(--space-12)">We compare prices from the UK's leading couriers so you can find the best deal for your parcel. No hidden fees, no surprises.</p>
+                  <p style="font-size:var(--font-size-body-2);font-weight:var(--font-weight-regular);line-height:var(--line-height-body-2);color:var(--text-body-disabled);margin:0">Prices shown exclude VAT. Final price confirmed at checkout.</p>
+                </article>
+              </div>
+              <div class="ds-demo__label">H2 > H3 > Body 1 > Body 2 — natural reading hierarchy</div>
+            </div>
+          </section>
+
+          <!-- Section: Usage rules -->
+          <section class="ds-section" id="rules">
+            <h2 class="ds-section__title">Usage Rules</h2>
+            <p class="ds-section__description">Keep it simple. One typeface, weight for hierarchy, title case everywhere.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Do</div>
+                <ul class="ds-do-dont__list">
+                    <li>Use H1 for one main heading per page</li>
+                    <li>Use title case for all headings and labels</li>
+                    <li>Use Bold (700) for headings, Regular (400) for body</li>
+                    <li>Pair H2 + Body 1 for most content sections</li>
+                    <li>Use Caption for helper text and metadata</li>
+                  </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Don't</div>
+                <ul class="ds-do-dont__list">
+                    <li>Use ALL CAPS for headings</li>
+                    <li>Use sentence case for headings or labels</li>
+                    <li>Mix font families</li>
+                    <li>Use H1 more than once per page</li>
+                    <li>Use italic or decorative weights</li>
+                    <li>Set body text smaller than 14px (Body 2)</li>
+                  </ul>
+              </div>
+            </div>
+
+            <div class="alert alert--info" role="alert">
+              <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+              <div class="alert__content">
+                <p class="alert__body"><strong>Title case everywhere.</strong> This means "Compare Parcel Prices", not "Compare parcel prices" and not "COMPARE PARCEL PRICES". Title case keeps the brand consistent and looks intentional.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: CSS tokens -->
+          <section class="ds-section" id="tokens">
+            <h2 class="ds-section__title">Tokens</h2>
+            <p class="ds-section__description">Reference these tokens in your stylesheets rather than hardcoding values. This keeps typography consistent and easy to update globally.</p>
+
+            <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-12)">Font Family</h3>
+            <div class="table-wrapper">
+            <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--font-family</code></td><td class="ds-token-value">'Plus Jakarta Sans', sans-serif</td><td>All text — apply to <code>body</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-12)">Font Sizes</h3>
+            <div class="table-wrapper">
+            <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--font-size-h1-oversized</code></td><td class="ds-token-value">90px</td><td>H1 Oversized</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-h1</code></td><td class="ds-token-value">48px</td><td>H1</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-h2</code></td><td class="ds-token-value">36px</td><td>H2</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-h3</code></td><td class="ds-token-value">28px</td><td>H3</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-h4</code></td><td class="ds-token-value">24px</td><td>H4</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-1</code></td><td class="ds-token-value">20px</td><td>Subtitle 1</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-subtitle-2</code></td><td class="ds-token-value">18px</td><td>Subtitle 2</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-1</code></td><td class="ds-token-value">16px</td><td>Body 1</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td>Body 2</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-button-lg</code></td><td class="ds-token-value">18px</td><td>Button large</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-button-sm</code></td><td class="ds-token-value">16px</td><td>Button small</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-caption</code></td><td class="ds-token-value">12px</td><td>Caption</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-small</code></td><td class="ds-token-value">10px</td><td>Small text</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-12)">Line Heights</h3>
+            <div class="table-wrapper">
+            <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--line-height-h1</code></td><td class="ds-token-value">60px</td><td>H1 (48px)</td></tr>
+                  <tr><td><code class="ds-token-name">--line-height-h2</code></td><td class="ds-token-value">48px</td><td>H2 (36px)</td></tr>
+                  <tr><td><code class="ds-token-name">--line-height-h3</code></td><td class="ds-token-value">36px</td><td>H3 (28px)</td></tr>
+                  <tr><td><code class="ds-token-name">--line-height-h4</code></td><td class="ds-token-value">32px</td><td>H4 (24px)</td></tr>
+                  <tr><td><code class="ds-token-name">--line-height-subtitle-1</code></td><td class="ds-token-value">26px</td><td>Subtitle 1 (20px)</td></tr>
+                  <tr><td><code class="ds-token-name">--line-height-subtitle-2</code></td><td class="ds-token-value">24px</td><td>Subtitle 2 (18px)</td></tr>
+                  <tr><td><code class="ds-token-name">--line-height-body-1</code></td><td class="ds-token-value">22px</td><td>Body 1 (16px)</td></tr>
+                  <tr><td><code class="ds-token-name">--line-height-body-2</code></td><td class="ds-token-value">20px</td><td>Body 2 (14px)</td></tr>
+                  <tr><td><code class="ds-token-name">--line-height-button-lg</code></td><td class="ds-token-value">24px</td><td>Button LG (18px)</td></tr>
+                  <tr><td><code class="ds-token-name">--line-height-button-sm</code></td><td class="ds-token-value">22px</td><td>Button SM (16px)</td></tr>
+                  <tr><td><code class="ds-token-name">--line-height-caption</code></td><td class="ds-token-value">16px</td><td>Caption (12px)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-12)">Font Weights</h3>
+            <div class="table-wrapper">
+            <table class="table">
+                <thead><tr><th>Token</th><th>Value</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--font-weight-regular</code></td><td class="ds-token-value">400</td><td>Body text, captions</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-medium</code></td><td class="ds-token-value">500</td><td>Reserved — defined but not currently assigned</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-semibold</code></td><td class="ds-token-value">600</td><td>Subtitle 2 only</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td>All headings, buttons, labels</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-12)">Example Usage</h3>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">CSS</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code>h1 {
+  font-family: var(--font-family);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-h1);
+  letter-spacing: -2px;
+  color: var(--text-heading-primary);
+}
+
+p {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body-1);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body-1);
+  color: var(--text-body-primary);
+}</code></pre>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <!-- On-page navigation -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#typeface" class="ds-on-page-nav__link">Typeface</a>
+          <a href="#scale" class="ds-on-page-nav__link">Type Scale</a>
+          <a href="#hierarchy" class="ds-on-page-nav__link">Hierarchy</a>
+          <a href="#rules" class="ds-on-page-nav__link">Usage Rules</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+
+      </div><!-- /ds-content-with-nav -->
+    </div><!-- /ds-content -->
+  </div><!-- /ds-main -->
+
+</div><!-- /ds-layout -->
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  // Copy code blocks
+  function copyCode(btn) {
+    const pre = btn.closest('.ds-code-block').querySelector('pre');
+    const text = pre.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('ds-code-block__copy--copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('ds-code-block__copy--copied');
+      }, 2000);
+    });
+  }
+
+  // Highlight active on-page nav link on scroll
+  (function () {
+    const sections = document.querySelectorAll('.ds-section[id]');
+    const links = document.querySelectorAll('.ds-on-page-nav__link');
+
+    function onScroll() {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        if (top <= 100) current = section.id;
+      });
+      links.forEach(link => {
+        link.classList.toggle('ds-on-page-nav__link--active', link.getAttribute('href') === '#' + current);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-theme-title>Order Complete - Parcel2Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-family); font-size: var(--font-size-body-1); color: var(--text-body-primary); background: var(--surface-bg); }
+    .journey-toolbar { background: var(--surface-brand-06); border-bottom: var(--border-width-sm) solid var(--border-subtle); padding: var(--space-12) var(--layout-gutter); }
+    .journey-toolbar__inner { max-width: var(--layout-max-width); margin: 0 auto; display: flex; align-items: center; gap: var(--space-12); flex-wrap: wrap; }
+    .journey-toolbar__label { font-size: var(--font-size-caption); font-weight: var(--font-weight-semibold); color: var(--surface-base); white-space: nowrap; text-transform: uppercase; letter-spacing: 0.4px; }
+    .journey-toolbar__spacer { flex: 1; }
+    .journey-toolbar .toggle span { color: var(--surface-base); font-size: var(--font-size-caption); font-weight: var(--font-weight-semibold); }
+    .oc-page-title { font-size: var(--font-size-h2); line-height: var(--line-height-h2); font-weight: var(--font-weight-bold); color: var(--text-heading-primary); margin: 0 0 var(--space-24); }
+  </style>
+</head>
+<body>
+
+  <!-- Variant toolbar -->
+  <div class="journey-toolbar">
+    <div class="journey-toolbar__inner">
+      <span class="journey-toolbar__label">Label Status</span>
+      <button class="btn btn--secondary-inverse btn--secondary-inverse--active btn--sm" data-journey="ready">Label Ready</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="preparing">Preparing</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="underpayment">Underpayment</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="prepay">PrePay</button>
+      <span class="journey-toolbar__spacer"></span>
+    </div>
+  </div>
+
+  <div id="site-header"></div>
+
+  <!-- Journey layout - single column, no sidebar -->
+  <div class="journey-layout">
+    <div class="journey-shell" style="grid-template-columns: 1fr;">
+
+      <main class="journey-main" id="journey-main" style="max-width: var(--layout-max-width);">
+
+        <h1 class="oc-page-title">Your Order Has Been Booked!</h1>
+
+        <div id="label-status-slot"></div>
+
+        <h2 class="journey-panel__heading" style="margin-top:var(--space-32);">Order Summary</h2>
+        <div class="summary-card">
+          <div class="summary-card__header">
+            <img src="../../assets/partners/couriers/Evri.svg" alt="Evri" class="summary-card__logo">
+            <span class="summary-card__summary" id="oc-live-summary-header">1 item(s) sent with <span class="summary-card__service">Evri Postable Next Day</span></span>
+            <span class="summary-card__price">&pound;31.41 inc VAT</span>
+            <button class="summary-card__toggle" aria-expanded="true" aria-controls="oc-live-summary-body" aria-label="Show order details">
+              <span class="summary-card__chevron icon icon--chevron-lg-down" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="summary-card__body summary-card__body--split is-open" id="oc-live-summary-body" role="region" aria-labelledby="oc-live-summary-header">
+            <div class="summary-card__col">
+              <div class="delivery-overview">
+                <div class="delivery-overview__row">
+                  <span class="delivery-overview__icon delivery-overview__icon--send icon icon--arrow-right" aria-hidden="true"></span>
+                  <div class="delivery-overview__content">
+                    <span class="delivery-overview__label">Delivery Details:</span>
+                    <span class="delivery-overview__value">Amy White, 414 Sheffield Street, Sheffield, Yorkshire, S1 1DA, UK - Mainland</span>
+                  </div>
+                </div>
+                <div class="delivery-overview__row">
+                  <span class="delivery-overview__icon icon icon--map-marker" aria-hidden="true"></span>
+                  <div class="delivery-overview__content">
+                    <span class="delivery-overview__label">Chosen Drop Off Shop: BL2 6HP</span>
+                    <span class="delivery-overview__value">Nisa Bury, Bury Road, Breightmet, BL2 6HP - Distance: 0.5 miles</span>
+                  </div>
+                </div>
+                <div class="delivery-overview__row">
+                  <span class="delivery-overview__icon delivery-overview__icon--success icon icon--confirm-circle" aria-hidden="true"></span>
+                  <div class="delivery-overview__content">
+                    <span class="delivery-overview__label">Estimated Delivery:</span>
+                    <span class="delivery-overview__value">Mon, 27th - Wed, 29th June</span>
+                  </div>
+                </div>
+              </div>
+              <div class="listed-items">
+                <h4 class="listed-items__title">Parcels</h4>
+                <div class="listed-items__box">
+                  <div class="listed-items__row">
+                    <span class="listed-items__icon icon icon--clipboard" aria-hidden="true"></span>
+                    <span class="listed-items__name">Apple 2022 10.9-inch iPad (Wi-Fi, 64GB) - Blue</span>
+                  </div>
+                  <div class="listed-items__row listed-items__spec">
+                    <span class="listed-items__icon icon icon--parcel" aria-hidden="true"></span>
+                    <span>32 x 21 x 10 cm | 2.4 kg</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="summary-card__col">
+              <div class="inclusions">
+                <div class="inclusions__row">
+                  <span class="inclusions__icon icon icon--parcel" aria-hidden="true"></span>
+                  <span class="inclusions__label">Full Parcel Protection</span>
+                  <span class="inclusions__status inclusions__status--included icon icon--confirm-circle-fill" role="img" aria-label="Included"></span>
+                </div>
+                <div class="inclusions__row">
+                  <span class="inclusions__icon icon icon--confirm-circle" aria-hidden="true"></span>
+                  <span class="inclusions__label">Delivery Guarantee</span>
+                  <span class="inclusions__status inclusions__status--included icon icon--confirm-circle-fill" role="img" aria-label="Included"></span>
+                </div>
+                <div class="inclusions__row">
+                  <span class="inclusions__icon icon icon--parcel" aria-hidden="true"></span>
+                  <span class="inclusions__label">SMS Notifications</span>
+                  <span class="inclusions__status inclusions__status--included icon icon--confirm-circle-fill" role="img" aria-label="Included"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pricing-total" aria-live="polite" aria-atomic="true" style="margin-top:var(--space-16);">
+          <span class="pricing-total__label">Total:</span>
+          <span class="pricing-total__value">&pound;36.76 inc VAT</span>
+        </div>
+
+        <div id="what-next-slot" style="margin-top:var(--space-32);"></div>
+
+        <div class="card-grid card-grid--2 parcel-support" style="margin-top:var(--space-32);">
+          <div class="card card--content card--image-right parcel-support__card">
+            <div class="card__image">
+              <img src="../../assets/images/Parcel-Package.png" alt="">
+            </div>
+            <div class="card__content">
+              <p class="card__heading" style="font-size:var(--font-size-subtitle-2);line-height:var(--line-height-subtitle-2);">How to Package Your Parcel</p>
+              <p class="card__text">Packaging your parcel may sound simple but here is our complete guide to how to you should pack your parcel.</p>
+              <div class="card__cta parcel-support__cta">
+                <button class="parcel-support__play" aria-label="Play video">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <span class="parcel-support__watch-time">2 min watch</span>
+              </div>
+            </div>
+          </div>
+          <div class="card card--content card--image-right parcel-support__card">
+            <div class="card__image">
+              <img src="../../assets/images/Delivered-When.png" alt="">
+            </div>
+            <div class="card__content">
+              <p class="card__heading" style="font-size:var(--font-size-subtitle-2);line-height:var(--line-height-subtitle-2);">When Will My Parcel Be Delivered</p>
+              <p class="card__text">With <span data-theme-name>Parcel2Go</span> there are many ways for you to find out when your parcel will be delivered. To find out more watch this video guide.</p>
+              <div class="card__cta parcel-support__cta">
+                <button class="parcel-support__play" aria-label="Play video">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <span class="parcel-support__watch-time">2 min watch</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="journey-cta" style="justify-content:flex-start;">
+          <a href="purchase-journey-payment-options.html" class="btn btn--tertiary btn--sm">Go Back</a>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+<script src="../../js/nav.js"></script>
+<script>
+(function () {
+  var TRUSTPILOT_ROW =
+    '<div class="label-status__review">' +
+      '<div class="label-status__trustpilot">' +
+        '<div class="label-status__stars"><span class="label-status__stars-value">Great</span>' +
+          '<img src="../../assets/partners/social/Trust-Pilot-Stars.svg" alt="4 out of 5 stars" style="height:20px;width:auto;">' +
+        '</div>' +
+        '<span>4 out of 5 based on <strong>112,008</strong> reviews</span>' +
+      '</div>' +
+      '<a href="#" class="ds-link ds-link--body-2">Leave a Review</a>' +
+    '</div>';
+  var NPS_BANNER =
+    '<div class="nps-banner">' +
+      '<img src="../../assets/partners/social/NPS-Rating.png" alt="" style="width:var(--space-64);height:auto;flex-shrink:0;" aria-hidden="true">' +
+      '<p class="nps-banner__text"><strong>Rate your experience.</strong> It takes less than 30 seconds. <a href="#">Leave feedback</a></p>' +
+    '</div>';
+
+  var LABEL_STATES = {
+    ready: '<div class="journey-panel label-status">' +
+      '<div class="label-status__status">' +
+        '<div class="label-status__intro">' +
+          '<div class="label-status__heading-row">' +
+            '<span class="label-status__icon icon icon--confirm-circle" aria-hidden="true"></span>' +
+            '<h3 class="label-status__heading journey-panel__heading" style="margin-bottom:0;">Your Label(s) are Ready</h3>' +
+          '</div>' +
+          '<div class="label-status__message">' +
+            '<p class="label-status__message-title">Print and attach labels to your parcels.</p>' +
+            '<p class="label-status__message-body">We’ve also sent you a copy of these to your provided email.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="label-status__cta">' +
+          '<div class="label-status__buttons"><button class="btn btn--primary btn--lg">Download All Labels</button></div>' +
+          '<div class="label-status__printer-format">Format: A4 Standard Printer <a href="#" class="ds-link ds-link--body-2">Change</a></div>' +
+        '</div>' +
+      '</div>' + TRUSTPILOT_ROW + NPS_BANNER + '</div>',
+
+    preparing: '<div class="journey-panel label-status">' +
+      '<div class="label-status__status">' +
+        '<div class="label-status__intro">' +
+          '<div class="label-status__heading-row">' +
+            '<span class="label-status__icon label-status__icon--spinner icon icon--warning-circle" aria-hidden="true"></span>' +
+            '<h3 class="label-status__heading journey-panel__heading" style="margin-bottom:0;">Preparing Your Label(s)</h3>' +
+          '</div>' +
+          '<div class="label-status__message">' +
+            '<p class="label-status__message-title">We’re just getting your label(s) ready. They will be ready to download shortly.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="label-status__cta">' +
+          '<div class="label-status__buttons"><button class="btn btn--primary btn--lg" disabled>Download All Labels</button></div>' +
+        '</div>' +
+      '</div>' + TRUSTPILOT_ROW + '</div>',
+
+    underpayment: '<div class="journey-panel label-status">' +
+      '<div class="label-status__status">' +
+        '<div class="label-status__intro">' +
+          '<div class="label-status__heading-row">' +
+            '<span class="label-status__icon label-status__icon--warning icon icon--warning-circle" aria-hidden="true"></span>' +
+            '<h3 class="label-status__heading journey-panel__heading" style="margin-bottom:0;">You Now Have &pound;4.20 Still Outstanding</h3>' +
+          '</div>' +
+          '<div class="label-status__message">' +
+            '<p class="label-status__message-title">What would you like to do next?</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="label-status__cta">' +
+          '<div class="label-status__buttons">' +
+            '<button class="btn btn--secondary btn--lg">Download All Labels</button>' +
+            '<button class="btn btn--secondary btn--lg">Download Invoice</button>' +
+            '<button class="btn btn--primary btn--lg">Send Another Parcel</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="alert alert--info" role="alert" style="margin-top:var(--space-24);">' +
+        '<svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>' +
+        '<div class="alert__content"><div class="alert__title">How Can I Prevent Surcharges in the Future?</div><div class="alert__body">Before sending, make sure the parcel’s weight and dimensions are accurate. On some services you may need to include the volumetric weight. <a href="#">Find out more about surcharges</a>.</div></div>' +
+      '</div></div>',
+
+    prepay: '<div class="journey-panel label-status">' +
+      '<div class="label-status__status">' +
+        '<div class="label-status__intro">' +
+          '<div class="label-status__heading-row">' +
+            '<span class="label-status__icon icon icon--confirm-circle" aria-hidden="true"></span>' +
+            '<h3 class="label-status__heading journey-panel__heading" style="margin-bottom:0;">&pound;20.00 Has Been Deposited Into Your PrePay Account</h3>' +
+          '</div>' +
+          '<div class="label-status__message">' +
+            '<p class="label-status__message-title">Your balance is now &pound;20.00</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="label-status__cta">' +
+          '<div class="label-status__buttons">' +
+            '<button class="btn btn--secondary btn--lg">Download All Labels</button>' +
+            '<button class="btn btn--primary btn--lg">View Basket</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="alert alert--info" role="alert" style="margin-top:var(--space-24);">' +
+        '<svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>' +
+        '<div class="alert__content"><div class="alert__title">Remember!</div><div class="alert__body">If you top up by &pound;100 or more, we will add an additional 5% for free!</div></div>' +
+      '</div>' + TRUSTPILOT_ROW + '</div>'
+  };
+
+  var WHAT_NEXT_DEFAULT = '<div class="journey-panel what-next">' +
+      '<h2 class="journey-panel__heading">What To Do Next</h2>' +
+      '<p>If you’re ready to send your item, follow these simple instructions:</p>' +
+      '<div class="what-next__steps">' +
+        '<div class="what-next__step">' +
+          '<span class="what-next__step-icon icon icon--printer" aria-hidden="true"></span>' +
+          '<div class="what-next__step-title">1. Print</div>' +
+          '<div class="what-next__step-body">Print your labels and any customs documents.</div>' +
+        '</div>' +
+        '<div class="what-next__step">' +
+          '<span class="what-next__step-icon icon icon--parcel" aria-hidden="true"></span>' +
+          '<div class="what-next__step-title">2. Pack</div>' +
+          '<div class="what-next__step-body">Pack your parcel securely and attach the label.</div>' +
+        '</div>' +
+        '<div class="what-next__step">' +
+          '<span class="what-next__step-icon icon icon--map-marker" aria-hidden="true"></span>' +
+          '<div class="what-next__step-title">3. Drop Off</div>' +
+          '<div class="what-next__step-body">Take your parcel to your chosen drop off location.</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ds-links what-next__links">' +
+        '<a href="#" class="ds-link ds-link--body-2">Download Invoice</a>' +
+        '<span class="ds-links__sep ds-link--body-2">|</span>' +
+        '<a href="#" class="ds-link ds-link--body-2">Manage Orders</a>' +
+        '<span class="ds-links__sep ds-link--body-2">|</span>' +
+        '<a href="#" class="ds-link ds-link--body-2">Send Another Parcel</a>' +
+      '</div>' +
+    '</div>';
+
+  function render(key) {
+    document.getElementById('label-status-slot').innerHTML = LABEL_STATES[key];
+    document.getElementById('what-next-slot').innerHTML = WHAT_NEXT_DEFAULT;
+  }
+
+  document.querySelectorAll('[data-journey]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('[data-journey]').forEach(function (b) { b.classList.remove('btn--secondary-inverse--active'); });
+      this.classList.add('btn--secondary-inverse--active');
+      render(this.dataset.journey);
+    });
+  });
+
+  render('ready');
+})();
+</script>
+</body>
+</html>

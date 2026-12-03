@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promo Panel - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="quote-results.html">Quote Results</a>
+        <span class="sep">/</span>
+        <span class="current">Promo Panel</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Promo Panel</h1>
+            <p class="ds-page-intro">A courier-branded panel that highlights one recommended service, or groups and frames results on the Quote Results page. The brand band takes the courier colour, so one component covers every partner.</p>
+          </div>
+
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Recommending one service above the results list</li>
+                  <li>Grouping several services from one courier (Services From)</li>
+                  <li>Telling the customer better prices may be available (Banner)</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Listing ordinary results - use the <a href="quote-result-card.html" class="ds-link ds-link--body-2">Quote Result Card</a></li>
+                  <li>Warnings or errors - use an <a href="alerts.html" class="ds-link ds-link--body-2">Alert</a></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Promo Panel variants">
+                  <button class="tag tag--active" data-variant="lg">Large</button>
+                  <button class="tag" data-variant="sm">Small</button>
+                  <button class="tag" data-variant="courier">Courier Colours</button>
+                  <button class="tag" data-variant="group">Services From</button>
+                  <button class="tag" data-variant="banner">Banner</button>
+                </div>
+                <p id="pp-variant-description" class="ds-variant-description"></p>
+                <div id="pp-demo-canvas" style="min-width:0;"></div>
+              </div>
+            </div>
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="pp-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Element</th><th>Class</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td>Wrapper</td><td><code>card card--content promo-panel</code></td><td>Built on the <a href="cards.html#promo-panel" class="ds-link ds-link--body-2">Content Card</a>, which supplies the background, radius, shadow and padding. Add a courier modifier, e.g. <code>--fedex</code> or <code>--evri</code>. Every courier in the Couriers token table has one</td></tr>
+                  <tr><td>Small</td><td><code>card--image-top</code></td><td>Brand band in the card image slot, on top</td></tr>
+                  <tr><td>Large</td><td><code>card--image-left promo-panel--lg</code></td><td>Photo and brand band in the image slot on the left, body on the right. Stacks below 640px</td></tr>
+                  <tr><td>Brand band</td><td><code>card__image promo-panel__brand</code></td><td>Fills with the courier colour and holds the courier logo</td></tr>
+                  <tr><td>Photo</td><td><code>promo-panel__photo</code></td><td>Covers its half. Decorative, so <code>alt=""</code></td></tr>
+                  <tr><td>Body</td><td><code>card__content promo-panel__body</code></td><td>Title, three selling points, the price, the price Inc VAT and Book (in <code>card__cta</code>)</td></tr>
+                  <tr><td>Services From</td><td><code>card promo-panel--group</code></td><td>A <code>&lt;details&gt;</code> group. The summary names the courier and the lowest price; the body holds Quote Result Cards</td></tr>
+                  <tr><td>Banner</td><td><code>card card--brand promo-panel--banner</code></td><td>Brand-tint card strip with a title, one line of text and a secondary button</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="ds-section" id="content-rules" data-section>
+            <h2 class="ds-section__title">Content Rules</h2>
+            <ul class="ds-best-practices">
+              <li>Three selling points at most, each a short Title Case phrase.</li>
+              <li>The large price is exc VAT with no suffix, matching the Quote Result Card. The price with 20% VAT sits underneath: <em>&pound;8.99 Inc VAT</em>.</li>
+              <li>The button says <em>Book</em>. Never <em>Click Here</em> or <em>Submit</em>.</li>
+              <li>Only use a courier's own colour and logo in the brand band.</li>
+            </ul>
+          </section>
+
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Panel background</td></tr>
+                  <tr><td><code class="ds-token-name">--shadow-soft</code></td><td class="ds-token-value">0 0 10px 0 rgba(70, 70, 70, 0.15)</td><td></td><td>Panel shadow</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Panel radius</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Banner background</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Title</td></tr>
+                </tbody>
+              </table>
+            </div>
+          
+            <div data-theme-only="parcel2go smartsend parcelmonkey">
+            <h3 class="ds-section__subtitle" id="tokens-couriers">Couriers</h3>
+            <p class="ds-section__description">Promo Panel brand bands only, never other UI. Each matches the courier's logo file. Shown for themes that sell these courier services; a white-label theme with its own services hides this table.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--courier-dhl</code></td><td class="ds-token-value">#FFCC00</td><td><span class="ds-token-swatch" style="background:var(--courier-dhl);"></span></td><td>DHL band</td></tr>
+                  <tr><td><code class="ds-token-name">--courier-dpd</code></td><td class="ds-token-value">#D8062E</td><td><span class="ds-token-swatch" style="background:var(--courier-dpd);"></span></td><td>DPD band</td></tr>
+                  <tr><td><code class="ds-token-name">--courier-evri</code></td><td class="ds-token-value">#007BC4</td><td><span class="ds-token-swatch" style="background:var(--courier-evri);"></span></td><td>Evri band</td></tr>
+                  <tr><td><code class="ds-token-name">--courier-fedex</code></td><td class="ds-token-value">#4D148C</td><td><span class="ds-token-swatch" style="background:var(--courier-fedex);"></span></td><td>FedEx band</td></tr>
+                  <tr><td><code class="ds-token-name">--courier-inpost</code></td><td class="ds-token-value">#FFCD00</td><td><span class="ds-token-swatch" style="background:var(--courier-inpost);"></span></td><td>InPost band</td></tr>
+                  <tr><td><code class="ds-token-name">--courier-multi</code></td><td class="ds-token-value">var(--tint-brand-800)</td><td><span class="ds-token-swatch" style="background:var(--courier-multi);"></span></td><td>Multi Courier band. The brand's own service, so it follows the theme</td></tr>
+                  <tr><td><code class="ds-token-name">--courier-parcelforce</code></td><td class="ds-token-value">#ED2929</td><td><span class="ds-token-swatch" style="background:var(--courier-parcelforce);"></span></td><td>Parcelforce band</td></tr>
+                  <tr><td><code class="ds-token-name">--courier-post-office</code></td><td class="ds-token-value">#E51636</td><td><span class="ds-token-swatch" style="background:var(--courier-post-office);"></span></td><td>Post Office band</td></tr>
+                  <tr><td><code class="ds-token-name">--courier-royal-mail</code></td><td class="ds-token-value">#E32621</td><td><span class="ds-token-swatch" style="background:var(--courier-royal-mail);"></span></td><td>Royal Mail band</td></tr>
+                  <tr><td><code class="ds-token-name">--courier-ups</code></td><td class="ds-token-value">#513628</td><td><span class="ds-token-swatch" style="background:var(--courier-ups);"></span></td><td>UPS band</td></tr>
+                  <tr><td><code class="ds-token-name">--courier-ups-access-point</code></td><td class="ds-token-value">var(--courier-ups)</td><td><span class="ds-token-swatch" style="background:var(--courier-ups-access-point);"></span></td><td>UPS Access Point band. Same colour as UPS</td></tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#content-rules" class="ds-on-page-nav__link">Content Rules</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  var PREFIX = 'pp';
+  /* ─── Promo panel builder ─── */
+  function promo(o) {
+    o = o || {};
+    var c = o.courier || 'fedex';
+    var LOGO = { dhl: 'DHL', dpd: 'DPD', evri: 'Evri', fedex: 'FedEx', inpost: 'InPostDirect', multi: 'Multi Courier', parcelforce: 'Parcelforce', 'post-office': 'Post Office', 'royal-mail': 'Royal Mail', ups: 'UPS', 'ups-access-point': 'UPS Access Point' };
+    var NAME = LOGO[c] === 'InPostDirect' ? 'InPost' : LOGO[c];
+    var logo = '<img class="promo-panel__logo" src="' + (o.base || '../') + 'assets/partners/couriers/' + LOGO[c] + '.svg" alt="' + NAME + '">';
+    var brand = '\n    <div class="promo-panel__brand">' + logo + '</div>';
+    var band = '\n  <div class="card__image promo-panel__brand">' + logo + '</div>';
+    var body = '\n  <div class="card__content promo-panel__body">\n    <h3 class="promo-panel__title">' + (o.title || '<span data-theme-name>Parcel2Go</span> Recommended') + '</h3>\n' +
+'    <ul class="promo-panel__points">\n      <li>Next Day Delivery</li>\n      <li>Drop Off Service</li>\n      <li>&pound;20 Protection Included</li>\n    </ul>\n' +
+'    <hr class="promo-panel__divider">\n' +
+'    <div class="promo-panel__price">\n      <div class="promo-panel__price-main"><span class="promo-panel__amount">' + (o.price || '&pound;7.49') + '</span></div>\n      <span class="promo-panel__vat">' + (o.inc || '&pound;8.99') + ' Inc VAT</span>\n    </div>\n' +
+'    <div class="card__cta promo-panel__cta"><button type="button" class="btn btn--primary btn--sm btn--full">Book</button></div>\n  </div>';
+    if (o.size === 'lg') {
+      return '<div class="card card--content card--image-left promo-panel promo-panel--lg promo-panel--' + c + '">\n  <div class="card__image promo-panel__media">\n    <img class="promo-panel__photo" src="' + (o.base || '../') + 'assets/images/Promo-FedEx.jpg" alt="">' + brand + '\n  </div>' + body + '\n</div>';
+    }
+    return '<div class="card card--content card--image-top promo-panel promo-panel--' + c + '">' + band + body + '\n</div>';
+  }
+  function promoBanner(o) {
+    o = o || {};
+    return '<div class="card card--brand promo-panel promo-panel--banner" role="region" aria-label="' + (o.title || 'Better Rates May Be Available') + '">\n' +
+'  <div class="promo-panel__body">\n    <h3 class="promo-panel__title">' + (o.title || 'Better Rates May Be Available') + '</h3>\n' +
+'    <p class="promo-panel__text">' + (o.text || 'Sign in or create a free account to see prices for regular senders.') + '</p>\n  </div>\n' +
+'  <a href="#" class="btn btn--secondary btn--sm">' + (o.cta || 'Sign In') + '</a>\n</div>';
+  }
+  function promoGroup(o) {
+    o = o || {};
+    var c = o.courier || 'evri';
+    var LOGO = { dhl: 'DHL', dpd: 'DPD', evri: 'Evri', fedex: 'FedEx', inpost: 'InPostDirect', multi: 'Multi Courier', parcelforce: 'Parcelforce', 'post-office': 'Post Office', 'royal-mail': 'Royal Mail', ups: 'UPS', 'ups-access-point': 'UPS Access Point' };
+    var NAME = LOGO[c] === 'InPostDirect' ? 'InPost' : LOGO[c];
+    return '<details class="card promo-panel promo-panel--group promo-panel--' + c + '"' + (o.open ? ' open' : '') + '>\n' +
+'  <summary class="promo-panel__summary">\n    <img class="promo-panel__logo" src="' + (o.base || '../') + 'assets/partners/couriers/' + LOGO[c] + '.svg" alt="">\n' +
+'    <span class="promo-panel__summary-text"><span class="promo-panel__title">Services From ' + NAME + '</span><span class="promo-panel__text">' + (o.summary || '4 Services From &pound;3.49') + '</span></span>\n' +
+'    <span class="promo-panel__chevron icon icon--chevron-sm-down" aria-hidden="true"></span>\n  </summary>\n' +
+'  <div class="promo-panel__services">' + (o.services || '\n    <!-- quote-card items -->') + '\n  </div>\n</details>';
+  }
+  var STAR = '<span class="icon icon--star-full" aria-hidden="true"></span>';
+  var HALF = '<span class="icon icon--star-half" aria-hidden="true"></span>';
+  var OUT = '<span class="icon icon--star-outline" aria-hidden="true"></span>';
+
+  /* Adds 20% VAT to a price such as '&pound;2.15' and returns '&pound;2.58 Inc VAT' */
+  function incVat(price) {
+    var n = parseFloat(String(price).replace(/[^0-9.]/g, ''));
+    return '&pound;' + (Math.round(n * 120) / 100).toFixed(2) + ' Inc VAT';
+  }
+  function card(o) {
+    o = o || {};
+    var cls = 'quote-card' + (o.mod ? ' quote-card--' + o.mod : '');
+    var promos = (o.promos || []).map(function (p) {
+      return '\n        <span class="quote-tag quote-tag--' + p[0] + '">' + p[1] + '</span>';
+    }).join('');
+    var feats = (o.features || []).map(function (f) { return f; });
+    var tabs = feats.map(function (f) {
+      return '\n        <li class="quote-tag quote-tag--feature"><span class="icon icon--' + f[0] + '" aria-hidden="true"></span>' + f[1] + '</li>';
+    }).join('');
+    var chips = feats.map(function (f) {
+      return '\n        <li class="quote-chip quote-chip--plain"><span class="icon icon--' + f[0] + '" aria-hidden="true"></span>' + f[1] + '</li>';
+    }).join('');
+    var logo = o.logo
+      ? '<img class="service-header__logo" src="../assets/partners/couriers/' + o.logo + '.svg" alt="' + o.logoAlt + '">'
+      : '';
+    var hdrCls = 'service-header' + (o.logo ? '' : ' service-header--text-only');
+    var title = o.title;
+    var labels = (promos || tabs)
+      ? '\n    <div class="quote-card__labels">\n      <div class="quote-card__promos">' + promos + '\n      </div>\n      <ul class="quote-card__features quote-card__features--tabs">' + tabs + '\n      </ul>\n    </div>'
+      : '';
+    var btnAttr = o.disabled ? ' disabled' : '';
+    return '<div class="' + cls + '">\n  <div class="quote-card__inner">' + labels + '\n    <div class="quote-card__body">\n' +
+'      <div class="' + hdrCls + '">\n        <div class="service-header__name">' + logo + '<h3 class="service-header__title">' + title + '</h3></div>\n        <div class="service-header__info"><span class="service-header__max">Max Weight: ' + o.max + '</span></div>\n      </div>\n' +
+'      <ul class="quote-card__features quote-card__features--chips">' + chips + '\n      </ul>\n' +
+'      <hr class="quote-card__divider">\n' +
+'      <div class="quote-card__highlights">\n        <div class="quote-rating"><div class="quote-rating__stars" role="img" aria-label="' + o.rating + ' out of 5">' + STAR + STAR + STAR + STAR + HALF + '</div><span>' + o.reviews + ' Reviews</span></div>\n        <div class="quote-card__info">\n' +
+'          <div class="quote-card__pickup"><span>Collection:</span><span class="quote-card__strong">' + o.pickup + '</span></div>\n' +
+'          <div class="quote-card__delivery"><span>Delivery:</span><span class="quote-card__strong">' + o.delivery + '</span></div>\n        </div>\n      </div>\n' +
+'      <div class="quote-card__ctas">\n' +
+'        <div class="quote-card__cta quote-card__cta--standard">\n          <div class="quote-price"><span class="quote-price__amount">' + o.price + '</span><span class="quote-price__vat">' + incVat(o.price) + '</span></div>\n          <button class="btn btn--secondary btn--quote"' + btnAttr + '>Book Service</button>\n        </div>\n' +
+'        <div class="quote-card__cta quote-card__cta--highlight">\n          <div class="quote-price"><span class="quote-price__amount">' + o.price2 + '</span><span class="quote-price__vat">' + incVat(o.price2) + '</span></div>\n          <button class="btn btn--primary btn--quote"' + btnAttr + '>Book &amp; Protect</button>\n        </div>\n' +
+'      </div>\n    </div>\n  </div>\n</div>';
+  }
+
+  var BASE = { logo: 'Evri', logoAlt: 'Evri', title: 'Evri Home Collection', max: '15kg', pickup: 'Tue 14 Oct', delivery: 'Thu 16 Oct', rating: 4.5, reviews: '1,284', price: '&pound;4.99', price2: '&pound;6.49',
+    promos: [['promo', 'Promotion'], ['social', 'Most Popular']],
+    features: [['printer', 'Printer Needed'], ['parcel', 'Tracked']] };
+  function mk(extra) { var o = {}; Object.keys(BASE).forEach(function (k) { o[k] = BASE[k]; }); Object.keys(extra || {}).forEach(function (k) { o[k] = extra[k]; }); return o; }
+
+
+  var CARD = '\n    ' + card(mk({ promos: [] })).replace(/\n/g, '\n    ') + '\n    ' + card(mk({ promos: [], title: 'Evri Drop Off', pickup: 'Drop Off Today', price: '&pound;3.49', price2: '&pound;4.99' })).replace(/\n/g, '\n    ');
+  var VARIANTS = {
+    lg: { d: 'For wide spaces above the results. Photo and brand on the left, the offer on the right.', html: function () { return '<div style="max-width:calc(var(--space-80) * 6);">' + promo({ size: 'lg' }) + '</div>'; } },
+    sm: { d: 'For narrow spaces, such as the filter column or a grid of offers. Brand band on top.', html: function () { return '<div style="max-width:calc(var(--space-80) * 4);">' + promo() + '</div>'; } },
+    courier: { d: 'The same panel for each partner. Only the modifier class and logo change.', html: function () { return '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(calc(var(--space-80) * 3), 1fr)); gap:var(--space-24);">' + promo({ courier: 'dhl' }) + promo({ courier: 'dpd' }) + promo({ courier: 'evri' }) + promo({ courier: 'fedex' }) + promo({ courier: 'inpost' }) + promo({ courier: 'multi' }) + promo({ courier: 'parcelforce' }) + promo({ courier: 'post-office' }) + promo({ courier: 'royal-mail' }) + promo({ courier: 'ups' }) + promo({ courier: 'ups-access-point' }) + '</div>'; } },
+    group: { d: 'Groups every service from one courier behind a summary. Open it to see the Quote Result Cards inside.', html: function () { return promoGroup({ open: true, services: CARD }); } },
+    banner: { d: 'A slim strip between results, for messages such as account pricing.', html: function () { return promoBanner(); } }
+  };
+  var canvas = document.getElementById(PREFIX + '-demo-canvas');
+  var desc = document.getElementById(PREFIX + '-variant-description');
+  var code = document.getElementById(PREFIX + '-demo-code');
+  var btns = document.querySelectorAll('[data-variant]');
+  function render(key) {
+    var v = VARIANTS[key];
+    var html = v.html();
+    desc.textContent = v.d;
+    canvas.innerHTML = html;
+    code.textContent = html;
+    if (v.after) v.after(canvas);
+    btns.forEach(function (b) { b.classList.toggle('tag--active', b.getAttribute('data-variant') === key); });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { render(b.getAttribute('data-variant')); }); });
+  render(Object.keys(VARIANTS)[0]);
+})();
+</script>
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

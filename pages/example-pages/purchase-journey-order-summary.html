@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-theme-title>Order Summary - Parcel2Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-family); font-size: var(--font-size-body-1); color: var(--text-body-primary); background: var(--surface-bg); }
+    .journey-toolbar { background: var(--surface-brand-06); border-bottom: var(--border-width-sm) solid var(--border-subtle); padding: var(--space-12) var(--layout-gutter); }
+    .journey-toolbar__inner { max-width: var(--layout-max-width); margin: 0 auto; display: flex; align-items: center; gap: var(--space-12); flex-wrap: wrap; }
+    .journey-toolbar__label { font-size: var(--font-size-caption); font-weight: var(--font-weight-semibold); color: var(--surface-base); white-space: nowrap; text-transform: uppercase; letter-spacing: 0.4px; }
+    .journey-toolbar__spacer { flex: 1; }
+    .journey-toolbar .toggle span { color: var(--surface-base); font-size: var(--font-size-caption); font-weight: var(--font-weight-semibold); }
+    .journey-logic { background: var(--surface-brand-03); border-bottom: var(--border-width-md) solid var(--border-primary); padding: var(--space-16) var(--layout-gutter); }
+    .journey-logic__inner { max-width: var(--layout-max-width); margin: 0 auto; display: flex; gap: var(--space-16); align-items: flex-start; }
+    .journey-logic__content { font-size: var(--font-size-body-2); line-height: var(--line-height-body-2); color: var(--text-body-primary); }
+    .journey-logic__content strong { display: block; font-weight: var(--font-weight-bold); margin-bottom: var(--space-8); }
+    .journey-logic__content ul { margin: 0; padding-left: var(--space-20); display: flex; flex-direction: column; gap: var(--space-4); }
+
+  </style>
+</head>
+<body>
+
+  <!-- Variant toolbar -->
+  <div class="journey-toolbar">
+    <div class="journey-toolbar__inner">
+      <span class="journey-toolbar__label">Variant</span>
+      <button class="btn btn--secondary-inverse btn--secondary-inverse--active btn--sm" data-journey="single">Single Order</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="multiple">Multiple Orders</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="error">With Error</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="discounted">Discount Applied</button>
+      <button class="btn btn--secondary-inverse btn--sm" data-journey="many">5+ Orders</button>
+      <span class="journey-toolbar__spacer"></span>
+      <label class="toggle" id="logic-toggle">
+        <input type="checkbox" id="logic-toggle-input" aria-controls="journey-logic">
+        <div class="toggle__track"><div class="toggle__thumb"></div></div>
+        <span>Show logic</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Logic box (hidden by default) -->
+  <div class="journey-logic" id="journey-logic" hidden>
+    <div class="journey-logic__inner">
+      <div class="journey-logic__content" id="journey-logic-content"></div>
+    </div>
+  </div>
+
+  <div id="site-header"></div>
+
+  <!-- Stepper -->
+  <div style="background: var(--surface-bg); padding: var(--space-32) var(--layout-gutter) 0;">
+    <div style="max-width: var(--layout-max-width); margin: 0 auto;">
+      <div class="stepper" role="list" aria-label="Checkout progress">
+        <div class="stepper__step stepper__step--complete" role="listitem">
+          <span class="stepper__label">Address Details</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+        <div class="stepper__step stepper__step--complete" role="listitem">
+          <span class="stepper__label">Parcel Details</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+        <div class="stepper__step stepper__step--active" role="listitem" aria-current="step">
+          <span class="stepper__label">Order Summary</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+        <div class="stepper__step" role="listitem">
+          <span class="stepper__label">Payment Options</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page body -->
+  <div class="journey-layout">
+    <div class="summary-shell" id="summary-shell"></div>
+  </div>
+
+<script src="../../js/nav.js"></script>
+<script>
+(function () {
+
+  // ─── Shared fragments ───
+
+  var LOGO = '<img src="../../assets/partners/couriers/Evri.svg" alt="Evri" class="summary-card__logo">';
+
+  var CHEVRON = '<span class="summary-card__chevron icon icon--chevron-lg-down" aria-hidden="true"></span>';
+
+  // Real icons from the Icons page, rendered via the .icon mask utility.
+  var ICON_CLASS = {
+    back:    'icon--arrow-left',
+    forward: 'icon--arrow-right',
+    pin:     'icon--map-marker',
+    tick:    'icon--confirm-circle',
+    print:   'icon--printer'
+  };
+
+  function doRow(icon, tone, label, value, link) {
+    var toneClass = tone ? ' delivery-overview__icon--' + tone : '';
+    var linkHtml = link ? '<a href="#" class="ds-link ds-link--body-2">' + link + '</a>' : '';
+    var valueHtml = value ? '<span class="delivery-overview__value">' + value + '</span>' : '';
+    return '<div class="delivery-overview__row">' +
+      '<span class="delivery-overview__icon' + toneClass + ' icon ' + ICON_CLASS[icon] + '" aria-hidden="true"></span>' +
+      '<div class="delivery-overview__content">' +
+        '<span class="delivery-overview__label">' + label + '</span>' + valueHtml + linkHtml +
+      '</div></div>';
+  }
+
+  function printRow(available) {
+    var tone = available ? '' : ' delivery-overview__icon--error';
+    var text = available ? 'Print in Shop - Available.' : 'Print in Shop - Unavailable.';
+    return '<div class="delivery-overview__row">' +
+      '<span class="delivery-overview__icon' + tone + ' icon ' + ICON_CLASS.print + '" aria-hidden="true"></span>' +
+      '<span class="delivery-overview__inline">' + text + ' <a href="#" class="ds-link ds-link--body-2">Click Here for More Information.</a></span></div>';
+  }
+
+  function deliveryOverview(opts) {
+    opts = opts || {};
+    return '<div class="delivery-overview">' +
+      doRow('back', 'return', 'Return Details:', 'Angela Welsby, The Cube Parcel2Go, Bolton, BL3 6BU, UK - Mainland', 'Edit Details') +
+      doRow('forward', 'send', 'Delivery Details:', 'Amy White, 414 Sheffield Street, Sheffield, Yorkshire, S1 1DA, UK - Mainland', 'Edit Details') +
+      doRow('pin', null, 'Chosen Drop Off Shop: BL2 6HP', 'Nisa Bury, Bury Road, Breightmet, BL2 6HP - Distance: 0.5 miles', 'Change Location') +
+      printRow(opts.printAvailable !== false) +
+      doRow('tick', 'success', 'Estimated Delivery:', 'Mon, 27th - Wed, 29th June', null) +
+    '</div>';
+  }
+
+  var DOC_ICON = 'icon--clipboard';
+  var BOX_ICON = 'icon--parcel';
+
+  function liIcon(iconClass) {
+    return '<span class="listed-items__icon icon ' + iconClass + '" aria-hidden="true"></span>';
+  }
+
+  function listedItems(items, dims, weight) {
+    var rows = items.map(function (n) {
+      return '<div class="listed-items__row">' + liIcon(DOC_ICON) + '<span class="listed-items__name">' + n + '</span></div>';
+    }).join('');
+    return '<div class="listed-items">' +
+      '<h4 class="listed-items__title">Parcels</h4>' +
+      '<div class="listed-items__box">' + rows +
+        '<div class="listed-items__row listed-items__spec">' + liIcon(BOX_ICON) +
+          '<div class="ds-links">' +
+            '<span class="ds-link-plain ds-link--body-2">' + dims + '</span>' +
+            '<span class="ds-links__sep ds-link--body-2">|</span>' +
+            '<span class="ds-link-plain ds-link--body-2">' + weight + '</span>' +
+            '<span class="ds-links__sep ds-link--body-2">|</span>' +
+            '<a href="#" class="ds-link ds-link--body-2">Delete Parcel</a>' +
+          '</div>' +
+        '</div>' +
+      '</div></div>';
+  }
+
+  var SHIELD = 'icon--protection';
+  var PHONE  = 'icon--mobile';
+  var CLOCK  = 'icon--delivery-guarantee';
+
+  function incRow(label, iconClass, state) {
+    var markClass = state === 'included' ? 'icon--confirm-circle-fill' : 'icon--add-circle-fill';
+    var srText = state === 'included' ? 'Included' : 'Available to add';
+    var tag = state === 'included' ? 'div' : 'button';
+    var typeAttr = state === 'included' ? '' : ' type="button"';
+    return '<' + tag + ' class="inclusions__row"' + typeAttr + '>' +
+      '<span class="inclusions__icon icon ' + iconClass + '" aria-hidden="true"></span>' +
+      '<span class="inclusions__label">' + label + '</span>' +
+      '<span class="inclusions__status inclusions__status--' + state + ' icon ' + markClass + '" role="img" aria-label="' + srText + '"></span>' +
+    '</' + tag + '>';
+  }
+
+  function inclusions() {
+    return '<div class="inclusions">' +
+      incRow('Add Parcel Protection for &pound;0.79 exc VAT', SHIELD, 'available') +
+      incRow('Add Text for &pound;0.30 exc VAT', PHONE, 'available') +
+      incRow('Delivery Guarantee', CLOCK, 'included') +
+      incRow('Print your label in shop for &pound;0.00', ICON_CLASS.print, 'included') +
+    '</div>';
+  }
+
+  function errorAlert() {
+    return '<div class="alert alert--error" role="alert">' +
+      '<svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path><path d="M12 9v4M12 17h.01"></path></svg>' +
+      '<div class="alert__content">' +
+        '<div class="alert__title">Where Will You Drop Off Your Parcel?</div>' +
+        '<div class="alert__body">A drop off shop needs to be chosen for this service before you can continue.</div>' +
+        '<div class="alert__actions">' +
+          '<button class="btn btn--primary btn--sm">Resolve</button>' +
+          '<a href="#" class="ds-link ds-link--body-2">Choose a Drop Shop</a>' +
+        '</div>' +
+      '</div></div>';
+  }
+
+  var cardSeq = 0;
+
+  function summaryCard(opts) {
+    opts = opts || {};
+    cardSeq += 1;
+    var id = 'summary-body-' + cardSeq;
+    var open = opts.open !== false;
+    var items = opts.items || ['Apple 2022 10.9-inch iPad (Wi-Fi, 64GB) - Blue (10th generation)', 'Speck IPAD 10.9 Inch and 11 Inch PRO BALANCE FOLIO W/MB - BLACK/BLACK'];
+    var leftCol = deliveryOverview({ printAvailable: opts.printAvailable }) +
+      (opts.error ? errorAlert() : '') +
+      listedItems(items, opts.dims || '32 x 21 x 10 cm', opts.weight || '2 kg');
+
+    return '<div class="summary-card">' +
+      '<div class="summary-card__header">' +
+        LOGO +
+        '<span class="summary-card__summary">1 item(s) being sent with <span class="summary-card__service">Evri Postable Next Day</span></span>' +
+        '<div class="summary-card__actions"><a href="#" class="btn btn--secondary btn--sm">Edit Parcel</a></div>' +
+        '<span class="summary-card__price">' + (opts.price || '&pound;31.41') + ' inc VAT</span>' +
+        '<button class="summary-card__delete" aria-label="Remove this order"><span class="icon icon--delete-bin" aria-hidden="true"></span></button>' +
+        '<button class="summary-card__toggle" aria-expanded="' + open + '" aria-controls="' + id + '" aria-label="' + (open ? 'Hide' : 'Show') + ' order details">' + CHEVRON + '</button>' +
+      '</div>' +
+      '<div class="summary-card__body summary-card__body--split' + (open ? ' is-open' : '') + '" id="' + id + '" role="region">' +
+        '<div class="summary-card__col">' + leftCol + '</div>' +
+        '<div class="summary-card__col">' + inclusions() + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  // ─── Pricing ───
+
+  var HELP = '<a href="#" class="pricing-breakdown__help">' +
+    '<span class="pricing-breakdown__help-icon icon icon--live-help" aria-hidden="true"></span>' +
+    '<span><span class="pricing-breakdown__help-title">Live Help</span><span class="pricing-breakdown__help-sub">Talk to an Operator</span></span></a>';
+
+  function priceRow(label, value, modifier) {
+    var cls = 'pricing-breakdown__row' + (modifier ? ' pricing-breakdown__row--' + modifier : '');
+    return '<div class="' + cls + '"><span>' + label + '</span><span class="pricing-breakdown__row-value">' + value + '</span></div>';
+  }
+
+  var STAR = '<span class="option-row__icon icon icon--star-full" aria-hidden="true"></span>';
+  var TICK_O = '<span class="option-row__icon option-row__icon--success icon icon--confirm-circle-fill" aria-hidden="true"></span>';
+  var PEOPLE = '<span class="option-row__icon icon icon--refer-friend" aria-hidden="true"></span>';
+
+  function orderOptions(discounted) {
+    var discountRow = discounted
+      ? '<div class="option-row option-row--applied" role="status">' + TICK_O +
+        '<span class="option-row__body">Discount code SSTEST applied</span>' +
+        '<span class="option-row__action"><a href="#" class="ds-link ds-link--body-2">Remove</a></span></div>'
+      : '<div class="option-row">' + STAR +
+        '<span class="option-row__body"><a href="#" class="ds-link ds-link--body-2">Click Here</a> to enter a discount code</span></div>';
+    return '<div class="order-options">' + discountRow +
+      '<div class="option-row">' + PEOPLE +
+      '<span class="option-row__body"><a href="#" class="ds-link ds-link--body-2">Been Referred by a Friend?</a></span></div>' +
+    '</div>';
+  }
+
+  function pricing(opts) {
+    opts = opts || {};
+    var rows = priceRow('Base Price', opts.base || '&pound;31.18') +
+      priceRow('Full Parcel Protection', '&pound;0.00') +
+      priceRow('Delivery Guarantee', '&pound;0.00') +
+      priceRow('SMS', '&pound;0.50') +
+      (opts.discounted ? priceRow('Discount (SSTEST)', '-&pound;3.17', 'discount') : '') +
+      priceRow('VAT', opts.vat || '&pound;1.08');
+
+    return '<div class="pricing-breakdown">' + HELP +
+        '<div class="pricing-breakdown__rows">' + rows + '</div>' +
+      '</div>' +
+      orderOptions(opts.discounted) +
+      '<div class="pricing-total">' +
+        '<span class="pricing-total__label">Total:</span>' +
+        '<span class="pricing-total__value">' + (opts.total || '&pound;36.76') + ' inc VAT</span>' +
+      '</div>';
+  }
+
+  function ctaRow() {
+    return '<div class="journey-cta">' +
+      '<a href="purchase-journey-parcel-details.html" class="btn btn--tertiary btn--sm">Go Back</a>' +
+      '<div style="display:flex; align-items:center; gap:var(--space-16);">' +
+        '<span style="font-size:var(--font-size-body-2);">View our <a href="#" class="ds-link ds-link--body-2">terms and conditions</a></span>' +
+        '<a href="purchase-journey-payment-options.html" class="btn btn--primary btn--sm">Accept Terms and Continue</a>' +
+      '</div></div>';
+  }
+
+  // ─── Many orders (5+) - collapsible table, reusing summaryCard() per row ───
+
+  var tableRowSeq = 0;
+
+  function tableOrderRow(opts) {
+    tableRowSeq += 1;
+    var n = tableRowSeq;
+    var id = 'table-detail-' + n;
+    return '<tr>' +
+        '<td>' + n + '</td>' +
+        '<td>' + opts.destination + '</td>' +
+        '<td class="table__col--optional">' + (opts.itemCount || 1) + '</td>' +
+        '<td>' + opts.courier + '</td>' +
+        '<td class="num table__col--optional">' + opts.price + ' inc VAT</td>' +
+        '<td>' +
+          '<button class="summary-card__toggle table__row-toggle" type="button" aria-expanded="false" aria-controls="' + id + '" aria-label="Show order details">' +
+            '<span class="ds-link ds-link--body-2" aria-hidden="true">View</span>' + CHEVRON +
+          '</button>' +
+        '</td>' +
+      '</tr>' +
+      '<tr class="table__detail-row" id="' + id + '">' +
+        '<td colspan="6">' + summaryCard(opts.card || {}) + '</td>' +
+      '</tr>';
+  }
+
+  function manyOrdersTable() {
+    tableRowSeq = 0;
+    var rows =
+      tableOrderRow({ destination: 'Amy White - UK, Mainland', courier: 'Evri Collection', price: '&pound;31.41',
+        card: { price: '&pound;31.41' } }) +
+      tableOrderRow({ destination: 'Dean Grainger - UK, Mainland', itemCount: 2, courier: 'Evri Collection', price: '&pound;24.90',
+        card: { price: '&pound;24.90', items: ['Sony WH-1000XM5 Wireless Noise Cancelling Headphones - Black'], dims: '25 x 18 x 8 cm', weight: '1 kg' } }) +
+      tableOrderRow({ destination: 'Angela Welsby - Germany', courier: 'Parcelforce Worldwide Express', price: '&pound;18.42',
+        card: { price: '&pound;18.42', items: ['Ceramic Vase - Handmade'], dims: '20 x 20 x 30 cm', weight: '3 kg' } }) +
+      tableOrderRow({ destination: 'Johanna Lindman - Germany', itemCount: 3, courier: 'Evri Collection', price: '&pound;27.65',
+        card: { price: '&pound;27.65' } }) +
+      tableOrderRow({ destination: 'Nisa Bury - UK, Mainland', courier: 'Evri Collection', price: '&pound;19.80',
+        card: { price: '&pound;19.80', printAvailable: false } }) +
+      tableOrderRow({ destination: 'Bury Road - UK, Mainland', courier: 'Parcelforce Worldwide Express', price: '&pound;22.14',
+        card: { price: '&pound;22.14' } });
+
+    return '<div class="table-wrapper">' +
+      '<table class="table">' +
+        '<thead><tr>' +
+          '<th>#</th><th>Destination</th><th class="table__col--optional">Items</th><th>Courier</th>' +
+          '<th class="num table__col--optional">Price</th><th scope="col" aria-label="Toggle"></th>' +
+        '</tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table>' +
+    '</div>';
+  }
+
+  // ─── Journeys ───
+
+  var JOURNEYS = {
+    'single': {
+      logic: '<strong>Single order</strong><ul><li>One summary accordion, expanded on load</li><li>Full-width single column — no order summary sidebar</li><li>Pricing breakdown consolidates the whole basket</li></ul>',
+      build: function () {
+        return summaryCard() + pricing() + ctaRow();
+      }
+    },
+    'multiple': {
+      logic: '<strong>Multiple orders</strong><ul><li>One accordion per order, each opening independently</li><li>First card expanded, the rest collapsed</li><li>Totals consolidate every order into one payment</li></ul>',
+      build: function () {
+        return summaryCard({ open: true }) +
+          summaryCard({ open: false, price: '&pound;24.90', items: ['Sony WH-1000XM5 Wireless Noise Cancelling Headphones - Black'], dims: '25 x 18 x 8 cm', weight: '1 kg' }) +
+          pricing({ base: '&pound;54.18', vat: '&pound;1.93', total: '&pound;61.31' }) + ctaRow();
+      }
+    },
+    'error': {
+      logic: '<strong>Order with an error</strong><ul><li>The card opens by default so the problem is visible without interaction</li><li>Error sits in the column it relates to — here, below Delivery Overview</li><li>Accept Terms and Continue stays blocked until it is resolved</li></ul>',
+      build: function () {
+        return summaryCard({ open: true, error: true, printAvailable: false }) + pricing() + ctaRow();
+      }
+    },
+    'discounted': {
+      logic: '<strong>Discount applied</strong><ul><li>A green negative row is inserted above VAT</li><li>The discount option row resolves to its applied state</li><li>VAT and the total both recalculate</li></ul>',
+      build: function () {
+        return summaryCard() + pricing({ discounted: true, vat: '&pound;0.85', total: '&pound;29.36' }) + ctaRow();
+      }
+    },
+    'many': {
+      logic: '<strong>5 or more orders</strong><ul><li>Stacking a full Summary Accordion per order gets too long once there are 5 or more, so a collapsible table replaces it - see Tables</li><li>Each row expands to reveal the same Summary Accordion, reused whole, inside the row</li><li>Items and Price columns drop below 700px so the table stays scannable by number, destination, and the toggle</li></ul>',
+      build: function () {
+        return manyOrdersTable() + pricing({ base: '&pound;134.15', vat: '&pound;4.72', total: '&pound;144.32' }) + ctaRow();
+      }
+    }
+  };
+
+  function bindCards() {
+    document.querySelectorAll('.summary-card__toggle').forEach(function (toggle) {
+      toggle.addEventListener('click', function () {
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.setAttribute('aria-label', (expanded ? 'Show' : 'Hide') + ' order details');
+        var body = document.getElementById(toggle.getAttribute('aria-controls'));
+        if (body) body.classList.toggle('is-open', !expanded);
+      });
+    });
+  }
+
+  function render(key) {
+    cardSeq = 0;
+    var j = JOURNEYS[key];
+    document.getElementById('summary-shell').innerHTML = j.build();
+    document.getElementById('journey-logic-content').innerHTML = j.logic;
+    document.querySelectorAll('[data-journey]').forEach(function (btn) {
+      btn.classList.toggle('btn--secondary-inverse--active', btn.dataset.journey === key);
+    });
+    bindCards();
+  }
+
+  document.querySelectorAll('[data-journey]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.journey); });
+  });
+
+  var toggle = document.getElementById('logic-toggle-input');
+  var logicBox = document.getElementById('journey-logic');
+  toggle.addEventListener('change', function () {
+    logicBox.hidden = !toggle.checked;
+  });
+
+  render('single');
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colour - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    .ds-contrast-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 4px;
+    }
+    .ds-contrast-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-family);
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+      line-height: 1.5;
+    }
+    .ds-contrast-badge--aaa   { background: #e9faee; color: #1a6b35; border: 1px solid #27ce5a; }
+    .ds-contrast-badge--aa    { background: #f1f6fe; color: #004080; border: 1px solid #0054a9; }
+    .ds-contrast-badge--aa-lg { background: #fff4e0; color: #7a3a00; border: 1px solid #ff6f00; }
+    .ds-contrast-badge--fail  { background: #f7e8e8; color: #7a0f0f; border: 1px solid #b01515; }
+    .ds-contrast-ratio {
+      font-size: 11px;
+      font-family: 'Courier New', monospace;
+      color: var(--text-body-disabled);
+      margin-left: 2px;
+    }
+    .ds-contrast-context {
+      font-size: 11px;
+      color: var(--text-body-disabled);
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-layout">
+
+    <nav class="ds-sidebar" id="sidebar"></nav>
+    <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="ds-main">
+      <div class="ds-topbar">
+        <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+        <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+          <a href="../design-system/index.html">Home</a>
+          <span class="sep">/</span>
+          <a href="foundations.html">Foundations</a>
+          <span class="sep">/</span>
+          <span class="current">Colour</span>
+        </nav>
+        <span class="ds-topbar__version">v1.0.0</span>
+      </div>
+
+      <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+        <div id="ds-copy-announce" aria-live="polite" aria-atomic="true" class="ds-visually-hidden"></div>
+
+        <div class="ds-page-header">
+          <h1>Colour</h1>
+          <p class="ds-page-intro">The colours set the emotional tone of the brand. Core body and heading text meets WCAG AAA against all backgrounds. Secondary and error text meets WCAG AA. Contrast ratios are shown on each swatch. Click any swatch to copy its hex value.</p>
+        </div>
+
+        <!-- Brand palette -->
+        <div class="ds-section" id="brand">
+          <h2 class="ds-section__title">Brand</h2>
+          <div class="ds-swatch-grid">
+
+            <div class="ds-swatch" data-token="--color-brand-logo" data-color="#27CE5A" onclick="copySwatch(this, this.dataset.color)" title="Copy #27CE5A">
+              <div class="ds-swatch__color" style="background:var(--color-brand-logo)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Logo</p>
+                <p class="ds-swatch__value">#27CE5A</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--fail">FAIL <span class="ds-contrast-ratio">2.09:1</span></span>
+                  <span class="ds-contrast-context">vs white — decorative use only</span>
+                </div>
+                <p class="ds-swatch__token">For use on the logo. This can also be used within marketing campaigns with approval.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--color-primary" data-color="#038800" onclick="copySwatch(this, this.dataset.color)" title="Copy #038800">
+              <div class="ds-swatch__color" style="background:var(--color-primary)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Brand (Primary)</p>
+                <p class="ds-swatch__value">#038800</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aa-lg">AA Large <span class="ds-contrast-ratio">4.31:1</span></span>
+                  <span class="ds-contrast-context">vs white — large text &amp; icons only</span>
+                </div>
+                <p class="ds-swatch__token">Primary CTA button, predominantly used within the purchase journey only.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--color-secondary" data-color="#0054A9" onclick="copySwatch(this, this.dataset.color)" title="Copy #0054A9">
+              <div class="ds-swatch__color" style="background:var(--color-secondary)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Secondary</p>
+                <p class="ds-swatch__value">#0054A9</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">7.39:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Option for a background, text and any purpose throughout the site where we want to apply the brand colour.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Primary states -->
+        <div class="ds-section" id="primary">
+          <h2 class="ds-section__title">Primary</h2>
+          <div class="ds-swatch-grid">
+
+            <div class="ds-swatch" data-token="--color-primary" data-color="#038800" onclick="copySwatch(this, this.dataset.color)" title="Copy #038800">
+              <div class="ds-swatch__color" style="background:var(--color-primary)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Default</p>
+                <p class="ds-swatch__value">#038800</p>                <p class="ds-swatch__token">Primary colour (Brand).</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--color-primary-hover" data-color="#346917" onclick="copySwatch(this, this.dataset.color)" title="Copy #346917">
+              <div class="ds-swatch__color" style="background:var(--color-primary-hover)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">OnHover</p>
+                <p class="ds-swatch__value">#346917</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aa">AA <span class="ds-contrast-ratio">6.61:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Colour used if primary elements have an OnHover.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--color-primary-press" data-color="#244A0F" onclick="copySwatch(this, this.dataset.color)" title="Copy #244A0F">
+              <div class="ds-swatch__color" style="background:var(--color-primary-press)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">OnPress/Focus</p>
+                <p class="ds-swatch__value">#244A0F</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">10.19:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Colour used if primary elements have an OnPress or OnFocus.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Secondary & Tertiary states -->
+        <div class="ds-section" id="secondary">
+          <h2 class="ds-section__title">Secondary &amp; Tertiary</h2>
+          <div class="ds-swatch-grid">
+
+            <div class="ds-swatch" data-token="--color-secondary" data-color="#0054A9" onclick="copySwatch(this, this.dataset.color)" title="Copy #0054A9">
+              <div class="ds-swatch__color" style="background:var(--color-secondary)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Default</p>
+                <p class="ds-swatch__value">#0054A9</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">7.39:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Secondary and tertiary colour.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--color-secondary-hover" data-color="#00366C" onclick="copySwatch(this, this.dataset.color)" title="Copy #00366C">
+              <div class="ds-swatch__color" style="background:var(--color-secondary-hover)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">OnHover</p>
+                <p class="ds-swatch__value">#00366C</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">12.04:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Colour used if secondary and tertiary elements have an OnHover.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--color-secondary-strong" data-color="#002060" onclick="copySwatch(this, this.dataset.color)" title="Copy #002060">
+              <div class="ds-swatch__color" style="background:var(--color-secondary-strong)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">OnPress/Focus</p>
+                <p class="ds-swatch__value">#002060</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">15.27:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Colour used if secondary and tertiary elements have an OnPress or OnFocus.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Alerts -->
+        <div class="ds-section" id="alerts">
+          <h2 class="ds-section__title">Alerts</h2>
+          <div class="ds-swatch-grid">
+
+            <div class="ds-swatch" data-token="--color-info" data-color="#031BA1" onclick="copySwatch(this, this.dataset.color)" title="Copy #031BA1">
+              <div class="ds-swatch__color" style="background:var(--color-info)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Information Bold</p>
+                <p class="ds-swatch__value">#031BA1</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">12.54:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Border and icon colour for information.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--alert-info-light" data-color="#DFECFF" onclick="copySwatch(this, this.dataset.color)" title="Copy #DFECFF">
+              <div class="ds-swatch__color" style="background:var(--alert-info-light);border:var(--border-width-sm) solid var(--color-info)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Information Light</p>
+                <p class="ds-swatch__value">#DFECFF</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">12.38:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Background to any information alert.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--color-warning" data-color="#FF6F00" onclick="copySwatch(this, this.dataset.color)" title="Copy #FF6F00">
+              <div class="ds-swatch__color" style="background:var(--color-warning)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Warning Bold</p>
+                <p class="ds-swatch__value">#FF6F00</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--fail">FAIL <span class="ds-contrast-ratio">2.79:1</span></span>
+                  <span class="ds-contrast-context">vs white — decorative use only</span>
+                </div>
+                <p class="ds-swatch__token">Border and icon colour for warning.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--alert-warning-light" data-color="#FFF1E5" onclick="copySwatch(this, this.dataset.color)" title="Copy #FFF1E5">
+              <div class="ds-swatch__color" style="background:var(--alert-warning-light);border:var(--border-width-sm) solid var(--color-warning)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Warning Light</p>
+                <p class="ds-swatch__value">#FFF1E5</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">13.36:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Background to any warning alert.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--color-error" data-color="#B01515" onclick="copySwatch(this, this.dataset.color)" title="Copy #B01515">
+              <div class="ds-swatch__color" style="background:var(--color-error)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Error Bold</p>
+                <p class="ds-swatch__value">#B01515</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">7.08:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Border and icon colour for error.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--alert-error-light" data-color="#F7E8E8" onclick="copySwatch(this, this.dataset.color)" title="Copy #F7E8E8">
+              <div class="ds-swatch__color" style="background:var(--alert-error-light);border:var(--border-width-sm) solid var(--color-error)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Error Light</p>
+                <p class="ds-swatch__value">#F7E8E8</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">12.44:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Background for any error alert.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--color-success" data-color="#197A3A" onclick="copySwatch(this, this.dataset.color)" title="Copy #197A3A">
+              <div class="ds-swatch__color" style="background:var(--color-success)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Success Bold</p>
+                <p class="ds-swatch__value">#197A3A</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">7.08:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Border and icon colour for success.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--alert-success-light" data-color="#E9FAEE" onclick="copySwatch(this, this.dataset.color)" title="Copy #E9FAEE">
+              <div class="ds-swatch__color" style="background:var(--alert-success-light);border:var(--border-width-sm) solid var(--color-success)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">Success Light</p>
+                <p class="ds-swatch__value">#E9FAEE</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">13.65:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Background to any success messaging.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tint 01 Greys -->
+        <div class="ds-section" id="tint-01">
+          <h2 class="ds-section__title">Tint 01 (Greys)</h2>
+          <div class="ds-swatch-grid">
+
+            <div class="ds-swatch" data-token="--tint-neutral-100" data-color="#FFFFFF" onclick="copySwatch(this, this.dataset.color)" title="Copy #FFFFFF">
+              <div class="ds-swatch__color" style="background:var(--tint-neutral-100);border:var(--border-width-sm) solid var(--border-subtle)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">100</p>
+                <p class="ds-swatch__value">#FFFFFF</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">14.79:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Multiple uses throughout the site.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-neutral-200" data-color="#F4F5F7" onclick="copySwatch(this, this.dataset.color)" title="Copy #F4F5F7">
+              <div class="ds-swatch__color" style="background:var(--tint-neutral-200);border:var(--border-width-sm) solid var(--border-subtle)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">200</p>
+                <p class="ds-swatch__value">#F4F5F7</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">13.56:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">The site's main background colour.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-neutral-300" data-color="#EDEEF0" onclick="copySwatch(this, this.dataset.color)" title="Copy #EDEEF0">
+              <div class="ds-swatch__color" style="background:var(--tint-neutral-300);border:var(--border-width-sm) solid var(--tint-neutral-400)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">300</p>
+                <p class="ds-swatch__value">#EDEEF0</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">12.74:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Option for a background colour, works well with Tint 02/800.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-neutral-400" data-color="#A5A5A5" onclick="copySwatch(this, this.dataset.color)" title="Copy #A5A5A5">
+              <div class="ds-swatch__color" style="background:var(--tint-neutral-400)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">400 (Disabled)</p>
+                <p class="ds-swatch__value">#A5A5A5</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aa">AA <span class="ds-contrast-ratio">6.00:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Grey option for disabled elements, usually borders and/or backgrounds.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-neutral-500" data-color="#595959" onclick="copySwatch(this, this.dataset.color)" title="Copy #595959">
+              <div class="ds-swatch__color" style="background:var(--tint-neutral-500)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">500 (Disabled)</p>
+                <p class="ds-swatch__value">#595959</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">7.00:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Grey option for disabled elements, usually borders and/or backgrounds.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-neutral-600" data-color="#404040" onclick="copySwatch(this, this.dataset.color)" title="Copy #404040">
+              <div class="ds-swatch__color" style="background:var(--tint-neutral-600)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">600 (Secondary)</p>
+                <p class="ds-swatch__value">#404040</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">10.37:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Secondary grey, used for body content/text.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-neutral-700" data-color="#323C46" onclick="copySwatch(this, this.dataset.color)" title="Copy #323C46">
+              <div class="ds-swatch__color" style="background:var(--tint-neutral-700)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">700</p>
+                <p class="ds-swatch__value">#323C46</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">11.23:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Secondary body text and/or subheading.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-neutral-800" data-color="#1C2936" onclick="copySwatch(this, this.dataset.color)" title="Copy #1C2936">
+              <div class="ds-swatch__color" style="background:var(--tint-neutral-800)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">800 (Primary)</p>
+                <p class="ds-swatch__value">#1C2936</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">14.79:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Primary grey, used for body content/text.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tint 02 Brand Blues -->
+        <div class="ds-section" id="tint-02">
+          <h2 class="ds-section__title">Tint 02 (Brand)</h2>
+          <div class="ds-swatch-grid">
+
+            <div class="ds-swatch" data-token="--tint-brand-100" data-color="#F1F6FE" onclick="copySwatch(this, this.dataset.color)" title="Copy #F1F6FE">
+              <div class="ds-swatch__color" style="background:var(--tint-brand-100);border:var(--border-width-sm) solid var(--border-subtle)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">100</p>
+                <p class="ds-swatch__value">#F1F6FE</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">13.63:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Background colour option, works well with Tint 02/800.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-brand-200" data-color="#EAEFF4" onclick="copySwatch(this, this.dataset.color)" title="Copy #EAEFF4">
+              <div class="ds-swatch__color" style="background:var(--tint-brand-200);border:var(--border-width-sm) solid var(--border-subtle)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">200</p>
+                <p class="ds-swatch__value">#EAEFF4</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">12.31:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Background colour option, works well with Tint 02/800.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-brand-300" data-color="#DFECFF" onclick="copySwatch(this, this.dataset.color)" title="Copy #DFECFF">
+              <div class="ds-swatch__color" style="background:var(--tint-brand-300);border:var(--border-width-sm) solid var(--border-subtle)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">300</p>
+                <p class="ds-swatch__value">#DFECFF</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">12.38:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Background colour option, works well with Tint 02/800.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-brand-400" data-color="#C5DFEF" onclick="copySwatch(this, this.dataset.color)" title="Copy #C5DFEF">
+              <div class="ds-swatch__color" style="background:var(--tint-brand-400);border:var(--border-width-sm) solid var(--border-subtle)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">400</p>
+                <p class="ds-swatch__value">#C5DFEF</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">10.69:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Option for a background colour as well as the background colour for table headers.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-brand-500" data-color="#AFC2D3" onclick="copySwatch(this, this.dataset.color)" title="Copy #AFC2D3">
+              <div class="ds-swatch__color" style="background:var(--tint-brand-500)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">500 (Borders)</p>
+                <p class="ds-swatch__value">#AFC2D3</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">8.09:1</span></span>
+                  <span class="ds-contrast-context">vs body text</span>
+                </div>
+                <p class="ds-swatch__token">Default border colour or for divider on a page.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-brand-600" data-color="#0054A9" onclick="copySwatch(this, this.dataset.color)" title="Copy #0054A9">
+              <div class="ds-swatch__color" style="background:var(--tint-brand-600)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">600 (Secondary)</p>
+                <p class="ds-swatch__value">#0054A9</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">7.39:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Default colour for links, subheadings. For use on a light coloured background.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-brand-700" data-color="#00366C" onclick="copySwatch(this, this.dataset.color)" title="Copy #00366C">
+              <div class="ds-swatch__color" style="background:var(--tint-brand-700)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">700</p>
+                <p class="ds-swatch__value">#00366C</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">12.04:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Option for a background colour.</p>
+              </div>
+            </div>
+
+            <div class="ds-swatch" data-token="--tint-brand-800" data-color="#002060" onclick="copySwatch(this, this.dataset.color)" title="Copy #002060">
+              <div class="ds-swatch__color" style="background:var(--tint-brand-800)">
+                <span class="ds-copy-badge">
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copy" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H3.75A1.75 1.75 0 012 11.25v-7.5A1.75 1.75 0 013.75 2h7.5A1.75 1.75 0 0113 3.75v.75" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg class="ds-copy-badge__icon ds-copy-badge__icon--copied" width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="ds-copy-badge__text">Copy</span>
+                </span>
+              </div>
+              <div class="ds-swatch__info">
+                <p class="ds-swatch__name">800 (Primary)</p>
+                <p class="ds-swatch__value">#002060</p>
+                <div class="ds-contrast-row">
+                  <span class="ds-contrast-badge ds-contrast-badge--aaa">AAA <span class="ds-contrast-ratio">15.27:1</span></span>
+                  <span class="ds-contrast-context">vs white</span>
+                </div>
+                <p class="ds-swatch__token">Use for the main headings as well as an option for a background colour.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Semantic token reference -->
+        <div class="ds-section" id="tokens">
+          <h2 class="ds-section__title">Semantic Colour Tokens</h2>
+          <p class="ds-section__description">Always use semantic tokens in your code rather than raw hex values. Semantic tokens communicate intent and adapt if the palette changes.</p>
+          <div class="alert alert--info" role="alert">
+            <svg class="alert__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.52241 12.3463C0.517315 14.7728 0 17.3736 0 20C0 25.3043 2.10714 30.3914 5.85786 34.1421C9.60859 37.8929 14.6957 40 20 40C25.3043 40 30.3914 37.8929 34.1421 34.1421C37.8929 30.3914 40 25.3043 40 20C40 17.3736 39.4827 14.7728 38.4776 12.3463C37.4725 9.91982 35.9993 7.71504 34.1421 5.85786C32.285 4.00069 30.0802 2.5275 27.6537 1.52241C25.2272 0.517315 22.6264 0 20 0C17.3736 0 14.7728 0.517315 12.3463 1.52241C9.91982 2.5275 7.71504 4.00069 5.85786 5.85786C4.00069 7.71504 2.5275 9.91982 1.52241 12.3463ZM22 12.6666C22 13.7712 21.1045 14.6666 20 14.6666C18.8954 14.6666 18 13.7712 18 12.6666C18 11.562 18.8954 10.6666 20 10.6666C21.1045 10.6666 22 11.562 22 12.6666ZM18.3333 18.9999C18.3333 18.0795 19.0795 17.3333 20 17.3333C20.9205 17.3333 21.6666 18.0795 21.6666 18.9999V28.9999C21.6666 29.9204 20.9205 30.6666 20 30.6666C19.0795 30.6666 18.3333 29.9204 18.3333 28.9999V18.9999Z" fill="currentColor"/></svg>
+            <div class="alert__content">
+              <p class="alert__body"><strong>Use tokens, not hex.</strong> Referencing <code>var(--color-primary)</code> means your component automatically picks up any future palette updates.</p>
+            </div>
+          </div>
+          <div class="table-wrapper">
+          <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--color-primary</code></td><td class="ds-token-value">#038800</td><td><span class="ds-token-swatch" style="background:var(--color-primary);"></span></td><td>Primary CTA buttons</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Secondary buttons, links, labels</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary-strong</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--color-secondary-strong);"></span></td><td>Page headings, nav, dark surfaces</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-primary</code></td><td class="ds-token-value">#1C2936</td><td><span class="ds-token-swatch" style="background:var(--text-body-primary);"></span></td><td>Body text, paragraphs</td></tr>
+                  <tr><td><code class="ds-token-name">--text-body-disabled</code></td><td class="ds-token-value">#595959</td><td><span class="ds-token-swatch" style="background:var(--text-body-disabled);"></span></td><td>Disabled labels, helper text</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-bg</code></td><td class="ds-token-value">#F4F5F7</td><td><span class="ds-token-swatch" style="background:var(--surface-bg);"></span></td><td>Page background</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-01</code></td><td class="ds-token-value">#F1F6FE</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-01);"></span></td><td>Card backgrounds, hover states</td></tr>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Default input and card borders</td></tr>
+                  <tr><td><code class="ds-token-name">--border-selected</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--border-selected);"></span></td><td>Active and focused inputs</td></tr>
+                  <tr><td><code class="ds-token-name">--border-error</code></td><td class="ds-token-value">#B01515</td><td><span class="ds-token-swatch" style="background:var(--border-error);"></span></td><td>Error state borders</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Keyboard focus rings only</td></tr>
+                </tbody>
+              </table>
+          </div>
+        </div>
+          <div id="ds-page-nav-auto"></div>
+
+        </div><!-- /ds-content-body -->
+
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#brand" class="ds-on-page-nav__link">Brand</a>
+          <a href="#primary" class="ds-on-page-nav__link">Primary</a>
+          <a href="#secondary" class="ds-on-page-nav__link">Secondary</a>
+          <a href="#alerts" class="ds-on-page-nav__link">Alerts</a>
+          <a href="#tint-01" class="ds-on-page-nav__link">Tint 01</a>
+          <a href="#tint-02" class="ds-on-page-nav__link">Tint 02</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div><!-- /ds-content-with-nav -->
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+  <script>
+    (function () {
+      const secs = document.querySelectorAll('section[id], .ds-section[id]');
+      const links = document.querySelectorAll('.ds-on-page-nav__link');
+      function onScroll() {
+        let cur = '';
+        secs.forEach(s => { if (s.getBoundingClientRect().top <= 110) cur = s.id; });
+        links.forEach(l => l.classList.toggle('ds-on-page-nav__link--active', l.getAttribute('href') === '#' + cur));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

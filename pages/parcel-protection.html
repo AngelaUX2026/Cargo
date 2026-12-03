@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcel Protection - Cargo Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+<div class="ds-layout">
+
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="ds-main">
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="parcel-details.html">Parcel Details</a>
+        <span class="sep">/</span>
+        <span class="current">Parcel Protection</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <main class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <div class="ds-page-header">
+            <h1>Parcel Protection</h1>
+            <p class="ds-page-intro">An upsell panel shown on the Parcel Details step. Presents the customer with protection options for their parcel. The panel adapts based on how much protection the chosen courier already includes — from none, to a fixed amount, up to a full protect option.</p>
+          </div>
+
+          <!-- When to use -->
+          <section class="ds-section" id="when-to-use" data-section>
+            <h2 class="ds-section__title">When to Use</h2>
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The customer has selected a courier and parcel protection is available as an add-on</li>
+                  <li>The courier includes a base level of protection and a higher tier is available</li>
+                  <li>The declared parcel value exceeds the courier's included protection amount</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The courier does not offer parcel protection as an add-on</li>
+                  <li>The parcel contents are on the prohibited items list — protection cannot be applied</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Variants -->
+          <section class="ds-section" id="variants" data-section>
+            <h2 class="ds-section__title">Variants</h2>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column; align-items:stretch; background: var(--surface-bg); padding: var(--space-32); gap: 0;">
+                <div style="display:flex; flex-wrap:wrap; gap:var(--space-8); margin-bottom:var(--space-16);" role="toolbar" aria-label="Parcel Protection variants">
+                  <button class="tag tag--active" data-variant="no-protection">No Protection</button>
+                  <button class="tag" data-variant="included-20">£20 Included</button>
+                  <button class="tag" data-variant="included-50">£50 Included</button>
+                  <button class="tag" data-variant="full-choice">Full Choice</button>
+                  <button class="tag" data-variant="value-exceeded">Value Exceeded</button>
+                </div>
+                <p id="pp-variant-description" class="ds-variant-description"></p>
+                <div id="pp-demo-canvas"></div>
+              </div>
+            </div>
+
+            <div class="ds-code-block">
+              <div class="ds-code-block__header">
+                <span class="ds-code-block__lang">HTML</span>
+                <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre><code id="pp-demo-code"></code></pre>
+            </div>
+          </section>
+
+          <!-- Anatomy -->
+          <section class="ds-section" id="anatomy" data-section>
+            <h2 class="ds-section__title">Anatomy</h2>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Element</th>
+                    <th>Class</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Panel wrapper</td>
+                    <td><code>journey-panel</code></td>
+                    <td>Sits inside the Parcel Details flow, after form fields and before the CTA row</td>
+                  </tr>
+                  <tr>
+                    <td>Panel header row</td>
+                    <td><code>protection-panel__header</code></td>
+                    <td>Flex row — icon/illustration left, heading and body text right</td>
+                  </tr>
+                  <tr>
+                    <td>Illustration</td>
+                    <td><code>protection-panel__img</code></td>
+                    <td>Shield icon with tick — indicates protection/security</td>
+                  </tr>
+                  <tr>
+                    <td>Heading</td>
+                    <td><code>protection-panel__heading</code></td>
+                    <td>Changes per variant: "Get Peace of Mind…", "£X Parcel Protection Included", or "Fully Protect Your Parcel"</td>
+                  </tr>
+                  <tr>
+                    <td>Body text</td>
+                    <td><code>protection-panel__body</code></td>
+                    <td>Context-dependent description. Includes dynamic values like £{DECLARED PRICE} and £{BASE PROTECTION PRICE}</td>
+                  </tr>
+                  <tr>
+                    <td>Recommended badge</td>
+                    <td><code>badge badge--warning</code></td>
+                    <td>Warning "Recommended" badge — shown above the radio options when a choice is presented</td>
+                  </tr>
+                  <tr>
+                    <td>Radio options</td>
+                    <td><code>select-upsell</code> + <code>select-upsell__inner</code></td>
+                    <td>Each protection option is a radio-backed <code>select-upsell</code>. Price shown right-aligned via <code>select-upsell__price</code></td>
+                  </tr>
+                  <tr>
+                    <td>Help link</td>
+                    <td><code>ds-link ds-link--body-2</code></td>
+                    <td>"Click here to find out more about fully protecting your parcel."</td>
+                  </tr>
+                  <tr>
+                    <td>VAT note</td>
+                    <td><code>&lt;p&gt;</code> small print</td>
+                    <td>"* Prices exclude VAT" — caption-size text below the options</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tokens -->
+          <section class="ds-section" id="tokens" data-section>
+            <h2 class="ds-section__title">Tokens</h2>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--surface-base</code></td><td class="ds-token-value">#FFFFFF</td><td><span class="ds-token-swatch" style="background:var(--surface-base);"></span></td><td>Panel background</td></tr>
+                  <tr><td><code class="ds-token-name">--border-width-sm</code> solid <code class="ds-token-name">--border-subtle</code></td><td class="ds-token-value">1px solid #EDEEF0</td><td></td><td>Panel border</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Panel border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-24</code></td><td class="ds-token-value">24px</td><td></td><td>Panel padding</td></tr>
+                  <tr><td><code class="ds-token-name">--text-heading-primary</code></td><td class="ds-token-value">#002060</td><td><span class="ds-token-swatch" style="background:var(--text-heading-primary);"></span></td><td>Heading colour</td></tr>
+                  <tr><td><code class="ds-token-name">--color-warning</code></td><td class="ds-token-value">#FF6F00</td><td><span class="ds-token-swatch" style="background:var(--color-warning);"></span></td><td>Recommended badge</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-caption</code></td><td class="ds-token-value">12px</td><td></td><td>VAT note size</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page nav -->
+                <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#when-to-use" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+
+  var SHIELD_ICON = '<img src="../assets/images/Protection-IMG.png?v=2" alt="" class="protection-panel__img" aria-hidden="true">';
+
+  var RECOMMENDED_BADGE = '<span class="badge badge--warning" style="margin-bottom:var(--space-12);text-transform:uppercase;letter-spacing:0.04em;">Recommended</span>';
+
+  var RADIO_ROW = function(id, label, price, checked) {
+    var priceHtml = price ? '<span class="select-upsell__price">+ £<span>' + price + '</span><span class="select-upsell__price-vat">*</span></span>' : '';
+    return '<label class="select-upsell">\n' +
+      '  <input type="radio" class="ds-radio" name="protection-' + id + '"' + (checked ? ' checked' : '') + '>\n' +
+      '  <span class="select-upsell__inner">\n' +
+      '    <span class="select-upsell__header">\n' +
+      '      <span class="select-upsell__desc">' + label + '</span>\n' +
+      (priceHtml ? '      ' + priceHtml + '\n' : '') +
+      '    </span>\n' +
+      '  </span>\n' +
+      '</label>';
+  };
+
+  var HELP_LINK = '<a href="#" class="ds-link ds-link--body-2">Click here to find out more about fully protecting your parcel.</a>';
+  var VAT_NOTE = '<p class="protection-panel__vat">* Prices exclude VAT</p>';
+
+  var VARIANTS = {
+    'no-protection': {
+      description: 'The courier does not include any base cover. The customer is prompted to add full protection.',
+      html: `<div class="journey-panel">
+  <div class="protection-panel__header">
+    ${SHIELD_ICON}
+    <div>
+      <p class="protection-panel__heading">Get Peace of Mind, Protect Your Delivery</p>
+      ${HELP_LINK}
+    </div>
+  </div>
+</div>`
+    },
+    'included-20': {
+      description: 'The courier includes £20 cover as standard. The customer can upgrade to full protection.',
+      html: `<div class="journey-panel">
+  <div class="protection-panel__header">
+    ${SHIELD_ICON}
+    <div>
+      <p class="protection-panel__heading">£20.00 Parcel Protection Included</p>
+      ${HELP_LINK}
+    </div>
+  </div>
+</div>`
+    },
+    'included-50': {
+      description: 'The courier includes £50 cover as standard.',
+      html: `<div class="journey-panel">
+  <div class="protection-panel__header">
+    ${SHIELD_ICON}
+    <div>
+      <p class="protection-panel__heading">£50.00 Parcel Protection Included</p>
+      ${HELP_LINK}
+    </div>
+  </div>
+</div>`
+    },
+    'full-choice': {
+      description: 'The customer chooses from three options. "Yes, fully protect" is recommended. All options are radio-backed select-box rows.',
+      html: `<div class="journey-panel">
+  <div class="protection-panel__header">
+    ${SHIELD_ICON}
+    <div>
+      <p class="protection-panel__heading">Fully Protect Your Parcel</p>
+      <p class="protection-panel__body">Get peace of mind by protecting your £{DECLARED PRICE} parcel.</p>
+    </div>
+  </div>
+  <div class="protection-panel__options">
+    ${RECOMMENDED_BADGE}
+    ${RADIO_ROW('fc', 'Yes, fully protect my parcel', '{PRICE}', true)}
+    ${RADIO_ROW('fc', 'Protect my parcel up to the value of £20.00', '{PRICE}', false)}
+    ${RADIO_ROW('fc', "No, I don't need to protect my parcel", '', false)}
+    ${HELP_LINK}
+    ${VAT_NOTE}
+  </div>
+</div>`
+    },
+    'value-exceeded': {
+      description: 'The declared parcel value is higher than the included protection. The customer is prompted to upgrade to full cover.',
+      html: `<div class="journey-panel">
+  <div class="protection-panel__header">
+    ${SHIELD_ICON}
+    <div>
+      <p class="protection-panel__heading">Fully Protect Your Parcel</p>
+      <p class="protection-panel__body">Your parcel value is higher than the £{BASE PROTECTION PRICE} included protection. Would you like to fully protect your parcel?</p>
+    </div>
+  </div>
+  <div class="protection-panel__options">
+    ${RECOMMENDED_BADGE}
+    ${RADIO_ROW('ve', 'Yes, fully protect my parcel', '{PRICE}', true)}
+    ${RADIO_ROW('ve', "No, I don't need to protect my parcel", '', false)}
+    ${HELP_LINK}
+    ${VAT_NOTE}
+  </div>
+</div>`
+    }
+  };
+
+  function render(key) {
+    var v = VARIANTS[key];
+    document.getElementById('pp-variant-description').textContent = v.description;
+    document.getElementById('pp-demo-canvas').innerHTML = v.html;
+    document.getElementById('pp-demo-code').textContent = v.html;
+    document.querySelectorAll('[data-variant]').forEach(function (btn) {
+      btn.classList.toggle('tag--active', btn.dataset.variant === key);
+    });
+  }
+
+  document.querySelectorAll('[data-variant]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.dataset.variant); });
+  });
+
+  render('no-protection');
+})();
+</script>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+</body>
+</html>

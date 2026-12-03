@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-theme-title>Send a Parcel to the USA | Parcel Delivery | Parcel2Go</title>
+  <meta name="description" content="Ship to the USA from the UK from £11.30. Compare tracked express and economy couriers, book Delivered Duty Paid services and send to all 50 states.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      font-size: var(--font-size-body-1);
+      color: var(--text-body-primary);
+      background: var(--surface-base);
+    }
+    img { max-width: 100%; }
+    [data-theme-only][hidden] { display: none; } /* same rule as docs.css: brand-only content */
+
+    /* ── Hero: the brand guide's inset panel on a white, soft-gradient ground ── */
+    .usa-hero-wrap { padding: var(--space-12); }
+    .usa-hero {
+      max-width: calc(var(--layout-max-width) + var(--layout-gutter) * 2);
+      margin: 0 auto;
+      padding: var(--space-40) var(--layout-gutter) var(--space-32);
+      background: var(--surface-hero);
+      border: var(--border-width-sm) solid color-mix(in srgb, var(--color-secondary-strong) 12%, transparent);
+      border-radius: var(--radius-lg);
+      display: grid;
+      grid-template-columns: 1fr minmax(0, var(--content-width-form));
+      gap: var(--space-24) var(--space-40);
+      align-items: center;
+    }
+    .usa-hero__text { display: flex; flex-direction: column; gap: var(--space-16); }
+    .usa-hero__heading {
+      font-size: var(--font-size-h1);
+      line-height: var(--line-height-h1);
+      letter-spacing: var(--letter-spacing-h1);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-heading-primary);
+      margin: 0;
+    }
+    .usa-hero__sub {
+      font-size: var(--font-size-subtitle-1);
+      line-height: var(--line-height-subtitle-1);
+      color: var(--text-body-primary);
+      margin: 0;
+    }
+    .usa-hero__proof {
+      display: flex; align-items: center; gap: var(--space-8); flex-wrap: wrap;
+      font-size: var(--font-size-body-2);
+      color: color-mix(in srgb, var(--text-heading-primary) 70%, transparent);
+      margin: 0;
+    }
+    .usa-hero__stars { color: var(--icon-star); letter-spacing: var(--space-2); }
+    .usa-hero__parcel { width: 100%; height: auto; mix-blend-mode: multiply; }
+    .usa-hero__quote { grid-column: 1 / -1; }
+    .usa-hero__quote .qb { margin-bottom: 0; }
+    .usa-hero__links { grid-column: 1 / -1; }
+
+    /* Rich text inside sections */
+    .usa-prose { display: flex; flex-direction: column; gap: var(--space-12); }
+    .usa-prose h3 { margin: var(--space-16) 0 0; color: var(--text-heading-primary); }
+    .usa-prose p, .usa-prose ul { margin: 0; line-height: var(--line-height-body-1); }
+    .usa-prose ul { padding-left: var(--space-20); display: flex; flex-direction: column; gap: var(--space-8); }
+    .intro-grid__image { overflow: hidden; aspect-ratio: auto; }
+    .intro-grid__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .usa-stack { display: flex; flex-direction: column; gap: var(--space-32); }
+    .usa-address { font-style: normal; font-weight: var(--font-weight-bold); color: var(--text-heading-primary); }
+    .card-grid { gap: var(--space-24); }
+    .partner-logo-grid { margin-bottom: var(--space-40); }
+
+    @media (max-width: 900px) {
+      .usa-hero { grid-template-columns: 1fr; }
+      .usa-hero__parcel { max-width: calc(var(--space-80) * 3); justify-self: center; grid-row: 1; }
+    }
+    @media (max-width: 760px) {
+      .usa-hero-wrap { padding: var(--space-8); }
+      .usa-hero { padding: var(--space-24) var(--space-16); }
+      .usa-hero__heading { font-size: var(--font-size-h2); line-height: var(--line-height-h2); letter-spacing: var(--letter-spacing-h2); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header (Header pattern) ── -->
+  <header class="site-header">
+    <a href="#" class="site-header__logo" aria-label="Parcel2Go home" data-theme-aria-label="{brand} home">
+      <img src="../../assets/logos/p2g-logo-on-light.svg" alt="Parcel2Go" data-theme-alt="{brand}" data-theme-logo="logo-on-light" style="height:var(--space-32);">
+    </a>
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <a href="#" class="site-header__nav-link">Smart Send</a>
+      <a href="#" class="site-header__nav-link">Get a Quote</a>
+      <a href="#" class="site-header__nav-link site-header__nav-link--active" aria-current="page">Services</a>
+      <a href="#" class="site-header__nav-link">Track a Parcel</a>
+      <a href="#" class="site-header__nav-link">Seller Hub</a>
+      <a href="#" class="site-header__nav-link">Help</a>
+    </nav>
+    <div class="site-header__actions">
+      <a href="#" class="site-header__basket" aria-label="Basket, 0 items" style="color:var(--icon-primary);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 6h18M16 10a4 4 0 01-8 0" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="#" class="btn btn--primary btn--sm">Sign In</a>
+    </div>
+  </header>
+
+  <!-- ── Announcement (Alert) ── -->
+  <div class="section-inner" style="padding:var(--space-12) var(--space-12) 0;">
+    <div class="alert alert--info" role="note">
+      <svg class="alert__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 11-2 0 1 1 0 012 0zm-1 2a1 1 0 00-1 1v4a1 1 0 102 0v-4a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+      <div class="alert__content">
+        <p class="alert__body">Sending to the USA? <a href="#" class="ds-link ds-link--body-2">Find out what the new tariffs mean for you</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Hero + Quote Box ── -->
+  <div class="usa-hero-wrap">
+    <section class="usa-hero" aria-labelledby="usa-h1">
+      <div class="usa-hero__text">
+        <nav aria-label="Breadcrumb" class="breadcrumb">
+          <span class="breadcrumb__item"><a href="#" class="breadcrumb__link">Home</a><span class="breadcrumb__separator"> / </span></span>
+          <span class="breadcrumb__item"><a href="#" class="breadcrumb__link">International Delivery</a><span class="breadcrumb__separator"> / </span></span>
+          <span class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">USA</span></span>
+        </nav>
+        <h1 class="usa-hero__heading" id="usa-h1">Send a Parcel to the USA</h1>
+        <p class="usa-hero__sub">Ship to the USA from the UK with <span data-theme-name>Parcel2Go</span> from £11.30.</p>
+        <p class="usa-hero__proof" data-theme-only="parcel2go"><span class="usa-hero__stars" aria-hidden="true">★★★★★</span> 4.4/5 from 200,000+ reviews on Trustpilot</p>
+      </div>
+      <img class="usa-hero__parcel" src="../../assets/images/usa/hero-parcel.jpg" alt="A kraft parcel tied with red and navy twine, star stickers and a tag reading All the Way to Boston" width="1100" height="1100">
+
+      <div class="usa-hero__quote">
+        <div class="qb">
+          <div class="quote-tabs" role="tablist" aria-label="Delivery type">
+            <button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="usa-panel-uk" id="usa-tab-uk">Send UK to UK</button>
+            <button class="quote-tabs__tab" role="tab" aria-selected="true" aria-controls="usa-panel-intl" id="usa-tab-intl">Send Internationally</button>
+            <button class="quote-tabs__tab" role="tab" aria-selected="false" aria-controls="usa-panel-multi" id="usa-tab-multi">Multiple Parcels</button>
+          </div>
+          <div class="qb__body">
+            <!-- UK to UK -->
+            <div class="qb__panel" id="usa-panel-uk" role="tabpanel" aria-labelledby="usa-tab-uk">
+              <div class="qb__row">
+                <div class="qb__field">
+                  <label class="form-label" for="usa-uk-to">Send To*</label>
+                  <select class="form-input form-select" id="usa-uk-to">
+                    <option>UK - Mainland</option>
+                    <option>Scottish Highlands and Islands</option>
+                    <option>Northern Ireland</option>
+                  </select>
+                </div>
+                <div class="qb__field">
+                  <label class="form-label" for="usa-uk-length">Length*</label>
+                  <button type="button" class="form-field qb__trigger" id="usa-uk-length" data-qb-open="qb-drawer-length" aria-haspopup="dialog">
+                    <span class="qb__trigger-value">Less Than 1 Metre</span>
+                  </button>
+                </div>
+                <div class="qb__field">
+                  <label class="form-label" for="usa-uk-weight">Weight*</label>
+                  <button type="button" class="form-field qb__trigger" id="usa-uk-weight" data-qb-open="qb-drawer-weight" aria-haspopup="dialog">
+                    <span class="qb__trigger-value">1</span>
+                    <span class="form-field-suffix">kg</span>
+                  </button>
+                </div>
+                <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+              </div>
+            </div>
+            <!-- International (active: this page is about the USA) -->
+            <div class="qb__panel qb__panel--active" id="usa-panel-intl" role="tabpanel" aria-labelledby="usa-tab-intl">
+              <div class="qb__row">
+                <div class="qb__field">
+                  <label class="form-label" for="usa-intl-from">Send From*</label>
+                  <select class="form-input form-select" id="usa-intl-from">
+                    <option>UK - Mainland</option>
+                    <option>Northern Ireland</option>
+                    <option>Scottish Highlands and Islands</option>
+                  </select>
+                </div>
+                <div class="qb__field">
+                  <label class="form-label" for="usa-intl-to">Send To*</label>
+                  <select class="form-input form-select" id="usa-intl-to">
+                    <option>Australia</option>
+                    <option>Canada</option>
+                    <option>France</option>
+                    <option>Germany</option>
+                    <option>Ireland</option>
+                    <option>Spain</option>
+                    <option selected>USA</option>
+                  </select>
+                </div>
+                <div class="qb__field">
+                  <label class="form-label" for="usa-intl-length">Length*</label>
+                  <div class="form-field"><input class="form-input--bare" type="number" id="usa-intl-length" min="0"><span class="form-field-suffix">cm</span></div>
+                </div>
+                <div class="qb__field">
+                  <label class="form-label" for="usa-intl-width">Width*</label>
+                  <div class="form-field"><input class="form-input--bare" type="number" id="usa-intl-width" min="0"><span class="form-field-suffix">cm</span></div>
+                </div>
+                <div class="qb__field">
+                  <label class="form-label" for="usa-intl-height">Height*</label>
+                  <div class="form-field"><input class="form-input--bare" type="number" id="usa-intl-height" min="0"><span class="form-field-suffix">cm</span></div>
+                </div>
+                <div class="qb__field">
+                  <label class="form-label" for="usa-intl-weight">Weight*</label>
+                  <div class="form-field"><input class="form-input--bare" type="number" id="usa-intl-weight" min="0" value="1"><span class="form-field-suffix">kg</span></div>
+                </div>
+                <button class="btn btn--primary btn--lg" style="flex-shrink:0; align-self:flex-end;">Get a Quote</button>
+              </div>
+            </div>
+            <!-- Multiple Parcels -->
+            <div class="qb__panel" id="usa-panel-multi" role="tabpanel" data-qb-multi aria-labelledby="usa-tab-multi">
+              <div class="qb__row">
+                <div class="qb__field">
+                  <label class="form-label" for="usa-multi-from">Send From*</label>
+                  <select class="form-input form-select" id="usa-multi-from">
+                    <option>UK - Mainland</option>
+                    <option>Northern Ireland</option>
+                  </select>
+                </div>
+                <div class="qb__field">
+                  <label class="form-label" for="usa-multi-to">Send To*</label>
+                  <select class="form-input form-select" id="usa-multi-to">
+                    <option>UK - Mainland</option>
+                    <option>Canada</option>
+                    <option selected>USA</option>
+                  </select>
+                </div>
+                <div class="qb__field">
+                  <label class="form-label" for="usa-multi-qty">Quantity*</label>
+                  <select class="form-input form-select" id="usa-multi-qty" data-qb-qty>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option>
+                    <option>7</option>
+                    <option>8</option>
+                    <option>9</option>
+                    <option>10</option>
+                    <option>11</option>
+                    <option>12</option>
+                    <option>13</option>
+                    <option>14</option>
+                    <option>15</option>
+                    <option>16</option>
+                    <option>17</option>
+                    <option>18</option>
+                    <option>19</option>
+                    <option>20</option>
+                    <option>21</option>
+                    <option>22</option>
+                    <option>23</option>
+                    <option>24</option>
+                    <option>25</option>
+                    <option>26</option>
+                    <option>27</option>
+                    <option>28</option>
+                    <option>29</option>
+                    <option>30</option>
+                    <option>31</option>
+                    <option>32</option>
+                    <option>33</option>
+                    <option>34</option>
+                    <option>35</option>
+                    <option>36</option>
+                    <option>37</option>
+                    <option>38</option>
+                    <option>39</option>
+                    <option>40</option>
+                    <option>41</option>
+                    <option>42</option>
+                    <option>43</option>
+                    <option>44</option>
+                    <option>45</option>
+                    <option>46</option>
+                    <option>47</option>
+                    <option>48</option>
+                    <option>49</option>
+                    <option>50</option>
+                  </select>
+                </div>
+                <div class="qb__check">
+                  <label class="ds-form-check">
+                    <input class="form-check-input" type="checkbox" id="usa-multi-same" data-qb-same>
+                    <span class="ds-form-check__body"><span class="ds-form-check__label">Parcels Are the Same Size and Weight</span></span>
+                  </label>
+                </div>
+              </div>
+              <div class="qb__parcel-rows"></div>
+              <div class="qb__actions">
+                <button class="btn btn--primary btn--lg">Get a Quote</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="ds-links usa-hero__links" aria-label="On this page">
+        <a href="#services" class="ds-link ds-link--body-2">Parcel Services</a>
+        <span class="ds-links__sep ds-link--body-2" aria-hidden="true">|</span>
+        <a href="#ddp" class="ds-link ds-link--body-2">Duty Paid Services</a>
+        <span class="ds-links__sep ds-link--body-2" aria-hidden="true">|</span>
+        <a href="#address-format" class="ds-link ds-link--body-2">Address Format</a>
+        <span class="ds-links__sep ds-link--body-2" aria-hidden="true">|</span>
+        <a href="#prohibited" class="ds-link ds-link--body-2">Prohibited Items</a>
+        <span class="ds-links__sep ds-link--body-2" aria-hidden="true">|</span>
+        <a href="#faqs" class="ds-link ds-link--body-2">FAQs</a>
+      </nav>
+    </section>
+  </div>
+
+  <!-- ── Intro (Intro Grid) ── -->
+  <section class="page-section" id="services">
+    <div class="section-inner">
+      <div class="intro-grid">
+        <div class="usa-prose">
+          <p class="section-eyebrow">Ship to the USA With <span data-theme-name>Parcel2Go</span></p>
+          <h2 class="section-heading">Our Services and Postage to America</h2>
+          <p>Send tracked parcels to the USA from just £11.30, to all 50 states - from New York and California to Florida and Mississippi. Small or large, your parcel can go to any US address.</p>
+          <p>Need it there fast? Express services arrive in as little as 1-3 working days. Want to spend less? Our economy services cost less and still get it there. Book a collection from your door, or drop it off at one of thousands of drop off points across the UK.</p>
+          <h3 class="subtitle-1">Before Sending a Parcel to the USA</h3>
+          <p>We'll help you with the customs paperwork, but it's worth checking the <a href="#" class="ds-link ds-link--body-1">US Customs import rules</a> and our <a href="#prohibited" class="ds-link ds-link--body-1">prohibited items list</a> first. US rules change often, so check even if you've sent before. It's the easiest way to avoid delays and returns.</p>
+          <p>Try not to send on weekends or US public holidays such as Thanksgiving, Christmas and Independence Day, when couriers may be running a limited service.</p>
+          <h3 class="subtitle-1">Find the Cheapest Parcel Delivery to the USA</h3>
+          <p>Compare couriers in one go with our quick quote. Prices depend on size, weight, speed and whether you'd like a collection or a drop off. And with our <a href="#" class="ds-link ds-link--body-1">Lowest Price Guarantee</a>, we won't be beaten on price.</p>
+        </div>
+        <div class="intro-grid__image">
+          <img src="../../assets/images/usa/packing-care-package.jpg" alt="A smiling woman tucks a handwritten card into a care package on her kitchen table" width="1100" height="828" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── International services (Content Cards, Alert, Table) ── -->
+  <section class="page-section page-section--alt" aria-labelledby="intl-heading">
+    <div class="section-inner">
+      <p class="section-eyebrow">For Sellers and Senders</p>
+      <h2 class="section-heading" id="intl-heading">Our International Services to the USA</h2>
+      <p class="section-sub">From one-off gifts to a growing shop, there's a service to suit.</p>
+
+      <div class="usa-stack">
+        <div class="card card--content card--image-right">
+          <div class="card__image">
+            <img src="../../assets/images/usa/small-business.jpg" alt="A small business owner packs a handmade mug into a kraft box with honeycomb wrap" width="1100" height="828" loading="lazy">
+          </div>
+          <div class="card__content">
+            <h3 class="card__heading">Business Shipping to the USA</h3>
+            <p class="card__text">Smart Send makes it simple and cost-effective for businesses to ship from the UK to the USA. Customs documents are created for you as you book.</p>
+            <p class="card__text">It works with the marketplaces you already sell on, with automatic order imports, bulk shipping, free tracking and label printing - and help 24/7 whenever you need it.</p>
+            <div class="ds-links">
+              <a href="#" class="ds-link ds-link--body-2">Amazon</a>
+              <span class="ds-links__sep ds-link--body-2" aria-hidden="true">|</span>
+              <a href="#" class="ds-link ds-link--body-2">eBay</a>
+              <span class="ds-links__sep ds-link--body-2" aria-hidden="true">|</span>
+              <a href="#" class="ds-link ds-link--body-2">Etsy</a>
+              <span class="ds-links__sep ds-link--body-2" aria-hidden="true">|</span>
+              <a href="#" class="ds-link ds-link--body-2">International Shipping Hub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card--content" id="ddp">
+          <div class="card__content">
+            <h3 class="card__heading">Book Delivered Duty Paid Services to the USA</h3>
+            <div class="alert alert--warning" role="note">
+              <svg class="alert__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2L1 17h18L10 2zm0 3l6.5 11H3.5L10 5zm-1 4v4h2V9H9zm0 5v2h2v-2H9"/></svg>
+              <div class="alert__content">
+                <p class="alert__title">The $800 Duty-Free Allowance Has Ended</p>
+                <p class="alert__body">Since 29 August 2025, duties may apply to every parcel sent to the USA, whatever its value. <a href="#" class="ds-link ds-link--body-2">See how tariffs affect shipping</a></p>
+              </div>
+            </div>
+            <p class="card__text">We've added Delivered Duty Paid (DDP) services with several couriers. You pay the duties when you book, so there are no surprise charges for your recipient and your parcel clears customs faster.</p>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead><tr><th>Service</th><th>Our Usual Price</th><th>Smart Send Price</th></tr></thead>
+                <tbody>
+                  <tr><td>UPS Express Saver®</td><td>£22.69</td><td><strong>£19.99</strong></td></tr>
+                  <tr><td>UPS Access Point™</td><td>£20.69</td><td><strong>£17.99</strong></td></tr>
+                  <tr><td>Evri Standard Parcelshop</td><td>£9.14</td><td><strong>£9.14</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card__cta ds-links" style="gap:var(--space-24);">
+              <a href="#" class="btn btn--secondary btn--lg">Go to Smart Send</a>
+              <a href="#" class="ds-link ds-link--body-2">See All of Our DDP Services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Drop off and collection (Feature Stack) ── -->
+  <section class="page-section" aria-labelledby="how-heading">
+    <div class="section-inner">
+      <p class="section-eyebrow">Your Way</p>
+      <h2 class="section-heading" id="how-heading">Drop It Off or We'll Collect It</h2>
+      <p class="section-sub">Choose what suits your day. Either way, your parcel is on its way to America.</p>
+      <div class="feature-stack">
+        <div class="card card--content card--image-left">
+          <div class="card__image">
+            <img src="../../assets/images/usa/drop-off.jpg" alt="A customer hands a parcel to a smiling shopkeeper at a local drop off point" width="1100" height="828" loading="lazy">
+          </div>
+          <div class="card__content">
+            <h3 class="card__heading">Find a Drop Off Location</h3>
+            <p class="card__text">There are thousands of drop off points around the UK, so there's almost certainly one on your way to work or the shops.</p>
+            <div class="card__cta"><a href="#" class="btn btn--secondary btn--lg">Find a Drop Shop</a></div>
+          </div>
+        </div>
+        <div class="card card--content card--image-right">
+          <div class="card__image">
+            <img src="../../assets/images/usa/collection.jpg" alt="A courier collects a parcel from an older man at the door of his terraced house" width="1100" height="828" loading="lazy">
+          </div>
+          <div class="card__content">
+            <h3 class="card__heading">Book Door to Door Delivery</h3>
+            <p class="card__text">Rather stay put? Book a collection and a courier will pick your parcel up from your home, office or wherever suits you.</p>
+            <div class="card__cta"><a href="#" class="btn btn--secondary btn--lg">Book a Collection</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Tips (Card Grid) ── -->
+  <section class="page-section page-section--alt" aria-labelledby="tips-heading">
+    <div class="section-inner">
+      <p class="section-eyebrow">Good to Know</p>
+      <h2 class="section-heading" id="tips-heading">Tips for Sending to the USA</h2>
+      <p class="section-sub">A few minutes of prep now saves days of delay later.</p>
+      <div class="card-grid card-grid--3">
+        <div class="card card--elevated">
+          <div class="card__body usa-prose">
+            <h3 class="card__title">US Commercial Invoice Tips</h3>
+            <p class="card__text">Your commercial invoice is the most important document in the parcel. Make sure it has:</p>
+            <ul class="card__text">
+              <li><strong>Full contact details</strong> for you and your recipient, including a US phone number and email address.</li>
+              <li><strong>An itemised description</strong> of the contents, with each item on its own line showing its value, material and use.</li>
+            </ul>
+            <a href="#" class="ds-link ds-link--body-2">Read More</a>
+          </div>
+        </div>
+        <div class="card card--elevated">
+          <div class="card__body usa-prose">
+            <h3 class="card__title">Our Top Tip</h3>
+            <p class="card__text">Every state observes federal holidays, and some have extra state holidays too, so check the state you're sending to.</p>
+            <p class="card__text">A holiday on a Saturday is usually observed the Friday before. One on a Sunday is usually observed the Monday after.</p>
+            <a href="#" class="ds-link ds-link--body-2">Read More</a>
+          </div>
+        </div>
+        <div class="card card--elevated" id="address-format">
+          <div class="card__body usa-prose">
+            <h3 class="card__title">USA Address Format</h3>
+            <p class="card__text">A US address looks a lot like a UK one, but the ZIP code goes on the same line as the city and state.</p>
+            <address class="card__text usa-address">RECIPIENT NAME<br>123 MAIN STREET<br>BOSTON MA 02101<br>UNITED STATES OF AMERICA</address>
+            <a href="#" class="ds-link ds-link--body-2">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Couriers, tracking and prohibited items (Partner Logos, Content Cards) ── -->
+  <section class="page-section" aria-labelledby="couriers-heading" data-theme-only="parcel2go smartsend parcelmonkey">
+    <div class="section-inner">
+      <p class="section-eyebrow">Trusted Couriers</p>
+      <h2 class="section-heading" id="couriers-heading">Top Couriers for Shipping to America</h2>
+      <p class="section-sub">Shipping to the USA has never been easier. Choose from couriers you know, including Royal Mail, UPS and FedEx Express.</p>
+      <div class="partner-logo-grid">
+        <a href="#" class="partner-logo-card" aria-label="Royal Mail"><img src="../../assets/partners/couriers/Royal Mail.svg" alt=""></a>
+        <a href="#" class="partner-logo-card" aria-label="UPS"><img src="../../assets/partners/couriers/UPS.svg" alt=""></a>
+        <a href="#" class="partner-logo-card" aria-label="FedEx Express"><img src="../../assets/partners/couriers/FedEx.svg" alt=""></a>
+      </div>
+
+      <div class="card-grid card-grid--2">
+        <div class="card card--content card--image-top">
+          <div class="card__image">
+            <img src="../../assets/images/usa/recipient-porch.jpg" alt="A young man on a porch in New England smiles as he lifts a knitted scarf out of a parcel" width="1100" height="828" loading="lazy">
+          </div>
+          <div class="card__content">
+            <h3 class="card__heading">International Parcel Tracking and Protection</h3>
+            <p class="card__text">Every parcel comes with free tracking, so you can follow it all the way to the door. And with our Lowest Price Guarantee, if you find it cheaper, we'll match the price.</p>
+            <p class="card__text">Most services include at least £20 of protection, and some, like Royal Mail, include £50 with every parcel. You can add extra protection up to £10,000. Some couriers don't cover every item for both loss and damage, so check the prohibited items list first.</p>
+            <div class="card__cta"><a href="#" class="ds-link ds-link--body-2">Read More</a></div>
+          </div>
+        </div>
+        <div class="card card--content card--brand" id="prohibited">
+          <div class="card__content">
+            <h3 class="card__heading">USA Prohibited Items</h3>
+            <p class="card__text">The USA has its own rules on what can and can't be sent. Our full list can be filtered by courier and country, so you'll know before you pack.</p>
+            <p class="card__text">Common examples include perishable food, aerosols, lithium batteries sent on their own, alcohol and anything flammable.</p>
+            <div class="card__cta"><a href="#" class="btn btn--secondary btn--lg">See All Prohibited Items</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Resources (Card Grid of Content Cards) ── -->
+  <section class="page-section page-section--alt" aria-labelledby="guides-heading">
+    <div class="section-inner">
+      <p class="section-eyebrow">Guides</p>
+      <h2 class="section-heading" id="guides-heading">More Help With Sending to the USA</h2>
+      <p class="section-sub">Straight answers from our Content Hub and Help Centre.</p>
+      <div class="card-grid card-grid--3">
+        <div class="card card--content card--image-top">
+          <div class="card__image"><img src="../../brand/parcel2go/imagery/photo-side-hustler.jpg" alt="A seller packing orders at home" loading="lazy"></div>
+          <div class="card__content">
+            <h3 class="card__title"><a href="#" class="ds-link ds-link--subtitle">Trump&#x27;s Tariffs: How They Affect Shipping to the USA</a></h3>
+            <div class="card__cta"><a href="#" class="ds-link ds-link--body-2" aria-label="Read More: Trump&#x27;s Tariffs: How They Affect Shipping to the USA">Read More</a></div>
+          </div>
+        </div>
+        <div class="card card--content card--image-top">
+          <div class="card__image"><img src="../../brand/parcel2go/imagery/parcel-gift-abroad.png" alt="A wrapped gift parcel tagged for a trip abroad" loading="lazy"></div>
+          <div class="card__content">
+            <h3 class="card__title"><a href="#" class="ds-link ds-link--subtitle">How to Ship to the USA From the UK</a></h3>
+            <div class="card__cta"><a href="#" class="ds-link ds-link--body-2" aria-label="Read More: How to Ship to the USA From the UK">Read More</a></div>
+          </div>
+        </div>
+        <div class="card card--content card--image-top">
+          <div class="card__image"><img src="../../brand/parcel2go/imagery/photo-support.jpg" alt="A customer support adviser smiling on a call" loading="lazy"></div>
+          <div class="card__content">
+            <h3 class="card__title"><a href="#" class="ds-link ds-link--subtitle">Shipping to the USA: Help Centre</a></h3>
+            <div class="card__cta"><a href="#" class="ds-link ds-link--body-2" aria-label="Read More: Shipping to the USA: Help Centre">Read More</a></div>
+          </div>
+        </div>
+        <div class="card card--content card--image-top">
+          <div class="card__image"><img src="../../brand/parcel2go/imagery/photo-office-sender.jpg" alt="An office worker sending a parcel" loading="lazy"></div>
+          <div class="card__content">
+            <h3 class="card__title"><a href="#" class="ds-link ds-link--subtitle">UPS Courier FAQs</a></h3>
+            <div class="card__cta"><a href="#" class="ds-link ds-link--body-2" aria-label="Read More: UPS Courier FAQs">Read More</a></div>
+          </div>
+        </div>
+        <div class="card card--content card--image-top">
+          <div class="card__image"><img src="../../brand/parcel2go/imagery/photo-family-gift.jpg" alt="A family wrapping a gift to send abroad" loading="lazy"></div>
+          <div class="card__content">
+            <h3 class="card__title"><a href="#" class="ds-link ds-link--subtitle">How to Send a Parcel Abroad: A Beginner&#x27;s Guide</a></h3>
+            <div class="card__cta"><a href="#" class="ds-link ds-link--body-2" aria-label="Read More: How to Send a Parcel Abroad: A Beginner&#x27;s Guide">Read More</a></div>
+          </div>
+        </div>
+        <div class="card card--content card--image-top">
+          <div class="card__image"><img src="../../brand/parcel2go/imagery/photo-care-package.jpg" alt="A parent packing a care package" loading="lazy"></div>
+          <div class="card__content">
+            <h3 class="card__title"><a href="#" class="ds-link ds-link--subtitle">How to Complete a Customs Invoice</a></h3>
+            <div class="card__cta"><a href="#" class="ds-link ds-link--body-2" aria-label="Read More: How to Complete a Customs Invoice">Read More</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ (Accordion) ── -->
+  <section class="page-section page-section--centred" id="faqs" aria-labelledby="faq-heading">
+    <div class="section-inner">
+      <p class="section-eyebrow">FAQs</p>
+      <h2 class="section-heading" id="faq-heading">Frequently Asked Questions</h2>
+      <p class="section-sub">Can't find what you're looking for? Visit our Help Centre.</p>
+      <div class="faq-wrap">
+        <div class="ds-accordion" data-single="true">
+          <div class="ds-accordion__item">
+            <button class="ds-accordion__trigger" aria-expanded="true" aria-controls="usa-faq-1">
+              What&#x27;s the cheapest way to send a parcel to the USA?
+              <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+            </button>
+            <div class="ds-accordion__body is-open" id="usa-faq-1" role="region">
+              <div class="ds-accordion__content"><p>Economy services are the cheapest way to send to the USA, from £11.30. Dropping your parcel off is usually cheaper than booking a collection. Get a quote to compare every courier side by side.</p></div>
+            </div>
+          </div>
+          <div class="ds-accordion__item">
+            <button class="ds-accordion__trigger" aria-expanded="false" aria-controls="usa-faq-2">
+              What can&#x27;t I send to the USA?
+              <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+            </button>
+            <div class="ds-accordion__body" id="usa-faq-2" role="region">
+              <div class="ds-accordion__content"><p>The USA restricts items such as perishable food, aerosols, alcohol, flammable goods and lithium batteries sent on their own. Rules vary by courier, so check our prohibited items list before you pack.</p></div>
+            </div>
+          </div>
+          <div class="ds-accordion__item">
+            <button class="ds-accordion__trigger" aria-expanded="false" aria-controls="usa-faq-3">
+              Can I send a large parcel to the USA?
+              <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+            </button>
+            <div class="ds-accordion__body" id="usa-faq-3" role="region">
+              <div class="ds-accordion__content"><p>Yes. You can send small and large parcels to any address in the USA. Enter your parcel&#x27;s size and weight in the quote box and we&#x27;ll show you every service that can take it.</p></div>
+            </div>
+          </div>
+          <div class="ds-accordion__item">
+            <button class="ds-accordion__trigger" aria-expanded="false" aria-controls="usa-faq-4">
+              <span>Are parcels to the USA tracked with <span data-theme-name>Parcel2Go</span>?</span>
+              <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+            </button>
+            <div class="ds-accordion__body" id="usa-faq-4" role="region">
+              <div class="ds-accordion__content"><p>Yes. Every parcel comes with free tracking, so you and your recipient can follow it from collection to the door.</p></div>
+            </div>
+          </div>
+          <div class="ds-accordion__item">
+            <button class="ds-accordion__trigger" aria-expanded="false" aria-controls="usa-faq-5">
+              What is DDP for shipping to the USA?
+              <span class="ds-accordion__icon icon icon--chevron-lg-down" aria-hidden="true"></span>
+            </button>
+            <div class="ds-accordion__body" id="usa-faq-5" role="region">
+              <div class="ds-accordion__content"><p>Delivered Duty Paid (DDP) means you pay any import duties and taxes when you book. Your recipient has nothing to pay on delivery, and your parcel clears US customs faster.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <div class="site-footer-signup">
+    <div class="site-footer-signup__inner">
+      <p class="site-footer-signup__text">Sign up for new and exclusive offers.</p>
+      <div class="site-footer-signup__form">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label" for="footer-email-usa">Enter Email Address</label>
+          <input type="email" id="footer-email-usa" class="form-input" placeholder="e.g. myname@email.com">
+        </div>
+        <button class="btn btn--primary btn--lg">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+
+      <div class="site-footer__brand">
+        <img src="../../assets/logos/p2g-logo-mono.svg" alt="Parcel2Go" data-theme-alt="{brand}" data-theme-logo="logo-mono" class="site-footer__logo">
+        <div>
+          <p class="site-footer__social-label">Connect with us</p>
+          <div class="site-footer__social-icons">
+            <a href="#" class="site-footer__social-link" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+            <a href="#" class="site-footer__social-link" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg></a>
+            <a href="#" class="site-footer__social-link" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="#" class="site-footer__social-link" aria-label="X (Twitter)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <p class="site-footer__country-label">Country</p>
+          <div class="site-footer__flags">
+            <span class="site-footer__flag" title="United Kingdom">🇬🇧</span>
+            <span class="site-footer__flag" title="Ireland">🇮🇪</span>
+            <span class="site-footer__flag" title="Spain">🇪🇸</span>
+          </div>
+        </div>
+        <div>
+          <p class="site-footer__apps-label">Download our P2G App</p>
+          <div class="site-footer__app-badges">
+            <a href="#" class="site-footer__badge" aria-label="Get it on Google Play">
+              <svg width="20" height="22" viewBox="0 0 20 22" fill="none"><path d="M1.5 1L11 11L1.5 21" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"/><path d="M1.5 1L18.5 10.5" stroke="#EA4335" stroke-width="2" stroke-linecap="round"/><path d="M1.5 21L18.5 11.5" stroke="#FBBC04" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="site-footer__badge-text"><span class="site-footer__badge-sub">GET IT ON</span><span class="site-footer__badge-name">Google Play</span></span>
+            </a>
+            <a href="#" class="site-footer__badge" aria-label="Download on the App Store">
+              <svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M14.5 11.5C14.5 9 16 7.5 16 7.5C16 7.5 14 6.5 12 8C10.5 6.5 8.5 6.5 8.5 6.5C6.5 6.5 5 8 5 9.5C5 13 7 17.5 8.5 19C9 19.5 9.5 20 10 20C10.5 20 11 19.5 12 19.5C13 19.5 13.5 20 14 20C14.5 20 15 19.5 15.5 19C16.5 17.5 17 15 17 15" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="4" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="site-footer__badge-text"><span class="site-footer__badge-sub">Download on the</span><span class="site-footer__badge-name">App Store</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__nav">
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-tools">Useful Tools<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Useful Tools</h3>
+          <ul class="site-footer__list" id="fc-tools">
+            <li><a href="#"><span class="site-footer__link-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Get a Quote</a></li>
+            <li><a href="#">Parcel Tracking</a></li>
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Postcode Finder</a></li>
+            <li><a href="#">Volume Calculator</a></li>
+            <li><a href="#">PrePay</a></li>
+            <li><a href="#">Mobile App</a></li>
+            <li><a href="#">Smart Send</a></li>
+            <li><a href="#">Refer a Friend</a></li>
+            <li><a href="#">Student Discount</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-about">About P2G<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">About P2G</h3>
+          <ul class="site-footer__list" id="fc-about">
+            <li><a href="#">Our Company</a></li>
+            <li><a href="#">Our Couriers</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Content Hub</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Modern Slavery Statement</a></li>
+            <li><a href="#">Site Map</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-dest">Top Destinations<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Top Destinations</h3>
+          <ul class="site-footer__list" id="fc-dest">
+            <li><a href="#">Parcel Delivery to Australia</a></li>
+            <li><a href="#">Parcel Delivery to France</a></li>
+            <li><a href="#">Parcel Delivery to Germany</a></li>
+            <li><a href="#">Parcel Delivery to Ireland</a></li>
+            <li><a href="#">Parcel Delivery to Spain</a></li>
+            <li><a href="#" aria-current="page">Parcel Delivery to USA</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-cov">Coverage<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Coverage</h3>
+          <ul class="site-footer__list" id="fc-cov">
+            <li><a href="#">All Parcel Services</a></li>
+            <li><a href="#">UK Delivery</a></li>
+            <li><a href="#">Europe Delivery</a></li>
+            <li><a href="#">USA and Canada Delivery</a></li>
+            <li><a href="#">Worldwide Delivery</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <button class="site-footer__col-toggle" aria-expanded="false" aria-controls="fc-help">Help &amp; Support<svg class="site-footer__col-toggle-icon" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h3 class="site-footer__heading">Help &amp; Support</h3>
+          <ul class="site-footer__list" id="fc-help">
+            <li><a href="#">Help Centre</a></li>
+            <li><a href="#">Make a Parcel Enquiry</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+    <div class="site-footer__legal">
+      &copy; Parcel2Go.com Ltd 1995&ndash;2026 All Rights Reserved. | Company Number: 02591405 | VAT Number: 597 849 161
+    </div>
+  </footer>
+
+<!-- Quote drawers: Length and Weight on the UK tab open these -->
+<div class="drawer-backdrop" id="qb-drawer-length" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-length-title" data-qb-drawer>
+  <div class="drawer" role="document">
+    <div class="drawer__header">
+      <div class="drawer__header-row">
+        <span aria-hidden="true"></span>
+        <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+      </div>
+      <h2 class="drawer__title" id="qb-drawer-length-title">Is Your Parcel Longer Than 1 Metre?</h2>
+    </div>
+    <div class="drawer__body">
+      <div class="quote-drawer">
+        <div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-drawer-length-title">
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-length" value="under" checked>
+            <span class="select-box__label">Less Than 1 Metre</span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-length" value="over">
+            <span class="select-box__label">More Than 1 Metre</span>
+          </label>
+        </div>
+        <button type="button" class="btn btn--primary btn--lg btn--full" data-qb-confirm="length">Confirm Length</button>
+        <h3 class="quote-drawer__subtitle">I Don't Have a Tape Measure</h3>
+        <div class="quote-drawer__help">
+          <div class="quote-drawer__help-text">
+            <p class="quote-drawer__text">A kitchen countertop is roughly 1 metre high from the floor.</p>
+            <p class="quote-drawer__text">Is your parcel's longest side taller than that?</p>
+          </div>
+          <div class="quote-drawer__illustration"><img src="../../assets/images/counter_top.png" alt="" width="142" height="146"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="qb-drawer-weight" role="dialog" aria-modal="true" aria-labelledby="qb-drawer-weight-title" data-qb-drawer>
+  <div class="drawer" role="document">
+    <div class="drawer__header">
+      <div class="drawer__header-row">
+        <span aria-hidden="true"></span>
+        <button type="button" class="drawer__close" aria-label="Close drawer" data-qb-close><span class="icon icon--close" aria-hidden="true"></span></button>
+      </div>
+      <h2 class="drawer__title" id="qb-drawer-weight-title">Enter Your Parcel Weight</h2>
+    </div>
+    <div class="drawer__body">
+      <div class="quote-drawer">
+        <div class="quote-drawer__weight">
+          <div class="form-group">
+            <label class="form-label" for="qb-drawer-weight-input">Weight*</label>
+            <div class="form-field">
+              <input class="form-input--bare" type="number" id="qb-drawer-weight-input" min="0" value="1" data-qb-weight>
+              <span class="form-field-suffix">kg</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn--secondary btn--lg" data-qb-confirm="weight">Confirm Weight</button>
+        </div>
+        <h3 class="quote-drawer__subtitle" id="qb-weight-cats">Or Choose a Weight Category</h3>
+        <div class="quote-drawer__options" role="radiogroup" aria-labelledby="qb-weight-cats">
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="0.75" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">Up to 750g</span>
+              <span class="select-box__support">e.g. Letters and small books</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="1" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">Up to 1kg</span>
+              <span class="select-box__support">e.g. Video games, books, t-shirts or hoodies</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="2" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">1-2kg</span>
+              <span class="select-box__support">e.g. Shoes, boots, children's toys or a steam iron</span>
+            </span>
+          </label>
+          <label class="select-box">
+            <input type="radio" class="ds-radio" name="qb-weight-cat" value="5" data-qb-weight-pick>
+            <span class="select-box__content">
+              <span class="select-box__heading">2-5kg</span>
+              <span class="select-box__support">e.g. Laptops, games consoles or small power tools</span>
+            </span>
+          </label>
+        </div>
+        <h3 class="quote-drawer__subtitle">More Than 5kg?</h3>
+        <p class="quote-drawer__text">Enter the exact weight above. If you're unsure, try using bathroom scales to weigh your parcel.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script src="../../js/nav.js"></script>
+  <script src="../../js/docs.js"></script>
+  <script>
+    // Quote Box tabs (same as the Homepage example page)
+    document.querySelectorAll('.quote-tabs[role="tablist"]').forEach(function (tablist) {
+      var tabs = Array.from(tablist.querySelectorAll('.quote-tabs__tab'));
+      function activateTab(tab) {
+        tabs.forEach(function (t) {
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          var active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (panel) panel.classList.toggle('qb__panel--active', active);
+        });
+      }
+      tabs.forEach(function (tab) { tab.addEventListener('click', function () { activateTab(tab); }); });
+      tablist.addEventListener('keydown', function (e) {
+        var idx = tabs.indexOf(document.activeElement);
+        if (idx === -1) return;
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        if (next) { e.preventDefault(); next.focus(); activateTab(next); }
+      });
+    });
+    // Footer columns fold on mobile
+    document.querySelectorAll('.site-footer__col-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!expanded));
+        var list = document.getElementById(this.getAttribute('aria-controls'));
+        if (list) list.classList.toggle('is-open', !expanded);
+      });
+    });
+  </script>
+</body>
+</html>

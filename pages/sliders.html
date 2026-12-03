@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sliders - Cargo Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/docs.css">
+  <style>
+    /* Slider tooltip above handle */
+    .ds-slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+    .ds-slider-field__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ds-slider-field__label {
+      font-size: var(--font-size-body-1);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-heading-primary);
+    }
+    .ds-slider-track-wrap {
+      position: relative;
+      padding-top: 44px; /* space for tooltip */
+    }
+    .ds-slider-tooltip {
+      position: absolute;
+      top: 0;
+      background: var(--surface-tooltip);
+      color: var(--surface-base);
+      font-size: var(--font-size-body-2);
+      font-weight: var(--font-weight-bold);
+      padding: var(--space-4) var(--space-8);
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      pointer-events: none;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .ds-slider-tooltip.is-visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+<div class="ds-layout">
+
+  <!-- Sidebar -->
+  <nav class="ds-sidebar" id="sidebar"></nav>
+  <div class="ds-sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <main class="ds-main">
+
+    <!-- Top bar -->
+    <div class="ds-topbar">
+      <button class="ds-sidebar-toggle" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+      <nav class="ds-topbar__breadcrumb" aria-label="Breadcrumb">
+        <a href="../design-system/index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="components.html">Components</a>
+        <span class="sep">/</span>
+        <span class="current">Sliders</span>
+      </nav>
+      <span class="ds-topbar__version">v1.0.0</span>
+    </div>
+
+    <!-- Content -->
+    <div class="ds-content">
+      <div class="ds-content-with-nav">
+        <div class="ds-content-body">
+
+          <!-- Page header -->
+          <div class="ds-page-header">
+            <h1>Sliders</h1>
+            <p class="ds-page-intro">Sliders allow users to make selections from a range of values. They provide a visual indication where the user can increase or decrease a value by moving the handle along a horizontal track.</p>
+          </div>
+
+          <!-- Section: Demo -->
+          <section class="ds-section" id="demo" data-section="demo">
+            <h2 class="ds-section__title">Demo</h2>
+            <p class="ds-section__description">Hover over or drag the handle to see the value tooltip. Use arrow keys when focused for precise control.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;gap:var(--space-32);padding:var(--space-40) var(--space-32);">
+
+                <!-- Single handle -->
+                <div class="ds-slider-field" style="max-width:520px;width:100%;">
+                  <div class="ds-slider-field__header">
+                    <label class="ds-slider-field__label" for="demoSliderA">Weight (kg)</label>
+                  </div>
+                  <div class="ds-slider-track-wrap">
+                    <div class="ds-slider-tooltip" id="tooltipA">5</div>
+                    <input type="range" class="ds-slider-input" id="demoSliderA"
+                      min="0" max="30" value="5" step="1"
+                      oninput="onSliderInput(this, 'tooltipA')"
+                      onmouseenter="showTooltip(this, 'tooltipA')"
+                      onmouseleave="hideTooltip('tooltipA')"
+                      onfocus="showTooltip(this, 'tooltipA')"
+                      onblur="hideTooltip('tooltipA')">
+                  </div>
+                  <div class="ds-slider-labels">
+                    <span>0 kg</span>
+                    <span>30 kg</span>
+                  </div>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Single handle slider with value tooltip</div>
+            </div>
+          </section>
+
+          <!-- Section: Anatomy -->
+          <section class="ds-section" id="anatomy" data-section="anatomy">
+            <h2 class="ds-section__title">Anatomy</h2>
+            <p class="ds-section__description">Token values that make up slider track and handle components.</p>
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Track colour (empty)</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Track colour (fill)</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Handle colour</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-full</code></td><td class="ds-token-value">9999px</td><td></td><td>Handle border radius</td></tr>
+                  <tr><td><code class="ds-token-name">--space-12</code></td><td class="ds-token-value">12px</td><td></td><td>Wrapper padding</td></tr>
+                  <tr><td><code class="ds-token-name">--font-size-body-2</code></td><td class="ds-token-value">14px</td><td></td><td>Label font size</td></tr>
+                  <tr><td><code class="ds-token-name">--font-weight-bold</code></td><td class="ds-token-value">700</td><td></td><td>Value display font weight</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Focus ring colour</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Handle states -->
+          <section class="ds-section" id="states" data-section="states">
+            <h2 class="ds-section__title">States</h2>
+            <p class="ds-section__description">The slider handle has five states corresponding to distinct interaction phases.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;gap:0;padding:0;">
+
+                <!-- State rows -->
+                <div style="display:grid;grid-template-columns:100px 1fr 1fr;align-items:center;gap:0;border-bottom:var(--border-width-sm) solid var(--border-subtle);">
+                  <div style="padding:var(--space-12) var(--space-16);font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--text-body-primary);">State</div>
+                  <div style="padding:var(--space-12) var(--space-16);font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--text-body-primary);">Preview</div>
+                  <div style="padding:var(--space-12) var(--space-16);font-size:var(--font-size-body-2);font-weight:var(--font-weight-bold);color:var(--text-body-primary);">Description</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:100px 1fr 1fr;align-items:center;gap:0;border-bottom:var(--border-width-sm) solid var(--border-subtle);background:var(--surface-base);">
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Default</div>
+                  <div style="padding:var(--space-16);">
+                    <div class="ds-slider-track-demo" style="max-width:200px;">
+                      <div class="ds-slider-track-demo__fill" style="width:35%;"></div>
+                      <div class="ds-slider-track-demo__handle" style="left:35%;"></div>
+                    </div>
+                  </div>
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Secondary-colour handle and fill on a neutral track</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:100px 1fr 1fr;align-items:center;gap:0;border-bottom:var(--border-width-sm) solid var(--border-subtle);background:var(--surface-base);">
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Hover</div>
+                  <div style="padding:var(--space-16);">
+                    <span class="ds-slider-handle-demo ds-slider-handle-demo--hover"></span>
+                  </div>
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Semi-transparent secondary-colour halo (6px) appears around handle. Value tooltip shown above.</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:100px 1fr 1fr;align-items:center;gap:0;border-bottom:var(--border-width-sm) solid var(--border-subtle);background:var(--surface-base);">
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Focus</div>
+                  <div style="padding:var(--space-16);">
+                    <span class="ds-slider-handle-demo ds-slider-handle-demo--focus"></span>
+                  </div>
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Inner ring + <code>--color-focus-ring</code> outer ring. Keyboard accessible.</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:100px 1fr 1fr;align-items:center;gap:0;border-bottom:var(--border-width-sm) solid var(--border-subtle);background:var(--surface-base);">
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Active</div>
+                  <div style="padding:var(--space-16);">
+                    <span class="ds-slider-handle-demo ds-slider-handle-demo--active"></span>
+                  </div>
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Larger halo (10px) while dragging. Cursor changes to grabbing.</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:100px 1fr 1fr;align-items:center;gap:0;background:var(--surface-base);">
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Disabled</div>
+                  <div style="padding:var(--space-16);">
+                    <div class="ds-slider-track-demo ds-slider-track-demo--disabled" style="max-width:200px;">
+                      <div class="ds-slider-track-demo__fill" style="width:35%;"></div>
+                      <div class="ds-slider-track-demo__handle" style="left:35%;"></div>
+                    </div>
+                  </div>
+                  <div style="padding:var(--space-16);font-size:var(--font-size-body-2);color:var(--text-body-primary);">Grey handle and fill, not-allowed cursor. Provide adjacent text explaining why.</div>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Handle states</div>
+            </div>
+          </section>
+
+          <!-- Section: Variants -->
+          <section class="ds-section" id="variants" data-section="variants">
+            <h2 class="ds-section__title">Variants</h2>
+            <p class="ds-section__description">The default slider selects a single value. A range slider uses two handles to define a minimum and maximum.</p>
+
+            <div class="ds-demo">
+              <div class="ds-demo__canvas" style="flex-direction:column;gap:var(--space-40);padding:var(--space-40) var(--space-32);">
+
+                <!-- Single handle -->
+                <div style="display:flex;flex-direction:column;gap:var(--space-12);">
+                  <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0;">Single Handle</h3>
+                  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-8);">Selects one value. Use for settings like quantity, weight, or price cap.</p>
+                  <div class="ds-slider-field" style="max-width:520px;width:100%;">
+                    <div class="ds-slider-track-wrap">
+                      <div class="ds-slider-tooltip" id="tooltipSingle">12</div>
+                      <input type="range" class="ds-slider-input" id="sliderSingle" aria-label="Weight (kg)"
+                        min="0" max="50" value="12" step="1"
+                        oninput="onSliderInput(this, 'tooltipSingle')"
+                        onmouseenter="showTooltip(this, 'tooltipSingle')"
+                        onmouseleave="hideTooltip('tooltipSingle')"
+                        onfocus="showTooltip(this, 'tooltipSingle')"
+                        onblur="hideTooltip('tooltipSingle')">
+                    </div>
+                    <div class="ds-slider-labels"><span>0</span><span>50</span></div>
+                  </div>
+                </div>
+
+                <!-- Disabled -->
+                <div style="display:flex;flex-direction:column;gap:var(--space-12);">
+                  <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0;">Disabled</h3>
+                  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-8);">Used when the slider is temporarily unavailable. Always explain why in adjacent text.</p>
+                  <div class="ds-slider-field" style="max-width:520px;width:100%;">
+                    <div class="ds-slider-track-wrap">
+                      <input type="range" class="ds-slider-input" aria-label="Weight (kg), disabled" min="0" max="50" value="25" step="1" disabled>
+                    </div>
+                    <div class="ds-slider-labels" style="color:var(--surface-disabled);"><span>0</span><span>50</span></div>
+                  </div>
+                  <p style="font-size:var(--font-size-body-2);color:var(--surface-disabled);margin:0;">Unavailable while a courier filter is active</p>
+                </div>
+
+                <!-- Range / two handles -->
+                <div style="display:flex;flex-direction:column;gap:var(--space-12);">
+                  <h3 style="font-size:var(--font-size-body-1);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0;">Range (Two Handles)</h3>
+                  <p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-8);">Defines a minimum and maximum value. Use for filters such as price range or parcel weight.</p>
+                  <div class="ds-slider-field" style="max-width:520px;width:100%;">
+                    <div style="position:relative;height:34px;margin-bottom:var(--space-8);">
+                      <div class="ds-slider-tooltip" id="tooltipRangeMin" style="position:absolute;top:-36px;"></div>
+                      <div class="ds-slider-tooltip" id="tooltipRangeMax" style="position:absolute;top:-36px;"></div>
+                      <div style="position:absolute;height:4px;top:50%;transform:translateY(-50%);left:0;right:0;background:var(--border-primary);border-radius:2px;">
+                        <div id="rangeTrackFill" style="position:absolute;height:100%;background:var(--color-secondary);border-radius:2px;left:20%;right:40%;"></div>
+                      </div>
+                      <input type="range" id="rangeMin" class="ds-slider-input ds-slider-input--range" aria-label="Minimum price (£)" min="0" max="100" value="20" step="1"
+                        style="position:absolute;width:100%;height:34px;top:0;left:0;margin:0;padding:0;z-index:2;"
+                        oninput="onRangeInput()" onmouseenter="showTooltip(this,'tooltipRangeMin')" onmouseleave="hideTooltip('tooltipRangeMin')" onfocus="showTooltip(this,'tooltipRangeMin')" onblur="hideTooltip('tooltipRangeMin')">
+                      <input type="range" id="rangeMax" class="ds-slider-input ds-slider-input--range" aria-label="Maximum price (£)" min="0" max="100" value="60" step="1"
+                        style="position:absolute;width:100%;height:34px;top:0;left:0;margin:0;padding:0;z-index:1;"
+                        oninput="onRangeInput()" onmouseenter="showTooltip(this,'tooltipRangeMax')" onmouseleave="hideTooltip('tooltipRangeMax')" onfocus="showTooltip(this,'tooltipRangeMax')" onblur="hideTooltip('tooltipRangeMax')">
+                    </div>
+                    <div class="ds-slider-labels"><span>£0</span><span>£100</span></div>
+                    <p style="font-size:var(--font-size-body-2);color:var(--color-secondary);font-weight:var(--font-weight-bold);margin:var(--space-4) 0 0;" id="rangeOutput">£20 – £60</p>
+                  </div>
+                </div>
+
+              </div>
+              <div class="ds-demo__label">Slider variants - single handle, disabled, and range</div>
+            </div>
+          </section>
+
+          <!-- Section: Tokens -->
+          <section class="ds-section" id="tokens" data-section="tokens">
+            <h2 class="ds-section__title">Tokens</h2>
+            <p class="ds-section__description">Design tokens and hardcoded values used across the slider component.</p>
+
+            <div class="table-wrapper">
+              <table class="table ds-token-colour-table">
+                <thead><tr><th>Token</th><th>Value</th><th>Swatch</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="ds-token-name">--color-secondary</code></td><td class="ds-token-value">#0054A9</td><td><span class="ds-token-swatch" style="background:var(--color-secondary);"></span></td><td>Handle fill, track fill (progress), range output text</td></tr>
+                  <tr><td><code class="ds-token-name">--border-primary</code></td><td class="ds-token-value">#AFC2D3</td><td><span class="ds-token-swatch" style="background:var(--border-primary);"></span></td><td>Track background (unfilled portion)</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-disabled</code></td><td class="ds-token-value">#A5A5A5</td><td><span class="ds-token-swatch" style="background:var(--surface-disabled);"></span></td><td>Disabled handle colour</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-brand-02</code></td><td class="ds-token-value">#EAEFF4</td><td><span class="ds-token-swatch" style="background:var(--surface-brand-02);"></span></td><td>Disabled track background</td></tr>
+                  <tr><td><code class="ds-token-name">--color-secondary</code> at 15%</td><td class="ds-token-value">color-mix(in srgb, var(--color-secondary) 15%, transparent)</td><td><span class="ds-token-swatch" style="background:color-mix(in srgb, var(--color-secondary) 15%, transparent);"></span></td><td>Hover halo (6px spread), active halo (10px spread)</td></tr>
+                  <tr><td><code class="ds-token-name">--color-focus-ring</code></td><td class="ds-token-value">#FFD801</td><td><span class="ds-token-swatch" style="background:var(--color-focus-ring);"></span></td><td>Keyboard focus ring (outer, combined with an inner ring)</td></tr>
+                  <tr><td><code class="ds-token-name">--surface-tooltip</code></td><td class="ds-token-value">#323C46</td><td><span class="ds-token-swatch" style="background:var(--surface-tooltip);"></span></td><td>Value tooltip background (surface-footer token)</td></tr>
+                  <tr><td><code class="ds-token-name">--space-18</code></td><td class="ds-token-value">18px</td><td></td><td>Handle - Size of the circular drag handle</td></tr>
+                  <tr><td><code class="ds-token-name">--space-4</code></td><td class="ds-token-value">4px</td><td></td><td>Track height - Height of the filled and unfilled track</td></tr>
+                  <tr><td><code class="ds-token-name">--radius-md</code></td><td class="ds-token-value">8px</td><td></td><td>Value tooltip border radius</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Code -->
+          <section class="ds-section" id="code" data-section="code">
+            <h2 class="ds-section__title">Code</h2>
+            <p class="ds-section__description">Use a native <code>&lt;input type="range"&gt;</code> with the <code>ds-slider-input</code> class. The tooltip is positioned via JavaScript.</p>
+
+            <div class="ds-card">
+              <div class="ds-code-block">
+                <div class="ds-code-block__header">
+                  <span>HTML</span>
+                  <button class="ds-code-block__copy" onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>&lt;div class="ds-slider-field"&gt;
+  &lt;label class="ds-slider-field__label" for="mySlider"&gt;
+    Weight (kg)
+  &lt;/label&gt;
+  &lt;div class="ds-slider-track-wrap"&gt;
+    &lt;div class="ds-slider-tooltip" id="myTooltip"&gt;&lt;/div&gt;
+    &lt;input type="range" class="ds-slider-input" id="mySlider"
+      min="0" max="30" value="5" step="1"
+      oninput="onSliderInput(this, 'myTooltip')"
+      onmouseenter="showTooltip(this, 'myTooltip')"
+      onmouseleave="hideTooltip('myTooltip')"
+      onfocus="showTooltip(this, 'myTooltip')"
+      onblur="hideTooltip('myTooltip')"&gt;
+  &lt;/div&gt;
+  &lt;div class="ds-slider-labels"&gt;
+    &lt;span&gt;0 kg&lt;/span&gt;
+    &lt;span&gt;30 kg&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section: Accessibility -->
+          <section class="ds-section" id="accessibility" data-section="accessibility">
+            <h2 class="ds-section__title">Accessibility</h2>
+            <p class="ds-section__description">Sliders must be operable without a mouse and communicate their value and range clearly.</p>
+
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Requirement</th>
+                    <th>Implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Labelling</td>
+                    <td>Always pair with a visible <code>&lt;label&gt;</code> linked via <code>for</code> / <code>id</code></td>
+                  </tr>
+                  <tr>
+                    <td>Value announcement</td>
+                    <td>Native <code>&lt;input type="range"&gt;</code> exposes current value, min, and max via the accessibility tree automatically</td>
+                  </tr>
+                  <tr>
+                    <td>Keyboard control</td>
+                    <td>Arrow keys change by one step; Page Up/Down by larger increments; Home/End jump to min/max</td>
+                  </tr>
+                  <tr>
+                    <td>Focus visibility</td>
+                    <td>Inner ring + <code class="ds-token-name">--color-focus-ring</code> applied via <code>:focus-visible</code> on the thumb pseudo-element</td>
+                  </tr>
+                  <tr>
+                    <td>Step size</td>
+                    <td>Set <code>step</code> to a meaningful increment - avoid steps so small they are impractical by keyboard</td>
+                  </tr>
+                  <tr>
+                    <td>Min / max labels</td>
+                    <td>Display min and max as visible text below the track so the scale is clear without interaction</td>
+                  </tr>
+                  <tr>
+                    <td>Disabled state</td>
+                    <td>Use native <code>disabled</code>; provide adjacent text explaining why the control is unavailable</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section: Guidelines -->
+          <section class="ds-section" id="guidelines" data-section="guidelines">
+            <h2 class="ds-section__title">When to Use</h2>
+            <p class="ds-section__description">Sliders work best for continuous selection where the approximate value matters more than precision.</p>
+
+            <div class="ds-do-dont">
+              <div class="ds-do-dont__col ds-do-dont__col--do">
+                <div class="ds-do-dont__label">Use Sliders when</div>
+                <ul class="ds-do-dont__list">
+                  <li>Selecting from a continuous numerical range (e.g. weight, price, quantity)</li>
+                  <li>Approximate values are acceptable and the feel of the range matters</li>
+                  <li>The range has a clear, meaningful minimum and maximum</li>
+                  <li>Used as a filter to expose a variety of options or limit results quickly</li>
+                </ul>
+              </div>
+              <div class="ds-do-dont__col ds-do-dont__col--dont">
+                <div class="ds-do-dont__label">Do not use Sliders when</div>
+                <ul class="ds-do-dont__list">
+                  <li>The range is too small or too large to be useful as a slider</li>
+                  <li>Precision matters - use a number input instead so users can type an exact value</li>
+                  <li>There are fewer than 5 discrete options - use radio buttons or a select</li>
+                </ul>
+              </div>
+            </div>
+
+          </section>
+
+          <section class="ds-section" id="best-practices" data-section="best-practices">
+            <h2 class="ds-section__title">Best Practices</h2>
+            <div class="card card--elevated">
+              <div class="card__body">
+                <ul class="ds-best-practices">
+              <li>Always show the current value in real time as the user drags</li>
+              <li>Label the min and max values below the track</li>
+              <li>Use a step size that is meaningful in context (e.g. 1 kg, £5, 5%)</li>
+              <li>Pair with a text input if users may need to enter a precise value directly</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <div id="ds-page-nav-auto"></div>
+
+        </div>
+
+        <!-- On-page navigation -->
+        <nav class="ds-on-page-nav" aria-label="On this page">
+          <div class="ds-on-page-nav__title">On this page</div>
+          <a href="#demo" class="ds-on-page-nav__link">Demo</a>
+          <a href="#anatomy" class="ds-on-page-nav__link">Anatomy</a>
+          <a href="#states" class="ds-on-page-nav__link">States</a>
+          <a href="#variants" class="ds-on-page-nav__link">Variants</a>
+          <a href="#tokens" class="ds-on-page-nav__link">Tokens</a>
+          <a href="#code" class="ds-on-page-nav__link">Code</a>
+          <a href="#accessibility" class="ds-on-page-nav__link">Accessibility</a>
+          <a href="#guidelines" class="ds-on-page-nav__link">When to Use</a>
+          <a href="#best-practices" class="ds-on-page-nav__link">Best Practices</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/nav.js"></script>
+<script src="../js/site-header.js"></script>
+<script src="../js/docs.js"></script>
+<script>
+  /* ── Slider fill (webkit has no native progress track) ── */
+  function setFill(input) {
+    const pct = ((input.value - input.min) / (input.max - input.min)) * 100;
+    input.style.background =
+      'linear-gradient(to right, #0054a9 ' + pct + '%, #afc2d3 ' + pct + '%)';
+  }
+
+  /* ── Tooltip positioning ── */
+  function positionTooltip(input, tooltip) {
+    const pct = (input.value - input.min) / (input.max - input.min);
+    const thumbW = 18;
+    const trackW = input.offsetWidth;
+    const left = pct * (trackW - thumbW) + thumbW / 2;
+    tooltip.style.left = left + 'px';
+    tooltip.textContent = input.value;
+  }
+
+  function showTooltip(input, tooltipId) {
+    const tooltip = document.getElementById(tooltipId);
+    if (!tooltip) return;
+    tooltip.classList.add('is-visible');
+    positionTooltip(input, tooltip);
+  }
+
+  function hideTooltip(tooltipId) {
+    const tooltip = document.getElementById(tooltipId);
+    if (tooltip) tooltip.classList.remove('is-visible');
+  }
+
+  function onSliderInput(input, tooltipId) {
+    setFill(input);
+    const tooltip = document.getElementById(tooltipId);
+    if (tooltip) positionTooltip(input, tooltip);
+  }
+
+  /* ── Range slider (two handles) ── */
+  function onRangeInput() {
+    const minEl = document.getElementById('rangeMin');
+    const maxEl = document.getElementById('rangeMax');
+    let min = parseInt(minEl.value);
+    let max = parseInt(maxEl.value);
+    if (min > max - 5) { min = max - 5; minEl.value = min; }
+    const total = parseInt(minEl.max);
+    const leftPct = (min / total) * 100;
+    const rightPct = 100 - (max / total) * 100;
+    const fill = document.getElementById('rangeTrackFill');
+    if (fill) { fill.style.left = leftPct + '%'; fill.style.right = rightPct + '%'; }
+    const out = document.getElementById('rangeOutput');
+    if (out) out.textContent = '£' + min + ' – £' + max;
+    const tMin = document.getElementById('tooltipRangeMin');
+    const tMax = document.getElementById('tooltipRangeMax');
+    if (tMin) positionTooltip(minEl, tMin);
+    if (tMax) positionTooltip(maxEl, tMax);
+  }
+
+  /* ── Init all sliders on page load ── */
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('input[type="range"]:not([disabled])').forEach(function(el) {
+      if (!el.classList.contains('ds-slider-input--range')) setFill(el);
+    });
+  });
+
+  function copyCode(btn) {
+    const code = btn.closest('.ds-code-block').querySelector('code');
+    navigator.clipboard.writeText(code.textContent).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+  }
+</script>
+</body>
+</html>

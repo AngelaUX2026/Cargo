@@ -1,0 +1,452 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Varela+Round&display=swap');
+
+/* ================================================================
+   Theming
+   ----------------------------------------------------------------
+   Parcel2Go is the default theme: it applies on :root with no
+   attribute needed. Any other brand is switched on by setting
+   data-brand on <html>, or on a wrapper to theme just that part
+   of a page (e.g. Smart Send inside the Parcel2Go header):
+
+     <html data-brand="smartsend">
+
+   The file has four blocks, in this order (order matters):
+   1. Theme values    - Parcel2Go primitives, font and shadows
+   2. Semantic tokens - aliases shared by every theme
+   3. Theme overrides - one block per extra brand, overriding
+                        the values in block 1, the few semantic
+                        tokens that hold a raw value, and any
+                        role re-points (e.g. --color-secondary)
+   4. Shared scale    - type, layout, spacing, radius; the same
+                        for every theme
+
+   Block 2 matches [data-brand] as well as :root so that semantic
+   tokens re-resolve wherever a theme is set, not only on <html>.
+
+   To add a brand: copy the Smart Send block, rename the attribute
+   and change the values. No other file needs to change.
+
+   Scale rules - every theme has the same sets:
+   - Neutral 100-800: a greyscale, white to near-black
+   - Brand 100-800: one hue, light to dark
+   Each step is darker than the one before it - no duplicates, and
+   never a colour from one set placed in the other.
+   ================================================================ */
+
+
+/* ---------------------------------------------------------------
+   1. Theme values - Parcel2Go (default)
+   --------------------------------------------------------------- */
+:root,
+[data-brand="parcel2go"] {
+
+  /* Brand */
+  --color-brand-logo: #27ce5a;
+  --color-primary: #038800;
+  --color-vip: #ffc700;
+  --color-focus-ring: #ffd801;
+
+  /* Brand state shades - still on old hover/press naming, pending the mid/strong rename */
+  --color-primary-hover: #346917;
+  --color-primary-press: #244a0f;
+  --color-gradient-mid: #003494; /* pending consolidation into --color-secondary per agreed plan */
+
+  /* Status */
+  --color-error: #b01515;
+  --color-error-hover: #8b0f0f;
+  --color-warning: #ff6f00;
+  --color-success: #197a3a;
+  --color-info: #031ba1;
+
+  /* Brand name - shown wherever page text is marked data-theme-name (js/nav.js) */
+  --brand-name: "Parcel2Go";
+  --brand-logo: "p2g";   /* logo files in assets/logos/: <brand-logo>-logo-on-light.svg etc. */
+
+  /* Courier brand colours - match the logo files in assets/partners/couriers (shared across themes).
+     Promo Panel brand bands only. Multi Courier is the brand's own service, so --courier-multi
+     follows the theme (semantic block below). */
+  --courier-dhl: #ffcc00;
+  --courier-dpd: #d8062e;
+  --courier-evri: #007bc4;
+  --courier-fedex: #4d148c;
+  --courier-inpost: #ffcd00;
+  --courier-parcelforce: #ed2929;
+  --courier-post-office: #e51636;
+  --courier-royal-mail: #e32621;
+  --courier-ups: #513628;
+  --courier-ups-access-point: var(--courier-ups);
+
+  /* Tint - Neutral (grey scale, 100 lightest to 800 darkest) */
+  --tint-neutral-100: #ffffff;
+  --tint-neutral-200: #f4f5f7;
+  --tint-neutral-300: #edeef0;
+  --tint-neutral-400: #a5a5a5;
+  --tint-neutral-500: #595959;
+  --tint-neutral-600: #404040; /* reserved - not yet assigned to a semantic token */
+  --tint-neutral-700: #323c46;
+  --tint-neutral-800: #1c2936;
+
+  /* Tint - Brand (blue scale, 100 lightest to 800 darkest) */
+  --tint-brand-100: #f1f6fe;
+  --tint-brand-200: #eaeff4;
+  --tint-brand-300: #dfecff;
+  --tint-brand-400: #c5dfef;
+  --tint-brand-500: #afc2d3;
+  --tint-brand-600: #0054a9;
+  --tint-brand-700: #00366c;
+  --tint-brand-800: #002060;
+
+  /* Typeface */
+  --font-family: 'Plus Jakarta Sans', sans-serif;
+
+  /* ============================= */
+  /* Shadows                       */
+  /* ============================= */
+
+  --shadow-soft: 0 0 10px 0 rgba(70, 70, 70, 0.15);
+  --shadow-card: 0 2px 8px 0 rgba(70, 70, 70, 0.12);
+  --shadow-modal: 0 8px 32px 0 rgba(0, 32, 96, 0.16);
+  --shadow-hover: 0 4px 16px 0 rgba(0, 84, 169, 0.12);
+  --shadow-popover: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+
+}
+
+
+/* ---------------------------------------------------------------
+   2. Semantic tokens - shared by every theme
+   --------------------------------------------------------------- */
+:root,
+[data-brand] {
+
+  /* Neutral - semantic aliases of --tint-neutral-* */
+  --color-white: var(--tint-neutral-100);
+  --color-ink: var(--tint-neutral-800);
+  --color-mist: var(--tint-neutral-300);
+
+  /* Brand action colours - semantic aliases of --tint-brand-* */
+  --color-secondary: var(--tint-brand-600);
+  --color-secondary-hover: var(--tint-brand-700);
+  --color-secondary-strong: var(--tint-brand-800);
+  --courier-multi: var(--tint-brand-800); /* Multi Courier: the brand's own service, so its band follows the theme */
+
+  /* --- Text --- */
+  --text-heading-primary: var(--color-secondary-strong);
+  --text-heading-secondary: var(--color-secondary);
+  --text-heading-brand: var(--color-primary);
+  --text-heading-inverse: var(--color-white);
+  --text-heading-muted: var(--color-ink);
+  --text-body-primary: var(--color-ink);
+  --text-body-secondary: var(--color-secondary);
+  --text-body-inverse: var(--color-white);
+  --text-body-error: var(--color-error);
+  --text-body-disabled: var(--tint-neutral-500);
+  --text-hyperlink-primary: var(--color-secondary);
+  --text-hyperlink-secondary: var(--color-white);
+  --text-on-primary: var(--color-white);   /* text on a --color-primary fill */
+  --text-on-secondary: var(--color-white); /* text on a --color-secondary / -strong fill */
+
+  /* --- Surface --- */
+  --surface-base: var(--color-white);
+  --surface-bg: var(--tint-neutral-200);
+  --surface-overlay: color-mix(in srgb, var(--tint-neutral-800) 50%, transparent); /* Drawer and Modal backdrop: neutral, the same in every theme */
+  --surface-subtle: var(--color-mist);
+  --surface-disabled: var(--tint-neutral-400);
+  --surface-tooltip: var(--tint-neutral-700);
+  --surface-footer: var(--surface-tooltip);
+  --surface-brand-01: var(--tint-brand-100);
+  --surface-brand-02: var(--tint-brand-200);
+  --surface-brand-03: var(--tint-brand-300);
+  --surface-brand-04: var(--tint-brand-400);
+  --surface-brand-06: var(--color-secondary-strong);
+  /* One-off background gradient - not a brand colour, never use it for text or UI fills */
+  --surface-gradient: linear-gradient(171.76deg, #0188ef 0%, #005cb9 99.32%);
+  /* Hero ground (brand guide, Hero and Display Ads): white with a soft blue-grey glow,
+     lightest where the text sits. Built from theme tokens, so it follows every theme */
+  --surface-hero:
+    radial-gradient(ellipse 60% 80% at 100% 0%, color-mix(in srgb, var(--color-secondary) 11%, transparent) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 70% at 0% 100%, var(--surface-brand-02) 0%, transparent 70%),
+    var(--surface-base);
+  --surface-error-pill: #fcd9d9;
+  --surface-success-pill: #bbf0bb;
+
+  /* --- Border --- */
+  --border-primary: var(--tint-brand-500);
+  --border-secondary: var(--color-secondary-strong);
+  --border-selected: var(--color-secondary);
+  --border-muted: var(--color-ink);
+  --border-inverse: var(--color-white);
+  --border-disabled: var(--surface-disabled);
+  --border-error: var(--color-error);
+  --border-subtle: var(--color-mist);
+
+  /* --- Icon --- */
+  --icon-muted: var(--color-ink);
+  --icon-primary: var(--color-secondary-strong);
+  --icon-secondary: var(--color-secondary);
+  --icon-brand: var(--color-primary);
+  --icon-error: var(--color-error);
+
+  /* --- Alert --- */
+  --alert-info-light: #dfecff; /* fixed, so alerts match Parcel2Go in every theme */
+  --alert-warning-light: #fff1e5;
+  --alert-error-light: #f7e8e8;
+  --alert-success-light: #e9faee;
+
+  /* --- Status --- */
+  --icon-star: var(--color-vip);
+
+  /* --- Buttons ---
+     Secondary and Tertiary CTAs have their own tokens so a theme can change a CTA
+     without changing links or headings. They default to the secondary colour */
+  --button-secondary: var(--color-secondary);
+  --button-secondary-hover: var(--color-secondary-hover);
+  --button-secondary-press: var(--color-secondary-strong);
+  --button-secondary-text: var(--button-secondary);
+  --button-secondary-text-hover: var(--button-secondary-hover);
+  --button-tertiary: var(--color-secondary);
+  --button-tertiary-hover: var(--color-secondary-hover);
+
+  /* --- Form --- */
+  --form-bg: var(--color-white);
+  --form-bg-hover: var(--surface-brand-01);
+  --form-label: var(--color-ink);
+  --form-border-active: var(--color-secondary);
+  /* Form control borders (fields, selects, checkboxes, radios, select boxes). Parcel2Go and
+     Smart Send keep their brand-tinted border; every other theme sets these to neutrals */
+  --form-border: var(--border-primary);
+  --form-border-hover: var(--form-border-active);
+  --form-disabled: var(--surface-bg);
+
+  /* --- Commodity code --- */
+  --code-ch: #dbdceb;
+  --code-c1: #cae2f0;
+  --code-c2-4: #c9e8e5;
+  --code-c5: #fff4de;
+
+  /* --- Code block --- */
+  --surface-code: #1a2332;
+  --text-code: #c9d1d9;
+
+}
+
+
+/* ---------------------------------------------------------------
+   3. Theme overrides - Smart Send
+   Values from the Smart Send brand guide 2026. These deliberately
+   keep the Parcel2Go values so they match across brands: status
+   colours and alert backgrounds (AAA-checked), disabled text (the
+   guide value fails WCAG AA), focus ring and VIP gold.
+   --------------------------------------------------------------- */
+[data-brand="smartsend"] {
+
+  /* Brand - green CTA with navy text, no working blue */
+  --color-brand-logo: #27ce5a;
+  --color-primary: #27ce5a;
+  --color-primary-hover: #23bd5b; /* guide's 10% navy overlay, flattened */
+  --color-primary-press: #20af5b; /* guide's 18% navy overlay, flattened */
+
+  /* Tint - Neutral: shares the Parcel2Go greyscale (no overrides) */
+
+  /* Tint - Brand: Smart Send blues, light to dark. 100-500 are shared with
+     Parcel2Go (both brands are built on navy #002060, so generated light
+     steps land within a shade of Parcel2Go's). */
+  --tint-brand-600: #0072ce; /* Smart Send blue */
+  --tint-brand-700: #16325c; /* dark navy */
+  --tint-brand-800: #002060; /* navy */
+
+  /* Role re-points - Smart Send's working colour is navy, not a mid blue,
+     so secondary actions, links and headings point at the navy end */
+  --color-secondary: var(--tint-brand-800);
+  --color-secondary-hover: var(--tint-brand-700);
+  --color-secondary-strong: var(--tint-brand-800);
+
+  /* Text on the green CTA is navy */
+  --text-on-primary: var(--tint-brand-800);
+
+  /* Brand name for page text marked data-theme-name */
+  --brand-name: "Smart Send";
+  --brand-logo: "smartsend";
+
+  /* One-off background gradient - Smart Send blue to dark navy (proposed, awaiting sign-off) */
+  --surface-gradient: linear-gradient(171.76deg, #0072ce 0%, #16325c 99.32%);
+
+  /* Shadows - navy-tinted */
+  --shadow-soft: 0 1px 4px 0 rgba(0, 32, 96, 0.08);
+  --shadow-card: 0 1px 4px 0 rgba(0, 32, 96, 0.08), 0 4px 16px 0 rgba(0, 32, 96, 0.06);
+  --shadow-modal: 0 8px 32px 0 rgba(0, 32, 96, 0.12);
+  --shadow-hover: 0 8px 32px 0 rgba(0, 32, 96, 0.12);
+  --shadow-popover: 0 1px 4px 0 rgba(0, 32, 96, 0.08), 0 4px 16px 0 rgba(0, 32, 96, 0.06);
+
+}
+
+/* ---------------------------------------------------------------
+   3. Theme overrides - Parcel Monkey
+   White-label theme, made with the Theme Builder (/theme-builder/).
+   Design system only: no brand guide. Status colours, alerts,
+   disabled text, focus ring, shadows and the greyscale are shared
+   with Parcel2Go.
+   --------------------------------------------------------------- */
+[data-brand="parcelmonkey"] {
+
+  /* Brand - green CTA with dark purple text, green logo accent */
+  --color-brand-logo: #00bd64;
+  --color-primary: #00bd64;
+  --color-primary-hover: #00a658;
+  --color-primary-press: #00904c;
+
+  /* Tint - Neutral: shares the Parcel2Go greyscale (no overrides) */
+
+  /* Tint - Brand: Parcel Monkey purples, light to dark. 100-500 generated
+     from the brand purple; 800 is the logo's dark purple */
+  --tint-brand-100: #faf5fa;
+  --tint-brand-200: #f3ecf4;
+  --tint-brand-300: #ecdeed;
+  --tint-brand-400: #dec8df;
+  --tint-brand-500: #c6a8c7;
+  --tint-brand-600: #863888; /* Parcel Monkey purple */
+  --tint-brand-700: #5b265c;
+  --tint-brand-800: #3a0256; /* logo dark purple */
+
+  /* Text on the green CTA is white, as on the Parcel Monkey site. Known issue: white on
+     #00bd64 is 2.48:1 and fails WCAG AA (4.5:1) - to be reviewed with the site's lead
+     designer (e.g. a darker green such as #00843f reaches 4.80:1) */
+  --text-on-primary: var(--color-white);
+
+  /* Typeface - Varela Round stands in for VAG Rounded (not on Google Fonts)
+     until a licensed web font is supplied */
+  --font-family: 'Varela Round', sans-serif;
+
+  /* Form control borders: neutral, the default for every theme except Parcel2Go and Smart Send */
+  --form-border: var(--tint-neutral-400);
+  --form-border-hover: var(--tint-neutral-500);
+
+  /* Brand name and logo files (assets/logos/parcelmonkey-*.svg) */
+  --brand-name: "Parcel Monkey";
+  --brand-logo: "parcelmonkey";
+
+  /* One-off background gradient - brand purple to dark purple */
+  --surface-gradient: linear-gradient(171.76deg, #863888 0%, #3a0256 99.32%);
+
+}
+
+
+/* ---------------------------------------------------------------
+   4. Shared scale - the same for every theme
+   --------------------------------------------------------------- */
+:root {
+
+  /* ============================= */
+  /* Typography                    */
+  /* ============================= */
+
+  --font-size-h1-oversized: 90px;
+  --font-size-h1: 48px;
+  --font-size-h2: 36px;
+  --font-size-h3: 28px;
+  --font-size-h4: 24px;
+  --font-size-subtitle-1: 20px;
+  --font-size-subtitle-2: 18px;
+  --font-size-body-1: 16px;
+  --font-size-body-2: 14px;
+  --font-size-button-lg: 18px;
+  --font-size-button-sm: 16px;
+  --font-size-caption: 12px;
+  --font-size-small: 10px;
+  --line-height-h1: 60px;
+  --line-height-h2: 48px;
+  --line-height-h3: 36px;
+  --line-height-h4: 32px;
+  --line-height-subtitle-1: 26px;
+  --line-height-subtitle-2: 24px;
+  --line-height-body-1: 22px;
+  --line-height-body-2: 20px;
+  --line-height-button-lg: 24px;
+  --line-height-button-sm: 22px;
+  --line-height-caption: 16px;
+  --line-height-small: 14px;
+  --letter-spacing-h1: -2px;
+  --letter-spacing-h2: -1px;
+  --letter-spacing-h3: -1px;
+  --letter-spacing-h4: 0px;
+  --letter-spacing-eyebrow: 0.5px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+
+  /* ============================= */
+  /* Layout                        */
+  /* ============================= */
+
+  --layout-max-width: 1200px;
+  --layout-gutter: 32px;
+  --layout-gutter-mobile: 24px;
+  --grid-column-gap: 24px;
+  --layout-section-gap: 64px;
+  --content-width-xl: 960px;
+  --content-width-lg: 900px;
+  --content-width-md: 720px;
+  --content-width-sm: 680px;
+  --content-width-xs: 560px;
+  --content-width-form: 400px;
+  --content-width-panel: 760px;
+  --sidebar-width: 272px;
+  --header-height: 68px;           /* site header (Header component) */
+  --journey-sidebar-width: 360px;  /* purchase journey order summary column */
+  --button-height-lg: 40px;        /* Large button (btn--lg) */
+  --button-height-sm: 32px;        /* Small button (btn--sm) */
+  --form-field-min-width: 100px;   /* narrowest a field may get in a row layout before it wraps */
+  --topbar-height: 60px;
+  --content-max-width: 880px;
+
+
+  /* ============================= */
+  /* Spacing                       */
+  /* ============================= */
+
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+
+
+  /* ============================= */
+  /* Icon sizes                    */
+  /* ============================= */
+
+  --icon-size-xs: 12px;
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --icon-size-xl: 56px;
+
+
+  /* ============================= */
+  /* Border radius / width         */
+  /* ============================= */
+
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --border-width-sm: 1px;
+  --border-width-md: 2px;
+  --border-width-lg: 3px;
+
+}

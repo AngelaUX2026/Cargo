@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DDP/DDU Prompt Optimisation - Parcel2Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/tokens.css?v=139">
+  <link rel="stylesheet" href="../../css/components.css?v=139">
+  <link rel="stylesheet" href="demo-switcher.css?v=1">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-family); font-size: var(--font-size-body-1); color: var(--text-body-primary); background: var(--surface-bg); }
+  </style>
+</head>
+<body>
+
+  <div class="demo-switcher-bar" data-demo-bar data-current-variant="ddp-ddu">
+    <span class="demo-switcher-bar__label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/></svg> Demo</span>
+    <span class="demo-switcher-bar__divider"></span>
+    <div class="demo-switcher-bar__types" data-demo-variants>
+      <a class="demo-switcher-bar__link" data-variant="default" href="prompt-optimisation-default.html">Default</a>
+      <a class="demo-switcher-bar__link" data-variant="improvements" href="prompt-optimisation-improvements.html">Text Improvements</a>
+      <a class="demo-switcher-bar__link" data-variant="save-ioss" href="prompt-optimisation-save-ioss.html">Save Marketplace</a>
+      <a class="demo-switcher-bar__link" data-variant="save-ioss-number" href="prompt-optimisation-save-ioss-number.html">Save IOSS Number</a>
+      <a class="demo-switcher-bar__link" data-variant="ioss" href="prompt-optimisation.html">IOSS</a>
+      <a class="demo-switcher-bar__link" data-variant="ddp-ddu" href="prompt-optimisation-ddp-ddu.html">DDP/DDU</a>
+    </div>
+    <button class="demo-switcher-bar__close" type="button" data-demo-close aria-label="Hide demo bar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9aa3ad" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <script>
+  (function () {
+    var bar = document.querySelector('[data-demo-bar]');
+    if (!bar) return;
+    var closeBtn = bar.querySelector('[data-demo-close]');
+    var variantLinks = Array.prototype.slice.call(bar.querySelectorAll('[data-variant]'));
+    var currentVariant = bar.getAttribute('data-current-variant');
+    variantLinks.forEach(function (a) {
+      a.classList.toggle('demo-switcher-bar__link--current', a.getAttribute('data-variant') === currentVariant);
+    });
+    if (closeBtn) closeBtn.addEventListener('click', function () { bar.setAttribute('hidden', ''); });
+  })();
+  </script>
+
+  <div id="site-header"></div>
+
+  <!-- Stepper -->
+  <div style="background: var(--surface-bg); padding: var(--space-32) var(--layout-gutter) 0;">
+    <div style="max-width: var(--layout-max-width); margin: 0 auto;">
+      <div class="stepper" role="list" aria-label="Checkout progress">
+        <div class="stepper__step stepper__step--complete" role="listitem">
+          <span class="stepper__label">Address Details</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+        <div class="stepper__step stepper__step--active" role="listitem" aria-current="step">
+          <span class="stepper__label">Parcel Details</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+        <div class="stepper__step" role="listitem">
+          <span class="stepper__label">Order Summary</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+        <div class="stepper__step" role="listitem">
+          <span class="stepper__label">Payment Options</span>
+          <div class="stepper__bar" aria-hidden="true"><div class="stepper__bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Journey layout -->
+  <div class="journey-layout">
+    <div class="journey-shell">
+      <main class="journey-main" id="journey-main">
+        <!-- populated by JS -->
+      </main>
+
+      <!-- Order summary sidebar -->
+      <aside class="journey-sidebar" aria-label="Order summary">
+        <div class="order-summary">
+          <div class="order-summary__banner-group">
+            <div class="order-summary__banner" style="background: var(--surface-white);">
+              <img src="../../assets/partners/couriers/Evri.svg" alt="Evri" class="order-summary__banner-logo">
+            </div>
+            <h3 class="order-summary__service-heading">Evri Parcelshop Drop Off</h3>
+            <p class="order-summary__service-sub">Nearest Drop Off: <a href="#" class="ds-link">492 m</a></p>
+          </div>
+          <hr class="order-summary__divider">
+          <div class="order-summary__section">
+            <h4 class="order-summary__section-title">Why You Chose This Service</h4>
+            <ul class="order-summary__checklist">
+              <li class="order-summary__checklist-item">
+                <svg class="order-summary__check-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>
+                Drop off at 6,000+ locations
+              </li>
+              <li class="order-summary__checklist-item">
+                <svg class="order-summary__check-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>
+                Free parcel tracking
+              </li>
+              <li class="order-summary__checklist-item">
+                <svg class="order-summary__check-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"/></svg>
+                No printer needed
+              </li>
+            </ul>
+          </div>
+          <hr class="order-summary__divider">
+          <div class="order-summary__section">
+            <h4 class="order-summary__section-title">Order Breakdown</h4>
+            <ul class="order-summary__breakdown" id="order-breakdown">
+              <li class="order-summary__price-row"><span>Delivery</span><span class="order-summary__price-row-value">£3.49</span></li>
+            </ul>
+          </div>
+          <div class="order-summary__total" aria-live="polite" aria-atomic="true">
+            <span class="order-summary__total-label">Total:</span>
+            <span class="order-summary__total-price" id="order-total">£3.49</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+<script>
+(function () {
+
+  var IC_INFO = '<svg class="alert__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="8.5" width="2" height="7" rx="1"/><circle cx="10" cy="6" r="1.2"/></svg>';
+  var IC_WARN = '<svg class="alert__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M9.134 3.375c.39-.675 1.342-.675 1.732 0l7.294 12.625A1 1 0 0117.294 17.5H2.706a1 1 0 01-.866-1.5L9.134 3.375z" stroke="currentColor" stroke-width="1.5"/><path d="M10 8.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.5" r="0.75" fill="currentColor"/></svg>';
+
+  var HR = '<hr style="border:none;border-top:var(--border-width-sm) solid var(--border-grey);margin:var(--space-24) 0;">';
+
+  var CTA = '<div class="journey-cta"><a href="../../pages/example-pages/purchase-journey-address-details.html" class="btn btn--tertiary btn--sm">Go Back</a><a href="../../pages/example-pages/purchase-journey-order-summary.html" class="btn btn--primary btn--sm">Continue</a></div>';
+
+  /* ── Panel: Reason for Sending ── */
+  function panelReasonForSending() {
+    return '<div class="journey-panel">' +
+      '<h3 class="journey-panel__heading">Reason for Sending</h3>' +
+      '<div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-24);">' +
+        '<div class="form-group">' +
+          '<label class="form-label" for="export-reason">Export Reason <span class="form-label__required">*</span></label>' +
+          '<select class="form-input form-input--select" id="export-reason">' +
+            '<option value="">Select a reason...</option>' +
+            '<option value="gift">Gift</option>' +
+            '<option value="sold">Sold</option>' +
+            '<option value="documents">Documents</option>' +
+            '<option value="return">Return</option>' +
+            '<option value="repair">Repair</option>' +
+          '</select>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ── Panel: What's in the Parcel? (international) ── */
+  function panelWhatsInParcelIntl() {
+    return '<div class="parcel-info-banner">' +
+      '<img class="parcel-info-banner__img" src="../../assets/images/Commodity-IMG.png" alt="" aria-hidden="true" onerror="this.style.display=\'none\'">' +
+      '<div class="parcel-info-banner__body">' +
+        '<p class="parcel-info-banner__heading">What\'s in the parcel?</p>' +
+        '<p class="parcel-info-banner__text">Commodity codes (also known as HS or tariff codes) are required for customs to process international deliveries. All items in your parcel need to be listed separately.</p>' +
+        '<a href="#" class="ds-link ds-link--body-2">What are Commodity Codes?</a>' +
+      '</div>' +
+    '</div>';
+  }
+
+
+  /* ── Commodity Code (chosen state) — see pages/parcel-item-entry.html ── */
+  function codeChips(parts) {
+    var letters = ['a', 'b', 'c', 'd'];
+    return '<span class="commodity-code__chips">' + parts.map(function (p, i) {
+      return '<span class="commodity-code__chip commodity-code__chip--' + letters[i % 4] + '">' + p + '</span>';
+    }).join('') + '</span>';
+  }
+  var COMMODITY_CODE_CHOSEN = '<div class="commodity-code">' +
+    '<p class="commodity-code__label">Chosen Code:</p>' +
+    '<div class="commodity-code__list">' +
+      '<label class="select-box">' +
+        '<input type="radio" class="ds-radio" name="pie-code" checked>' +
+        '<span class="select-box__content">' +
+          codeChips(['61', '09', '10', '00']) +
+          '<span class="select-box__heading">T-Shirts, Knitted</span>' +
+          '<span class="select-box__support">Cotton t-shirts, singlets, and vests</span>' +
+        '</span>' +
+      '</label>' +
+    '</div>' +
+    '<a href="#" class="ds-link ds-link--body-2 commodity-code__links" style="display:inline-block;">Change Code</a>' +
+  '</div>';
+
+  /* ── Description Quality meter (see pages/parcel-item-entry.html "Intl Complete") ── */
+  var QUALITY_METER = '<div class="quality-meter" style="max-width:var(--content-width-form);">' +
+    '<div class="quality-meter__header">' +
+      '<span class="quality-meter__label">Description quality</span>' +
+      '<span class="quality-meter__status quality-meter__status--needs-detail">Needs detail</span>' +
+    '</div>' +
+    '<div class="quality-meter__track"><div class="quality-meter__fill" style="width:20%;"></div></div>' +
+    '<span class="form-error">' + IC_WARN + '<span>Too generic for customs. Add the material, condition, and any brand or model.</span></span>' +
+  '</div>';
+
+
+  /* ── Panel: Parcel Item Entry — Intl Complete (see pages/parcel-item-entry.html "Intl Complete") ── */
+  function panelParcelItemEntryComplete() {
+    return '<div class="journey-panel">' +
+      '<h3 class="journey-panel__heading">Parcel Details</h3>' +
+      '<div style="margin-top:var(--space-24);">' +
+
+        '<div class="form-stack" style="max-width:var(--content-width-form);">' +
+          '<div class="form-stack form-stack--row">' +
+            '<div class="form-group" style="flex:1;">' +
+              '<label class="form-label" for="weight">Weight <span class="form-label__required">*</span></label>' +
+              '<div class="form-field">' +
+                '<input class="form-input--bare" type="number" id="weight" value="1.4">' +
+                '<span class="form-field-suffix" aria-hidden="true">kg</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="form-group" style="flex:1;">' +
+              '<label class="form-label" for="length">Length <span class="form-label__required">*</span></label>' +
+              '<div class="form-field">' +
+                '<input class="form-input--bare" type="number" id="length" value="32">' +
+                '<span class="form-field-suffix" aria-hidden="true">cm</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="form-stack form-stack--row">' +
+            '<div class="form-group" style="flex:1;">' +
+              '<label class="form-label" for="width">Width <span class="form-label__required">*</span></label>' +
+              '<div class="form-field">' +
+                '<input class="form-input--bare" type="number" id="width" value="30">' +
+                '<span class="form-field-suffix" aria-hidden="true">cm</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="form-group" style="flex:1;">' +
+              '<label class="form-label" for="height">Height <span class="form-label__required">*</span></label>' +
+              '<div class="form-field">' +
+                '<input class="form-input--bare" type="number" id="height" value="9">' +
+                '<span class="form-field-suffix" aria-hidden="true">cm</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        HR +
+
+        '<div class="alert alert--info" role="alert" style="margin-bottom:var(--space-24);">' + IC_INFO +
+          '<div class="alert__content">' +
+            '<p class="alert__title">Describe Your Item in Detail. Example</p>' +
+            '<p class="alert__body">Instead of saying \'Clothes\', say \'Blue cotton t-shirt\'. Including extra detail like size, colour, and material will prevent your items from being held at customs or returned to your address.</p>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="form-stack" style="max-width:var(--content-width-form);">' +
+          '<div class="form-stack form-stack--row">' +
+            '<div class="form-group" style="flex:1;">' +
+              '<label class="form-label" for="item-description">Parcel Contents <span class="form-label__required">*</span></label>' +
+              '<input class="form-input" type="text" id="item-description" value="Purple Roxy Hoodie">' +
+            '</div>' +
+            '<div class="form-group" style="flex:0.3;">' +
+              '<label class="form-label" for="quantity">Quantity <span class="form-label__required">*</span></label>' +
+              '<input class="form-input" type="number" id="quantity" value="2">' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        QUALITY_METER +
+
+        '<div style="max-width:var(--content-width-form);margin-top:var(--space-16);">' + COMMODITY_CODE_CHOSEN + '</div>' +
+
+        '<div class="form-group" style="max-width:var(--content-width-form);margin-top:var(--space-16);">' +
+          '<label class="form-label" for="total-value">Total Value <span class="form-label__required">*</span></label>' +
+          '<div style="position:relative;">' +
+            '<span style="position:absolute;left:var(--space-12);top:50%;transform:translateY(-50%);font-size:var(--font-size-body-2);color:var(--text-body-secondary);">£</span>' +
+            '<input class="form-input" type="number" id="total-value" value="62.99" style="padding-left:var(--space-24);">' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-16);">' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="country-manufacture">Country of Manufacture <span class="form-label__required">*</span></label>' +
+            '<select class="form-input form-input--select" id="country-manufacture">' +
+              '<option value="" disabled></option>' +
+              '<option selected>United Kingdom</option>' +
+              '<option>China</option>' +
+              '<option>United States</option>' +
+            '</select>' +
+            '<span class="form-hint">Enter the country where the goods were made to the best of your knowledge.</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<a href="#" class="ds-link ds-link--body-2" style="display:inline-block;margin-top:var(--space-16);">+ Add More Contents</a>' +
+
+      '</div>' +
+      HR +
+      '<div class="alert alert--warning">' + IC_WARN +
+        '<div class="alert__content"><p class="alert__body">Your total value for 1 item(s) in this parcel is <strong>&pound;62.99</strong>.</p></div>' +
+      '</div>' +
+      '<div class="journey-cta" style="justify-content:flex-start;gap:var(--space-12);margin-top:var(--space-24);">' +
+        '<button class="btn btn--secondary btn--sm" type="button">Duplicate Parcel</button>' +
+        '<button class="btn btn--secondary btn--sm" type="button">Add Another Parcel</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ── Panels: Parcel Item Entry — Intl Multiple Parcels (see pages/parcel-item-entry.html "Intl Multiple Parcels") ── */
+
+  /* ── Panel: Parcel Protection (Full Choice variant — see pages/parcel-protection.html) ── */
+  function protectionRadio(label, price, checked) {
+    var priceHtml = price ? '<span class="select-upsell__price">+ £<span>' + price + '</span><span class="select-upsell__price-vat">*</span></span>' : '';
+    return '<label class="select-upsell">' +
+      '<input type="radio" class="ds-radio" name="protection-fc"' + (checked ? ' checked' : '') + '>' +
+      '<span class="select-upsell__inner">' +
+        '<span class="select-upsell__header">' +
+          '<span class="select-upsell__desc">' + label + '</span>' +
+          priceHtml +
+        '</span>' +
+      '</span>' +
+    '</label>';
+  }
+
+  function panelParcelProtection() {
+    return '<div class="journey-panel">' +
+      '<div class="protection-panel__header">' +
+        '<img src="../../assets/images/Protection-IMG.png" alt="" class="protection-panel__img" aria-hidden="true" onerror="this.style.display=\'none\'">' +
+        '<div>' +
+          '<p class="protection-panel__heading">Fully Protect Your Parcel</p>' +
+          '<p class="protection-panel__body">Get peace of mind by protecting your &pound;{DECLARED PRICE} parcel.</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="protection-panel__options">' +
+        '<span class="badge badge--warning" style="margin-bottom:var(--space-12);text-transform:uppercase;letter-spacing:0.04em;">Recommended</span>' +
+        protectionRadio('Yes, fully protect my parcel', '{PRICE}', true) +
+        protectionRadio('Protect my parcel up to the value of &pound;20.00', '{PRICE}', false) +
+        protectionRadio('No, I don\'t need to protect my parcel', '', false) +
+        '<a href="#" class="ds-link ds-link--body-2">Click here to find out more about fully protecting your parcel.</a>' +
+        '<p class="protection-panel__vat">* Prices exclude VAT</p>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* Why Pay? — reuses the real parcel-info-banner component, nested
+     inside the Import Tax panel (see pages/import-tax-duties.html). */
+  var CHECK_ICON = '<svg class="parcel-info-banner__checklist-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M35.991 12.6321L35.9854 12.6374L16.0146 32.0554L16.008 32.0618C15.6896 32.3657 15.3141 32.6043 14.9041 32.7663C14.4941 32.9283 14.0562 33.0111 13.6149 33.0111C13.1737 33.0111 12.7358 32.9283 12.3258 32.7663C11.916 32.6044 11.5406 32.3659 11.2224 32.0622L4.0157 25.2C3.69708 24.8966 3.44159 24.5337 3.26631 24.1308C3.09096 23.7277 3 23.2938 3 22.8544C3 22.415 3.09096 21.9811 3.26631 21.578C3.44159 21.1751 3.69708 20.8122 4.0157 20.5088C4.3342 20.2055 4.70969 19.9674 5.11955 19.8057C5.52933 19.6441 5.96696 19.5615 6.40787 19.5615C6.84877 19.5615 7.28641 19.6441 7.69619 19.8057C8.10592 19.9674 8.4816 20.2057 8.80003 20.5088L13.6072 25.0903L31.1957 7.95141L31.2 7.94733C31.5185 7.64406 31.8939 7.40592 32.3038 7.24426C32.7136 7.08264 33.1512 7 33.5921 7C34.033 7 34.4707 7.08264 34.8805 7.24426C35.2903 7.40592 35.6658 7.64406 35.9843 7.94734C36.3029 8.25073 36.5584 8.61358 36.7337 9.01651C36.909 9.41961 37 9.85348 37 10.2929C37 10.7323 36.909 11.1662 36.7337 11.5693C36.5596 11.9694 36.3065 12.33 35.991 12.6321Z"></path></svg>';
+  var WHY_PAY_PANEL = '<div class="parcel-info-banner" style="margin-top:var(--space-24);">' +
+    '<img class="parcel-info-banner__img" src="../../assets/images/Tax-Duties-IMG.png" alt="" aria-hidden="true" onerror="this.style.display=\'none\'">' +
+    '<div class="parcel-info-banner__body">' +
+      '<p class="parcel-info-banner__heading">Why Choose to Pay Taxes and Duties Before You Send?</p>' +
+      '<ul class="parcel-info-banner__checklist">' +
+        '<li class="parcel-info-banner__checklist-item">' + CHECK_ICON + '<span><strong>Faster</strong> - Quicker processing at customs.</span></li>' +
+        '<li class="parcel-info-banner__checklist-item">' + CHECK_ICON + '<span><strong>Cheaper</strong> - Charges are less than what the recipient would pay.</span></li>' +
+        '<li class="parcel-info-banner__checklist-item">' + CHECK_ICON + '<span><strong>Better Experience</strong> - No charges for the recipient.</span></li>' +
+      '</ul>' +
+    '</div>' +
+  '</div>';
+
+  /* ── Panel: Import Tax & Duties (international only) — see pages/import-tax-duties.html ── */
+  /* ── JourneyContext — mock state driving the IOSS/DDP decision block.
+     In production this would read real address/account/pricing state;
+     here it's populated by the Simulate controls in the toolbar and by
+     the real Total Value field further down the journey. ── */
+  var JourneyContext = {
+    destinationCountry: 'DE',
+    isIossEligible: false,
+    parcelValue: null
+  };
+
+  var EU_COUNTRIES = ['DE', 'FR', 'IT', 'ES', 'NL', 'IE', 'PL', 'BE', 'AT', 'PT', 'SE', 'DK', 'FI', 'GR'];
+  function isEuDestination(country) { return EU_COUNTRIES.indexOf(country) !== -1; }
+
+  function dutyRadioGroup(estimate) {
+    return '<div class="duty-radio-group">' +
+      '<label class="duty-radio-option">' +
+        '<input type="radio" class="ds-radio" name="duty-payment" value="ddp" checked>' +
+        '<span class="duty-radio-option__label">' +
+          'Yes, I\'ll pay for any taxes and duties. (DDP)' +
+          '<span class="duty-radio-option__detail">' +
+            '<span class="duty-radio-option__charge">The following charge of: &pound;' + estimate + ' has been applied to your order.</span>' +
+            '<span>This is an estimate based on the information provided. The actual charge may vary.</span>' +
+          '</span>' +
+        '</span>' +
+      '</label>' +
+      '<label class="duty-radio-option">' +
+        '<input type="radio" class="ds-radio" name="duty-payment" value="ddu">' +
+        '<span class="duty-radio-option__label">No, the recipient will pay for any taxes and duties. (DDU)</span>' +
+      '</label>' +
+    '</div>';
+  }
+
+  /* ── IOSS block — destination EU + sender IOSS-eligible. No price dependency. ── */
+  function iossDecisionBlock() {
+    return '<div class="upsell-panel"><div class="upsell-panel__inner"><div class="upsell-panel__stripe" aria-hidden="true"></div><div class="upsell-panel__body">' +
+      '<h4 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-8);">IOSS Registration</h4>' +
+      '<p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-16);">As a VAT-registered business, you can use your IOSS number to have VAT collected at checkout instead of on delivery.</p>' +
+      '<div class="form-group" style="max-width:var(--content-width-form);margin:0;">' +
+        '<label class="form-label" for="ioss-number">IOSS number <span class="form-label__optional">(optional)</span></label>' +
+        '<input class="form-input" type="text" id="ioss-number" placeholder="IMxxxxxxxxxx">' +
+      '</div>' +
+    '</div></div></div>';
+  }
+
+  /* ── DDP/DDU block — destination EU, sender not IOSS-eligible, price known. ── */
+  function ddpDecisionBlock(value) {
+    return '<div class="upsell-panel"><div class="upsell-panel__inner"><div class="upsell-panel__stripe" aria-hidden="true"></div><div class="upsell-panel__body">' +
+      '<h4 style="font-size:var(--font-size-subtitle-2);font-weight:var(--font-weight-bold);color:var(--text-heading-primary);margin:0 0 var(--space-8);">Import Tax &amp; Duties</h4>' +
+      '<p style="font-size:var(--font-size-body-2);color:var(--text-body-primary);margin:0 0 var(--space-16);">Would you like to pay the taxes and import duties to ensure faster processing and no charges for the recipient?</p>' +
+      dutyRadioGroup(value) +
+      WHY_PAY_PANEL +
+    '</div></div></div>';
+  }
+
+  /* ── DDP/DDU placeholder — destination EU, sender not IOSS-eligible, no price yet. ── */
+  function ddpPlaceholderBlock() {
+    return '<div class="upsell-panel"><div class="upsell-panel__inner"><div class="upsell-panel__stripe" aria-hidden="true" style="background:var(--border-grey);"></div><div class="upsell-panel__body">' +
+      '<p style="font-size:var(--font-size-body-2);color:var(--text-body-disabled);margin:0;">Add your parcel value to see duty payment options.</p>' +
+    '</div></div></div>';
+  }
+
+  /* ── Decision block — reads JourneyContext, each branch independently gated. ── */
+  function dutyDecisionBlock(ctx) {
+    if (!isEuDestination(ctx.destinationCountry)) return '';
+    if (ctx.isIossEligible) return iossDecisionBlock();
+    if (ctx.parcelValue) return ddpDecisionBlock(ctx.parcelValue);
+    return ddpPlaceholderBlock();
+  }
+
+  /* ── Panel: Delivery Details (destination) — IOSS/DDP decision nests here,
+     in the same upsell-panel slot the design system already uses. ── */
+  function panelDestinationAddress() {
+    return '<div class="journey-panel">' +
+      '<h3 class="journey-panel__heading">Delivery Details</h3>' +
+      '<div class="form-stack" style="max-width:var(--content-width-form);margin-top:var(--space-24);">' +
+        '<div class="ra-address-display"><span class="ra-address-display__label">Johanna Lindman</span><span class="ra-address-display__value">Berliner Platz, 15<br>70174 Stuttgart<br>Germany</span></div>' +
+        '<div class="ds-links"><a href="#" class="ds-link ds-link--body-2">Edit address</a><span class="ds-links__sep ds-link--body-2">|</span><a href="#" class="ds-link ds-link--body-2">Address search</a></div>' +
+      '</div>' +
+      '<div id="duty-decision-slot">' + dutyDecisionBlock(JourneyContext) + '</div>' +
+    '</div>';
+  }
+
+  /* ── Panel: T&Cs — see pages/terms-checkboxes.html "International Default" ── */
+  function panelTerms() {
+    return '<div class="journey-panel">' +
+      '<div class="form-check">' +
+        '<input class="form-check-input" type="checkbox" id="tc-id-prohibited">' +
+        '<label class="form-check-label" for="tc-id-prohibited">' +
+          'I confirm that the information provided, including commodity code(s), is accurate to the best of my knowledge, and I have listed different items separately. This parcel also complies with the <a href="#" class="ds-link ds-link--body-2">prohibited &amp; restricted items list</a>.' +
+        '</label>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ── Final CTA panel ── */
+  function panelCTA() {
+    return CTA;
+  }
+
+  /* ── Journey variants ── */
+  var JOURNEYS = {
+    'ddp-ddu': {
+      panels: function () {
+        return [
+          panelDestinationAddress(),
+          panelWhatsInParcelIntl(),
+          panelReasonForSending(),
+          panelParcelItemEntryComplete(),
+          panelParcelProtection(),
+          panelTerms(),
+          panelCTA()
+        ].join('');
+      }
+    }
+  };
+
+  /* Re-renders only the decision block, not the whole panel set - so
+     typing in Total Value (further down the same render) doesn't lose
+     focus or reset other fields. */
+  function refreshDutyDecisionBlock() {
+    var slot = document.getElementById('duty-decision-slot');
+    if (slot) slot.innerHTML = dutyDecisionBlock(JourneyContext);
+  }
+
+  function render(key) {
+    var j = JOURNEYS[key];
+    document.getElementById('journey-main').innerHTML = j.panels();
+  }
+
+  /* Real trigger: parcel value is captured in Parcel Item Entry (unchanged) -
+     this just listens for it, it doesn't move where it's entered. Delegated
+     on journey-main since #total-value is recreated on each render(). */
+  document.getElementById('journey-main').addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'total-value') {
+      var num = parseFloat(e.target.value);
+      JourneyContext.parcelValue = isNaN(num) || num <= 0 ? null : num.toFixed(2);
+      refreshDutyDecisionBlock();
+    }
+  });
+
+  render('ddp-ddu');
+})();
+</script>
+
+<script src="../../js/nav.js?v=14"></script>
+</body>
+</html>
