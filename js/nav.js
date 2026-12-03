@@ -2,11 +2,35 @@
   // Brand theme: apply the theme chosen in the header (docs.js) on every page,
   // including example pages. It is kept for the tab's session only, so a new visit
   // (nothing saved) opens on Parcel2Go, the default.
+  // A ?theme=<id> in the address wins and is saved for the tab: links to example pages
+  // carry it (see below), because a link that opens a new tab starts with empty storage.
+  var brand = null;
+  var linked = new URLSearchParams(window.location.search).get('theme');
+  if (linked && !/^[\w-]+$/.test(linked)) linked = null;
   try {
     localStorage.removeItem('cargo-theme'); // older versions saved the choice permanently
-    var brand = sessionStorage.getItem('cargo-theme');
-    if (brand && brand !== 'parcel2go') document.documentElement.setAttribute('data-brand', brand);
-  } catch (e) { /* storage blocked - stay on the default theme */ }
+    if (linked) sessionStorage.setItem('cargo-theme', linked);
+    brand = sessionStorage.getItem('cargo-theme');
+  } catch (e) { /* storage blocked - only a ?theme= link can change the theme */ }
+  brand = linked || brand;
+  if (brand && brand !== 'parcel2go') document.documentElement.setAttribute('data-brand', brand);
+
+  // Links to example pages carry the active theme (?theme=smartsend), so "View Live Page"
+  // opens in the same theme even in a new tab. Added as the link is used (click, middle-click,
+  // right-click), so it also covers links drawn later and the default needs no parameter.
+  function carryTheme(e) {
+    var link = e.target.closest && e.target.closest('a[href]');
+    if (!link || link.getAttribute('href').charAt(0) === '#') return;
+    var url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin || url.pathname.indexOf('/example-pages/') === -1) return;
+    var current = document.documentElement.getAttribute('data-brand');
+    if (current && current !== 'parcel2go') url.searchParams.set('theme', current);
+    else url.searchParams.delete('theme');
+    link.href = url.href;
+  }
+  ['click', 'auxclick', 'contextmenu'].forEach(function (type) {
+    document.addEventListener(type, carryTheme, true);
+  });
 
   // Page text and logos that follow the active brand, from tokens in css/tokens.css:
   //   data-theme-name               text becomes --brand-name, e.g. "Smart Send"
