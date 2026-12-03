@@ -223,7 +223,16 @@ Every theme has the same sets, so semantic tokens always have something to point
 
 ### Adding a brand
 
-The easiest route is the **Theme Builder** (`/theme-builder/`, or + Add Theme in the Theme dropdown): a designer picks the brand colour, button colour, typeface and logos, sees a live preview and the contrast checks, then downloads `theme-<id>.css` and the renamed logo files. It also sets the Primary and Secondary CTA font colours, the Secondary and Tertiary CTAs, and the heading and body text colours (each a step from the brand or neutral scale, defaulting to the mapped tokens), and shows a live preview including the quote box. Claude adds them with the steps below, on a branch with a pull request. The Theme Builder only produces files - it never changes the site itself.
+The easiest route is the **Theme Builder** (`/theme-builder/`, or + Add Theme in the Theme dropdown): a designer picks the brand colour, button colour, typeface and logos, sees a live preview and the contrast checks, then downloads `theme-<id>.css` and the renamed logo files. It also sets the Primary and Secondary CTA font colours, the Secondary and Tertiary CTAs, and the heading and body text colours (each a step from the brand or neutral scale, defaulting to the mapped tokens), and shows a live preview including the quote box. Claude adds them with the steps below. The Theme Builder only produces files - it never changes the site itself.
+
+**Neutral Colours** (above Typeface) sets the theme's greyscale, step by step, like the brand scale. It starts as the Parcel2Go greys; **Tint With Brand Colour** gives each grey a little of the brand's hue at the same lightness, and **Reset to Parcel2Go Greys** puts them back. Step 100 stays white (every card and page surface), and each step must be darker than the one before. A theme that keeps the Parcel2Go greys writes no neutral overrides. One that changes them writes all eight, and pins `--text-body-disabled` and `--surface-overlay` back to the Parcel2Go values, because disabled text and the overlay are the same in every theme.
+
+**Custom Colour…** ends every colour dropdown in the Theme Builder (Secondary Colour, the CTA button and font colours, Heading, Body and the form borders), for when the generated scale doesn't suit the brand. It shows a picker and hex field below the dropdown; the colour applies to that setting only, the checks still apply, and the theme file writes it as its value with the comment `/* custom colour, not on the brand scale */` (hover and pressed shades are darkened from it). Prefer a brand step where one fits, so the theme stays on its scale.
+
+**Fill From Website** (top of the Theme Builder): enter a client's website and the builder fills in the form from it - name, main brand colour, Primary CTA colour, logo accent, secondary step (the first brand step that passes 4.5:1 on white), Google font and any SVG logo and site icon it finds. Colours are scored by where the site uses them (theme-color tag, brand-named CSS variables, buttons, header, links, logo). A brand colour too light to be step 600 (e.g. yellow) becomes the CTA and accent, and the scale is built from the next colour that fits. A summary lists what was found and what's still to do; every field stays editable and the checks still apply.
+
+- The browser can't read another site directly, so `/api/fetch?url=` reads it: `netlify/functions/fetch-site.mjs` on Netlify and `scripts/serve.py` locally. **Keep the two in step** - same limits (http(s) only, public internet only with every redirect checked, 3 MB, 10 seconds, text and SVG only).
+- Sites that block automated visits (e.g. Royal Mail, Parcelforce) or draw everything with JavaScript can't be read; the builder says so and the form is filled by hand.
 
 1. Copy the Smart Send block in `css/tokens.css`, rename the `data-brand` value and change the values.
 2. Override only: primitives, `--text-on-*` where fills need dark text, the few semantic tokens that hold a raw value, and any role re-points (e.g. `--color-secondary: var(--tint-brand-800)`). Keep re-points few and commented.
@@ -262,6 +271,7 @@ Text written into a page does not change with the theme on its own. Wherever a p
 | A colour value in a token table | `ds-token-value` on a row with one `ds-token-name` (automatic) |
 | A colour swatch | `ds-swatch` with `data-token="--token-name"` (automatic) |
 | Any other inline value | `<span data-token-value="--token-name">` |
+| Example pages opened from the docs (e.g. View Live Page) | Automatic: `nav.js` adds `?theme=<id>` to any link into `example-pages/` as it's used, and a page opened with `?theme=` saves it for the tab, so a new tab opens in the active theme. Parcel2Go adds nothing. A `?theme=` link can also be shared to open a page in a given theme |
 
 Never describe a theme-specific value in prose (e.g. "Plus Jakarta Sans is geometric") - describe the role instead.
 
@@ -273,7 +283,7 @@ Spacing, type sizes, layout and radius are shared by every theme (block 4 of `to
 
 ## Future Concepts
 
-Future Concepts is the design team's archive of ideas - micro-interactions, component changes, patterns and landing page concepts. It lives in its own area, **`/future-concepts/`**, owned by Angela and Matt together (both have full access).
+Future Concepts is the design team's archive of ideas - micro-interactions, component changes, patterns and landing page concepts. It lives in its own area, **`/future-concepts/`**, owned by Angela.
 
 - **Unlisted.** It's live, but nothing on the site links to it: not the header, sidebar, search or prev/next. It's reached by its direct address and marked `noindex`. Unlisted is not private - anyone with the address can open it. To add it to the header later, set `SHOW_FUTURE_CONCEPTS = true` in `js/site-header.js`.
 - **Archive page** (`future-concepts/index.html`): every concept as a card, newest first, with filters by designer and by type that work together.

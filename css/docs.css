@@ -1640,6 +1640,7 @@ code.ds-token-name {
 .ds-tb__legend + * { clear: both; }
 .ds-tb__note { margin: 0 0 var(--space-16); font-size: var(--font-size-body-2); line-height: var(--line-height-body-2); color: var(--text-body-primary); }
 .ds-tb__colour { display: flex; gap: var(--space-8); align-items: stretch; }
+.ds-tb__colour[hidden] { display: none; } /* Custom Colour rows stay hidden until chosen */
 .ds-tb__colour input[type="color"], .ds-tb__step input[type="color"] {
   flex: 0 0 auto;
   width: var(--space-40);

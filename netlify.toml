@@ -5,6 +5,10 @@
   command = "python3 scripts/build.py"
   publish = "dist"
 
+# The Theme Builder's website fetcher (/api/fetch). Locally, scripts/serve.py answers it.
+[functions]
+  directory = "netlify/functions"
+
 # The old per-page concept pages were retired when Future Concepts moved into its own area
 [[redirects]]
   from = "/pages/concepts/*"

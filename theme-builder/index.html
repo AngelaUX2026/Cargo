@@ -23,6 +23,19 @@
     <form class="ds-tb__form" id="tb-form" onsubmit="return false;" novalidate>
 
       <fieldset class="ds-tb__group">
+        <legend class="ds-tb__legend">Start From a Website</legend>
+        <div class="form-stack">
+          <div class="form-group">
+            <label class="form-label" for="tb-site">Client Website</label>
+            <input class="form-input" type="url" id="tb-site" value="" placeholder="https://www.example.com" autocomplete="off">
+            <span class="form-hint">Reads the site's name, colours, typeface and logo and fills in the form below. Check every field before creating the theme.</span>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm" id="tb-fill" style="align-self:flex-start;">Fill From Website</button>
+          <div id="tb-fill-result" aria-live="polite"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="ds-tb__group">
         <legend class="ds-tb__legend">Brand</legend>
         <div class="form-stack">
           <div class="form-group">
@@ -121,6 +134,12 @@
           </select></div>
           <span class="form-hint">The link-style button's text, e.g. Back.</span>
         </div>
+      </fieldset>
+
+      <fieldset class="ds-tb__group">
+        <legend class="ds-tb__legend">Neutral Colours</legend>
+        <p class="ds-tb__note">The greyscale for the page background (200), borders and dividers (300), disabled fields (400), tooltips (700) and body text (800). It starts as the Parcel2Go greys. Step 100 stays white, as it's every card and page surface.</p>
+        <div class="ds-tb__scale" id="tb-neutral" aria-label="Neutral scale, light to dark"></div>
       </fieldset>
 
       <fieldset class="ds-tb__group">
@@ -583,11 +602,10 @@
   }
   // Hover is one brand step darker; 800 has nowhere darker to go, so it lightens to 700
   function darker(step) { return step === '800' ? '700' : String(Number(step) + 100); }
-  // A scale step as hex: brand steps come from the form, neutral steps from the live tokens
+  // A scale step as hex: brand and neutral steps both come from the form
   function stepHex(t, ref) {
     var parts = ref.split('-');
-    if (parts[0] === 'brand') return t.scale[parts[1]];
-    return getComputedStyle(document.documentElement).getPropertyValue('--tint-' + ref).trim();
+    return parts[0] === 'brand' ? t.scale[parts[1]] : t.neutral[parts[1]];
   }
   function existingTheme(id) {
     var found = id === 'parcel2go';
@@ -637,6 +655,42 @@
     });
     $('tb-regen').addEventListener('click', function () { edited = {}; buildScale(); update(); });
   }
+  // Neutral scale: starts as the Parcel2Go greys (read from tokens.css). Step 100 stays white.
+  var P2G_NEUTRAL = {}, neutral = {};
+  STEPS.forEach(function (st) { P2G_NEUTRAL[st] = getComputedStyle(document.documentElement).getPropertyValue('--tint-neutral-' + st).trim().toLowerCase(); neutral[st] = P2G_NEUTRAL[st]; });
+  function neutralChanged() { return STEPS.some(function (st) { return neutral[st] !== P2G_NEUTRAL[st]; }); }
+  // Each grey keeps its lightness and takes a little of the brand's hue
+  function tintNeutral(base) {
+    var hue = rgbToHsl(hexToRgb(base))[0];
+    STEPS.forEach(function (st) {
+      if (st === 100) return;
+      var l = rgbToHsl(hexToRgb(P2G_NEUTRAL[st]))[2];
+      neutral[st] = hslToHex(hue, l > 0.85 ? 0.25 : 0.12, l);
+    });
+  }
+  function buildNeutral() {
+    $('tb-neutral').innerHTML = STEPS.map(function (st) {
+      var locked = st === 100 ? ' disabled' : '';
+      return '<div class="ds-tb__step"><span class="ds-tb__step-label">' + st + '</span>' +
+        '<input type="color" value="' + neutral[st] + '" data-neutral="' + st + '" aria-label="Pick Neutral ' + st + '"' + locked + '>' +
+        '<input class="form-input" type="text" value="' + neutral[st].toUpperCase() + '" data-neutral-hex="' + st + '" maxlength="7" aria-label="Neutral ' + st + ' hex code"' + locked + '></div>';
+    }).join('') + '<div style="display:flex;flex-wrap:wrap;gap:var(--space-16);">' +
+      '<button type="button" class="btn btn--tertiary btn--sm" id="tb-neutral-tint">Tint With Brand Colour</button>' +
+      '<button type="button" class="btn btn--tertiary btn--sm" id="tb-neutral-reset">Reset to Parcel2Go Greys</button></div>';
+    function setStep(st, hex) {
+      neutral[st] = hex.toLowerCase();
+      $('tb-neutral').querySelector('[data-neutral="' + st + '"]').value = neutral[st];
+      update();
+    }
+    $('tb-neutral').querySelectorAll('[data-neutral]').forEach(function (inp) {
+      inp.addEventListener('input', function () { var st = inp.getAttribute('data-neutral'); $('tb-neutral').querySelector('[data-neutral-hex="' + st + '"]').value = inp.value.toUpperCase(); setStep(st, inp.value); });
+    });
+    $('tb-neutral').querySelectorAll('[data-neutral-hex]').forEach(function (inp) {
+      inp.addEventListener('input', function () { var v = inp.value.trim(); if (v.charAt(0) !== '#') v = '#' + v; if (valid(v)) setStep(inp.getAttribute('data-neutral-hex'), v); });
+    });
+    $('tb-neutral-tint').addEventListener('click', function () { tintNeutral($('tb-base').value); buildNeutral(); update(); });
+    $('tb-neutral-reset').addEventListener('click', function () { STEPS.forEach(function (st) { neutral[st] = P2G_NEUTRAL[st]; }); buildNeutral(); update(); });
+  }
   function buildLogos() {
     $('tb-logos').innerHTML = LOGOS.map(function (l) {
       return '<div class="form-group"><label class="form-label" for="tb-logo-' + l.key + '">' + l.label + '</label><input class="form-input ds-tb__file" type="file" accept=".svg,image/svg+xml" id="tb-logo-' + l.key + '" data-logo="' + l.key + '"></div>';
@@ -650,19 +704,52 @@
     $(text).addEventListener('input', function () { if (valid($(text).value)) { $(picker).value = $(text).value; if (text === 'tb-base') { edited = {}; buildScale(); } } update(); });
   }
 
+  /* ── Custom colours ──
+     Every colour dropdown ends with Custom Colour…, which shows a picker and hex field below it.
+     A setting then holds one of: a brand step ('700'), a scale step ('neutral-500') or a hex. */
+  var CUSTOM_SELECTS = ['tb-secondary', 'tb-cta-text', 'tb-sec-cta', 'tb-sec-text', 'tb-ter-cta', 'tb-heading', 'tb-body', 'tb-form-border', 'tb-form-hover'];
+  var custom = {}, shown = {};
+  function isHex(x) { return /^#[0-9a-f]{6}$/i.test(x || ''); }
+  function tokenOf(x) { return isHex(x) ? x.toLowerCase() : /^\d+$/.test(x) ? 'var(--tint-brand-' + x + ')' : 'var(--tint-' + x + ')'; }
+  function hexOf(t, x) { return isHex(x) ? x : /^\d+$/.test(x) ? t.scale[x] : stepHex(t, x); }
+  // Hover and pressed shades: a scale step uses the step given; a custom colour is darkened
+  function stateOf(x, step, amount) { return isHex(x) ? shade(x, amount) : tokenOf(step); }
+  function describe(x) { return isHex(x) ? x.toUpperCase() : /^\d+$/.test(x) ? 'Brand ' + x : x.replace('-', ' ').replace(/^\w/, function (c) { return c.toUpperCase(); }); }
+  function val(id) { var v = $(id).value; return v === 'custom' ? (custom[id] || '') : v; }
+  function buildCustom() {
+    CUSTOM_SELECTS.forEach(function (id) {
+      var sel = $(id), opt = document.createElement('option');
+      opt.value = 'custom'; opt.textContent = 'Custom Colour…'; sel.appendChild(opt);
+      var row = document.createElement('div');
+      row.className = 'ds-tb__colour'; row.id = id + '-custom'; row.hidden = true; row.style.marginTop = 'var(--space-8)';
+      row.innerHTML = '<input type="color" value="#000000" aria-label="Pick a custom colour"><input class="form-input" type="text" maxlength="7" aria-label="Custom colour hex code">';
+      (sel.closest('.ds-tb__colour') || sel).insertAdjacentElement('afterend', row);
+      var picker = row.children[0], text = row.children[1];
+      function set(hex) { custom[id] = hex.toLowerCase(); picker.value = custom[id]; text.value = hex.toUpperCase(); }
+      picker.addEventListener('input', function () { set(picker.value); update(); });
+      text.addEventListener('input', function () { var v = text.value.trim(); if (v.charAt(0) !== '#') v = '#' + v; if (valid(v)) { custom[id] = v.toLowerCase(); picker.value = custom[id]; update(); } });
+      // Runs before the form's own change handler: a new custom colour starts from the colour shown
+      sel.addEventListener('change', function () {
+        row.hidden = sel.value !== 'custom';
+        if (sel.value === 'custom' && !custom[id] && shown[id]) set(shown[id]);
+        if (sel.value === 'custom') text.focus();
+      });
+    });
+  }
+
   /* ── Theme values ── */
   function theme() {
-    var cta = $('tb-cta').value, sec = $('tb-secondary').value;
+    var cta = $('tb-cta').value, sec = val('tb-secondary');
     var onCta = contrast(cta, '#ffffff') >= 4.5 ? 'white' : 'dark';
-    var ctaTextRef = $('tb-cta-text').value || (onCta === 'white' ? 'neutral-100' : 'brand-800');
+    var ctaText = val('tb-cta-text');
+    var ctaTextRef = ctaText || (onCta === 'white' ? 'neutral-100' : 'brand-800');
     var font = $('tb-font-default').checked ? '' : $('tb-font').value.trim();
-    var secCta = $('tb-sec-cta').value, terCta = $('tb-ter-cta').value, ctaText = $('tb-cta-text').value, secText = $('tb-sec-text').value;
     return {
       name: $('tb-name').value.trim(), id: $('tb-id').value.trim(),
-      scale: scale, cta: cta, ctaHover: shade(cta, 0.12), ctaPress: shade(cta, 0.24),
+      scale: scale, neutral: neutral, neutralChanged: neutralChanged(), cta: cta, ctaHover: shade(cta, 0.12), ctaPress: shade(cta, 0.24),
       logoColour: $('tb-logo-colour').value, secondary: sec, onCta: onCta, font: font,
-      secCta: secCta, terCta: terCta, ctaText: ctaText, ctaTextRef: ctaTextRef, secText: secText, heading: $('tb-heading').value, body: $('tb-body').value,
-      formBorder: $('tb-form-border').value, formHover: $('tb-form-hover').value
+      secCta: val('tb-sec-cta'), terCta: val('tb-ter-cta'), ctaText: ctaText, ctaTextRef: ctaTextRef, secText: val('tb-sec-text'), heading: val('tb-heading'), body: val('tb-body'),
+      formBorder: val('tb-form-border'), formHover: val('tb-form-hover')
     };
   }
   function css(t) {
@@ -674,39 +761,48 @@
       '  --color-brand-logo: ' + t.logoColour.toLowerCase() + ';',
       '  --color-primary: ' + t.cta.toLowerCase() + ';',
       '  --color-primary-hover: ' + t.ctaHover + ';',
-      '  --color-primary-press: ' + t.ctaPress + ';', '',
-      '  /* Tint - Neutral: shares the Parcel2Go greyscale (no overrides) */', '',
-      '  /* Tint - Brand: generated from ' + t.scale[600].toUpperCase() + ', light to dark */'];
+      '  --color-primary-press: ' + t.ctaPress + ';', ''];
+    if (t.neutralChanged) {
+      lines.push('  /* Tint - Neutral: the theme\'s own greyscale, light to dark (100 stays white) */');
+      STEPS.forEach(function (st) { lines.push('  --tint-neutral-' + st + ': ' + t.neutral[st].toLowerCase() + ';'); });
+      // Disabled text and the overlay are the same in every theme (design-system-structure.md)
+      if (t.neutral[500] !== P2G_NEUTRAL[500]) lines.push('  --text-body-disabled: ' + P2G_NEUTRAL[500] + '; /* locked: the same in every theme */');
+      if (t.neutral[800] !== P2G_NEUTRAL[800]) lines.push('  --surface-overlay: color-mix(in srgb, ' + P2G_NEUTRAL[800] + ' 50%, transparent); /* locked: the same in every theme */');
+      lines.push('');
+    } else lines.push('  /* Tint - Neutral: shares the Parcel2Go greyscale (no overrides) */', '');
+    lines.push('  /* Tint - Brand: generated from ' + t.scale[600].toUpperCase() + ', light to dark */');
     STEPS.forEach(function (st) { lines.push('  --tint-brand-' + st + ': ' + t.scale[st].toLowerCase() + ';'); });
     lines.push('');
+    // A custom colour is written as its value, marked so it's easy to spot in review
+    function note(x) { return isHex(x) ? ' /* custom colour, not on the brand scale */' : ''; }
     if (t.secondary !== '600') {
-      lines.push('  /* Role re-points - secondary actions, links and headings use step ' + t.secondary + ' */');
-      lines.push('  --color-secondary: var(--tint-brand-' + t.secondary + ');');
-      lines.push('  --color-secondary-hover: var(--tint-brand-' + (t.secondary === '800' ? '700' : '800') + ');');
+      lines.push('  /* Role re-points - secondary actions, links and headings use ' + describe(t.secondary) + ' */');
+      lines.push('  --color-secondary: ' + tokenOf(t.secondary) + ';' + note(t.secondary));
+      lines.push('  --color-secondary-hover: ' + stateOf(t.secondary, t.secondary === '800' ? '700' : '800', 0.12) + ';');
       lines.push('  --color-secondary-strong: var(--tint-brand-800);', '');
     }
     if (t.secCta) {
-      lines.push('  /* Secondary CTA - Brand ' + t.secCta + ' */');
-      lines.push('  --button-secondary: var(--tint-brand-' + t.secCta + ');');
-      lines.push('  --button-secondary-hover: var(--tint-brand-' + darker(t.secCta) + ');');
-      lines.push('  --button-secondary-press: var(--tint-brand-800);', '');
+      lines.push('  /* Secondary CTA - ' + describe(t.secCta) + ' */');
+      lines.push('  --button-secondary: ' + tokenOf(t.secCta) + ';' + note(t.secCta));
+      lines.push('  --button-secondary-hover: ' + stateOf(t.secCta, isHex(t.secCta) ? '' : darker(t.secCta), 0.12) + ';');
+      lines.push('  --button-secondary-press: ' + stateOf(t.secCta, '800', 0.24) + ';', '');
     }
-    if (t.secText) lines.push('  /* Secondary CTA font colour */', '  --button-secondary-text: var(--tint-' + t.secText + ');', '  --button-secondary-text-hover: var(--tint-' + t.secText + ');', '');
+    if (t.secText) lines.push('  /* Secondary CTA font colour */', '  --button-secondary-text: ' + tokenOf(t.secText) + ';' + note(t.secText), '  --button-secondary-text-hover: ' + tokenOf(t.secText) + ';', '');
     if (t.terCta) {
-      lines.push('  /* Tertiary CTA - Brand ' + t.terCta + ' */');
-      lines.push('  --button-tertiary: var(--tint-brand-' + t.terCta + ');');
-      lines.push('  --button-tertiary-hover: var(--tint-brand-' + darker(t.terCta) + ');', '');
+      lines.push('  /* Tertiary CTA - ' + describe(t.terCta) + ' */');
+      lines.push('  --button-tertiary: ' + tokenOf(t.terCta) + ';' + note(t.terCta));
+      lines.push('  --button-tertiary-hover: ' + stateOf(t.terCta, isHex(t.terCta) ? '' : darker(t.terCta), 0.12) + ';', '');
     }
     lines.push('  /* Form control borders - neutral unless the brand says otherwise */');
-    lines.push('  --form-border: var(--tint-' + t.formBorder + ');');
-    lines.push('  --form-border-hover: var(--tint-' + t.formHover + ');', '');
+    lines.push('  --form-border: ' + tokenOf(t.formBorder) + ';' + note(t.formBorder));
+    lines.push('  --form-border-hover: ' + tokenOf(t.formHover) + ';' + note(t.formHover), '');
     if (t.heading || t.body) {
       lines.push('  /* Text colours */');
-      if (t.heading) lines.push('  --text-heading-primary: var(--tint-' + t.heading + ');');
-      if (t.body) lines.push('  --text-body-primary: var(--tint-' + t.body + ');');
+      if (t.heading) lines.push('  --text-heading-primary: ' + tokenOf(t.heading) + ';' + note(t.heading));
+      if (t.body) lines.push('  --text-body-primary: ' + tokenOf(t.body) + ';' + note(t.body));
       lines.push('');
     }
-    if (t.ctaText) lines.push('  /* Primary CTA font colour */', '  --text-on-primary: var(--tint-' + t.ctaText + ');', '');
+    if (t.ctaText) lines.push('  /* Primary CTA font colour */', '  --text-on-primary: ' + tokenOf(t.ctaText) + ';' + note(t.ctaText), '');
     else if (t.onCta === 'dark') lines.push('  /* Text on the CTA is dark - white fails contrast on this button colour */', '  --text-on-primary: var(--tint-brand-800);', '');
     if (t.font) lines.push('  /* Typeface - also add it to the Google Fonts @import at the top of this file */', "  --font-family: '" + t.font + "', sans-serif;", '');
     lines.push('  /* Brand name and logo files (assets/logos/' + t.id + '-logo-on-light.svg etc.) */');
@@ -725,32 +821,38 @@
       setProperty: function (k, v) { targets.forEach(function (st) { st.setProperty(k, v); }); },
       removeProperty: function (k) { targets.forEach(function (st) { st.removeProperty(k); }); }
     };
-    STEPS.forEach(function (st) { p.setProperty('--tint-brand-' + st, t.scale[st]); });
+    STEPS.forEach(function (st) { p.setProperty('--tint-brand-' + st, t.scale[st]); p.setProperty('--tint-neutral-' + st, t.neutral[st]); });
+    // Disabled text and the overlay stay the Parcel2Go greys whatever the theme's neutrals
+    if (t.neutral[500] !== P2G_NEUTRAL[500]) p.setProperty('--text-body-disabled', P2G_NEUTRAL[500]); else p.removeProperty('--text-body-disabled');
+    if (t.neutral[800] !== P2G_NEUTRAL[800]) p.setProperty('--surface-overlay', 'color-mix(in srgb, ' + P2G_NEUTRAL[800] + ' 50%, transparent)'); else p.removeProperty('--surface-overlay');
     p.setProperty('--color-primary', t.cta); p.setProperty('--color-primary-hover', t.ctaHover); p.setProperty('--color-primary-press', t.ctaPress);
     p.setProperty('--color-brand-logo', t.logoColour);
     p.setProperty('--surface-gradient', 'linear-gradient(171.76deg, ' + t.scale[600] + ' 0%, ' + t.scale[800] + ' 99.32%)');
     if (t.secondary !== '600') {
-      p.setProperty('--color-secondary', 'var(--tint-brand-' + t.secondary + ')');
-      p.setProperty('--color-secondary-hover', 'var(--tint-brand-' + (t.secondary === '800' ? '700' : '800') + ')');
+      p.setProperty('--color-secondary', tokenOf(t.secondary));
+      p.setProperty('--color-secondary-hover', stateOf(t.secondary, t.secondary === '800' ? '700' : '800', 0.12));
       p.setProperty('--color-secondary-strong', 'var(--tint-brand-800)');
     } else { ['--color-secondary', '--color-secondary-hover', '--color-secondary-strong'].forEach(function (v) { p.removeProperty(v); }); }
-    if (t.ctaText) p.setProperty('--text-on-primary', 'var(--tint-' + t.ctaText + ')'); else if (t.onCta === 'dark') p.setProperty('--text-on-primary', 'var(--tint-brand-800)'); else p.removeProperty('--text-on-primary');
+    if (t.ctaText) p.setProperty('--text-on-primary', tokenOf(t.ctaText)); else if (t.onCta === 'dark') p.setProperty('--text-on-primary', 'var(--tint-brand-800)'); else p.removeProperty('--text-on-primary');
     function setOrClear(prop, val) { if (val) p.setProperty(prop, val); else p.removeProperty(prop); }
-    setOrClear('--button-secondary', t.secCta && 'var(--tint-brand-' + t.secCta + ')');
-    setOrClear('--button-secondary-hover', t.secCta && 'var(--tint-brand-' + darker(t.secCta) + ')');
-    setOrClear('--button-secondary-press', t.secCta && 'var(--tint-brand-800)');
-    setOrClear('--button-tertiary', t.terCta && 'var(--tint-brand-' + t.terCta + ')');
-    setOrClear('--button-tertiary-hover', t.terCta && 'var(--tint-brand-' + darker(t.terCta) + ')');
-    setOrClear('--button-secondary-text', t.secText && 'var(--tint-' + t.secText + ')');
-    setOrClear('--button-secondary-text-hover', t.secText && 'var(--tint-' + t.secText + ')');
-    p.setProperty('--form-border', 'var(--tint-' + t.formBorder + ')');
-    p.setProperty('--form-border-hover', 'var(--tint-' + t.formHover + ')');
-    setOrClear('--text-heading-primary', t.heading && 'var(--tint-' + t.heading + ')');
-    setOrClear('--text-body-primary', t.body && 'var(--tint-' + t.body + ')');
+    setOrClear('--button-secondary', t.secCta && tokenOf(t.secCta));
+    setOrClear('--button-secondary-hover', t.secCta && stateOf(t.secCta, isHex(t.secCta) ? '' : darker(t.secCta), 0.12));
+    setOrClear('--button-secondary-press', t.secCta && stateOf(t.secCta, '800', 0.24));
+    setOrClear('--button-tertiary', t.terCta && tokenOf(t.terCta));
+    setOrClear('--button-tertiary-hover', t.terCta && stateOf(t.terCta, isHex(t.terCta) ? '' : darker(t.terCta), 0.12));
+    setOrClear('--button-secondary-text', t.secText && tokenOf(t.secText));
+    setOrClear('--button-secondary-text-hover', t.secText && tokenOf(t.secText));
+    p.setProperty('--form-border', tokenOf(t.formBorder));
+    p.setProperty('--form-border-hover', tokenOf(t.formHover));
+    setOrClear('--text-heading-primary', t.heading && tokenOf(t.heading));
+    setOrClear('--text-body-primary', t.body && tokenOf(t.body));
     // Swatches beside the selects show the colour each one resolves to
-    var secRef = t.secCta ? 'brand-' + t.secCta : 'brand-' + t.secondary;
-    var swatches = { 'tb-form-border': t.formBorder, 'tb-form-hover': t.formHover, 'tb-secondary': 'brand-' + t.secondary, 'tb-cta-text': t.ctaTextRef, 'tb-sec-cta': secRef, 'tb-sec-text': t.secText || secRef, 'tb-ter-cta': t.terCta ? 'brand-' + t.terCta : 'brand-' + t.secondary };
-    Object.keys(swatches).forEach(function (id) { $(id + '-swatch').style.background = stepHex(t, swatches[id]); });
+    var secRef = t.secCta || t.secondary;
+    var swatches = { 'tb-form-border': t.formBorder, 'tb-form-hover': t.formHover, 'tb-secondary': t.secondary, 'tb-cta-text': t.ctaTextRef, 'tb-sec-cta': secRef, 'tb-sec-text': t.secText || secRef, 'tb-ter-cta': t.terCta || t.secondary, 'tb-heading': t.heading || 'brand-800', 'tb-body': t.body || 'neutral-800' };
+    Object.keys(swatches).forEach(function (id) {
+      shown[id] = hexOf(t, swatches[id]); // a new Custom Colour starts from this
+      var sw = $(id + '-swatch'); if (sw) sw.style.background = shown[id];
+    });
     if (t.font) {
       p.setProperty('--font-family', "'" + t.font + "', sans-serif");
       var href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(t.font).replace(/%20/g, '+') + ':wght@400;700&display=swap';
@@ -770,17 +872,19 @@
     add(idOk, idOk ? 'Theme code: ' + t.id : t.id && existingTheme(t.id) ? 'Theme code ' + t.id + ' is already a theme - choose another' : 'Theme code must be lowercase letters and numbers');
     var ordered = STEPS.every(function (st, i) { return i === 0 || lum(t.scale[STEPS[i - 1]]) > lum(t.scale[st]); });
     add(ordered, ordered ? 'Brand scale gets darker at every step' : 'Each brand step must be darker than the one before');
-    var ctaRatio = contrast(t.cta, stepHex(t, t.ctaTextRef));
+    var neutralOrdered = STEPS.every(function (st, i) { return i === 0 || lum(t.neutral[STEPS[i - 1]]) > lum(t.neutral[st]); });
+    add(neutralOrdered, neutralOrdered ? 'Neutral scale gets darker at every step' : 'Each neutral step must be darker than the one before');
+    var ctaRatio = contrast(t.cta, hexOf(t, t.ctaTextRef));
     add(ctaRatio >= 4.5, 'Primary CTA font on the button: ' + ctaRatio.toFixed(2) + ':1' + (ctaRatio >= 4.5 ? '' : ' - change the font or button colour'));
-    var secHex = t.scale[t.secondary], secRatio = contrast(secHex, '#ffffff');
+    var secHex = hexOf(t, t.secondary), secRatio = contrast(secHex, '#ffffff');
     add(secRatio >= 4.5, 'Links on white: ' + secRatio.toFixed(2) + ':1' + (secRatio >= 4.5 ? '' : ' - choose a darker secondary step'));
-    [['Secondary CTA font', t.secText ? stepHex(t, t.secText) : (t.secCta ? t.scale[t.secCta] : secHex)], ['Tertiary CTA', t.terCta ? t.scale[t.terCta] : secHex]].forEach(function (b) {
+    [['Secondary CTA font', t.secText ? hexOf(t, t.secText) : (t.secCta ? hexOf(t, t.secCta) : secHex)], ['Tertiary CTA', t.terCta ? hexOf(t, t.terCta) : secHex]].forEach(function (b) {
       var r = contrast(b[1], '#ffffff');
       add(r >= 4.5, b[0] + ' on white: ' + r.toFixed(2) + ':1' + (r >= 4.5 ? '' : ' - choose a darker step'));
     });
-    var headRatio = contrast(stepHex(t, t.heading || 'brand-800'), '#ffffff');
+    var headRatio = contrast(hexOf(t, t.heading || 'brand-800'), '#ffffff');
     add(headRatio >= 4.5, 'Headings on white: ' + headRatio.toFixed(2) + ':1' + (headRatio >= 4.5 ? '' : ' - choose a darker heading colour'));
-    var bodyRatio = contrast(stepHex(t, t.body || 'neutral-800'), '#ffffff');
+    var bodyRatio = contrast(hexOf(t, t.body || 'neutral-800'), '#ffffff');
     add(bodyRatio >= 4.5, 'Body text on white: ' + bodyRatio.toFixed(2) + ':1' + (bodyRatio >= 4.5 ? '' : ' - choose a darker body colour'));
     add(true, 'Alerts use the Parcel2Go colours in every theme (locked)');
     var missing = LOGOS.filter(function (l) { return l.required && !files[l.key]; });
@@ -809,7 +913,313 @@
     $('tb-output').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  /* ── Fill From Website ──
+     /api/fetch reads a page for us (netlify/functions/fetch-site.mjs on Netlify, scripts/serve.py
+     locally). The page and its stylesheets are read here: colours are scored by where they're
+     used (theme-color tag, brand-named CSS variables, buttons, header, links, logo), the
+     typeface comes from Google Fonts links or font-family rules, and an SVG logo goes into the
+     matching logo slot. Everything stays editable; the checks still apply. */
+  var GENERIC_FONTS = /^(serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-sans-serif|ui-serif|ui-monospace|-apple-system|blinkmacsystemfont|segoe ui|roboto fallback|arial|helvetica|helvetica neue|inherit|initial|var\(.*\))$/i;
+  var cx = document.createElement('canvas').getContext('2d');
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function readSite(url) {
+    return fetch('/api/fetch?url=' + encodeURIComponent(url)).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) throw new Error(d.error || "The website couldn't be read.");
+      return d;
+    });
+  }
+  // Any CSS colour as #rrggbb, or null for transparent, faint or unreadable values
+  function toHex(v) {
+    if (!v || /^(transparent|inherit|initial|unset|currentcolor|none)$/i.test(v.trim())) return null;
+    cx.fillStyle = '#010203'; cx.fillStyle = v.trim();
+    var out = cx.fillStyle;
+    if (out === '#010203' && v.trim().toLowerCase() !== '#010203') return null;
+    if (out.charAt(0) === '#') return out.toLowerCase();
+    var m = out.match(/rgba?\(([^)]+)\)/); if (!m) return null;
+    var p = m[1].split(',').map(parseFloat);
+    return p.length > 3 && p[3] < 0.8 ? null : rgbToHex(p.slice(0, 3));
+  }
+  function coloursIn(value) { return (value.match(/#[0-9a-f]{3,8}\b|(?:rgba?|hsla?)\([^)]*\)/gi) || []).map(toHex).filter(Boolean); }
+  function chromatic(hex) { var hsl = rgbToHsl(hexToRgb(hex)); return hsl[1] >= 0.25 && hsl[2] >= 0.12 && hsl[2] <= 0.9; }
+  function hueGap(a, b) { var d = Math.abs(rgbToHsl(hexToRgb(a))[0] - rgbToHsl(hexToRgb(b))[0]); return Math.min(d, 1 - d); }
+  function near(a, b) { var x = hexToRgb(a), y = hexToRgb(b); return Math.abs(x[0] - y[0]) + Math.abs(x[1] - y[1]) + Math.abs(x[2] - y[2]) < 30; }
+
+  function tally() {
+    var list = [];
+    return {
+      add: function (hex, weight) {
+        if (!hex || !chromatic(hex)) return;
+        var hit = list.find(function (c) { return near(c.hex, hex); });
+        if (hit) hit.score += weight; else list.push({ hex: hex, score: weight });
+      },
+      ranked: function () { return list.slice().sort(function (a, b) { return b.score - a.score; }); }
+    };
+  }
+
+  // Walk every style rule (inside @media and @supports too)
+  function eachRule(rules, fn) {
+    Array.prototype.forEach.call(rules || [], function (r) {
+      if (r.style && r.selectorText) fn(r.selectorText.toLowerCase(), r.style);
+      if (r.cssRules) eachRule(r.cssRules, fn);
+    });
+  }
+  function parseCss(text) {
+    var sheet = new CSSStyleSheet();
+    try { sheet.replaceSync(text.replace(/@import[^;]+;/g, '')); } catch (e) { return []; }
+    return sheet.cssRules;
+  }
+
+  function analyse(page, sheets) {
+    var doc = new DOMParser().parseFromString(page.body, 'text/html');
+    var base = page.url, found = { notes: [] };
+    var brand = tally(), cta = tally();
+    var ruleSets = sheets.map(parseCss);
+    doc.querySelectorAll('style').forEach(function (s) { ruleSets.push(parseCss(s.textContent)); });
+
+    // CSS variables, so var(--brand) can be followed to its colour
+    var vars = {};
+    ruleSets.forEach(function (rules) { eachRule(rules, function (sel, st) {
+      for (var i = 0; i < st.length; i++) if (st[i].indexOf('--') === 0) vars[st[i]] = st.getPropertyValue(st[i]).trim();
+    }); });
+    function resolve(v, depth) {
+      depth = depth || 0;
+      return depth > 5 ? v : v.replace(/var\((--[\w-]+)(?:,([^)]*))?\)/g, function (m, name, fallback) {
+        return vars[name] !== undefined ? resolve(vars[name], depth + 1) : (fallback || '');
+      });
+    }
+    var BUTTON = /(^|[\s,>.#\[-])(button|btn|cta)|type=.?submit/, HEADER = /header|navbar|nav\b|masthead|top-?bar/, LINK = /(^|[\s,>])a(?=$|[\s,:.\[>])|link/;
+    function score(sel, prop, value) {
+      var cols = coloursIn(resolve(value));
+      if (!cols.length) return;
+      cols.forEach(function (hex) {
+        if (prop.indexOf('--') === 0) brand.add(hex, /primary|brand|main|accent|theme|cta|button|btn|link/.test(prop) ? 6 : 1);
+        else if (/^background/.test(prop)) {
+          if (BUTTON.test(sel)) { cta.add(hex, 5); brand.add(hex, 2); }
+          else if (HEADER.test(sel)) brand.add(hex, 4);
+          else brand.add(hex, 1);
+        }
+        else if (prop === 'color') brand.add(hex, LINK.test(sel) ? 3 : /h1|h2/.test(sel) ? 2 : 0.5);
+        else if (/border/.test(prop) && BUTTON.test(sel)) cta.add(hex, 1);
+      });
+    }
+    ruleSets.forEach(function (rules) { eachRule(rules, function (sel, st) {
+      for (var i = 0; i < st.length; i++) score(sel, st[i], st.getPropertyValue(st[i]));
+    }); });
+    doc.querySelectorAll('[style]').forEach(function (el) {
+      var sel = (el.tagName + ' .' + (el.getAttribute('class') || '')).toLowerCase();
+      for (var i = 0; i < el.style.length; i++) score(sel, el.style[i], el.style.getPropertyValue(el.style[i]));
+    });
+    var meta = doc.querySelector('meta[name="theme-color"]');
+    if (meta) brand.add(toHex(meta.getAttribute('content')), 10);
+
+    // Name: the site's own name tag, else the part of the title that matches the address
+    var host = new URL(base).hostname.replace(/^www\./, ''), core = host.split('.')[0];
+    var siteName = doc.querySelector('meta[property="og:site_name"]') || doc.querySelector('meta[name="application-name"]');
+    var name = siteName && siteName.getAttribute('content').trim();
+    if (!name) {
+      var parts = (doc.title || '').split(/\s[|\-–—:·]\s/).map(function (s) { return s.trim(); }).filter(Boolean);
+      name = parts.find(function (s) { return s.toLowerCase().replace(/[^a-z0-9]/g, '').indexOf(core.replace(/[^a-z0-9]/g, '')) !== -1; }) || parts[0] || core;
+    }
+    found.name = name.length > 40 ? core : name;
+
+    // Logo: an inline SVG or image in the header, or anything named "logo"
+    var spots = 'header [class*="logo" i], header [id*="logo" i], [class*="logo" i], [id*="logo" i], header a[href="/"], a[href="/"], header';
+    var svg = null, img = null;
+    doc.querySelectorAll(spots).forEach(function (el) {
+      if (!svg) { var s = el.tagName.toLowerCase() === 'svg' ? el : el.querySelector('svg'); if (s && s.querySelector('path, polygon, rect, circle, text, g')) svg = s; }
+      if (!img) { var i = el.tagName.toLowerCase() === 'img' ? el : el.querySelector('img'); if (i && (i.getAttribute('src') || i.getAttribute('data-src'))) img = i; }
+    });
+    if (svg) {
+      if (!svg.getAttribute('xmlns')) svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      found.logoSvg = svg.outerHTML;
+    } else if (img) {
+      found.logoUrl = new URL(img.getAttribute('src') || img.getAttribute('data-src'), base).href;
+    }
+    var icon = doc.querySelector('link[rel~="icon"][type="image/svg+xml"], link[rel~="icon"][href$=".svg"]');
+    if (icon) found.iconUrl = new URL(icon.getAttribute('href'), base).href;
+
+    // Typeface: a Google Fonts link first, then the font-family of the page or its headings
+    var fontLinks = Array.prototype.map.call(doc.querySelectorAll('link[href*="fonts.googleapis.com"]'), function (l) { return l.getAttribute('href'); })
+      .concat(sheets.join('\n').match(/fonts\.googleapis\.com\/css2?\?[^'")\s]+/g) || []);
+    fontLinks.some(function (href) {
+      var fam = (href.match(/family=([^&:|]+)/) || [])[1];
+      if (fam) found.font = decodeURIComponent(fam.replace(/\+/g, ' '));
+      return !!fam;
+    });
+    if (!found.font) {
+      var families = [];
+      ruleSets.forEach(function (rules) { eachRule(rules, function (sel, st) {
+        var ff = st.getPropertyValue('font-family');
+        if (ff && /(^|,)\s*(html|body|:root|h1)\s*(,|$)/.test(sel)) families.push(resolve(ff));
+      }); });
+      families.some(function (ff) {
+        return ff.split(',').some(function (f) {
+          // Self-hosted fonts are often named like "roboto-400" or "open-sans-bold": keep the family
+          f = f.trim().replace(/^["']|["']$/g, '');
+          if (!f || GENERIC_FONTS.test(f)) return false;
+          f = f.replace(/([-_ ](\d{3}|regular|bold|medium|light|semibold|book|italic|webfont|web))+$/i, '');
+          if (f.indexOf(' ') === -1) f = f.replace(/[-_]/g, ' ');
+          if (f && !GENERIC_FONTS.test(f)) { found.font = f; return true; }
+          return false;
+        });
+      });
+    }
+    // The colour the site's CSS gives its logo, for SVGs that carry no colour of their own
+    ruleSets.forEach(function (rules) { eachRule(rules, function (sel, st) {
+      if (found.logoColour || sel.indexOf('logo') === -1) return;
+      ['fill', 'color'].some(function (prop) {
+        var hex = coloursIn(resolve(st.getPropertyValue(prop)))[0];
+        if (hex) found.logoColour = hex;
+        return !!hex;
+      });
+    }); });
+    found.brand = brand; found.cta = cta;
+    return found;
+  }
+
+  // Sites often colour their logo from their stylesheet, so the SVG on its own is invisible
+  // (fill="none") or black. Paint any shape without a colour of its own.
+  function paintLogo(text, colour) {
+    var doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+    if (doc.querySelector('parsererror')) return text;
+    var painted = false;
+    doc.querySelectorAll('path, polygon, polyline, rect, circle, ellipse, text').forEach(function (el) {
+      if (el.closest('clipPath, mask, defs, pattern, symbol')) return;
+      var own = el.getAttribute('fill') || (/fill\s*:/.test(el.getAttribute('style') || '') ? 'style' : '');
+      var inherited = el.parentNode.closest && el.parentNode.closest('[fill]:not(svg)');
+      if (!own && !inherited) { el.setAttribute('fill', colour); painted = true; }
+    });
+    return painted ? new XMLSerializer().serializeToString(doc.documentElement) : text;
+  }
+
+  function svgFills(text) {
+    var cols = [];
+    (text.match(/(?:fill|stop-color)\s*[:=]\s*["']?(#[0-9a-f]{3,8}|rgba?\([^)]*\))/gi) || []).forEach(function (m) {
+      var hex = toHex(m.replace(/^[^#r]*/i, '').replace(/["']/g, '')); if (hex) cols.push(hex);
+    });
+    return cols;
+  }
+  // Logos a fill added, so the next fill can clear them (logos uploaded by hand are kept)
+  var filledLogos = {};
+  function setLogo(key, text, id) {
+    var file = new File([text], (id || 'brand') + '-' + key + '.svg', { type: 'image/svg+xml' });
+    files[key] = file; filledLogos[key] = file;
+    try { var dt = new DataTransfer(); dt.items.add(file); $('tb-logo-' + key).files = dt.files; } catch (e) { /* the preview still uses it */ }
+  }
+  function clearFilledLogos() {
+    Object.keys(filledLogos).forEach(function (key) {
+      if (files[key] === filledLogos[key]) { delete files[key]; $('tb-logo-' + key).value = ''; }
+    });
+    filledLogos = {};
+  }
+  function setColour(text, hex) { $(text).value = hex; $(text).dispatchEvent(new Event('input')); }
+  // Google Fonts names are case-sensitive and sites often write them in lowercase: try the
+  // name as written, then in Title Case. Resolves to the name Google knows, or '' if neither.
+  function googleFont(name) {
+    var titled = name.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    // Asked through /api/fetch: Google answers an unknown name without the header browsers
+    // need, which would fill the console with errors
+    function check(n) {
+      return readSite('https://fonts.googleapis.com/css2?family=' + encodeURIComponent(n).replace(/%20/g, '+'))
+        .then(function () { return n; }).catch(function () { return ''; });
+    }
+    return check(name).then(function (n) { return n || (titled !== name ? check(titled) : ''); });
+  }
+
+  function fillFromWebsite() {
+    var raw = $('tb-site').value.trim(), out = $('tb-fill-result'), btn = $('tb-fill');
+    if (!raw) { $('tb-site').focus(); return; }
+    if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+    btn.disabled = true; btn.textContent = 'Reading Website…'; out.innerHTML = '';
+    $('tb-output').hidden = true; // files created from the last fill no longer match the form
+    var report = [], todo = [];
+    readSite(raw).then(function (page) {
+      var doc = new DOMParser().parseFromString(page.body, 'text/html');
+      var links = Array.prototype.map.call(doc.querySelectorAll('link[rel~="stylesheet"][href]'), function (l) { return new URL(l.getAttribute('href'), page.url).href; })
+        .filter(function (h) { return h.indexOf('fonts.googleapis.com') === -1; }).slice(0, 8);
+      return Promise.all(links.map(function (h) { return readSite(h).then(function (d) { return d.body; }).catch(function () { return ''; }); }))
+        .then(function (sheets) { return { page: page, sheets: sheets }; });
+    }).then(function (r) {
+      var f = analyse(r.page, r.sheets);
+      var logoText = f.logoSvg ? Promise.resolve(f.logoSvg)
+        : f.logoUrl && /\.svg(\?|#|$)/i.test(f.logoUrl) ? readSite(f.logoUrl).then(function (d) { return d.body; }).catch(function () { return ''; })
+        : Promise.resolve('');
+      var iconText = f.iconUrl ? readSite(f.iconUrl).then(function (d) { return d.body; }).catch(function () { return ''; }) : Promise.resolve('');
+      var fontCheck = f.font ? googleFont(f.font) : Promise.resolve('');
+      return Promise.all([logoText, iconText, fontCheck]).then(function (x) { return { f: f, logo: x[0], icon: x[1], fontOk: x[2] }; });
+    }).then(function (r) {
+      var f = r.f;
+      clearFilledLogos();
+      // Name and theme code (the code follows the name unless it was typed in)
+      $('tb-name').value = f.name; $('tb-name').dispatchEvent(new Event('input'));
+      report.push('Name: ' + f.name);
+
+      // Logo colours count towards the brand colour
+      var logo = r.logo && r.logo.indexOf('<svg') !== -1 ? r.logo : '';
+      if (logo) svgFills(logo).forEach(function (hex) { f.brand.add(hex, 5); });
+      var ranked = f.brand.ranked(), ctaRanked = f.cta.ranked();
+      // The main colour is step 600 of the brand scale, so it has to be deep enough for the
+      // scale to get darker at every step. A light brand colour (e.g. yellow) becomes the
+      // CTA and accent instead, and the scale uses the strongest colour that fits.
+      function fitsScale(hex) { var s = generateScale(hex); return STEPS.every(function (st, i) { return i === 0 || lum(s[STEPS[i - 1]]) > lum(s[st]); }); }
+      var tooLight = ranked.length && !fitsScale(ranked[0].hex) ? ranked[0].hex : null;
+      if (tooLight) {
+        var deeper = ranked.find(function (c) { return fitsScale(c.hex); });
+        if (deeper) {
+          if (!ctaRanked.length) ctaRanked = [{ hex: tooLight }];
+          ranked = [deeper].concat(ranked.filter(function (c) { return c !== deeper; }));
+          todo.push('The strongest brand colour, ' + tooLight.toUpperCase() + ', is too light for the middle of the brand scale, so it\'s used for the CTA and the scale is built from ' + deeper.hex.toUpperCase() + '. Swap them if that doesn\'t suit the brand.');
+        } else todo.push('The brand colour ' + tooLight.toUpperCase() + ' is too light for the middle of the brand scale. Try a deeper shade of it as the Main Brand Colour.');
+      }
+      if (ranked.length) {
+        var main = ranked[0].hex, button = ctaRanked.length ? ctaRanked[0].hex : main;
+        setColour('tb-base', main);
+        setColour('tb-cta', button);
+        var accent = tooLight && tooLight !== main ? { hex: tooLight } : ranked.find(function (c) { return hueGap(c.hex, main) > 0.08 && rgbToHsl(hexToRgb(c.hex))[2] > 0.4; });
+        setColour('tb-logo-colour', accent ? accent.hex : (hueGap(button, main) > 0.08 ? button : generateScale(main)[300]));
+        // Links and the secondary colour need 4.5:1 on white: use the first brand step that passes
+        var steps = generateScale(main), sec = ['600', '700', '800'].find(function (st) { return contrast(steps[st], '#ffffff') >= 4.5; }) || '800';
+        $('tb-secondary').value = sec; $('tb-secondary').dispatchEvent(new Event('change'));
+        report.push('Main brand colour: ' + main.toUpperCase() + (sec !== '600' ? ' (links use the darker step ' + sec + ' so they pass contrast)' : ''));
+        report.push('Primary CTA colour: ' + button.toUpperCase() + (ctaRanked.length ? '' : ' (no button colour found, so the brand colour is used)'));
+      } else todo.push('No brand colours found: the site may draw its styles with JavaScript. Pick the colours below.');
+
+      // Typeface
+      if (f.font && /plus jakarta sans/i.test(f.font)) { $('tb-font-default').checked = true; report.push('Typeface: Plus Jakarta Sans (the Parcel2Go typeface)'); }
+      else if (f.font && r.fontOk) { $('tb-font-default').checked = false; $('tb-font').value = r.fontOk; report.push('Typeface: ' + r.fontOk + ' (Google Fonts)'); }
+      else {
+        $('tb-font-default').checked = true; $('tb-font').value = '';
+        todo.push(f.font ? 'The site uses ' + f.font + ", which isn't on Google Fonts, so the Parcel2Go typeface is kept for now. Untick it and enter the closest Google font until a licensed web font is supplied." : 'No typeface found, so the Parcel2Go typeface is kept. Untick it to choose another.');
+      }
+      $('tb-font-default').dispatchEvent(new Event('change'));
+
+      // Logos: a light-coloured logo is the version for dark backgrounds
+      var id = $('tb-id').value;
+      if (logo) logo = paintLogo(logo, f.logoColour || $('tb-base').value);
+      if (logo) {
+        var fills = svgFills(logo), light = fills.length && fills.every(function (h) { return lum(h) > 0.6; });
+        var slot = light ? 'logo-on-dark' : 'logo-on-light';
+        setLogo(slot, logo, id);
+        report.push('Logo: added as Main Logo - ' + (light ? 'Dark' : 'Light') + ' Backgrounds. Check it shows correctly');
+        todo.push('Add the other main logo versions (' + (light ? 'light backgrounds' : 'dark backgrounds') + ' and one colour). Websites rarely publish them, so ask the client.');
+      } else if (f.logoUrl) {
+        todo.push('Logo found, but as a picture file rather than an SVG: <a class="ds-link ds-link--body-2" href="' + escapeHtml(f.logoUrl) + '" target="_blank" rel="noopener">open the logo</a>. Ask the client for SVG logos.');
+      } else todo.push('No logo found. Ask the client for SVG logos.');
+      if (r.icon && r.icon.indexOf('<svg') !== -1) { setLogo('app-on-light', r.icon, id); report.push('App icon: the site icon, added as App Icon - Light Backgrounds'); }
+
+      update();
+      var items = report.map(function (t) { return '<p class="alert__body">' + escapeHtml(t) + '</p>'; }).join('') +
+        (todo.length ? '<p class="alert__title">Still To Do</p>' + todo.map(function (t) { return '<p class="alert__body">' + t + '</p>'; }).join('') : '');
+      out.innerHTML = '<div class="alert alert--info"><div class="alert__content"><p class="alert__title">Filled From ' + escapeHtml(new URL(raw).hostname.replace(/^www\./, '')) + '</p>' + items + '</div></div>';
+    }).catch(function (e) {
+      out.innerHTML = '<div class="alert alert--error"><div class="alert__content"><p class="alert__title">We Couldn\'t Read That Website</p><p class="alert__body">' + escapeHtml(e.message) + ' Fill in the form by hand instead.</p></div></div>';
+    }).then(function () { btn.disabled = false; btn.textContent = 'Fill From Website'; });
+  }
+  $('tb-fill').addEventListener('click', fillFromWebsite);
+  $('tb-site').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); fillFromWebsite(); } });
+
   /* ── Start ── */
+  buildCustom(); // before the change handlers below, so a new custom colour starts from the one shown
   $('tb-name').addEventListener('input', function () {
     if (!$('tb-id').dataset.touched) $('tb-id').value = $('tb-name').value.toLowerCase().replace(/[^a-z0-9]/g, '');
     update();
@@ -818,7 +1228,7 @@
   ['tb-secondary', 'tb-font-default', 'tb-sec-cta', 'tb-ter-cta', 'tb-heading', 'tb-body', 'tb-cta-text', 'tb-sec-text', 'tb-form-border', 'tb-form-hover'].forEach(function (id) { $(id).addEventListener('change', update); });
   $('tb-font').addEventListener('input', update);
   pair('tb-base', 'tb-base-picker'); pair('tb-cta', 'tb-cta-picker'); pair('tb-logo-colour', 'tb-logo-colour-picker');
-  buildScale(); buildLogos(); update();
+  buildScale(); buildNeutral(); buildLogos(); update();
 })();
 </script>
 <script src="../js/nav.js"></script>
