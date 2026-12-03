@@ -3,7 +3,7 @@
 Angela is the sole owner and only person working on this repo (since 3 December 2026). She makes and verifies every change herself; there is no second reviewer.
 
 - **Repo:** https://github.com/AngelaUX2026/Cargo (public, so anyone can read it)
-- **Live site:** https://cargo-hr5f.netlify.app (Netlify team login required). Everything pushed to `main` goes live within about a minute.
+- **Live site:** https://cargo-design-system.netlify.app (Netlify team login required). Everything pushed to `main` goes live within about a minute.
 
 Claude reads this file and follows it too.
 
